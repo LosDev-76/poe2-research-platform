@@ -208,7 +208,7 @@ h2::after{content:"";display:block;width:74px;height:2px;margin-top:7px;
   rgba(14,16,22,.97)}
 .brand strong{color:var(--gold2)}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px;border-bottom:2px solid var(--line-soft);padding-bottom:0}
-.tab{min-height:var(--tap);padding:10px 20px;background:var(--panel);color:var(--muted);cursor:pointer;
+.tab{min-height:var(--tap);padding:10px 14px;background:var(--panel);color:var(--muted);cursor:pointer;
   border:1px solid var(--line-soft);border-bottom:0;border-radius:12px 12px 0 0;
   font:650 1rem Georgia,"Palatino Linotype",serif;letter-spacing:.02em}
 .tab:hover{color:var(--text)}
@@ -220,3 +220,22 @@ h2::after{content:"";display:block;width:74px;height:2px;margin-top:7px;
 .chip:hover{background:rgba(217,180,92,.22)}
 
 [hidden]{display:none!important}
+
+/* ---------- hybrid art icons + detail research ---------- */
+.icon-wrap{position:relative;display:inline-flex;flex:0 0 auto;width:56px;height:56px;border-radius:50%}
+.icon-wrap .medallion{width:56px;height:56px}
+.icon-wrap.sm{width:34px;height:34px}
+.icon-wrap.sm .medallion{width:34px;height:34px}
+.game-icon{position:absolute;inset:1px;width:calc(100% - 2px);height:calc(100% - 2px);
+  object-fit:contain;border-radius:50%;background:radial-gradient(circle at 38% 32%,#262e3f,#10131b 78%)}
+.basis{display:inline-block;border-radius:99px;padding:3px 12px;font-size:.9rem;font-weight:700;margin:2px 4px 2px 0}
+.basis-sourced{border:1px solid var(--green);color:#cdeeda;background:rgba(124,201,138,.10)}
+.basis-partial{border:1px solid var(--ember);color:#ffd9c4;background:rgba(224,122,74,.10)}
+.support-chip{border-color:var(--gold);color:var(--gold2)}
+details.gaps{border:1px solid var(--line-soft);border-radius:var(--radius);background:var(--panel);
+  padding:14px 18px;margin:18px 0}
+details.gaps summary{cursor:pointer;font-weight:700;color:var(--gold2);min-height:var(--tap);
+  display:flex;align-items:center}
+details.gaps h4{margin:.9em 0 .3em;color:var(--gold2)}
+.tab-panel h4{margin:.9em 0 .3em;color:var(--gold2)}
+.card h4{margin:.9em 0 .3em;color:var(--gold2)}
