@@ -27,3 +27,5 @@
 - Tests: 14/14 pass. Headless Chromium file:// render verified for
   #/beginner, #/build/crossbow-tactician, #/builds. Zip repackaged.
 - GitHub push still blocked (app repo-access 403) — not attempted here.
+
+- 2026-12-15 UI direction: Maxroll clarity (why + numbered steps) + poe.ninja data density (faceted filters, chips, counts, sort) + tabbed build pages; dark-fantasy atlas/grimoire identity, all artwork original SVG (no game art, no icon libraries).
