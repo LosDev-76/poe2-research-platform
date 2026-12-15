@@ -67,3 +67,5 @@ Jack creates the empty public repo + taps allow on push first.
   as unverified in the copy. Sources: 19 (added RaidRelay leveling).
 - Tests 14/14; headless Chromium render checked (#/beginner, build detail,
   builds filter) on file:// — offline-compatible, zero external requests.
+
+- UI/art overhaul 2026-12-15: original in-code SVG art on every entry (build banners/heroes, class heraldry, medallions), dark-fantasy atlas identity (serif display, gold filigree, relic tier plaques), readability pass (17px/1.65, sticky search, mobile bottom nav), tabbed build pages (Overview/Skills/Gear/Passives/Progression), faceted filters with removable chips + sort + More-filters disclosure. Screenshot-verified desktop + 390px mobile. Changed files: index.html, assets/styles.css, assets/app.js, tests, docs.
