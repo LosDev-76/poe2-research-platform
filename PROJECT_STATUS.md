@@ -69,3 +69,54 @@ Jack creates the empty public repo + taps allow on push first.
   builds filter) on file:// — offline-compatible, zero external requests.
 
 - UI/art overhaul 2026-12-15: original in-code SVG art on every entry (build banners/heroes, class heraldry, medallions), dark-fantasy atlas identity (serif display, gold filigree, relic tier plaques), readability pass (17px/1.65, sticky search, mobile bottom nav), tabbed build pages (Overview/Skills/Gear/Passives/Progression), faceted filters with removable chips + sort + More-filters disclosure. Screenshot-verified desktop + 390px mobile. Changed files: index.html, assets/styles.css, assets/app.js, tests, docs.
+
+## Detail integration + hybrid art (2026-12-15)
+- Integrated detail research (4 groups, not redone): all 18 builds now carry a
+  `detail` object — leveling steps, gem links with supports, ascendancy order,
+  passive priorities, gear-by-slot (budget/endgame), key uniques, rotation,
+  defenses, ordered upgrade path, endgame scaling, mapping/bossing tips,
+  sources, confidence, verification, gaps. Basis shown in UI: 12 sourced /
+  6 partial (gemling-flex, ice-shot-deadeye, lightning-spear-amazon,
+  minion-spirit-walker, permafrost-witchhunter, poisonburst-pathfinder);
+  partial is never upgraded, gaps stay visible (collapsible), conflicts shown.
+- Guides expanded: Beginner Path 10 researched steps (7-stage summary kept,
+  collapsed); crafting currency priority + 8 recipes (steps/when/mistakes);
+  bosses 8 with unlock/mechanics/tips/rewards; farming 6 strategies +
+  Atlas progression; mechanics 10 with numbers/how-it-works/tips; passive
+  principles + 6 archetypes; items who-uses/why/alternatives + 11 affix
+  priorities; skills role/scaling/synergies (21 of 26 detailed + 3 extra
+  tracked entries). Sources: 19 → 101 (deduped by URL).
+- Build detail tabs: Overview / Leveling / Gem Links / Gear / Passives /
+  Playstyle / Upgrades / Tips / Progression.
+- HYBRID ART (Jack's decision 2026-12-15, informed of the GGG Terms grey
+  area): real game icons ONLY for skill gems, items/uniques, currency/
+  crafting orbs; class/build/boss/beginner banners stay original SVG.
+  Icons hotlinked (loading=lazy, referrerpolicy=no-referrer, alt text,
+  onerror → original SVG medallion, so offline/file:// still looks right)
+  from PoE2 Wiki (www.poe2wiki.net, inventory icons via MediaWiki API) and
+  ExileData (assets.exiledata.com, skill icons extracted from skill pages
+  for 1.0 skills the wiki lacks). Every icon URL verified 2026-12-15:
+  HTTP 200 + image content-type (48 entries, 47 unique URLs).
+  Coverage: skills 25/26 (Soul Extraction = SVG fallback), items 11/13
+  (generic rare weapon/armour = SVG), crafting 12/15 (Forgemaster's Bench,
+  Recombinator, Beginner workflow = SVG). Representative icons (charms,
+  essences, omens, desecration, quality, support/Spirit gems) are labelled
+  as representative in iconSource. Attribution verbatim in footer + Sources:
+  "Unofficial fan site, not affiliated with or endorsed by Grinding Gear
+  Games. Path of Exile 2 and game icons are trademarks/property of Grinding
+  Gear Games, used for non-commercial guide/commentary purposes."
+- Tests 19/19 (detail schema/basis counts, guide detail, icon coverage +
+  host allowlist, attribution, external-resource rule now allows only the
+  two icon CDN hosts as <img> icons from data). node --check app.js/data.js.
+- Headless Chromium screenshots inspected: build overview/gem-links/
+  leveling/gear (partial), beginner, crafting + currency icons, bosses,
+  skills with real icons, items, mobile 390px build detail, offline
+  fallback (network blocked → SVG medallions, layout unchanged).
+  Overflow X = 0 everywhere, no page errors. Note: this VM's Chromium
+  egress proxy tunnel fails for the icon hosts, so "online" screenshots
+  route-fulfilled the real icon bytes downloaded via curl (live URLs
+  curl-verified separately); offline shots used blocked network.
+- Changed files: data/knowledge.json, assets/data.js (regenerated via
+  research_engine.py export), assets/app.js, assets/styles.css, index.html,
+  tests/test_platform.py, PROJECT_STATUS.md, TODO.md, RESEARCH_LOG.md,
+  README.md. No binary files added. Not pushed (parent pushes file-by-file).
