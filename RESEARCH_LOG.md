@@ -29,3 +29,32 @@
 - GitHub push still blocked (app repo-access 403) — not attempted here.
 
 - 2026-12-15 UI direction: Maxroll clarity (why + numbered steps) + poe.ninja data density (faceted filters, chips, counts, sort) + tabbed build pages; dark-fantasy atlas/grimoire identity, all artwork original SVG (no game art, no icon libraries).
+
+## 2026-12-15 — Detail research integration + hybrid icons
+- Integrated 4 research groups (builds x3, guides x1) into knowledge.json:
+  18/18 builds with detail (12 sourced, 6 partial — basis/confidence/gaps
+  preserved and rendered; partial never upgraded). Guides: beginner 10
+  steps, crafting 8 recipes + currency priority, bosses 8, farming 6
+  strategies + Atlas progression, mechanics 10, passive principles +
+  6 archetypes, items affix priorities (11) + who/why/alternatives,
+  skills 24 entries (21 merged into the 26 tracked, 3 extra tracked).
+  Top-level sources 19 → 101 deduped; a few guide URLs are http-only
+  (kept as researched).
+- Coverage/gaps: per-build and per-section gaps stored in data and shown
+  in UI (collapsible). Known thin spots: partial builds' exact endgame
+  links, launch-week prices (none invented), pinnacle stats are 0.5.5
+  game-file data, Acts 5-6 resistance-penalty steps unpublished,
+  armour formula constant unpublished/disputed, no verified
+  currency-per-hour figures.
+- Hybrid art (Jack, informed of GGG Terms grey area): real icons only for
+  skill gems / items / currency orbs. Icon URLs derived, never guessed:
+  PoE2 Wiki MediaWiki API imageinfo (File:<Name> inventory icon.png) and
+  ExileData skill pages via its sitemap (1.0 skills missing from wiki:
+  Cyclone, Blade Vortex, Shroud, Molten Forge, Blood Rage, Spirits of
+  Solerai, Cluster Trap, Galvanic Rounds). PoE2DB not crawled (robots).
+  All 48 icon entries verified HTTP 200 + image/* on 2026-12-15.
+  Coverage skills 25/26, items 11/13, crafting 12/15; 6 SVG fallbacks.
+  Attribution verbatim in footer/Sources; icons lazy + no-referrer +
+  onerror SVG fallback for offline.
+- Tests 19/19; headless Chromium screenshots inspected (see
+  PROJECT_STATUS.md), offline fallback verified with network blocked.
