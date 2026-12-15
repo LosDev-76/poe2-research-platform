@@ -8,7 +8,7 @@
 - [ ] Re-check tiers after first full week / patch 1.0.1 (launch-week data is volatile)
 - [ ] Replace flagged stale guide (ED+Contagion 0.5.5) with a verified 1.0 guide
 - [ ] Verify Dart Trap / Shroud hotfix state; Witchhunter tier dispute
-- [ ] Add exact support-gem links per build from primary guides (currently marked unverified)
+- [x] Add exact support-gem links per build from primary guides (done 2026-12-15 detail integration; 6 partial builds still provisional)
 - [ ] Add passive tree planner links per build once 1.0 planners settle
 - [ ] Expand skill/item database from PoE2DB crawl (respect robots.txt)
 - [ ] Price/budget tracking (needs a price source; do not invent prices)
@@ -20,7 +20,15 @@
 - [ ] Windows scheduled task example for local research runs
 
 ## Beginner guidance follow-ups
-- [ ] Exact gem-by-level + support links per build from primary 1.0 guides
-      (progression stages are directional ai-analysis until then)
+- [x] Exact gem-by-level + support links per build (done 2026-12-15 for sourced builds; partial builds flagged in UI)
 - [ ] Passive-point order per build once 1.0 planners settle
 - [ ] Sourced life/ES pool targets per map tier (none invented so far)
+
+## Detail-integration follow-ups (2026-12-15)
+- [ ] Push changed files file-by-file (parent/Jack tap): knowledge.json,
+      data.js, app.js, styles.css, index.html, tests, docs, README
+- [ ] Verify real icons load on the live Pages site after push (hotlink
+      hosts: www.poe2wiki.net, assets.exiledata.com)
+- [ ] Soul Extraction icon (no clean source found yet; SVG fallback)
+- [ ] Deepen the 6 partial builds to sourced when primary guides settle
+- [ ] Re-verify pinnacle stats / Acts 5-6 resistance steps when published
