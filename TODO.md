@@ -38,3 +38,7 @@
 - Recommended trees: replace derived allocations with guide authors' exact planner allocations if/when extractable + verifiable; mastery markers have no skill-atlas icon (faint circles); ascendancy background art not drawn (base class background only).
 - UI refinement follow-ups: none blocking; consider per-build tree stage
   labels in planner banner if Jack wants them.
+- [ ] Push Gear by Class + readability pass (Jack tap): app.js, styles.css,
+      index.html, data chunks, knowledge parts, tests, docs, tools/merge_gear_guide.py
+- [ ] Deepen Duelist gear guide when 1.0 guides settle (low confidence now)
+- [ ] Swap representative slot icons for newest 1.0 base icons as wiki adds them

@@ -67,3 +67,19 @@
 - 2026-12-15: Verified official export repo assets at tag 1.0.0 (skills/frame/background-*/jewel/mastery atlases); jsDelivr + raw.githubusercontent both HTTP 200 image/webp for all atlases + 10 class backgrounds — chose jsDelivr. No guide planner allocation was extractable/verifiable, so recommended trees are derived from researched passive-priority notable names matched exactly to official node names (Entangle Oracle/Totem Shaman supplemented by stat-keyword matching, low confidence).
 - 2026-12-15: UI/UX + wording refinement pass (no new research; wording
   tightened, facts/sources/confidence preserved, attribution verbatim).
+
+## 2026-12-15 — Gear-by-class + UI readability research
+- Gear: 5 parallel research passes (2 classes each, one schema) over
+  PoE2 Wiki bases/affixes/icons + published 1.0 guides (Mobalytics,
+  ConquestCapped, PoE Vault, RaidDex, Metaroad, others; Maxroll not
+  directly fetchable for most classes, not cited where not read).
+  All stat lists paraphrased; no prices; partial-build-derived guidance
+  flagged. 100/100 slot icon URLs re-verified HTTP 200 image/png.
+  Newest 1.0 bases often lack wiki icons yet — representative older
+  base icon used, top base named in text, flagged in gaps.
+- UI: Mobalytics build index/guide anatomy (near-text-free cards,
+  variant tabs, gear icon grid + ranked one-liners), poe.ninja
+  filter-first tables, NN/g progressive disclosure + scanning,
+  Baymard listing UX, WCAG contrast/line-length/target numbers.
+  Adopted: <=40-word cards, summary-first + expanders, ranked stat
+  chips, 65ch prose cap, sticky tabs, 44px targets.

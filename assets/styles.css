@@ -388,3 +388,61 @@ a{transition:color .15s}
   .tp-controls label{flex:1 1 100%}
   .tp-points{flex:1 1 100%}
 }
+
+/* ===== readability pass 2 + Gear by Class (2026-12-15) =====
+   Summary first, detail on expand. Cards <=40 visible words,
+   stat priorities as ranked chips, prose capped, sticky tabs. */
+:root{--faint:#b4bccd}
+p{max-width:65ch}
+.card p{max-width:65ch}
+.card-line{margin:.35em 0}
+.card-sub{margin:0 0 .3em}
+.art-banner{aspect-ratio:400/84;margin-bottom:10px}
+.art-banner.tall{max-height:150px}
+.hero svg{height:150px}
+.item-art{height:175px}
+.item-img{max-height:163px}
+h2{margin:1.35em 0 .5em}
+.grid{gap:16px}
+.card{padding:18px}
+.tabs{position:sticky;top:66px;z-index:20;background:rgba(12,14,19,.96);
+  padding-top:8px;border-radius:12px 12px 0 0}
+.stat-chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}
+.stat-chip{display:inline-flex;align-items:center;gap:7px;background:var(--panel);
+  border:1px solid var(--line);border-radius:99px;padding:5px 13px 5px 6px;
+  font-size:.94rem;line-height:1.35;color:var(--text)}
+.stat-chip b{display:inline-flex;align-items:center;justify-content:center;
+  width:22px;height:22px;border-radius:50%;background:var(--gold);color:#171205;
+  font-size:.82rem;flex:0 0 auto}
+details.more{margin-top:10px;border-top:1px solid var(--line-soft)}
+details.more summary{cursor:pointer;min-height:var(--tap);display:flex;align-items:center;
+  font-weight:700;color:var(--gold2);font-size:.97rem}
+details.more .more-body{padding:2px 0 6px}
+.avoid{color:#f0b8ae}
+.class-picker{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 6px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.class-picker::-webkit-scrollbar{display:none}
+.class-chip{flex:0 0 auto;display:inline-flex;align-items:center;min-height:var(--tap);
+  padding:8px 18px;border-radius:99px;border:1px solid var(--line);
+  background:var(--panel);color:var(--text);text-decoration:none;font-weight:650}
+.class-chip:hover{border-color:var(--gold);color:var(--gold2)}
+.class-chip.active{background:var(--gold);color:#171205;border-color:var(--gold)}
+.gear-title{margin-top:.1em}
+.gear-meta .card h3{color:var(--gold2)}
+.gear-slot .card-head{margin-bottom:2px}
+.arch-card h3{color:var(--gold2)}
+@media(max-width:860px){
+  .tabs{top:118px}
+  .hero svg{height:110px}
+  .card{padding:16px}
+  .stat-chip{font-size:.92rem}
+}
+.art-banner{height:clamp(72px,11vw,118px)}
+.art-banner.tall{height:clamp(96px,13vw,140px);max-height:none}
+.sub,.stat-chip,.card-line{overflow-wrap:anywhere}
+.class-picker{max-width:100%}
+.tp-controls{grid-template-columns:minmax(0,1fr)}
+.tp-group,.tp-controls label{min-width:0;max-width:100%}
+.tp-controls select,.tp-controls input{max-width:100%;min-width:0}
+
+.gear-meta{align-items:start}

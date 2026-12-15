@@ -143,6 +143,32 @@ class TestKnowledge(unittest.TestCase):
             for e in self.k[sec]:
                 self.assertNotIn("iconUrl", e, f"{sec}:{e.get('name')}")
 
+    def test_gear_guide_all_classes(self):
+        self.assertEqual(len(self.k["classes"]), 10)
+        source_urls = {s["url"] for s in self.k["sources"]}
+        for c in self.k["classes"]:
+            g = c.get("gearGuide") or {}
+            self.assertTrue(g, c["name"])
+            for f in ("defence", "needs", "archetypes", "upgradeOrder",
+                      "confidence", "basis", "gaps", "sources", "slots"):
+                self.assertTrue(g.get(f), f"{c['name']}:{f}")
+            self.assertIn(g["basis"], ("sourced", "partial"), c["name"])
+            self.assertEqual(len(g["slots"]), 10, c["name"])
+            for s in g["slots"]:
+                self.assertGreaterEqual(len(s["mustHave"]), 3,
+                                        f"{c['name']}/{s['slot']}")
+                self.assertTrue(s["iconUrl"].startswith("https://www.poe2wiki.net/"),
+                                f"{c['name']}/{s['slot']}")
+                self.assertTrue(s["iconSource"], f"{c['name']}/{s['slot']}")
+                for f in ("bases", "niceToHave", "avoid", "budget", "endgame"):
+                    self.assertTrue(s.get(f), f"{c['name']}/{s['slot']}:{f}")
+            for src in g["sources"]:
+                self.assertIn(src["url"], source_urls, c["name"])
+        js = (ROOT / "assets/app.js").read_text(encoding="utf-8")
+        for needle in ('"Gear by Class"', "gear(arg)", "class-picker",
+                       "statChips", "slotIconEntry", "shortLine"):
+            self.assertIn(needle, js)
+
     def test_item_detail_and_tree_atlas(self):
         for i in self.k["items"]:
             d = i.get("detail") or {}

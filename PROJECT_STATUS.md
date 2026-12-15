@@ -150,3 +150,25 @@ Jack creates the empty public repo + taps allow on push first.
   build / View / Allocation with theme colours and 44px targets, tabs one
   scrollable row, restrained hover transitions, AA-faint text.
 - Tests 23/23. Not pushed (parent batch-pushes).
+
+## Gear by Class + readability pass 2 (2026-12-15, local, NOT pushed)
+- Per-class gear guides for all 10 classes (classes[].gearGuide): defence,
+  needs, archetype splits, upgrade order, 10 slots each with ranked
+  must-have stats, nice/avoid, budget/endgame, example bases and a real
+  PoE2 Wiki base icon (100/100 icon URLs verified HTTP 200 image/png;
+  75 unique). 34 new sources registered (137 total). Warrior medium/full;
+  Duelist low/partial; other 8 medium/partial — gaps shown in UI.
+  Research files research-gear-*.json merged by tools/merge_gear_guide.py;
+  data chunks regenerated (assets/data-1..10.js, data/knowledge-1..10.part).
+- New "Gear by Class" section (#/gear/<Class>): class picker, defence/
+  needs/upgrade cards, archetypes, slot grid (icon + top stat chips,
+  budget/endgame/avoid behind expand). Build Gear tabs now show slot
+  icons + ranked stat chips + link to the class gear guide; build tabs
+  deep-linkable (#/build/<id>/gear).
+- Readability: cards capped ~40 visible words (summary 1 short line,
+  max 3 tags +N, confidence line dropped), detail behind expanders
+  (build sources/uniques, item why-it-matters, skill role/scaling,
+  boss mechanics, mechanics how-it-works), meta intro sentences removed,
+  prose capped 65ch, shorter banners, sticky build tabs, planner
+  toolbar mobile overflow fixed. Overflow 0 on all sections at
+  1440 + 390 (headless check). Tests 24/24 + tree planner logic OK.
