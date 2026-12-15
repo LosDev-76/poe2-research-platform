@@ -195,11 +195,13 @@ const skillByName = name => {
 };
 const ulist = arr => `<ul>${(arr||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
 const olist = arr => `<ol>${(arr||[]).map(x=>`<li>${esc(String(x).replace(/^\d+\.\s*/,""))}</li>`).join("")}</ol>`;
-const basisBadge = d => d ? `<span class="basis basis-${esc(d.basis)}" title="Detail research basis">${esc(d.basis)} detail</span>` : "";
-function gapsBlock(gaps, sources, label="Known gaps & detail sources"){
+const basisBadge = d => d ? `<span class="basis basis-${esc(d.basis)}">${d.basis==="partial"?"Partial guide":"Full guide"}</span>` : "";
+const KIND_LABEL={"official-fact":"Official","verified-community":"Verified","community-opinion":"Community opinion","ai-analysis":"AI analysis"};
+const cap = s => { s=String(s||""); return s.charAt(0).toUpperCase()+s.slice(1); };
+function gapsBlock(gaps, sources, label="Gaps & sources"){
  if(!(gaps||[]).length && !(sources||[]).length) return "";
  return `<details class="gaps"><summary>${label} (${(gaps||[]).length} gaps · ${(sources||[]).length} sources)</summary>
-  ${(gaps||[]).length?`<h4>Known gaps — not verified, not invented</h4>${ulist(gaps)}`:""}
+  ${(gaps||[]).length?`<h4>Not verified yet</h4>${ulist(gaps)}`:""}
   ${(sources||[]).length?`<h4>Sources</h4><ul>${sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>${s.creator?` — ${esc(s.creator)}`:""}</li>`).join("")}</ul>`:""}
  </details>`;
 }
@@ -208,22 +210,27 @@ const gd = sec => (D.guideDetail||{})[sec]||{};
 
 /* ================= shared bits ================= */
 const tierBadge = t => `<span class="tier tier-${esc(t)}" title="${esc(t)} tier">${esc(t)}</span>`;
-const kindTag = e => `<span class="tag">${esc(e.kind||"")}</span><span class="tag">confidence: ${esc(e.confidence||"?")}</span>`;
+const kindTag = e => `<span class="tag">${esc(KIND_LABEL[e.kind]||e.kind||"")}</span><span class="tag">Confidence: ${esc(cap(e.confidence||"?"))}</span>`;
 const score = n => `<span class="score" title="${n}/5" aria-label="${n} of 5">${"●".repeat(n)}<span class="off">${"●".repeat(5-n)}</span></span>`;
 const bar = (label,n) => `<div class="bar-row"><span class="bar-label">${label}</span>
   <span class="bar" role="img" aria-label="${label} ${n} of 5"><i style="width:${n*20}%"></i></span><span class="bar-val">${n}/5</span></div>`;
 const pills = b => `<span class="pill ${b.budget==="Low"?"good":""}">Budget <b>${esc(b.budget)}</b></span>
   <span class="pill ${b.difficulty==="Easy"?"good":b.difficulty==="Hard"?"warn":""}">Difficulty <b>${esc(b.difficulty)}</b></span>`;
 
+/* [id, page title, glyph, short nav label, group] */
 const SECTIONS = [
- ["dashboard","Dashboard","home"],["beginner","Beginner Path","compass"],["tiers","Class Tier List","chart"],
- ["builds","Build Database","atlas"],["compare","Build Comparison","compare"],["skills","Skill Gems","gem"],
- ["passive","Passive Skill Tree","tree"],["items","Items & Equipment","shield"],["crafting","Crafting","anvil"],
- ["bosses","Boss Guides","crown"],["farming","Farming Guides","coins"],["mechanics","Game Mechanics","gear"],
- ["patches","Patch History","scroll"],["sources","Research Sources","book"],["control","Research Control Panel","eye"]
+ ["dashboard","Dashboard","home","Dashboard","Start"],["beginner","Beginner Path","compass","Beginner","Start"],
+ ["tiers","Class Tier List","chart","Tier List","Builds"],["builds","Build Database","atlas","Builds","Builds"],
+ ["compare","Build Comparison","compare","Compare","Builds"],
+ ["skills","Skill Gems","gem","Skills","Database"],["passive","Passive Skill Tree","tree","Passive Tree","Database"],
+ ["items","Items & Equipment","shield","Items","Database"],["crafting","Crafting","anvil","Crafting","Database"],
+ ["bosses","Boss Guides","crown","Bosses","Guides"],["farming","Farming Guides","coins","Farming","Guides"],
+ ["mechanics","Game Mechanics","gear","Mechanics","Guides"],
+ ["patches","Patch History","scroll","Patches","System"],["sources","Research Sources","book","Sources","System"],
+ ["control","Research Control Panel","eye","Control","System"]
 ];
-$("#nav").innerHTML = SECTIONS.map(([id,label,g])=>
- `<a href="#/${id}" data-nav="${id}"><svg viewBox="0 0 64 64" aria-hidden="true">${glyph(g,"currentColor",4)}</svg><span>${label}</span></a>`).join("");
+$("#nav").innerHTML = SECTIONS.map(([id,label,g,short,group],i)=>
+ `${i===0||SECTIONS[i-1][4]!==group?`<div class="nav-group" aria-hidden="true">${group}</div>`:""}<a href="#/${id}" data-nav="${id}" aria-label="${label}"><svg viewBox="0 0 64 64" aria-hidden="true">${glyph(g,"currentColor",4)}</svg><span>${short}</span></a>`).join("");
 $("#version-badge").textContent = `PoE 2 ${D.meta.gameVersion} · ${D.meta.league}`;
 $("#brand-sub").textContent = `${D.meta.gameVersion} · ${D.meta.league}`;
 $("#researched-at").textContent = D.meta.researchedAt;
@@ -236,7 +243,7 @@ function buildCard(b){
   <div class="bars">${bar("Mapping",b.mapping)}${bar("Bossing",b.bossing)}</div>
   <p>${pills(b)}</p><div class="spacer"></div>
   <p>${(b.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</p>
-  <p class="small muted">Confidence ${esc(b.confidence)} · ${esc(b.verification)}${b.detail?` · detail: ${esc(b.detail.basis)}`:""}</p></article>`;
+  <p class="small muted">Confidence: ${esc(cap(b.confidence))}</p></article>`;
 }
 /* card grid with medallion art for any named entry list */
 function artCards(list, bodyKey="detail", subFn=null){
@@ -308,17 +315,17 @@ function itemCard(i){
   <p>${esc(i.note||i.whyItMatters||"")}</p>
   ${i.whyItMatters&&i.note?`<p class="small"><b>Why it matters:</b> ${esc(i.whyItMatters)}</p>`:""}
   <p>${kindTag(i)}</p>
-  <details class="item-detail"><summary>Item detail — full mods</summary>${itemTooltip(i)}</details>
+  <details class="item-detail"><summary>Full mods &amp; detail</summary>${itemTooltip(i)}</details>
  </article>`;
 }
 function treeAtlas(){
  const a=D.passiveTreeAtlas; if(!a) return "";
- return `<h2>Full passive tree planner — exact 1.0 tree</h2>
- <p class="muted">Every node, connection and stat from GGG's official export (poe2-skilltree-export, tag 1.0.0, fetched 2026-12-15), with the real in-game node icons and frames. Allocate with auto-pathing, search, zoom, share via the address-bar link.</p>
- <p class="planner-links"><a class="planner-btn" href="${esc(a.plannerUrl)}" target="_blank" rel="noopener">Open Maxroll Passive Tree planner \u2197</a>
+ return `<h2>Passive Tree Planner</h2>
+ <p class="muted">Exact 1.0 tree from GGG's official export, with real node icons. Click to allocate — paths fill in automatically. Share via the address-bar link.</p>
+ <p class="planner-links"><a class="planner-btn" href="${esc(a.plannerUrl)}" target="_blank" rel="noopener">Maxroll planner \u2197</a>
  <a class="planner-btn alt" href="${esc(a.officialUrl)}" target="_blank" rel="noopener">Official tree page \u2197</a></p>
- <div id="tree-planner"><p class="muted">Loading exact tree data\u2026</p></div>
- <p class="small faint">Tree data + node art: GGG official poe2-skilltree-export 1.0.0 (github.com/grindinggear/poe2-skilltree-export), atlas images via cdn.jsdelivr.net; unofficial fan site, not affiliated with or endorsed by Grinding Gear Games.</p>
+ <div id="tree-planner"><p class="muted">Loading tree data…</p></div>
+ <p class="small faint">Tree data and node art: GGG official poe2-skilltree-export 1.0.0. Unofficial fan site, not affiliated with or endorsed by Grinding Gear Games.</p>
  <div class="grid">${a.regions.map(r=>`<article class="card"><h3>${esc(r.name)}</h3><p>${esc(r.focus)}</p></article>`).join("")}</div>`;
 }
 let treeLoadPromise=null;
@@ -341,36 +348,36 @@ function loadTreePlanner(){
   window.TreePlanner.mount(el2,data,window.__passiveQuery||"",art,rec);
   el2.dataset.mounted="1";
  }).catch(()=>{ const el2=document.querySelector("#tree-planner");
-  if(el2) el2.innerHTML='<p class="notice">Tree data failed to load \u2014 use the Maxroll planner link above.</p>'; });
+  if(el2) el2.innerHTML='<p class="notice error"><b>Tree data failed to load.</b> Use the Maxroll planner link above.</p>'; });
 }
 function ascendancyPanels(){
- return `<h2>Ascendancies by class</h2><p class="muted">Ascendancy trees sit in the centre ring, unlocked by Ascension Trials — 2 points per trial difficulty, 8 total. Node order below is from this site's build guides where researched.</p>
+ return `<h2>Ascendancies by class</h2><p class="muted">Unlocked by Ascension Trials: 2 points per difficulty, 8 total. Node order is from the build guides.</p>
  <div class="grid">${D.classes.map(c=>{
    const orders=D.builds.filter(b=>b.class===c.name&&b.detail&&b.detail.ascendancyOrder&&b.detail.ascendancyOrder.length)
      .map(b=>`<p class="small"><b>${esc(b.ascendancy)} order</b> (<a href="#/build/${esc(b.id)}">${esc(b.name)}</a>): ${b.detail.ascendancyOrder.map(esc).join(" → ")}</p>`).join("");
    return `<article class="card"><h3>${esc(c.name)}</h3><div class="sub">${esc(c.attributes)} · ${esc(c.weapons)}</div>
-   <p>${c.ascendancies.map(x=>`<span class="tag">${esc(x)}</span>`).join(" ")}</p>${orders||'<p class="small muted">No researched node order yet — see build pages.</p>'}</article>`;}).join("")}</div>`;
+   <p>${c.ascendancies.map(x=>`<span class="tag">${esc(x)}</span>`).join(" ")}</p>${orders||'<p class="small muted">No node order researched yet.</p>'}</article>`;}).join("")}</div>`;
 }
 const views = {
  dashboard(){
   const s = D.builds.filter(b=>b.tier==="S");
   const picks = D.builds.filter(b=>b.difficulty==="Easy"&&b.budget==="Low");
   return `<div class="hero">${heroArt()}<div class="hero-body">
-   <h2>The Atlas of Wraeclast — PoE 2 ${esc(D.meta.patch)}</h2>
-   <p>${esc(D.meta.league)} league. ${esc(D.meta.disclaimer)}</p>
-   <div class="btn-row"><a class="btn" href="#/beginner">Beginner Path: creation → endgame</a>
-   <a class="btn secondary" href="#/builds">Browse all ${D.builds.length} builds</a></div></div></div>
+   <h2>PoE 2 1.0 — Conquerors of Wraeclast</h2>
+   <p>${esc(D.meta.disclaimer)}</p>
+   <div class="btn-row"><a class="btn" href="#/beginner">Start: Beginner Path</a>
+   <a class="btn secondary" href="#/builds">Browse ${D.builds.length} builds</a></div></div></div>
   <div class="stats">
    <div class="stat"><b>${D.classes.length}</b>Classes</div>
    <div class="stat"><b>${D.classes.reduce((a,c)=>a+c.ascendancies.length,0)}</b>Ascendancies</div>
    <div class="stat"><b>${D.builds.length}</b>Builds</div>
-   <div class="stat"><b>${D.skills.length}</b>Skills tracked</div>
+   <div class="stat"><b>${D.skills.length}</b>Skills</div>
    <div class="stat"><b>${D.sources.length}</b>Sources</div>
   </div>
-  <h2>S-tier consensus starters</h2>
-  <p class="muted">Why these? They topped multiple independent community lists in launch week. Sources disagree on some — each build shows its confidence and provenance. Tiers will move with hotfixes.</p>
+  <h2>S-tier starters</h2>
+  <p class="muted">Top of most launch-week community lists. Each build shows confidence and sources. Tiers will move with hotfixes.</p>
   <div class="grid">${s.map(buildCard).join("")}</div>
-  <h2>Beginner picks (easy + low budget)</h2>
+  <h2>Beginner picks</h2><p class="muted">Easy to play, low budget.</p>
   <div class="grid">${picks.slice(0,3).map(buildCard).join("")}</div>
   <h2>Latest patch</h2>${artCards(D.patches.slice(0,2).map(p=>({...p,name:p.version+" — "+p.title})),"detail",p=>esc(p.date))}`;
  },
@@ -387,14 +394,14 @@ const views = {
    return `<article class="card stage">${banner(g,"#22283a","#d9b45c","#e07a4a","art-banner",st.title+" artwork")}
    <div class="stage-top"><div class="stage-num">${i}</div><h3>${esc(st.title)}</h3></div>
    <p>${kindTag(st)}</p>${olist(st.bullets)}</article>`;}).join("");
-  return `<div class="notice"><b>Beginner Path</b> — ${esc(bp.intro||"")}</div>
-  <p class="muted">Ten researched steps, creation → pinnacles. Follow in order; each build page has its own leveling / gem-link detail. Where no sourced number exists, the step says so instead of inventing one.</p>
-  <h2>The 10 steps</h2>
+  return `<div class="notice"><b>New character → pinnacle bosses.</b> ${esc(bp.intro||"")}</div>
+  <p class="muted">Follow the steps in order. Your build page has its own leveling and gem links.</p>
+  <h2>10 steps</h2>
   <div class="timeline">${steps}</div>
-  <h2>Beginner-safe starters (Easy + Low budget)</h2>
+  <h2>Beginner-safe starters</h2>
   <div class="grid">${picks.map(buildCard).join("")}</div>
-  ${gapsBlock(bp.gaps,bp.sources,"Beginner Path gaps & sources")}
-  <details class="gaps"><summary>Stage summary (earlier synthesis, 7 stages)</summary>
+  ${gapsBlock(bp.gaps,bp.sources)}
+  <details class="gaps"><summary>Stage summary (7 stages)</summary>
   <div class="timeline">${stages}</div></details>
   <div class="btn-row"><a class="btn secondary" href="#/builds">Browse all builds</a>
   <a class="btn secondary" href="#/mechanics">Mechanics</a><a class="btn secondary" href="#/crafting">Crafting</a></div>`;
@@ -412,21 +419,19 @@ const views = {
    <div class="bars">${bar("Beginner",c.beginner)}</div>
    <div class="asc-chips">${c.ascendancies.map(a=>`<span class="asc-chip">${medallion(g,deep,bright,"medallion sm")}${esc(a)}</span>`).join("")}</div>
    </article>`;}).join("");
-  return `<div class="notice"><b>How to read this list.</b> Class facts are official; tiers are an AI synthesis of community
-   opinion from launch week (Dec 12–15, 2026), cross-checked across the sources in
-   <a href="#/sources">Research Sources</a>. S = topped most lists, A = strong with one caveat, B = solid but slower or
-   less proven. Hotfixes move tiers — check each build's confidence before committing currency.
-   Templar and Marauder are not released yet.</div>
+  return `<div class="notice"><b>S</b> = top of most lists · <b>A</b> = strong, one caveat · <b>B</b> = solid, slower or less proven.
+   Launch-week community opinion (Dec 12–15), not official fact. Hotfixes move tiers — check confidence before spending currency.
+   Templar and Marauder are not released yet. <a href="#/sources">Sources</a></div>
   ${rows}
-  <h2>All classes &amp; ascendancies</h2><div class="grid wide">${classes}</div>`;
+  <h2>Classes &amp; ascendancies</h2><div class="grid wide">${classes}</div>`;
  },
  builds(){
   const uniq = k => [...new Set(D.builds.map(b=>b[k]))].sort();
   const sel = (id,label,vals)=>`<label>${label}<select id="f-${id}"><option value="">All</option>${vals.map(v=>`<option>${esc(v)}</option>`).join("")}</select></label>`;
-  return `<p class="muted">Filter instantly. Start with class or the beginner toggle; open <b>More filters</b> for the rest.</p>
+  return `<p class="muted">Filter by class, budget or difficulty. More filters has the rest.</p>
   <div class="filters">
-   <label class="f-search">Search<input id="f-q" type="search" placeholder="Build, skill, ascendancy…"></label>
-   <label class="toggle"><input type="checkbox" id="f-beginner"> Beginner friendly</label>
+   <label class="f-search">Search<input id="f-q" type="search" placeholder="Build, skill, ascendancy"></label>
+   <label class="toggle"><input type="checkbox" id="f-beginner"> Beginner-friendly</label>
    ${sel("class","Class",uniq("class"))}
    <label>Sort by<select id="f-sort">
      <option value="tier">Tier (S first)</option><option value="mapping">Mapping</option>
@@ -435,7 +440,7 @@ const views = {
   </div>
   <div class="btn-row" style="margin-top:0">
     <button class="btn secondary" id="f-more" aria-expanded="false">More filters</button>
-    <button class="btn secondary" id="f-reset">Reset all</button>
+    <button class="btn secondary" id="f-reset">Reset filters</button>
   </div>
   <div class="filters" id="f-advanced" hidden>
    ${sel("ascendancy","Ascendancy",uniq("ascendancy"))}${sel("mainSkill","Main skill",uniq("mainSkill"))}
@@ -449,7 +454,7 @@ const views = {
  },
  build(id){
   const b = D.builds.find(x=>x.id===id);
-  if(!b) return `<div class="notice error">Build not found. <a href="#/builds">Back to database</a></div>`;
+  if(!b) return `<div class="notice error"><b>Build not found.</b> <a href="#/builds">Back to all builds</a></div>`;
   const d = b.detail||{};
   const [deep,bright,accent] = artForClass(b.class);
   const prog = b.progression ? `<div class="timeline">
@@ -467,7 +472,7 @@ const views = {
     return `<article class="card">
      <div class="card-head">${sk?entryIcon(sk):medallion(keyArt(gl.skill)[0],keyArt(gl.skill)[1],keyArt(gl.skill)[2])}
      <div><h3>${esc(gl.skill)}</h3></div></div>
-     <p>${(gl.supports||[]).length?gl.supports.map(s=>`<span class="tag support-chip">${esc(s)}</span>`).join(""):'<span class="muted small">No supports listed (persistent / unsupported early)</span>'}</p>
+     <p>${(gl.supports||[]).length?gl.supports.map(s=>`<span class="tag support-chip">${esc(s)}</span>`).join(""):'<span class="muted small">No supports listed</span>'}</p>
      ${gl.notes?`<p class="small">${esc(gl.notes)}</p>`:""}</article>`;}).join("");
   const gearCards = (d.gearBySlot||[]).map(g=>`<article class="card">
      <h3>${esc(g.slot)}</h3>
@@ -475,12 +480,12 @@ const views = {
      <p class="small"><b>Budget:</b> ${esc(g.budgetOption)}</p>
      <p class="small"><b>Endgame:</b> ${esc(g.endgameOption)}</p></article>`).join("");
   const tabs = ["Overview","Leveling","Gem Links","Gear","Passives","Playstyle","Upgrades","Tips","Progression"];
-  return `<p><a href="#/builds">← Build Database</a></p>
+  return `<p class="crumbs"><a href="#/builds">Builds</a> <span aria-hidden="true">/</span> <span aria-current="page">${esc(b.name)}</span></p>
   ${banner(keyArt(b.mainSkill+" "+b.name)[0],deep,bright,accent,"art-banner tall",b.name+" hero artwork")}
   <h2 style="margin-top:.2em">${tierBadge(b.tier)} ${esc(b.name)}</h2>
   <p class="muted">${esc(b.class)} · ${esc(b.ascendancy)} · Main skill: ${esc(b.mainSkill)} · Version ${esc(b.version)}</p>
-  <p>${pills(b)} ${basisBadge(d)} <span class="pill">Detail confidence <b>${esc(d.confidence||b.confidence)}</b></span></p>
-  ${d.basis==="partial"?`<div class="notice"><b>Partial detail:</b> primary-guide coverage for this build was thinner than the sourced builds. Treat exact links/order as provisional — gaps are listed in Overview, never filled by invention.</div>`:""}
+  <p>${pills(b)} ${basisBadge(d)} <span class="pill">Confidence <b>${esc(cap(d.confidence||b.confidence))}</b></span></p>
+  ${d.basis==="partial"?`<div class="notice"><b>Partial guide.</b> Fewer primary sources than other builds — treat exact links and order as provisional. Gaps are listed under Overview.</div>`:""}
   <div class="bars" style="max-width:520px">${bar("Mapping",b.mapping)}${bar("Bossing",b.bossing)}</div>
   <div class="tabs" role="tablist" aria-label="Build sections">
    ${tabs.map((t,i)=>`<button class="tab${i===0?" active":""}" role="tab" aria-selected="${i===0}" data-tab="${t.toLowerCase().replace(/ /g,"-")}">${t}</button>`).join("")}
@@ -493,48 +498,47 @@ const views = {
    </div>
    <h2>Ascendancy order</h2>${olist(d.ascendancyOrder)}
    <h2>Key uniques</h2>${ulist(d.keyUniques)}
-   <h2>Provenance</h2>
-   <p>Creator/source: ${esc(b.creator)}<br>Kind: ${esc(b.kind)} · Confidence: ${esc(b.confidence)} · Verification: ${esc(b.verification)}<br>
-   Detail basis: <b>${esc(d.basis||"none")}</b> · Detail confidence: ${esc(d.confidence||"—")} · Detail verification: ${esc(d.verification||"—")}</p>
-   <h3>Detail sources</h3>
+   <h2>Sources &amp; confidence</h2>
+   <p>Creator: ${esc(b.creator)} · ${esc(KIND_LABEL[b.kind]||b.kind)} · Confidence: ${esc(cap(b.confidence))} · ${esc(cap(b.verification))}<br>
+   Guide: <b>${d.basis==="partial"?"Partial":"Full"}</b> · Confidence: ${esc(cap(d.confidence||"—"))} · ${esc(cap(d.verification||"—"))}</p>
+   <h3>Guide sources</h3>
    <ul>${(d.sources||[]).map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>${s.creator?` — ${esc(s.creator)}`:""}</li>`).join("")}</ul>
-   <h3>All build sources</h3>
+   <h3>All sources</h3>
    <ul>${b.sources.map(u=>`<li><a class="source-url" href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a></li>`).join("")}</ul>
-   ${gapsBlock(d.gaps,[],"Known gaps for this build")}
+   ${gapsBlock(d.gaps,[])}
   </section>
   <section class="tab-panel" data-panel="leveling" hidden>
    <h2>Leveling, step by step</h2>
-   <p class="muted">Researched act/level milestones for this build (${esc(d.basis||"")} detail, confidence ${esc(d.confidence||"—")}).</p>
+   <p class="muted">Act and level milestones. Confidence: ${esc(cap(d.confidence||"—"))}.</p>
    <article class="card">${olist(d.leveling)}</article>
   </section>
   <section class="tab-panel" data-panel="gem-links" hidden>
    <h2>Gem links</h2>
-   <p class="muted">Skill → supports as researched. Verify after hotfixes — 1.0 changed several supports. Earlier summary: ${esc(b.supports)}</p>
+   <p class="muted">Skill → support gems. Check after hotfixes — 1.0 changed several supports.</p>
    <div class="grid">${gemLinks}</div>
   </section>
   <section class="tab-panel" data-panel="gear" hidden>
    <h2>Gear by slot</h2>
-   <p class="muted">Priorities per slot, with budget and endgame options. Summary order: ${(b.gear||[]).map(esc).join(" → ")}</p>
+   <p class="muted">What to look for in each slot: budget option first, endgame option later.</p>
    <div class="grid">${gearCards}</div>
    <h2>Key uniques</h2>${ulist(d.keyUniques)}
   </section>
   <section class="tab-panel" data-panel="passives" hidden>
-   ${d.treeAllocation?`<article class="card"><h2>Recommended tree — auto-allocate</h2>
-   <p>${d.treeAllocation.points}/123 passive + ${d.treeAllocation.ascendancyPoints}/8 ascendancy points · ${d.treeAllocation.targets.length} target notables/keystones · basis: ${esc(d.treeAllocation.basis)} (confidence ${esc(d.treeAllocation.confidence)})</p>
+   ${d.treeAllocation?`<article class="card"><h2>Recommended passive tree</h2>
+   <p>${d.treeAllocation.points}/123 passive + ${d.treeAllocation.ascendancyPoints}/8 ascendancy points · ${d.treeAllocation.targets.length} target notables/keystones · derived from guide priorities (confidence: ${esc(cap(d.treeAllocation.confidence))})</p>
    <p class="muted">${esc(d.treeAllocation.source)}</p>
-   <p><a class="planner-btn" href="#/passive?b=${esc(b.id)}&s=endgame">Load recommended tree in planner</a></p></article>`:""}
+   <p><a class="planner-btn" href="#/passive?b=${esc(b.id)}&s=endgame">Load tree in planner</a></p></article>`:""}
    <h2>Ascendancy order</h2>${olist(d.ascendancyOrder)}
    <h2>Passive priorities</h2>${olist(d.passivePriorities)}
    <p class="muted">Direction: ${esc(b.passive)}</p>
-   <p>Why defence first: resistances and life pool decide whether maps feel playable; damage nodes come after caps.
-   Use a 1.0 planner for node-by-node — do not copy 0.5 trees (crit nodes were removed).</p>
+   <p>Defence first: cap resistances and build life before damage nodes. Do not copy 0.5 trees — crit nodes were removed in 1.0.</p>
   </section>
   <section class="tab-panel" data-panel="playstyle" hidden>
    <h2>Rotation</h2><article class="card">${olist(d.rotation)}</article>
    <h2>Defenses</h2><article class="card">${ulist(d.defenses)}</article>
   </section>
   <section class="tab-panel" data-panel="upgrades" hidden>
-   <h2>Upgrade path (in order)</h2><article class="card">${olist(d.budgetUpgrades)}</article>
+   <h2>Upgrade order</h2><article class="card">${olist(d.budgetUpgrades)}</article>
    <h2>Endgame scaling</h2><article class="card">${ulist(d.endgameScaling)}</article>
   </section>
   <section class="tab-panel" data-panel="tips" hidden>
@@ -544,40 +548,40 @@ const views = {
    </div>
   </section>
   <section class="tab-panel" data-panel="progression" hidden>
-   <h2>Progression: leveling → early maps → endgame</h2>${prog}
+   <h2>Progression</h2>${prog}
   </section>
-  <div class="btn-row"><a class="btn secondary" href="#/compare">Compare with other builds</a>
+  <div class="btn-row"><a class="btn secondary" href="#/compare">Compare builds</a>
   <a class="btn secondary" href="#/beginner">Beginner Path</a></div>`;
  },
  compare(){
   const opts = D.builds.map(b=>`<option value="${esc(b.id)}">${esc(b.name)}</option>`).join("");
-  return `<p class="muted">Pick 2–3 builds. Scores are synthesis ratings, not measured DPS.</p>
+  return `<p class="muted">Pick 2–3 builds. Scores are ratings, not measured DPS.</p>
   <div class="filters">${[0,1,2].map(i=>`<label>Build ${i+1}<select id="cmp-${i}"><option value="">— none —</option>${opts}</select></label>`).join("")}</div>
   <div id="cmp-out"></div>`;
  },
  skills(){
   const extra=(gd("skills").extraEntries||[]).map(e=>`<article class="card">
    <div class="card-head">${medallion(keyArt(e.name)[0],keyArt(e.name)[1],keyArt(e.name)[2])}<div><h3>${esc(e.name)}</h3>
-   <div class="sub">From detail research</div></div></div>
+   <div class="sub">Skill gem</div></div></div>
    <p>${esc(e.role||"")}</p>
    ${e.scaling?`<p class="small"><b>Scaling:</b> ${esc(e.scaling)}</p>`:""}
    ${(e.synergies||[]).length?`<p class="small"><b>Synergies</b></p>${ulist(e.synergies)}`:""}</article>`).join("");
-  return `<p class="muted">Real skill-gem icons where sourced (PoE2 Wiki / ExileData); original SVG medallion where no clean icon exists or offline. Role, scaling and synergies from detail research.</p>
-  <div class="filters"><label class="f-search">Search skills<input id="skill-q" type="search" placeholder="Skill, weapon, tag…"></label></div>
+  return `<p class="muted">Role, scaling and synergies for each skill gem.</p>
+  <div class="filters"><label class="f-search">Search skills<input id="skill-q" type="search" placeholder="Skill, weapon, tag"></label></div>
   <p id="skill-count" class="result-count"></p><div id="skill-out"></div>
-  <h2>Also tracked from detail research</h2><div class="grid">${extra}</div>
-  ${gapsBlock(gd("skills").gaps,gd("skills").sources,"Skill detail gaps & sources")}`;
+  <h2>More skills</h2><div class="grid">${extra}</div>
+  ${gapsBlock(gd("skills").gaps,gd("skills").sources)}`;
  },
  passive(){
   const p=gd("passiveTree"); const a=D.passiveTreeAtlas||{};
-  return `<p class="muted">Directional guide — use a 1.0 planner for node-by-node trees. Do not copy 0.5 trees (crit nodes removed).</p>
+  return `<p class="muted">Plan your tree below. Do not copy 0.5 trees — crit nodes were removed in 1.0.</p>
   ${treeAtlas()}
   ${ascendancyPanels()}
   <h2>Principles</h2><article class="card">${olist(p.principles)}</article>
-  <h2>Priorities by archetype</h2>
+  <h2>Priorities by build type</h2>
   <div class="grid">${(p.byArchetype||[]).map(x=>`<article class="card"><h3>${esc(x.archetype)}</h3>${olist(x.priorities)}</article>`).join("")}</div>
   <h2>Tree facts</h2>${artCards(D.passiveTree)}
-  ${gapsBlock([...(p.gaps||[]),...(a.gaps||[])],[...(p.sources||[]),...(a.sources||[])],"Passive-tree detail gaps & sources")}`;
+  ${gapsBlock([...(p.gaps||[]),...(a.gaps||[])],[...(p.sources||[]),...(a.sources||[])])}`;
  },
  items(){
   const cards=D.items.map(itemCard).join("");
@@ -585,12 +589,12 @@ const views = {
   const slots=(gd("items").slotGuide||[]).map(s=>`<article class="card slot-card">
    <div class="card-head">${entryIcon({name:s.slot,iconUrl:s.iconUrl,iconSource:s.iconSource})}<div><h3>${esc(s.slot)}</h3>
    <div class="sub">${esc(s.iconSource)}</div></div></div><p>${esc(s.targetMods)}</p></article>`).join("");
-  return `<p class="muted">Real item images at full inventory-icon size (PoE2 Wiki) — tap <b>Item detail</b> on any card for the full mod list, requirements, drop source and who uses it.
-  Upgrade order: weapon → life/resists → movement speed → uniques that enable the build. Verify rolls in game before buying; prices are launch-week volatile and not invented here.</p>
+  return `<p class="muted">Tap <b>Full mods &amp; detail</b> on any item for mods, requirements and drop source.
+  Upgrade order: weapon → life/resists → movement speed → build-enabling uniques. Check rolls in game before buying.</p>
   <div class="grid item-grid">${cards}</div>
-  ${extra?`<h2>Chase uniques from detail research</h2><div class="grid item-grid">${extra}</div>`:""}
+  ${extra?`<h2>Chase uniques</h2><div class="grid item-grid">${extra}</div>`:""}
   <h2>Affix priorities by slot</h2><div class="grid">${slots}</div>
-  ${gapsBlock(gd("items").gaps,gd("items").sources,"Item detail gaps & sources")}`;
+  ${gapsBlock(gd("items").gaps,gd("items").sources)}`;
  },
  crafting(){
   const c=gd("crafting");
@@ -599,13 +603,12 @@ const views = {
    <p class="small"><b>When to use:</b> ${esc(r.whenToUse)}</p>
    <h4>Steps</h4>${olist(r.steps)}
    <h4>Common mistakes</h4>${ulist(r.mistakes)}</article>`).join("");
-  return `<p class="muted">Start with the beginner workflow, then learn one system at a time. Currency is also your money — spend it on purpose.</p>
+  return `<p class="muted">Learn one system at a time. Currency is also your money — spend it on purpose.</p>
   <h2>Currency priority</h2><article class="card">${olist(c.currencyPriority)}</article>
   <h2>Recipes</h2><div class="grid wide">${recipes}</div>
-  <h2>Currency &amp; crafting reference</h2>
-  <p class="muted">Real orb/currency icons where sourced; benches and workflows keep original SVG art.</p>
+  <h2>Currency reference</h2>
   ${artCards(D.crafting,"effect")}
-  ${gapsBlock(c.gaps,c.sources,"Crafting detail gaps & sources")}`;
+  ${gapsBlock(c.gaps,c.sources)}`;
  },
  bosses(){
   const cards=D.bosses.map(b=>{const [g,deep,bright]=keyArt(b.name);
@@ -618,9 +621,9 @@ const views = {
    ${(b.tips||[]).length?`<h4>Tips</h4>${ulist(b.tips)}`:""}
    ${b.rewards?`<p class="small"><b>Rewards:</b> ${esc(b.rewards)}</p>`:""}
    <p>${kindTag(b)}</p></article>`;}).join("");
-  return `<p class="muted">Each boss tests something different. Read the test first, then decide if your build is ready. Boss art stays original SVG (hybrid-art rule: real icons only for gems/items/currency).</p>
+  return `<p class="muted">Each boss tests something different. Read the test first, then decide if your build is ready.</p>
   <div class="grid wide">${cards}</div>
-  ${gapsBlock(gd("bosses").gaps,gd("bosses").sources,"Boss detail gaps & sources")}`;
+  ${gapsBlock(gd("bosses").gaps,gd("bosses").sources)}`;
  },
  farming(){
   const f=gd("farming");
@@ -632,7 +635,7 @@ const views = {
   return `<h2>Strategies</h2><div class="grid wide">${strategies}</div>
   <h2>Atlas progression</h2><article class="card">${olist(f.atlasProgression)}</article>
   <h2>Reference</h2>${artCards(D.farming)}
-  ${gapsBlock(f.gaps,f.sources,"Farming detail gaps & sources")}`;
+  ${gapsBlock(f.gaps,f.sources)}`;
  },
  mechanics(){
   const cards=D.mechanics.map(m=>{const [g,deep,bright]=keyArt(m.name);
@@ -643,9 +646,9 @@ const views = {
    ${(m.howItWorks||[]).length?`<h4>How it works</h4>${ulist(m.howItWorks)}`:""}
    ${(m.playerTips||[]).length?`<h4>Player tips</h4>${ulist(m.playerTips)}`:""}
    <p>${kindTag(m)}</p></article>`;}).join("");
-  return `<p class="muted">The rules under every build. Resistances first — they are the difference between playable and miserable. Conflicting or unpublished numbers are shown as conflicts, not settled fact.</p>
+  return `<p class="muted">The rules under every build. Resistances first. Unpublished or conflicting numbers are marked, not guessed.</p>
   <div class="grid wide">${cards}</div>
-  ${gapsBlock(gd("mechanics").gaps,gd("mechanics").sources,"Mechanics detail gaps & sources")}`;
+  ${gapsBlock(gd("mechanics").gaps,gd("mechanics").sources)}`;
  },
  patches(){
   return D.patches.map(p=>{const [g,deep,bright]=keyArt("scroll patch");
@@ -663,13 +666,13 @@ const views = {
    <p>${esc(s.use)}</p><p class="source-url muted">${esc(s.url)}</p></article>`;}).join("")}</div>`;
  },
  control(){
-  return `<div id="control-status" class="notice">Checking for local research server…</div>
-  <h2>Research a topic / URLs</h2>
+  return `<div id="control-status" class="notice">Checking for the local server…</div>
+  <h2>Run research</h2>
   <label>Topic <input type="text" id="topic" placeholder="e.g. trap infiltrator 1.0"></label>
-  <label>URLs (one per line, optional — blank = seed sources) <textarea id="urls" rows="4" placeholder="https://…"></textarea></label>
-  <div class="btn-row"><button class="btn" id="run-research">Start research</button>
-  <button class="btn secondary" id="refresh-stats">Refresh stats / logs</button></div>
-  <h2>Database statistics</h2><pre id="stats-out">—</pre>
+  <label>URLs (one per line; blank = seed sources) <textarea id="urls" rows="4" placeholder="https://…"></textarea></label>
+  <div class="btn-row"><button class="btn" id="run-research">Run research</button>
+  <button class="btn secondary" id="refresh-stats">Refresh</button></div>
+  <h2>Statistics</h2><pre id="stats-out">—</pre>
   <h2>Outdated entries</h2><pre id="outdated-out">—</pre>
   <h2>Research log</h2><pre id="logs-out">—</pre>`;
  }
@@ -700,7 +703,7 @@ function wireBuilds(){
     : sort==="name" ? a.name.localeCompare(b.name)
     : tierRank[a.tier]-tierRank[b.tier] || (b.mapping+b.bossing)-(a.mapping+a.bossing));
   $("#build-count").innerHTML=`${out.length} <span class="muted">of ${D.builds.length} builds</span>`;
-  grid.innerHTML=out.map(buildCard).join("")||'<p class="muted">No builds match those filters. Try Reset all.</p>';
+  grid.innerHTML=out.map(buildCard).join("")||'<div class="notice"><b>No builds match.</b> Loosen a filter, or tap Reset filters.</div>';
   const chips=[];
   if(q) chips.push(["q","Search: "+$("#f-q").value]);
   if($("#f-beginner").checked) chips.push(["beginner","Beginner friendly"]);
@@ -708,7 +711,7 @@ function wireBuilds(){
   if(+get("mapping")) chips.push(["mapping","Mapping ≥ "+get("mapping")]);
   if(+get("bossing")) chips.push(["bossing","Bossing ≥ "+get("bossing")]);
   $("#active-chips").innerHTML = chips.length
-    ? `<p class="small muted" style="margin-bottom:4px">Active filters (tap × to remove):</p>` +
+    ? `<p class="small muted" style="margin-bottom:4px">Active filters — tap to remove:</p>` +
       chips.map(([k,label])=>`<button class="chip" data-clear="${k}" aria-label="Remove filter ${esc(label)}">${esc(label)} <b aria-hidden="true">×</b></button>`).join("")
     : "";
   document.querySelectorAll("[data-clear]").forEach(btn=>btn.addEventListener("click",()=>{
@@ -741,14 +744,14 @@ function wireCompare(){
  $("#cmp-0").value=D.builds[0].id; $("#cmp-1").value=D.builds[1].id;
  const apply=()=>{
   const picked=[0,1,2].map(i=>D.builds.find(b=>b.id===$("#cmp-"+i).value)).filter(Boolean);
-  if(picked.length<2){out.innerHTML='<p class="muted">Pick at least two builds.</p>';return;}
+  if(picked.length<2){out.innerHTML='<div class="notice">Pick at least two builds to compare.</div>';return;}
   const row=(label,f)=>`<tr><th>${label}</th>${picked.map(b=>`<td>${f(b)}</td>`).join("")}</tr>`;
   out.innerHTML=`<div class="table-wrap"><table>${row("",b=>`${buildMedallion(b)} <b>${tierBadge(b.tier)} <a href="#/build/${esc(b.id)}">${esc(b.name)}</a></b>`)}
   ${row("Class / Ascendancy",b=>esc(b.class+" / "+b.ascendancy))}${row("Main skill",b=>esc(b.mainSkill))}
   ${row("Budget",b=>esc(b.budget))}${row("Difficulty",b=>esc(b.difficulty))}
   ${row("Mapping",b=>score(b.mapping))}${row("Bossing",b=>score(b.bossing))}
   ${row("Strengths",b=>esc(b.strengths.join("; ")))}${row("Weaknesses",b=>esc(b.weaknesses.join("; ")))}
-  ${row("Confidence",b=>esc(b.confidence+" · "+b.verification))}</table></div>`;
+  ${row("Confidence",b=>esc(cap(b.confidence)+" · "+cap(b.verification)))}</table></div>`;
  };
  [0,1,2].forEach(i=>$("#cmp-"+i).addEventListener("change",apply)); apply();
 }
@@ -766,7 +769,6 @@ function wireSkills(){
    ${s.scaling?`<p class="small"><b>Scaling:</b> ${esc(s.scaling)}</p>`:""}
    ${(s.synergies||[]).length?`<p class="small"><b>Synergies</b></p>${ulist(s.synergies)}`:""}
    <p>${kindTag(s)}</p>
-   ${s.iconSource?`<p class="small faint">Icon: ${esc(s.iconSource)}</p>`:'<p class="small faint">Icon: original SVG (no clean game icon sourced)</p>'}
    </article>`).join("")}</div>`;
  };
  $("#skill-q").addEventListener("input",apply); apply();
@@ -776,11 +778,11 @@ async function api(path, opts){
 }
 function wireControl(){
  const status=$("#control-status"); if(!status) return;
- const offline=()=>{status.className="notice error";status.innerHTML="<b>Offline / static mode.</b> Live research needs the local server: run <code>START_POE2_PLATFORM.bat</code> on Windows (or <code>python server.py</code>), then open this page from <code>http://127.0.0.1:8765</code>. Browsing, search, filters and comparison all work offline and on GitHub Pages.";};
+ const offline=()=>{status.className="notice error";status.innerHTML="<b>Local server not running.</b> Research needs it: run <code>START_POE2_PLATFORM.bat</code> (Windows) or <code>python server.py</code>, then open <code>http://127.0.0.1:8765</code>. Everything else works offline.";};
  const refresh=async()=>{
   try{
    const [stats,logs,outdated]=await Promise.all([api("api/stats"),api("api/logs"),api("api/outdated")]);
-   status.className="notice";status.innerHTML="<b>Local research server connected.</b> Crawling respects robots.txt, rate limits, and never bypasses logins/paywalls.";
+   status.className="notice";status.innerHTML="<b>Local server connected.</b> Crawling respects robots.txt and rate limits. No login or paywall bypass.";
    $("#stats-out").textContent=JSON.stringify(stats,null,2);
    $("#outdated-out").textContent=JSON.stringify(outdated,null,2);
    $("#logs-out").textContent=(logs.logs||[]).map(l=>`${l.ts} [${l.level}] ${l.message}`).join("\n")||"No logs yet.";
@@ -790,7 +792,7 @@ function wireControl(){
  $("#run-research").addEventListener("click",async()=>{
   const topic=$("#topic").value.trim();
   const urls=$("#urls").value.split("\n").map(s=>s.trim()).filter(Boolean);
-  status.textContent="Research running… (crawl is rate-limited, this can take a while)";
+  status.textContent="Research running… Crawling is rate-limited, so this can take a while.";
   try{
    const res=await api("api/research",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({topic,urls})});
    status.className="notice";status.textContent="Research finished: "+JSON.stringify(res);
@@ -805,7 +807,7 @@ function render(){
  const [pageRaw,arg]=hash.split("/");
  const [page,query]=pageRaw.split("?");
  window.__passiveQuery=query||"";
- const title = page==="build" ? "Build Detail" : (SECTIONS.find(s=>s[0]===page)||["","Dashboard"])[1];
+ const title = page==="build" ? ((D.builds.find(b=>b.id===arg)||{}).name||"Build") : (SECTIONS.find(s=>s[0]===page)||["","Dashboard"])[1];
  $("#page-title").textContent=title; document.title=title+" · PoE 2 Research Platform";
  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("active",a.dataset.nav===page||(page==="build"&&a.dataset.nav==="builds")));
  $("#app").innerHTML = page==="build" ? views.build(arg) : (views[page]||views.dashboard)();
@@ -818,9 +820,9 @@ $("#global-search").addEventListener("input",e=>{
  const q=e.target.value.trim().toLowerCase(); const box=$("#search-results");
  if(q.length<2){box.innerHTML="";return;}
  const hits=[];
- D.builds.filter(b=>JSON.stringify(b).toLowerCase().includes(q)).slice(0,6).forEach(b=>hits.push(`<li>Build: <a href="#/build/${esc(b.id)}">${esc(b.name)}</a></li>`));
- D.skills.filter(s=>JSON.stringify(s).toLowerCase().includes(q)).slice(0,4).forEach(s=>hits.push(`<li>Skill: <a href="#/skills">${esc(s.name)}</a></li>`));
- D.items.filter(i=>JSON.stringify(i).toLowerCase().includes(q)).slice(0,4).forEach(i=>hits.push(`<li>Item: <a href="#/items">${esc(i.name)}</a></li>`));
- box.innerHTML=`<div class="notice"><b>Search results</b><ul>${hits.join("")||"<li>No matches.</li>"}</ul></div>`;
+ D.builds.filter(b=>JSON.stringify(b).toLowerCase().includes(q)).slice(0,6).forEach(b=>hits.push(`<li><span class="tag">Build</span> <a href="#/build/${esc(b.id)}">${esc(b.name)}</a></li>`));
+ D.skills.filter(s=>JSON.stringify(s).toLowerCase().includes(q)).slice(0,4).forEach(s=>hits.push(`<li><span class="tag">Skill</span> <a href="#/skills">${esc(s.name)}</a></li>`));
+ D.items.filter(i=>JSON.stringify(i).toLowerCase().includes(q)).slice(0,4).forEach(i=>hits.push(`<li><span class="tag">Item</span> <a href="#/items">${esc(i.name)}</a></li>`));
+ box.innerHTML=`<div class="notice search-results"><b>Results</b><ul>${hits.join("")||"<li>No matches. Try a build, skill or item name.</li>"}</ul></div>`;
 });
 render();

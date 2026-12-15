@@ -65,3 +65,5 @@
 - 2026-12-15: GGG official poe2-skilltree-export verified via GitHub API (repo grindinggear/poe2-skilltree-export, tag 1.0.0 = 73854d1, pushed 2026-12-11); data.json 5.1MB downloaded, counts verified from file (38 keystones etc.). No Maxroll code/art/data used; Maxroll remains an outbound planner link only.
 
 - 2026-12-15: Verified official export repo assets at tag 1.0.0 (skills/frame/background-*/jewel/mastery atlases); jsDelivr + raw.githubusercontent both HTTP 200 image/webp for all atlases + 10 class backgrounds — chose jsDelivr. No guide planner allocation was extractable/verifiable, so recommended trees are derived from researched passive-priority notable names matched exactly to official node names (Entangle Oracle/Totem Shaman supplemented by stat-keyword matching, low confidence).
+- 2026-12-15: UI/UX + wording refinement pass (no new research; wording
+  tightened, facts/sources/confidence preserved, attribution verbatim).

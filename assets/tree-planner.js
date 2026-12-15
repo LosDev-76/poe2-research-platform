@@ -131,29 +131,41 @@
 
     el.innerHTML = `
     <div class="tp-controls">
-      <label>Class <select id="tp-class">${released.map(c => `<option ${c.name===state.cls?"selected":""}>${c.name}</option>`).join("")}</select></label>
-      <label>Ascendancy <select id="tp-asc"></select></label>
-      <span class="tp-points" id="tp-points"></span>
-      <label class="tp-search">Search <input id="tp-q" type="search" placeholder="Node name or stat…"></label>
-      <span id="tp-hits" class="small muted"></span>
-      <button type="button" id="tp-zoomout" aria-label="Zoom out">−</button>
-      <button type="button" id="tp-zoomin" aria-label="Zoom in">+</button>
-      <button type="button" id="tp-fit">Fit</button>
-      <button type="button" id="tp-reset">Reset</button>
-      <button type="button" id="tp-export">Export</button>
-      <button type="button" id="tp-import">Import</button>
-      ${recommended ? `<label>Recommended build trees <select id="tp-rec">
-        <option value="">— pick a build —</option>
-        ${Object.entries(recommended).map(([id, r]) =>
-          `<option value="${id}">${esc(r.name)} (${r.points} pts)</option>`).join("")}
-      </select></label>
-      <label id="tp-stage-wrap" hidden>Stage <select id="tp-stage">
-        <option value="leveling">Leveling (~40 pts)</option>
-        <option value="earlyMaps">Early maps (~80 pts)</option>
-        <option value="endgame">Endgame (full)</option>
-      </select></label>
-      <button type="button" id="tp-reload-rec" hidden>Reload recommended</button>
-      <label id="tp-dim-wrap" hidden><input type="checkbox" id="tp-dim" ${state.dimOthers ? "checked" : ""}> Dim other nodes</label>` : ""}
+      <div class="tp-group" role="group" aria-label="Character">
+        <span class="tp-group-label" aria-hidden="true">Character</span>
+        <label>Class <select id="tp-class">${released.map(c => `<option ${c.name===state.cls?"selected":""}>${c.name}</option>`).join("")}</select></label>
+        <label>Ascendancy <select id="tp-asc"></select></label>
+        <span class="tp-points" id="tp-points" aria-live="polite"></span>
+      </div>
+      ${recommended ? `<div class="tp-group" role="group" aria-label="Recommended build">
+        <span class="tp-group-label" aria-hidden="true">Recommended build</span>
+        <label>Build <select id="tp-rec">
+          <option value="">Pick a build</option>
+          ${Object.entries(recommended).map(([id, r]) =>
+            `<option value="${id}">${esc(r.name)} (${r.points} pts)</option>`).join("")}
+        </select></label>
+        <label id="tp-stage-wrap" hidden>Stage <select id="tp-stage">
+          <option value="leveling">Leveling (~40 pts)</option>
+          <option value="earlyMaps">Early maps (~80 pts)</option>
+          <option value="endgame">Endgame (full)</option>
+        </select></label>
+        <button type="button" id="tp-reload-rec" hidden>Reload tree</button>
+        <label class="tp-check" id="tp-dim-wrap" hidden><input type="checkbox" id="tp-dim" ${state.dimOthers ? "checked" : ""}> Dim other nodes</label>
+      </div>` : ""}
+      <div class="tp-group" role="group" aria-label="View">
+        <span class="tp-group-label" aria-hidden="true">View</span>
+        <label class="tp-search">Find node <input id="tp-q" type="search" placeholder="Name or stat"></label>
+        <span id="tp-hits" class="small muted" aria-live="polite"></span>
+        <button type="button" id="tp-zoomout" aria-label="Zoom out">−</button>
+        <button type="button" id="tp-zoomin" aria-label="Zoom in">+</button>
+        <button type="button" id="tp-fit">Fit tree</button>
+      </div>
+      <div class="tp-group" role="group" aria-label="Allocation">
+        <span class="tp-group-label" aria-hidden="true">Allocation</span>
+        <button type="button" id="tp-reset">Reset</button>
+        <button type="button" id="tp-export">Export</button>
+        <button type="button" id="tp-import">Import</button>
+      </div>
     </div>
     <div class="tp-banner" id="tp-banner" hidden></div>
     <div class="tp-stage">
@@ -162,7 +174,7 @@
         <canvas id="tp-asc-canvas" aria-label="Ascendancy tree"></canvas></div>
       <div class="tp-tip" id="tp-tip" hidden></div>
     </div>
-    <p class="small muted" id="tp-status">Drag to pan · scroll/pinch to zoom · click a node to allocate (auto-paths) or deallocate. 123 passive + 8 ascendancy points.</p>
+    <p class="small muted" id="tp-status">Drag to pan · scroll or pinch to zoom · click a node to allocate or remove it. Paths fill in automatically.</p>
     <textarea id="tp-io" rows="3" hidden aria-label="Import/export allocation JSON" placeholder='{"class":"Witch","ascendancy":"Witch1","nodes":[],"ascendancyNodes":[]}'></textarea>`;
     const canvas = el.querySelector("#tp-canvas"), ctx = canvas.getContext("2d");
     const ascCanvas = el.querySelector("#tp-asc-canvas"), actx = ascCanvas.getContext("2d");
@@ -185,7 +197,7 @@
       el.querySelector("#tp-asc").innerHTML = clsObj().ascendancies
         .map(a => `<option value="${a.id}" ${a.id===state.asc?"selected":""}>${esc(a.name)}</option>`).join("");
       el.querySelector("#tp-asc-title").textContent =
-        (clsObj().ascendancies.find(a => a.id === state.asc) || {}).name + " — ascendancy";
+        (clsObj().ascendancies.find(a => a.id === state.asc) || {}).name + " ascendancy";
     }
     function syncHash() {
       const q = encodeState(state.cls, state.asc,
@@ -482,10 +494,9 @@
       const next = nextTargets();
       r._nextSet = new Set(next.map(tg => tg.id));
       banner.hidden = false;
-      banner.innerHTML = `<b>Recommended: ${esc(r.name)}</b> — ${state.main.size}/${r.points} passive pts shown (${esc(state.recStage)}), ` +
-        `basis ${esc(r.basis)}, confidence ${esc(r.confidence)}. Not the guide author's exact tree; modify freely.` +
-        (next.length ? `<br>Next target notables: ${next.slice(0, 8).map(tg => esc(tg.name)).join(", ")}${next.length > 8 ? "…" : ""}` : "") +
-        (r.points < 123 ? `<br>${123 - r.points} points left for life / jewels / attributes of your choice.` : "");
+      banner.innerHTML = `<b>${esc(r.name)}</b> — ${state.main.size}/${r.points} points shown. Derived from guide priorities (confidence: ${esc(r.confidence)}), not the author's exact tree. Change it freely.` +
+        (next.length ? `<br>Next targets: ${next.slice(0, 8).map(tg => esc(tg.name)).join(", ")}${next.length > 8 ? "…" : ""}` : "") +
+        (r.points < 123 ? `<br>${123 - r.points} points left — spend them on life, jewels or attributes.` : "");
     }
     /* interactions */
     let drag = null, pinch = null, moved = false;
@@ -550,17 +561,17 @@
     el.querySelector("#tp-zoomout").addEventListener("click", () => { const r = canvas.getBoundingClientRect(); zoomAt(r.width/2, r.height/2, 1/1.35); });
     el.querySelector("#tp-fit").addEventListener("click", () => { fit(); draw(); });
     el.querySelector("#tp-reset").addEventListener("click", () => {
-      state.main.clear(); state.ascAlloc.clear(); syncHash(); updateBanner(); draw(); status.textContent = "Tree reset. Reload recommended restores the build tree.";
+      state.main.clear(); state.ascAlloc.clear(); syncHash(); updateBanner(); draw(); status.textContent = "Tree cleared. Reload tree restores the recommended build.";
     });
     const io = el.querySelector("#tp-io");
     el.querySelector("#tp-export").addEventListener("click", () => {
       io.hidden = false;
       io.value = JSON.stringify({ class: state.cls, ascendancy: state.asc,
         nodes: [...state.main].map(i => N[i][0]), ascendancyNodes: [...state.ascAlloc].map(i => N[i][0]) });
-      io.select(); status.textContent = "Allocation JSON ready to copy. Shareable link is in the address bar.";
+      io.select(); status.textContent = "Copied-ready JSON below. The address-bar link also shares this tree.";
     });
     el.querySelector("#tp-import").addEventListener("click", () => {
-      if (io.hidden || !io.value.trim()) { io.hidden = false; io.focus(); status.textContent = "Paste allocation JSON, then press Import again."; return; }
+      if (io.hidden || !io.value.trim()) { io.hidden = false; io.focus(); status.textContent = "Paste the JSON, then tap Import again."; return; }
       try {
         const j = JSON.parse(io.value);
         if (released.some(c => c.name === j.class)) state.cls = j.class;

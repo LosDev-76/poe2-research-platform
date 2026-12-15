@@ -170,7 +170,7 @@ class TestKnowledge(unittest.TestCase):
             self.assertTrue(n["name"] and n["effect"], n["id"])
             self.assertTrue(0 <= n["x"] <= 1000 and 0 <= n["y"] <= 860, n["id"])
         js = (ROOT / "assets/app.js").read_text(encoding="utf-8")
-        for needle in ("Open Maxroll Passive Tree planner", "treeAtlas", "itemTooltip",
+        for needle in ("Maxroll planner", "treeAtlas", "itemTooltip",
                        "bigItemArt", "loadTreePlanner", "tree-planner.js", 'rel="noopener"'):
             self.assertIn(needle, js)
 
@@ -311,9 +311,9 @@ class TestStaticSite(unittest.TestCase):
 
     def test_beginner_ui_wiring(self):
         js = (ROOT / "assets/app.js").read_text(encoding="utf-8")
-        self.assertIn('["beginner","Beginner Path","compass"]', js)
+        self.assertIn('["beginner","Beginner Path","compass","Beginner","Start"]', js)
         self.assertIn("f-beginner", js)
-        self.assertIn("Beginner friendly", js)
+        self.assertIn("Beginner-friendly", js)
         self.assertIn("b.progression", js)
         self.assertIn("earlyMaps", js)
 
@@ -332,6 +332,26 @@ class TestStaticSite(unittest.TestCase):
         for needle in ("font:17px/1.65", "prefers-reduced-motion", ":focus-visible",
                        "Georgia", "@media(max-width:860px)", "[hidden]{display:none!important}"):
             self.assertIn(needle, css)
+    def test_ui_refinement_wording(self):
+        js = (ROOT / "assets/app.js").read_text(encoding="utf-8")
+        css = (ROOT / "assets/styles.css").read_text(encoding="utf-8")
+        planner = (ROOT / "assets/tree-planner.js").read_text(encoding="utf-8")
+        # grouped nav with short labels; full titles kept for pages
+        for needle in ("nav-group", '"Tier List","Builds"', '"Passive Tree","Database"',
+                       '"Control","System"', "KIND_LABEL", "Full guide", "Partial guide",
+                       "Gaps & sources", "crumbs"):
+            self.assertIn(needle, js)
+        # meta wording removed from UI copy
+        for gone in ("sourced detail", "Detail confidence", "Known gaps",
+                     "hybrid-art rule", "From detail research"):
+            self.assertNotIn(gone, js)
+        # grouped planner toolbar, theme controls, 44px targets
+        for needle in ("tp-group", "Recommended build", "Find node", "Fit tree"):
+            self.assertIn(needle, planner)
+        for needle in (".tp-group{", "minmax(min(340px,100%),1fr)",
+                       "grid-template-columns:minmax(0,1fr)", ".nav-group{"):
+            self.assertIn(needle, css)
+
         # no binary images in the frontend; icon hotlinks live only in data
         for rel in ("index.html", "assets/styles.css", "assets/app.js"):
             text = (ROOT / rel).read_text(encoding="utf-8")

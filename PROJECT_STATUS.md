@@ -132,3 +132,21 @@ Jack creates the empty public repo + taps allow on push first.
 
 - 2026-12-15: Real GGG node art in tree planner (skills/skills-disabled/frame/background atlases hotlinked via cdn.jsdelivr.net/gh/grindinggear/poe2-skilltree-export@1.0.0, coordinates in assets/tree-art-1.js, circle fallback offline; icon coverage 4986/5592 nodes, 100% notables+keystones). Recommended build trees for all 18 builds (detail.treeAllocation, derived-from-priorities, stages leveling/earlyMaps/endgame) + planner build picker/stage selector/banner/next-targets. Tests 22/22.
 - 2026-12-15: Planner focus mode — "Dim other nodes" toggle (default ON with a recommended tree loaded, persisted in localStorage tp-dim-others, no dimming in free planning): non-recommended nodes/edges render grey at reduced alpha (disabled atlas + grey wash, no canvas filters), background darkened; allocated nodes/lines pop in both modes (thicker bright-gold double-stroke glow edges, gold halo rings, ~14-18% larger allocated icons). Next-target gold rings, user-added cyan rings, search highlights unchanged; ascendancy inset same treatment.
+
+## UI/UX + wording refinement (2026-12-15)
+- Audit: all 16 routes screenshotted desktop 1280 + mobile 390 before/after.
+  Found/fixed: mobile horizontal overflow on Crafting/Farming (grid tracks
+  wider than viewport), planner toolbar controls cut off on mobile, flat
+  15-item nav, meta/jargon wording (sourced detail, detail confidence,
+  known gaps, hybrid-art rule), contradictory passive intro, duplicate
+  disclaimers, generic "Build Detail" title, wrapped 3-row build tabs.
+- Nav grouped Start / Builds / Database / Guides / System with short labels
+  (full page titles kept); build pages get breadcrumb + build-name title.
+- Wording: labels/numbers/actions; kind labels humanised (Official /
+  Verified / Community opinion / AI analysis), Full/Partial guide badges,
+  shorter intros/notices/buttons/empty states; guide substance unchanged.
+- Visual system: spacing scale, minmax(min(...)) grids (no overflow),
+  one control style, planner toolbar grouped Character / Recommended
+  build / View / Allocation with theme colours and 44px targets, tabs one
+  scrollable row, restrained hover transitions, AA-faint text.
+- Tests 23/23. Not pushed (parent batch-pushes).
