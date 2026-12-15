@@ -2,13 +2,14 @@
 
 Unofficial Path of Exile 2 research website + autonomous research engine.
 Built for PoE 2 **1.0 — Conquerors of Wraeclast** (launched Dec 11, 2026).
-Not affiliated with Grinding Gear Games.
+Unofficial fan site, not affiliated with or endorsed by Grinding Gear Games. Path of Exile 2 and game icons are trademarks/property of Grinding Gear Games, used for non-commercial guide/commentary purposes. Banners/emblems are original SVG; real icons are used only for skill gems, items/uniques and currency/crafting orbs (hotlinked from PoE2 Wiki / ExileData, per-entry iconSource in the data).
 
 ## Use it three ways
 
 1. **Offline (Windows):** double-click `index.html` or `OPEN_OFFLINE.bat`.
    Everything browses/searches/filters offline — data is embedded in
-   `assets/data.js`, zero external requests.
+   `assets/data.js`. Skill/item/currency icons are real game icons
+   hotlinked when online and fall back to original SVG medallions offline.
 2. **Local research mode (Windows):** double-click `START_POE2_PLATFORM.bat`.
    Starts the Python server on http://127.0.0.1:8765 and opens your browser.
    The Research Control Panel can then crawl sources and update data.
