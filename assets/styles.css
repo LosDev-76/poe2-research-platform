@@ -286,3 +286,20 @@ details.item-detail summary{cursor:pointer;min-height:var(--tap);display:flex;al
 .tree-node:hover .tn-dot,.tree-node:focus .tn-dot,.tree-node.sel .tn-dot{stroke:#fff;stroke-width:3}
 .tree-detail{margin-top:14px}
 @media (max-width:640px){.item-art{height:200px}.tree-label{font-size:19px}}
+
+/* ===== full passive tree planner ===== */
+.tp-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.tp-controls select,.tp-controls input,.tp-controls button{min-height:40px;border-radius:8px;border:1px solid #6a5626;background:#1c1712;color:#e8dcc0;padding:6px 10px;font:inherit}
+.tp-controls button{cursor:pointer}.tp-controls button:hover{border-color:#c9a13b}
+.tp-points{font-weight:700;color:#e8c15a}
+.tp-search input{min-width:180px}
+.tp-stage{position:relative;border:1px solid #6a5626;border-radius:12px;overflow:hidden;background:#100d0a}
+#tp-canvas{display:block;width:100%;height:min(72vh,760px);touch-action:none;cursor:grab}
+#tp-canvas:active{cursor:grabbing}
+.tp-ascbox{position:absolute;right:10px;bottom:10px;width:300px;max-width:46%;border:1px solid #6a5626;border-radius:10px;background:rgba(16,13,10,.94);padding:6px}
+.tp-asc-title{font-size:.85rem;color:#e8c15a;text-align:center;margin-bottom:2px}
+#tp-asc-canvas{display:block;width:100%;height:250px;touch-action:manipulation;cursor:pointer}
+.tp-tip{position:absolute;max-width:260px;background:rgba(20,16,12,.97);border:1px solid #c9a13b;border-radius:8px;padding:8px 10px;color:#e8dcc0;font-size:.88rem;pointer-events:none;z-index:5}
+.tp-tip .tp-type{color:#c9a13b;font-size:.8rem}
+#tp-io{width:100%;margin-top:8px;background:#1c1712;color:#e8dcc0;border:1px solid #6a5626;border-radius:8px;padding:8px}
+@media (max-width:640px){#tp-canvas{height:62vh}.tp-ascbox{width:210px;max-width:58%}#tp-asc-canvas{height:190px}.tp-search input{min-width:130px}}

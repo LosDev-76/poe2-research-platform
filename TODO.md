@@ -34,3 +34,4 @@
 - [ ] Re-verify pinnacle stats / Acts 5-6 resistance steps when published
 - [ ] Verify drop sources for drop-restricted uniques when published; add sourced prices when economy stabilizes.
 - [ ] Exact keystone positions if a planner data source becomes usable; atlas is schematic by design.
+- Tree planner v2: weapon-set points, attribute picker, jewel socketing, multiple-choice exclusivity, stat totals, build-page "open in planner" links.

@@ -53,3 +53,8 @@ python -m unittest discover -s tests -v
 
 Edit `data/knowledge.json`, then run `python research_engine.py export`
 (or `init`) to regenerate `assets/data.js`. Never edit `data.js` by hand.
+
+## Passive tree planner data
+Tree data comes from GGG's official export (github.com/grindinggear/poe2-skilltree-export, tag 1.0.0). Regenerate chunked parts with:
+`curl -L -o /tmp/data.json https://raw.githubusercontent.com/grindinggear/poe2-skilltree-export/1.0.0/data.json && python3 tools/build_tree_data.py /tmp/data.json`
+Rendering is original canvas code; no GGG/Maxroll art or code bundled.

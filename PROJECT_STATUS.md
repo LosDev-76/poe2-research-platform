@@ -124,3 +124,8 @@ Jack creates the empty public repo + taps allow on push first.
 ## 2026-12-15 — Item detail + skill tree atlas
 - Items: 13/13 real large images + tooltip detail (base, requirements, mods, implicit, drop, price tier) from PoE2 Wiki; 3 chase uniques split with detail; 11 slot cards with representative base icons.
 - Passive: original interactive SVG schematic atlas (10 class starts, 24 keystones, jewel ring), Maxroll planner + official links, ascendancy panels with researched node orders.
+
+## Full passive tree planner (2026-12-15)
+- Exact 1.0 tree from GGG official export github.com/grindinggear/poe2-skilltree-export tag 1.0.0 commit 73854d1d3484e99dac5a4f82f3b6e0ab9ee45c18, fetched 2026-12-15. Verified counts: 5,592 nodes (1 coord-less root excluded), 6,604 edges, 38 keystones, 1,324 notables, 67 jewel sockets, 435 mastery markers, 676 ascendancy nodes, 6 shared class starts.
+- Original canvas rendering (assets/tree-planner.js), data chunked assets/tree-1..12.js via tools/build_tree_data.py, lazy-loaded on Passive page only. Pan/zoom/pinch, auto-path allocate, cascade deallocate, 123+8 budgets, class/ascendancy selectors, ascendancy inset, search highlight+jump, tooltips, reset, shareable hash, import/export JSON.
+- Not implemented: weapon-set points, attribute choice picker (attribute nodes allocate as generic), jewel socketing, ascendancy multiple-choice exclusivity, stat totals panel.

@@ -313,30 +313,32 @@ function itemCard(i){
 }
 function treeAtlas(){
  const a=D.passiveTreeAtlas; if(!a) return "";
- const starts=a.nodes.filter(n=>n.type==="class-start");
- const lines=a.nodes.filter(n=>n.type!=="jewel").map(n=>{
-   const s=starts.reduce((best,c)=>{const d=(c.x-n.x)**2+(c.y-n.y)**2;return d<best.d?{c,d}:best;},{c:starts[0],d:1e18}).c;
-   return `<line x1="${s.x}" y1="${s.y}" x2="${n.x}" y2="${n.y}" class="tree-path"/>`;}).join("");
- const rings=[150,245,330].map(r=>`<circle cx="500" cy="430" r="${r}" class="tree-ring"/>`).join("");
- const nodeSvg=a.nodes.map(n=>{
-   const cls=n.type==="keystone"?"tn-key":n.type==="class-start"?"tn-start":"tn-jewel";
-   const r=n.type==="keystone"?17:n.type==="class-start"?26:10;
-   const label=n.type==="jewel"?"":`<text x="${n.x}" y="${n.y+r+17}" class="tree-label">${esc(n.name.replace(" start",""))}</text>`;
-   return `<g class="tree-node ${cls}" data-node="${esc(n.id)}" tabindex="0" role="button" aria-label="${esc(n.name)}">
-     <circle cx="${n.x}" cy="${n.y}" r="${r+9}" class="tn-hit"/><circle cx="${n.x}" cy="${n.y}" r="${r}" class="tn-dot"/>${label}</g>`;}).join("");
- return `<h2>Skill tree atlas (schematic)</h2>
- <p class="muted">${esc(a.label)}</p>
- <p class="planner-links"><a class="planner-btn" href="${esc(a.plannerUrl)}" target="_blank" rel="noopener">Open Maxroll Passive Tree planner ↗</a>
- <a class="planner-btn alt" href="${esc(a.officialUrl)}" target="_blank" rel="noopener">Official tree page ↗</a></p>
- <div class="tree-wrap"><svg id="tree-svg" viewBox="0 0 1000 860" role="group" aria-label="Schematic passive skill tree: class starts, keystones and jewel sockets">
-  ${rings}${lines}
-  <circle cx="500" cy="430" r="58" class="tree-centre"/>
-  <text x="500" y="422" class="tree-centre-label">Ascendancy</text>
-  <text x="500" y="446" class="tree-centre-label">centre ring</text>
-  ${nodeSvg}</svg></div>
- <div id="tree-detail" class="card tree-detail" aria-live="polite"><h3>Tap a node</h3>
- <p class="muted">${starts.length} class starts · ${a.nodes.filter(n=>n.type==="keystone").length} keystones · jewel-socket ring (63 sockets reported in 1.0). Gold = keystone, large = class start, small = jewel socket.</p></div>
+ return `<h2>Full passive tree planner — exact 1.0 tree</h2>
+ <p class="muted">Every node, connection and stat from GGG's official export (poe2-skilltree-export, tag 1.0.0, fetched 2026-12-15), rendered in this site's own style. Allocate with auto-pathing, search, zoom, share via the address-bar link.</p>
+ <p class="planner-links"><a class="planner-btn" href="${esc(a.plannerUrl)}" target="_blank" rel="noopener">Open Maxroll Passive Tree planner \u2197</a>
+ <a class="planner-btn alt" href="${esc(a.officialUrl)}" target="_blank" rel="noopener">Official tree page \u2197</a></p>
+ <div id="tree-planner"><p class="muted">Loading exact tree data\u2026</p></div>
+ <p class="small faint">Tree data: GGG official poe2-skilltree-export 1.0.0 (github.com/grindinggear/poe2-skilltree-export); rendering original; unofficial fan site, not affiliated with or endorsed by Grinding Gear Games.</p>
  <div class="grid">${a.regions.map(r=>`<article class="card"><h3>${esc(r.name)}</h3><p>${esc(r.focus)}</p></article>`).join("")}</div>`;
+}
+let treeLoadPromise=null;
+function loadTreePlanner(){
+ const el=document.querySelector("#tree-planner"); if(!el) return;
+ if(!treeLoadPromise){
+  const load=src=>new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});
+  treeLoadPromise=(async()=>{
+   for(let i=1;i<=40;i++){ try{ await load("assets/tree-"+i+".js"); }catch(e){ break; } }
+   if(!window.__TREE_PARTS||!window.__TREE_PARTS.length) throw new Error("no tree parts");
+   await load("assets/tree-planner.js");
+  })();
+ }
+ treeLoadPromise.then(()=>{
+  const el2=document.querySelector("#tree-planner"); if(!el2||el2.dataset.mounted) return;
+  const data=JSON.parse(window.__TREE_PARTS.join(""));
+  window.TreePlanner.mount(el2,data,window.__passiveQuery||"");
+  el2.dataset.mounted="1";
+ }).catch(()=>{ const el2=document.querySelector("#tree-planner");
+  if(el2) el2.innerHTML='<p class="notice">Tree data failed to load \u2014 use the Maxroll planner link above.</p>'; });
 }
 function ascendancyPanels(){
  return `<h2>Ascendancies by class</h2><p class="muted">Ascendancy trees sit in the centre ring, unlocked by Ascension Trials — 2 points per trial difficulty, 8 total. Node order below is from this site's build guides where researched.</p>
@@ -346,19 +348,6 @@ function ascendancyPanels(){
    return `<article class="card"><h3>${esc(c.name)}</h3><div class="sub">${esc(c.attributes)} · ${esc(c.weapons)}</div>
    <p>${c.ascendancies.map(x=>`<span class="tag">${esc(x)}</span>`).join(" ")}</p>${orders||'<p class="small muted">No researched node order yet — see build pages.</p>'}</article>`;}).join("")}</div>`;
 }
-function wireTree(){
- const svg=document.querySelector("#tree-svg"); if(!svg) return;
- const show=id=>{const n=(D.passiveTreeAtlas.nodes||[]).find(x=>x.id===id); if(!n) return;
-   document.querySelectorAll(".tree-node").forEach(g=>g.classList.toggle("sel",g.dataset.node===id));
-   $("#tree-detail").innerHTML=`<h3>${esc(n.name)}</h3><div class="sub">${esc(n.type)}</div><p>${esc(n.effect)}</p>${n.usedBy?`<p class="small"><b>Used by:</b> ${esc(n.usedBy)}</p>`:""}`;};
- svg.querySelectorAll(".tree-node").forEach(g=>{
-   g.addEventListener("click",()=>show(g.dataset.node));
-   g.addEventListener("mouseenter",()=>show(g.dataset.node));
-   g.addEventListener("focus",()=>show(g.dataset.node));
-   g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show(g.dataset.node);}});
- });
-}
-
 const views = {
  dashboard(){
   const s = D.builds.filter(b=>b.tier==="S");
@@ -806,12 +795,14 @@ function wireControl(){
 
 function render(){
  const hash=(location.hash||"#/dashboard").replace(/^#\//,"");
- const [page,arg]=hash.split("/");
+ const [pageRaw,arg]=hash.split("/");
+ const [page,query]=pageRaw.split("?");
+ window.__passiveQuery=query||"";
  const title = page==="build" ? "Build Detail" : (SECTIONS.find(s=>s[0]===page)||["","Dashboard"])[1];
  $("#page-title").textContent=title; document.title=title+" · PoE 2 Research Platform";
  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("active",a.dataset.nav===page||(page==="build"&&a.dataset.nav==="builds")));
  $("#app").innerHTML = page==="build" ? views.build(arg) : (views[page]||views.dashboard)();
- wireBuilds(); wireTabs(); wireCompare(); wireSkills(); wireControl(); wireTree();
+ wireBuilds(); wireTabs(); wireCompare(); wireSkills(); wireControl(); loadTreePlanner();
  window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",render);

@@ -171,8 +171,35 @@ class TestKnowledge(unittest.TestCase):
             self.assertTrue(0 <= n["x"] <= 1000 and 0 <= n["y"] <= 860, n["id"])
         js = (ROOT / "assets/app.js").read_text(encoding="utf-8")
         for needle in ("Open Maxroll Passive Tree planner", "treeAtlas", "itemTooltip",
-                       "bigItemArt", "wireTree", 'rel="noopener"'):
+                       "bigItemArt", "loadTreePlanner", "tree-planner.js", 'rel="noopener"'):
             self.assertIn(needle, js)
+
+    def test_full_tree_planner_data(self):
+        import subprocess
+        parts = sorted((ROOT / "assets").glob("tree-[0-9]*.js"),
+                       key=lambda x: int(x.stem.split("-")[1]))
+        self.assertGreaterEqual(len(parts), 10)
+        payload = ""
+        for part in parts:
+            text = part.read_text(encoding="utf-8")
+            self.assertLess(len(text), 70000, part.name)
+            payload += json.loads(text.split(".push(", 1)[1].rstrip(");\n"))
+        tree = json.loads(payload)
+        meta = tree["meta"]
+        self.assertEqual(meta["repo"], "grindinggear/poe2-skilltree-export")
+        self.assertEqual(meta["tag"], "1.0.0")
+        self.assertTrue(meta["commit"] and meta["fetched"])
+        self.assertEqual(meta["counts"]["keystones"], 38)
+        self.assertEqual(len(tree["nodes"]), meta["counts"]["nodes"])
+        self.assertEqual(len(tree["edges"]), meta["counts"]["edges"])
+        self.assertGreater(len(tree["nodes"]), 5000)
+        planner = (ROOT / "assets/tree-planner.js").read_text(encoding="utf-8")
+        for needle in ("toggleNode", "encodeState", "decodeState", "123", "poe2-skilltree-export"):
+            self.assertIn(needle, planner)
+        self.assertNotIn("maxroll.gg", planner.lower())
+        out = subprocess.run(["node", str(ROOT / "tests/test_tree_planner.js")],
+                             capture_output=True, text=True)
+        self.assertEqual(out.returncode, 0, out.stderr)
 
     def test_attribution_present(self):
         verbatim = ("Unofficial fan site, not affiliated with or endorsed by Grinding Gear Games. "

@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Convert GGG's official PoE2 passive-tree export into compact local parts.
+
+Source: https://github.com/grindinggear/poe2-skilltree-export (tag 1.0.0)
+Usage:
+  curl -L -o /tmp/data.json https://raw.githubusercontent.com/grindinggear/poe2-skilltree-export/1.0.0/data.json
+  python3 tools/build_tree_data.py /tmp/data.json [--tag 1.0.0] [--commit <sha>]
+Writes assets/tree-1.js..tree-N.js (chunked <60KB each for GitHub push limits).
+Only factual tree data (positions, connections, names, stat text) is kept;
+no GGG sprite atlases/art are bundled — rendering is original canvas code.
+"""
+import argparse, json, sys
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CHUNK = 60000
+# node type codes
+T = dict(small=0, notable=1, keystone=2, jewel=3, start=4, ascStart=5,
+         mastery=6, attribute=7, choice=8)
+
+def node_type(n):
+    if n.get("classStartIndex") is not None: return T["start"]
+    if n.get("isAscendancyStart"): return T["ascStart"]
+    if n.get("isKeystone"): return T["keystone"]
+    if n.get("isJewelSocket"): return T["jewel"]
+    if n.get("isMastery"): return T["mastery"]
+    if n.get("isMultipleChoice") or n.get("isMultipleChoiceOption"): return T["choice"]
+    if n.get("isNotable"): return T["notable"]
+    if n.get("isGenericAttribute"): return T["attribute"]
+    return T["small"]
+
+def convert(d, tag, commit):
+    nodes = {k: v for k, v in d["nodes"].items() if "x" in v}
+    ids = list(nodes.keys())
+    idx = {k: i for i, k in enumerate(ids)}
+    asc_ids = sorted({n["ascendancyId"] for n in nodes.values() if n.get("ascendancyId")})
+    asc_idx = {a: i for i, a in enumerate(asc_ids)}
+    rows = []
+    for k in ids:
+        n = nodes[k]
+        stats = "\n".join(n.get("stats") or [])
+        rows.append([int(k), round(n["x"]), round(n["y"]), node_type(n),
+                     n.get("name") or "", stats,
+                     asc_idx[n["ascendancyId"]] if n.get("ascendancyId") else -1,
+                     n.get("classStartIndex") or []])
+    edges = set()
+    for k, n in nodes.items():
+        for o in (n.get("out") or []) + (n.get("in") or []):
+            if o in idx and o != k:
+                a, b = sorted((idx[k], idx[o]))
+                edges.add((a, b))
+    classes = []
+    for ci, c in enumerate(d["classes"]):
+        ascs = [{"id": a["id"], "name": a["name"]} for a in c.get("ascendancies", []) if a.get("name")]
+        classes.append({"name": c["name"], "index": ci, "ascendancies": ascs})
+    counts = {
+        "nodes": len(rows), "edges": len(edges),
+        "keystones": sum(1 for r in rows if r[3] == T["keystone"]),
+        "notables": sum(1 for r in rows if r[3] == T["notable"]),
+        "jewelSockets": sum(1 for r in rows if r[3] == T["jewel"]),
+        "mastery": sum(1 for r in rows if r[3] == T["mastery"]),
+        "ascendancyNodes": sum(1 for r in rows if r[6] >= 0),
+        "classStarts": sum(1 for r in rows if r[3] == T["start"]),
+    }
+    return {
+        "meta": {"source": "GGG official poe2-skilltree-export", "repo": "grindinggear/poe2-skilltree-export",
+                 "tag": tag, "commit": commit, "fetched": date.today().isoformat(),
+                 "counts": counts, "bounds": [d["min_x"], d["min_y"], d["max_x"], d["max_y"]]},
+        "classes": classes, "ascIds": asc_ids, "nodes": rows,
+        "edges": [list(e) for e in sorted(edges)],
+    }
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("data_json")
+    ap.add_argument("--tag", default="1.0.0")
+    ap.add_argument("--commit", default="73854d1d3484e99dac5a4f82f3b6e0ab9ee45c18")
+    a = ap.parse_args()
+    d = json.load(open(a.data_json, encoding="utf-8"))
+    payload = json.dumps(convert(d, a.tag, a.commit), ensure_ascii=False, separators=(",", ":"))
+    chunks = [payload[i:i + CHUNK] for i in range(0, len(payload), CHUNK)]
+    assets = ROOT / "assets"
+    for old in assets.glob("tree-*.js"):
+        if old.name != "tree-planner.js":
+            old.unlink()
+    for i, chunk in enumerate(chunks, 1):
+        (assets / f"tree-{i}.js").write_text(
+            "window.__TREE_PARTS=(window.__TREE_PARTS||[]);"
+            f"window.__TREE_PARTS.push({json.dumps(chunk, ensure_ascii=False)});\n", encoding="utf-8")
+    (assets / "tree-parts.json").write_text(json.dumps({"parts": len(chunks)}), encoding="utf-8")
+    print(f"wrote {len(chunks)} parts, {len(payload)} chars payload")
+    print(json.dumps(json.loads(payload)["meta"], indent=1))
+
+if __name__ == "__main__":
+    main()

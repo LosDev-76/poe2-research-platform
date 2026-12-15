@@ -62,3 +62,4 @@
 ## 2026-12-15 — Items/tree research
 - PoE2 Wiki MediaWiki API + Cargo: item templates, base types/requirements, chase-unique stat text, keystone list, passive-tree layout. All 25 item/slot icon URLs verified HTTP 200 image/png (Dualstring Bow substituted for Expert Dualstring Bow, which returned HTML).
 - Maxroll planner https://maxroll.gg/poe2/passive-tree/ verified (301 to live planner); official https://pathofexile2.com/passive-skill-tree verified 200. Linked out only, no embed, no tree screenshot.
+- 2026-12-15: GGG official poe2-skilltree-export verified via GitHub API (repo grindinggear/poe2-skilltree-export, tag 1.0.0 = 73854d1, pushed 2026-12-11); data.json 5.1MB downloaded, counts verified from file (38 keystones etc.). No Maxroll code/art/data used; Maxroll remains an outbound planner link only.
