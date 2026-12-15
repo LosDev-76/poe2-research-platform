@@ -95,11 +95,31 @@ class TestStaticSite(unittest.TestCase):
 
     def test_beginner_ui_wiring(self):
         js = (ROOT / "assets/app.js").read_text(encoding="utf-8")
-        self.assertIn('["beginner","Beginner Path"]', js)
+        self.assertIn('["beginner","Beginner Path","compass"]', js)
         self.assertIn("f-beginner", js)
         self.assertIn("Beginner friendly", js)
         self.assertIn("b.progression", js)
         self.assertIn("earlyMaps", js)
+
+    def test_original_svg_art_and_ux(self):
+        js = (ROOT / "assets/app.js").read_text(encoding="utf-8")
+        css = (ROOT / "assets/styles.css").read_text(encoding="utf-8")
+        # original in-code SVG art system, applied everywhere
+        for needle in ("CLASS_ART", "function banner", "function medallion", "heroArt",
+                       "buildArt(b)", "artCards", "aria-label"):
+            self.assertIn(needle, js)
+        # tabbed build page + poe.ninja-style filtering
+        for needle in ('data-tab', "tab-panel", "active-chips", "data-clear",
+                       "f-sort", "f-more", "f-reset", "More filters"):
+            self.assertIn(needle, js)
+        # readability + identity + mobile bottom nav
+        for needle in ("font:17px/1.65", "prefers-reduced-motion", ":focus-visible",
+                       "Georgia", "@media(max-width:860px)", "[hidden]{display:none!important}"):
+            self.assertIn(needle, css)
+        # no binary images / hotlinks anywhere in the frontend
+        for rel in ("index.html", "assets/styles.css", "assets/app.js"):
+            text = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertNotRegex(text, r"\.(png|jpe?g|webp|gif)\b", rel)
 
 
 class TestEngine(unittest.TestCase):
