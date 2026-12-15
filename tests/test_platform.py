@@ -127,7 +127,7 @@ class TestKnowledge(unittest.TestCase):
 
     def test_hybrid_icons_coverage_and_hosts(self):
         allowed_hosts = {"www.poe2wiki.net", "assets.exiledata.com"}
-        expected = {"skills": (25, 26), "items": (11, 13), "crafting": (12, 15)}
+        expected = {"skills": (25, 26), "items": (13, 13), "crafting": (12, 15)}
         for sec, (with_icon, total) in expected.items():
             entries = self.k[sec]
             self.assertEqual(len(entries), total, sec)
@@ -142,6 +142,37 @@ class TestKnowledge(unittest.TestCase):
         for sec in ("classes", "bosses", "builds", "mechanics", "farming", "passiveTree"):
             for e in self.k[sec]:
                 self.assertNotIn("iconUrl", e, f"{sec}:{e.get('name')}")
+
+    def test_item_detail_and_tree_atlas(self):
+        for i in self.k["items"]:
+            d = i.get("detail") or {}
+            for f in ("baseType", "itemClass", "requirements", "mods", "dropSource",
+                      "priceTier", "detailSource", "detailConfidence"):
+                self.assertTrue(d.get(f), f"{i['name']}:{f}")
+            self.assertGreaterEqual(len(d["mods"]), 3, i["name"])
+            self.assertTrue(i.get("bigIconUrl", "").startswith("https://www.poe2wiki.net/"), i["name"])
+        gd_items = self.k["guideDetail"]["items"]
+        self.assertEqual(len(gd_items["extraEntries"]), 3)
+        for e in gd_items["extraEntries"]:
+            self.assertTrue(e["detail"]["mods"] and e["iconUrl"] and e["bigIconUrl"], e["name"])
+        self.assertEqual(len(gd_items["slotGuide"]), 11)
+        for s in gd_items["slotGuide"]:
+            self.assertTrue(s["iconUrl"].startswith("https://www.poe2wiki.net/"), s["slot"])
+            self.assertTrue(s["targetMods"], s["slot"])
+        atlas = self.k["passiveTreeAtlas"]
+        self.assertEqual(atlas["plannerUrl"], "https://maxroll.gg/poe2/passive-tree/")
+        self.assertIn("pathofexile2.com", atlas["officialUrl"])
+        starts = [n for n in atlas["nodes"] if n["type"] == "class-start"]
+        keys = [n for n in atlas["nodes"] if n["type"] == "keystone"]
+        self.assertEqual(len(starts), 10)
+        self.assertGreaterEqual(len(keys), 20)
+        for n in atlas["nodes"]:
+            self.assertTrue(n["name"] and n["effect"], n["id"])
+            self.assertTrue(0 <= n["x"] <= 1000 and 0 <= n["y"] <= 860, n["id"])
+        js = (ROOT / "assets/app.js").read_text(encoding="utf-8")
+        for needle in ("Open Maxroll Passive Tree planner", "treeAtlas", "itemTooltip",
+                       "bigItemArt", "wireTree", 'rel="noopener"'):
+            self.assertIn(needle, js)
 
     def test_attribution_present(self):
         verbatim = ("Unofficial fan site, not affiliated with or endorsed by Grinding Gear Games. "

@@ -120,3 +120,7 @@ Jack creates the empty public repo + taps allow on push first.
   research_engine.py export), assets/app.js, assets/styles.css, index.html,
   tests/test_platform.py, PROJECT_STATUS.md, TODO.md, RESEARCH_LOG.md,
   README.md. No binary files added. Not pushed (parent pushes file-by-file).
+
+## 2026-12-15 — Item detail + skill tree atlas
+- Items: 13/13 real large images + tooltip detail (base, requirements, mods, implicit, drop, price tier) from PoE2 Wiki; 3 chase uniques split with detail; 11 slot cards with representative base icons.
+- Passive: original interactive SVG schematic atlas (10 class starts, 24 keystones, jewel ring), Maxroll planner + official links, ascendancy panels with researched node orders.

@@ -58,3 +58,7 @@
   onerror SVG fallback for offline.
 - Tests 19/19; headless Chromium screenshots inspected (see
   PROJECT_STATUS.md), offline fallback verified with network blocked.
+
+## 2026-12-15 — Items/tree research
+- PoE2 Wiki MediaWiki API + Cargo: item templates, base types/requirements, chase-unique stat text, keystone list, passive-tree layout. All 25 item/slot icon URLs verified HTTP 200 image/png (Dualstring Bow substituted for Expert Dualstring Bow, which returned HTML).
+- Maxroll planner https://maxroll.gg/poe2/passive-tree/ verified (301 to live planner); official https://pathofexile2.com/passive-skill-tree verified 200. Linked out only, no embed, no tree screenshot.

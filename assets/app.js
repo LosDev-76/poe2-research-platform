@@ -272,6 +272,93 @@ function heroArt(){
  </svg>`;
 }
 
+
+/* ===== item detail tooltip + passive tree atlas (2026-12-15) ===== */
+function bigItemArt(i){
+ const [g,deep,bright]=keyArt(i.name);
+ const med=medallion(g,deep,bright,"medallion item-med");
+ const url=i.bigIconUrl||i.iconUrl;
+ if(!url) return `<div class="item-art">${med}</div>`;
+ return `<div class="item-art" title="${esc(i.iconSource||"Game icon")}">${med}<img class="item-img" src="${esc(url)}" alt="${esc(i.name)} game item image" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>`;
+}
+function itemTooltip(i){
+ const d=i.detail||{};
+ const builds=D.builds.filter(b=>JSON.stringify(b.detail&&b.detail.keyUniques||[]).toLowerCase().includes(i.name.toLowerCase().split(" (")[0]));
+ return `<div class="tooltip" role="group" aria-label="${esc(i.name)} item detail">
+  <div class="tt-head"><div class="tt-name">${esc(i.name)}</div>
+  <div class="tt-base">${esc(d.baseType||i.slot||"")}${d.itemClass?` · ${esc(d.itemClass)}`:""}</div></div>
+  ${d.requirements?`<div class="tt-req">Requires ${esc(d.requirements)}</div>`:""}
+  ${d.grantedSkill?`<div class="tt-skill">Grants skill: ${esc(d.grantedSkill)}</div>`:""}
+  ${d.implicit?`<div class="tt-implicit">${esc(d.implicit)}</div><div class="tt-sep"></div>`:""}
+  <ul class="tt-mods">${(d.mods||[]).map(m=>`<li>${esc(m)}</li>`).join("")}</ul>
+  ${d.flavour?`<div class="tt-flavour">${esc(d.flavour)}</div>`:""}
+  <div class="tt-meta">
+   ${d.dropSource?`<p><b>Drop / source:</b> ${esc(d.dropSource)}</p>`:""}
+   ${d.priceTier?`<p><b>Price tier:</b> ${esc(d.priceTier)}</p>`:""}
+   ${i.whoUses?`<p><b>Who uses it:</b> ${esc(i.whoUses)}</p>`:""}
+   ${builds.length?`<p><b>In build guides:</b> ${builds.map(b=>`<a href="#/build/${esc(b.id)}">${esc(b.name)}</a>`).join(" · ")}</p>`:""}
+   ${i.alternatives?`<p><b>Alternatives:</b> ${esc(i.alternatives)}</p>`:""}
+   <p class="small faint">Mods/requirements: ${esc(d.detailConfidence||"")} · <a href="${esc(d.detailSource||i.source||"#")}" target="_blank" rel="noopener">PoE2 Wiki source</a>${i.iconSource?` · Icon: ${esc(i.iconSource)}`:""}</p>
+  </div></div>`;
+}
+function itemCard(i){
+ return `<article class="card item-card">${bigItemArt(i)}
+  <h3>${esc(i.name)}</h3>
+  <div class="sub">${esc(i.slot||"")}${i.detail&&i.detail.baseType?` · base: ${esc(i.detail.baseType)}`:""}</div>
+  <p>${esc(i.note||i.whyItMatters||"")}</p>
+  ${i.whyItMatters&&i.note?`<p class="small"><b>Why it matters:</b> ${esc(i.whyItMatters)}</p>`:""}
+  <p>${kindTag(i)}</p>
+  <details class="item-detail"><summary>Item detail — full mods</summary>${itemTooltip(i)}</details>
+ </article>`;
+}
+function treeAtlas(){
+ const a=D.passiveTreeAtlas; if(!a) return "";
+ const starts=a.nodes.filter(n=>n.type==="class-start");
+ const lines=a.nodes.filter(n=>n.type!=="jewel").map(n=>{
+   const s=starts.reduce((best,c)=>{const d=(c.x-n.x)**2+(c.y-n.y)**2;return d<best.d?{c,d}:best;},{c:starts[0],d:1e18}).c;
+   return `<line x1="${s.x}" y1="${s.y}" x2="${n.x}" y2="${n.y}" class="tree-path"/>`;}).join("");
+ const rings=[150,245,330].map(r=>`<circle cx="500" cy="430" r="${r}" class="tree-ring"/>`).join("");
+ const nodeSvg=a.nodes.map(n=>{
+   const cls=n.type==="keystone"?"tn-key":n.type==="class-start"?"tn-start":"tn-jewel";
+   const r=n.type==="keystone"?17:n.type==="class-start"?26:10;
+   const label=n.type==="jewel"?"":`<text x="${n.x}" y="${n.y+r+17}" class="tree-label">${esc(n.name.replace(" start",""))}</text>`;
+   return `<g class="tree-node ${cls}" data-node="${esc(n.id)}" tabindex="0" role="button" aria-label="${esc(n.name)}">
+     <circle cx="${n.x}" cy="${n.y}" r="${r+9}" class="tn-hit"/><circle cx="${n.x}" cy="${n.y}" r="${r}" class="tn-dot"/>${label}</g>`;}).join("");
+ return `<h2>Skill tree atlas (schematic)</h2>
+ <p class="muted">${esc(a.label)}</p>
+ <p class="planner-links"><a class="planner-btn" href="${esc(a.plannerUrl)}" target="_blank" rel="noopener">Open Maxroll Passive Tree planner ↗</a>
+ <a class="planner-btn alt" href="${esc(a.officialUrl)}" target="_blank" rel="noopener">Official tree page ↗</a></p>
+ <div class="tree-wrap"><svg id="tree-svg" viewBox="0 0 1000 860" role="group" aria-label="Schematic passive skill tree: class starts, keystones and jewel sockets">
+  ${rings}${lines}
+  <circle cx="500" cy="430" r="58" class="tree-centre"/>
+  <text x="500" y="422" class="tree-centre-label">Ascendancy</text>
+  <text x="500" y="446" class="tree-centre-label">centre ring</text>
+  ${nodeSvg}</svg></div>
+ <div id="tree-detail" class="card tree-detail" aria-live="polite"><h3>Tap a node</h3>
+ <p class="muted">${starts.length} class starts · ${a.nodes.filter(n=>n.type==="keystone").length} keystones · jewel-socket ring (63 sockets reported in 1.0). Gold = keystone, large = class start, small = jewel socket.</p></div>
+ <div class="grid">${a.regions.map(r=>`<article class="card"><h3>${esc(r.name)}</h3><p>${esc(r.focus)}</p></article>`).join("")}</div>`;
+}
+function ascendancyPanels(){
+ return `<h2>Ascendancies by class</h2><p class="muted">Ascendancy trees sit in the centre ring, unlocked by Ascension Trials — 2 points per trial difficulty, 8 total. Node order below is from this site's build guides where researched.</p>
+ <div class="grid">${D.classes.map(c=>{
+   const orders=D.builds.filter(b=>b.class===c.name&&b.detail&&b.detail.ascendancyOrder&&b.detail.ascendancyOrder.length)
+     .map(b=>`<p class="small"><b>${esc(b.ascendancy)} order</b> (<a href="#/build/${esc(b.id)}">${esc(b.name)}</a>): ${b.detail.ascendancyOrder.map(esc).join(" → ")}</p>`).join("");
+   return `<article class="card"><h3>${esc(c.name)}</h3><div class="sub">${esc(c.attributes)} · ${esc(c.weapons)}</div>
+   <p>${c.ascendancies.map(x=>`<span class="tag">${esc(x)}</span>`).join(" ")}</p>${orders||'<p class="small muted">No researched node order yet — see build pages.</p>'}</article>`;}).join("")}</div>`;
+}
+function wireTree(){
+ const svg=document.querySelector("#tree-svg"); if(!svg) return;
+ const show=id=>{const n=(D.passiveTreeAtlas.nodes||[]).find(x=>x.id===id); if(!n) return;
+   document.querySelectorAll(".tree-node").forEach(g=>g.classList.toggle("sel",g.dataset.node===id));
+   $("#tree-detail").innerHTML=`<h3>${esc(n.name)}</h3><div class="sub">${esc(n.type)}</div><p>${esc(n.effect)}</p>${n.usedBy?`<p class="small"><b>Used by:</b> ${esc(n.usedBy)}</p>`:""}`;};
+ svg.querySelectorAll(".tree-node").forEach(g=>{
+   g.addEventListener("click",()=>show(g.dataset.node));
+   g.addEventListener("mouseenter",()=>show(g.dataset.node));
+   g.addEventListener("focus",()=>show(g.dataset.node));
+   g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show(g.dataset.node);}});
+ });
+}
+
 const views = {
  dashboard(){
   const s = D.builds.filter(b=>b.tier==="S");
@@ -486,34 +573,27 @@ const views = {
   ${gapsBlock(gd("skills").gaps,gd("skills").sources,"Skill detail gaps & sources")}`;
  },
  passive(){
-  const p=gd("passiveTree");
+  const p=gd("passiveTree"); const a=D.passiveTreeAtlas||{};
   return `<p class="muted">Directional guide — use a 1.0 planner for node-by-node trees. Do not copy 0.5 trees (crit nodes removed).</p>
+  ${treeAtlas()}
+  ${ascendancyPanels()}
   <h2>Principles</h2><article class="card">${olist(p.principles)}</article>
   <h2>Priorities by archetype</h2>
-  <div class="grid">${(p.byArchetype||[]).map(a=>`<article class="card"><h3>${esc(a.archetype)}</h3>${olist(a.priorities)}</article>`).join("")}</div>
+  <div class="grid">${(p.byArchetype||[]).map(x=>`<article class="card"><h3>${esc(x.archetype)}</h3>${olist(x.priorities)}</article>`).join("")}</div>
   <h2>Tree facts</h2>${artCards(D.passiveTree)}
-  ${gapsBlock(p.gaps,p.sources,"Passive-tree detail gaps & sources")}`;
+  ${gapsBlock([...(p.gaps||[]),...(a.gaps||[])],[...(p.sources||[]),...(a.sources||[])],"Passive-tree detail gaps & sources")}`;
  },
  items(){
-  const cards=D.items.map(i=>`<article class="card">
-   <div class="card-head">${entryIcon(i)}<div><h3>${esc(i.name)}</h3>
-   <div class="sub">${esc(i.slot)}${i.source?` · <a href="${esc(i.source)}" target="_blank" rel="noopener">source</a>`:""}</div></div></div>
-   <p>${esc(i.note||"")}</p>
-   ${i.whyItMatters?`<p class="small"><b>Why it matters:</b> ${esc(i.whyItMatters)}</p>`:""}
-   ${i.whoUses?`<p class="small"><b>Who uses it:</b> ${esc(i.whoUses)}</p>`:""}
-   ${i.alternatives?`<p class="small"><b>Alternatives:</b> ${esc(i.alternatives)}</p>`:""}
-   <p>${kindTag(i)}</p>
-   ${i.iconSource?`<p class="small faint">Icon: ${esc(i.iconSource)}</p>`:""}</article>`).join("");
-  const extra=(gd("items").extraEntries||[]).map(e=>`<article class="card"><h3>${esc(e.name)}</h3>
-   <p>${esc(e.whyItMatters||"")}</p>
-   ${e.whoUses?`<p class="small"><b>Who uses it:</b> ${esc(e.whoUses)}</p>`:""}
-   ${e.alternatives?`<p class="small"><b>Alternatives:</b> ${esc(e.alternatives)}</p>`:""}</article>`).join("");
-  return `<p class="muted">Unique notes are community opinion; verify rolls in game / PoE2DB before buying.
-  Upgrade order: weapon → life/resists → movement speed → uniques that enable the build.
-  Real item icons where sourced; generic rare slots keep the original SVG medallion.</p>
-  <div class="grid">${cards}</div>
-  ${extra?`<h2>Chase uniques from detail research</h2><div class="grid">${extra}</div>`:""}
-  <h2>Affix priorities by slot</h2><article class="card">${olist(gd("items").affixPriorities)}</article>
+  const cards=D.items.map(itemCard).join("");
+  const extra=(gd("items").extraEntries||[]).map(itemCard).join("");
+  const slots=(gd("items").slotGuide||[]).map(s=>`<article class="card slot-card">
+   <div class="card-head">${entryIcon({name:s.slot,iconUrl:s.iconUrl,iconSource:s.iconSource})}<div><h3>${esc(s.slot)}</h3>
+   <div class="sub">${esc(s.iconSource)}</div></div></div><p>${esc(s.targetMods)}</p></article>`).join("");
+  return `<p class="muted">Real item images at full inventory-icon size (PoE2 Wiki) — tap <b>Item detail</b> on any card for the full mod list, requirements, drop source and who uses it.
+  Upgrade order: weapon → life/resists → movement speed → uniques that enable the build. Verify rolls in game before buying; prices are launch-week volatile and not invented here.</p>
+  <div class="grid item-grid">${cards}</div>
+  ${extra?`<h2>Chase uniques from detail research</h2><div class="grid item-grid">${extra}</div>`:""}
+  <h2>Affix priorities by slot</h2><div class="grid">${slots}</div>
   ${gapsBlock(gd("items").gaps,gd("items").sources,"Item detail gaps & sources")}`;
  },
  crafting(){
@@ -731,7 +811,7 @@ function render(){
  $("#page-title").textContent=title; document.title=title+" · PoE 2 Research Platform";
  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("active",a.dataset.nav===page||(page==="build"&&a.dataset.nav==="builds")));
  $("#app").innerHTML = page==="build" ? views.build(arg) : (views[page]||views.dashboard)();
- wireBuilds(); wireTabs(); wireCompare(); wireSkills(); wireControl();
+ wireBuilds(); wireTabs(); wireCompare(); wireSkills(); wireControl(); wireTree();
  window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",render);

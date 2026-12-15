@@ -32,3 +32,5 @@
 - [ ] Soul Extraction icon (no clean source found yet; SVG fallback)
 - [ ] Deepen the 6 partial builds to sourced when primary guides settle
 - [ ] Re-verify pinnacle stats / Acts 5-6 resistance steps when published
+- [ ] Verify drop sources for drop-restricted uniques when published; add sourced prices when economy stabilizes.
+- [ ] Exact keystone positions if a planner data source becomes usable; atlas is schematic by design.
