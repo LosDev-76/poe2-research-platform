@@ -1,7 +1,12 @@
 "use strict";
 /* PoE 2 Research Platform — dark-fantasy atlas UI.
-   ALL artwork is original hand-authored SVG generated below.
-   No copied game art, no icon libraries, no external requests. */
+   Hybrid art (Jack's decision 2026-12-15): banners/emblems are original
+   hand-authored SVG generated below; real game icons ONLY for skill gems,
+   items/uniques and currency/crafting orbs, hotlinked from PoE2 Wiki /
+   ExileData (iconUrl/iconSource in data) with SVG medallion fallback.
+   Unofficial fan site, not affiliated with or endorsed by Grinding Gear
+   Games. Path of Exile 2 and game icons are trademarks/property of
+   Grinding Gear Games, used for non-commercial guide/commentary purposes. */
 const D = window.POE2_DATA;
 const $ = (s, el=document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -173,6 +178,33 @@ const buildArt = b => { const [deep,bright,accent] = artForClass(b.class);
   return banner(keyArt(b.mainSkill+" "+b.name)[0], deep, bright, accent, "art-banner", b.name+" artwork"); };
 const buildMedallion = b => { const [deep,bright] = artForClass(b.class);
   return medallion(keyArt(b.mainSkill+" "+b.name)[0], deep, bright, "medallion sm"); };
+/* ================= hybrid art: real game icons + SVG fallback =================
+   Jack's decision 2026-12-15 (informed of the GGG Terms grey area): real icons
+   ONLY for skill gems, items/uniques, currency/crafting orbs, hotlinked from
+   PoE2 Wiki / ExileData (per-entry iconSource in data). Banners/emblems stay
+   original SVG. Offline or dead link: img removes itself, medallion remains. */
+function entryIcon(e, cls=""){
+ const [g,deep,bright] = keyArt(e.name);
+ const med = medallion(g,deep,bright,"medallion"+(cls?" "+cls:""));
+ if(!e.iconUrl) return med;
+ return `<span class="icon-wrap${cls?" "+cls:""}" title="${esc(e.iconSource||"Game icon")}">${med}<img class="game-icon" src="${esc(e.iconUrl)}" alt="${esc(e.name)} game icon" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>`;
+}
+const skillByName = name => {
+ const clean = String(name||"").replace(/\s*\(.*\)\s*$/,"").trim();
+ return D.skills.find(s=>s.name===clean) || D.skills.find(s=>clean.startsWith(s.name));
+};
+const ulist = arr => `<ul>${(arr||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+const olist = arr => `<ol>${(arr||[]).map(x=>`<li>${esc(String(x).replace(/^\d+\.\s*/,""))}</li>`).join("")}</ol>`;
+const basisBadge = d => d ? `<span class="basis basis-${esc(d.basis)}" title="Detail research basis">${esc(d.basis)} detail</span>` : "";
+function gapsBlock(gaps, sources, label="Known gaps & detail sources"){
+ if(!(gaps||[]).length && !(sources||[]).length) return "";
+ return `<details class="gaps"><summary>${label} (${(gaps||[]).length} gaps · ${(sources||[]).length} sources)</summary>
+  ${(gaps||[]).length?`<h4>Known gaps — not verified, not invented</h4>${ulist(gaps)}`:""}
+  ${(sources||[]).length?`<h4>Sources</h4><ul>${sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>${s.creator?` — ${esc(s.creator)}`:""}</li>`).join("")}</ul>`:""}
+ </details>`;
+}
+const gd = sec => (D.guideDetail||{})[sec]||{};
+
 
 /* ================= shared bits ================= */
 const tierBadge = t => `<span class="tier tier-${esc(t)}" title="${esc(t)} tier">${esc(t)}</span>`;
@@ -204,14 +236,14 @@ function buildCard(b){
   <div class="bars">${bar("Mapping",b.mapping)}${bar("Bossing",b.bossing)}</div>
   <p>${pills(b)}</p><div class="spacer"></div>
   <p>${(b.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</p>
-  <p class="small muted">Confidence ${esc(b.confidence)} · ${esc(b.verification)}</p></article>`;
+  <p class="small muted">Confidence ${esc(b.confidence)} · ${esc(b.verification)}${b.detail?` · detail: ${esc(b.detail.basis)}`:""}</p></article>`;
 }
 /* card grid with medallion art for any named entry list */
 function artCards(list, bodyKey="detail", subFn=null){
  return `<div class="grid">${list.map(e=>{
   const [g,deep,bright] = keyArt(e.name);
   return `<article class="card">
-   <div class="card-head">${medallion(g,deep,bright)}<div><h3>${esc(e.name)}</h3>
+   <div class="card-head">${entryIcon(e)}<div><h3>${esc(e.name)}</h3>
    ${subFn?`<div class="sub">${subFn(e)}</div>`:""}</div></div>
    <p>${esc(e[bodyKey]||e.effect||e.note||"")}</p>
    ${e.where?`<p class="small muted"><b>Where:</b> ${esc(e.where)}</p>`:""}
@@ -264,20 +296,27 @@ const views = {
   <h2>Latest patch</h2>${artCards(D.patches.slice(0,2).map(p=>({...p,name:p.version+" — "+p.title})),"detail",p=>esc(p.date))}`;
  },
  beginner(){
-  const bp=D.beginnerPath||{stages:[]};
+  const bp=D.beginnerPath||{stages:[],steps:[]};
   const picks=D.builds.filter(b=>b.difficulty==="Easy"&&b.budget==="Low");
   const stageGlyphs=["compass","sword","shield","portal","map","atlas","crown"];
-  const stages=bp.stages.map((st,i)=>{
-   const [g,deep,bright] = [stageGlyphs[i]||"gem","#22283a","#d9b45c"];
-   return `<article class="card stage">${banner(g,deep,bright,"#e07a4a","art-banner",st.title+" artwork")}
+  const steps=(bp.steps||[]).map((st,i)=>`
+   <article class="card stage">
    <div class="stage-top"><div class="stage-num">${i}</div><h3>${esc(st.title)}</h3></div>
-   <p>${kindTag(st)}</p>
-   <ol>${st.bullets.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
-   ${i===0?`<p><b>Beginner-safe starters (Easy + Low budget):</b></p><div class="grid">${picks.map(buildCard).join("")}</div>`:""}
-   </article>`;}).join("");
+   ${ulist(st.detail)}</article>`).join("");
+  const stages=bp.stages.map((st,i)=>{
+   const g=stageGlyphs[i]||"gem";
+   return `<article class="card stage">${banner(g,"#22283a","#d9b45c","#e07a4a","art-banner",st.title+" artwork")}
+   <div class="stage-top"><div class="stage-num">${i}</div><h3>${esc(st.title)}</h3></div>
+   <p>${kindTag(st)}</p>${olist(st.bullets)}</article>`;}).join("");
   return `<div class="notice"><b>Beginner Path</b> — ${esc(bp.intro||"")}</div>
-  <p class="muted">Follow the steps in order. Every build page also has its own 3-stage progression (leveling → early maps → endgame): general rules here, build specifics there.</p>
-  <div class="timeline">${stages}</div>
+  <p class="muted">Ten researched steps, creation → pinnacles. Follow in order; each build page has its own leveling / gem-link detail. Where no sourced number exists, the step says so instead of inventing one.</p>
+  <h2>The 10 steps</h2>
+  <div class="timeline">${steps}</div>
+  <h2>Beginner-safe starters (Easy + Low budget)</h2>
+  <div class="grid">${picks.map(buildCard).join("")}</div>
+  ${gapsBlock(bp.gaps,bp.sources,"Beginner Path gaps & sources")}
+  <details class="gaps"><summary>Stage summary (earlier synthesis, 7 stages)</summary>
+  <div class="timeline">${stages}</div></details>
   <div class="btn-row"><a class="btn secondary" href="#/builds">Browse all builds</a>
   <a class="btn secondary" href="#/mechanics">Mechanics</a><a class="btn secondary" href="#/crafting">Crafting</a></div>`;
  },
@@ -332,57 +371,94 @@ const views = {
  build(id){
   const b = D.builds.find(x=>x.id===id);
   if(!b) return `<div class="notice error">Build not found. <a href="#/builds">Back to database</a></div>`;
+  const d = b.detail||{};
   const [deep,bright,accent] = artForClass(b.class);
-  const list = arr => `<ul>${(arr||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
-  const gemColor = s => keyArt(s)[2];
-  const skillGems = (b.skills||[]).map(s=>`<li style="list-style:none;margin:.55em 0">
-    <span aria-hidden="true" style="display:inline-block;width:15px;height:15px;border-radius:50%;vertical-align:-2px;margin-right:10px;
-    background:radial-gradient(circle at 35% 30%,#fff8,${gemColor(s)} 45%,#10131b);border:1px solid ${gemColor(s)}"></span>${esc(s)}</li>`).join("");
   const prog = b.progression ? `<div class="timeline">
    ${[["Stage 1 · Leveling (Acts 1–6)",b.progression.leveling,"sword"],
       ["Stage 2 · Early maps",b.progression.earlyMaps,"map"],
       ["Stage 3 · Endgame",b.progression.endgame,"crown"]].map(([t,arr,g],i)=>`
     <article class="card stage">${banner(g,deep,bright,accent,"art-banner",t+" artwork")}
      <div class="stage-top"><div class="stage-num">${i+1}</div><h3>${t}</h3></div>
-     <ol>${(arr||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ol></article>`).join("")}
+     ${olist(arr)}</article>`).join("")}
    </div><p class="small muted">${esc(b.progression.kind)} — ${esc(b.progression.note)}
-   General journey: <a href="#/beginner">Beginner Path</a>.</p>`
+   General journey: <a href="#/beginner">Beginner Path</a>. Researched step-by-step leveling is in the Leveling tab.</p>`
    : '<p class="muted">No progression recorded yet.</p>';
+  const gemLinks = (d.gemLinks||[]).map(gl=>{
+    const sk = skillByName(gl.skill);
+    return `<article class="card">
+     <div class="card-head">${sk?entryIcon(sk):medallion(keyArt(gl.skill)[0],keyArt(gl.skill)[1],keyArt(gl.skill)[2])}
+     <div><h3>${esc(gl.skill)}</h3></div></div>
+     <p>${(gl.supports||[]).length?gl.supports.map(s=>`<span class="tag support-chip">${esc(s)}</span>`).join(""):'<span class="muted small">No supports listed (persistent / unsupported early)</span>'}</p>
+     ${gl.notes?`<p class="small">${esc(gl.notes)}</p>`:""}</article>`;}).join("");
+  const gearCards = (d.gearBySlot||[]).map(g=>`<article class="card">
+     <h3>${esc(g.slot)}</h3>
+     <p><b>Priorities:</b> ${esc(g.priorities)}</p>
+     <p class="small"><b>Budget:</b> ${esc(g.budgetOption)}</p>
+     <p class="small"><b>Endgame:</b> ${esc(g.endgameOption)}</p></article>`).join("");
+  const tabs = ["Overview","Leveling","Gem Links","Gear","Passives","Playstyle","Upgrades","Tips","Progression"];
   return `<p><a href="#/builds">← Build Database</a></p>
   ${banner(keyArt(b.mainSkill+" "+b.name)[0],deep,bright,accent,"art-banner tall",b.name+" hero artwork")}
   <h2 style="margin-top:.2em">${tierBadge(b.tier)} ${esc(b.name)}</h2>
   <p class="muted">${esc(b.class)} · ${esc(b.ascendancy)} · Main skill: ${esc(b.mainSkill)} · Version ${esc(b.version)}</p>
-  <p>${pills(b)}</p>
+  <p>${pills(b)} ${basisBadge(d)} <span class="pill">Detail confidence <b>${esc(d.confidence||b.confidence)}</b></span></p>
+  ${d.basis==="partial"?`<div class="notice"><b>Partial detail:</b> primary-guide coverage for this build was thinner than the sourced builds. Treat exact links/order as provisional — gaps are listed in Overview, never filled by invention.</div>`:""}
   <div class="bars" style="max-width:520px">${bar("Mapping",b.mapping)}${bar("Bossing",b.bossing)}</div>
   <div class="tabs" role="tablist" aria-label="Build sections">
-   ${["Overview","Skills","Gear","Passives","Progression"].map((t,i)=>
-     `<button class="tab${i===0?" active":""}" role="tab" aria-selected="${i===0}" data-tab="${t.toLowerCase()}">${t}</button>`).join("")}
+   ${tabs.map((t,i)=>`<button class="tab${i===0?" active":""}" role="tab" aria-selected="${i===0}" data-tab="${t.toLowerCase().replace(/ /g,"-")}">${t}</button>`).join("")}
   </div>
   <section class="tab-panel" data-panel="overview">
    <h2>Why this build</h2><p>${esc(b.summary)}</p>
    <div class="grid">
-    <article class="card"><h3>Strengths</h3>${list(b.strengths)}</article>
-    <article class="card"><h3>Weaknesses</h3>${list(b.weaknesses)}</article>
+    <article class="card"><h3>Strengths</h3>${ulist(b.strengths)}</article>
+    <article class="card"><h3>Weaknesses</h3>${ulist(b.weaknesses)}</article>
    </div>
+   <h2>Ascendancy order</h2>${olist(d.ascendancyOrder)}
+   <h2>Key uniques</h2>${ulist(d.keyUniques)}
    <h2>Provenance</h2>
-   <p>Creator/source: ${esc(b.creator)}<br>Kind: ${esc(b.kind)} · Confidence: ${esc(b.confidence)} · Verification: ${esc(b.verification)}</p>
+   <p>Creator/source: ${esc(b.creator)}<br>Kind: ${esc(b.kind)} · Confidence: ${esc(b.confidence)} · Verification: ${esc(b.verification)}<br>
+   Detail basis: <b>${esc(d.basis||"none")}</b> · Detail confidence: ${esc(d.confidence||"—")} · Detail verification: ${esc(d.verification||"—")}</p>
+   <h3>Detail sources</h3>
+   <ul>${(d.sources||[]).map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>${s.creator?` — ${esc(s.creator)}`:""}</li>`).join("")}</ul>
+   <h3>All build sources</h3>
    <ul>${b.sources.map(u=>`<li><a class="source-url" href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a></li>`).join("")}</ul>
+   ${gapsBlock(d.gaps,[],"Known gaps for this build")}
   </section>
-  <section class="tab-panel" data-panel="skills" hidden>
-   <h2>Skill setup</h2><ul style="padding-left:0">${skillGems}</ul>
-   <p class="muted">Supports: ${esc(b.supports)}</p>
-   <p>Why: the main skill carries clear and boss damage; the rest cover movement, defence, or single-target swaps.
-   Verify exact support links in the source guide — 1.0 changed several.</p>
+  <section class="tab-panel" data-panel="leveling" hidden>
+   <h2>Leveling, step by step</h2>
+   <p class="muted">Researched act/level milestones for this build (${esc(d.basis||"")} detail, confidence ${esc(d.confidence||"—")}).</p>
+   <article class="card">${olist(d.leveling)}</article>
+  </section>
+  <section class="tab-panel" data-panel="gem-links" hidden>
+   <h2>Gem links</h2>
+   <p class="muted">Skill → supports as researched. Verify after hotfixes — 1.0 changed several supports. Earlier summary: ${esc(b.supports)}</p>
+   <div class="grid">${gemLinks}</div>
   </section>
   <section class="tab-panel" data-panel="gear" hidden>
-   <h2>Equipment priorities</h2>
-   <p class="muted">In upgrade order — fix the top of the list first.</p>
-   <ol>${(b.gear||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+   <h2>Gear by slot</h2>
+   <p class="muted">Priorities per slot, with budget and endgame options. Summary order: ${(b.gear||[]).map(esc).join(" → ")}</p>
+   <div class="grid">${gearCards}</div>
+   <h2>Key uniques</h2>${ulist(d.keyUniques)}
   </section>
   <section class="tab-panel" data-panel="passives" hidden>
-   <h2>Passive tree plan (directional)</h2><p>${esc(b.passive)}</p>
+   <h2>Ascendancy order</h2>${olist(d.ascendancyOrder)}
+   <h2>Passive priorities</h2>${olist(d.passivePriorities)}
+   <p class="muted">Direction: ${esc(b.passive)}</p>
    <p>Why defence first: resistances and life pool decide whether maps feel playable; damage nodes come after caps.
    Use a 1.0 planner for node-by-node — do not copy 0.5 trees (crit nodes were removed).</p>
+  </section>
+  <section class="tab-panel" data-panel="playstyle" hidden>
+   <h2>Rotation</h2><article class="card">${olist(d.rotation)}</article>
+   <h2>Defenses</h2><article class="card">${ulist(d.defenses)}</article>
+  </section>
+  <section class="tab-panel" data-panel="upgrades" hidden>
+   <h2>Upgrade path (in order)</h2><article class="card">${olist(d.budgetUpgrades)}</article>
+   <h2>Endgame scaling</h2><article class="card">${ulist(d.endgameScaling)}</article>
+  </section>
+  <section class="tab-panel" data-panel="tips" hidden>
+   <div class="grid">
+    <article class="card"><h3>Mapping tips</h3>${ulist(d.mappingTips)}</article>
+    <article class="card"><h3>Bossing tips</h3>${ulist(d.bossingTips)}</article>
+   </div>
   </section>
   <section class="tab-panel" data-panel="progression" hidden>
    <h2>Progression: leveling → early maps → endgame</h2>${prog}
@@ -397,19 +473,104 @@ const views = {
   <div id="cmp-out"></div>`;
  },
  skills(){
-  return `<div class="filters"><label class="f-search">Search skills<input id="skill-q" type="search" placeholder="Skill, weapon, tag…"></label></div>
-  <p id="skill-count" class="result-count"></p><div id="skill-out"></div>`;
+  const extra=(gd("skills").extraEntries||[]).map(e=>`<article class="card">
+   <div class="card-head">${medallion(keyArt(e.name)[0],keyArt(e.name)[1],keyArt(e.name)[2])}<div><h3>${esc(e.name)}</h3>
+   <div class="sub">From detail research</div></div></div>
+   <p>${esc(e.role||"")}</p>
+   ${e.scaling?`<p class="small"><b>Scaling:</b> ${esc(e.scaling)}</p>`:""}
+   ${(e.synergies||[]).length?`<p class="small"><b>Synergies</b></p>${ulist(e.synergies)}`:""}</article>`).join("");
+  return `<p class="muted">Real skill-gem icons where sourced (PoE2 Wiki / ExileData); original SVG medallion where no clean icon exists or offline. Role, scaling and synergies from detail research.</p>
+  <div class="filters"><label class="f-search">Search skills<input id="skill-q" type="search" placeholder="Skill, weapon, tag…"></label></div>
+  <p id="skill-count" class="result-count"></p><div id="skill-out"></div>
+  <h2>Also tracked from detail research</h2><div class="grid">${extra}</div>
+  ${gapsBlock(gd("skills").gaps,gd("skills").sources,"Skill detail gaps & sources")}`;
  },
- passive(){ return `<p class="muted">Directional guide — use a 1.0 planner for node-by-node trees. Do not copy 0.5 trees (crit nodes removed).</p>${artCards(D.passiveTree)}`; },
+ passive(){
+  const p=gd("passiveTree");
+  return `<p class="muted">Directional guide — use a 1.0 planner for node-by-node trees. Do not copy 0.5 trees (crit nodes removed).</p>
+  <h2>Principles</h2><article class="card">${olist(p.principles)}</article>
+  <h2>Priorities by archetype</h2>
+  <div class="grid">${(p.byArchetype||[]).map(a=>`<article class="card"><h3>${esc(a.archetype)}</h3>${olist(a.priorities)}</article>`).join("")}</div>
+  <h2>Tree facts</h2>${artCards(D.passiveTree)}
+  ${gapsBlock(p.gaps,p.sources,"Passive-tree detail gaps & sources")}`;
+ },
  items(){
+  const cards=D.items.map(i=>`<article class="card">
+   <div class="card-head">${entryIcon(i)}<div><h3>${esc(i.name)}</h3>
+   <div class="sub">${esc(i.slot)}${i.source?` · <a href="${esc(i.source)}" target="_blank" rel="noopener">source</a>`:""}</div></div></div>
+   <p>${esc(i.note||"")}</p>
+   ${i.whyItMatters?`<p class="small"><b>Why it matters:</b> ${esc(i.whyItMatters)}</p>`:""}
+   ${i.whoUses?`<p class="small"><b>Who uses it:</b> ${esc(i.whoUses)}</p>`:""}
+   ${i.alternatives?`<p class="small"><b>Alternatives:</b> ${esc(i.alternatives)}</p>`:""}
+   <p>${kindTag(i)}</p>
+   ${i.iconSource?`<p class="small faint">Icon: ${esc(i.iconSource)}</p>`:""}</article>`).join("");
+  const extra=(gd("items").extraEntries||[]).map(e=>`<article class="card"><h3>${esc(e.name)}</h3>
+   <p>${esc(e.whyItMatters||"")}</p>
+   ${e.whoUses?`<p class="small"><b>Who uses it:</b> ${esc(e.whoUses)}</p>`:""}
+   ${e.alternatives?`<p class="small"><b>Alternatives:</b> ${esc(e.alternatives)}</p>`:""}</article>`).join("");
   return `<p class="muted">Unique notes are community opinion; verify rolls in game / PoE2DB before buying.
-  Upgrade order: weapon → life/resists → movement speed → uniques that enable the build.</p>
-  ${artCards(D.items,"note",i=>esc(i.slot)+(i.source?` · <a href="${esc(i.source)}" target="_blank" rel="noopener">source</a>`:""))}`;
+  Upgrade order: weapon → life/resists → movement speed → uniques that enable the build.
+  Real item icons where sourced; generic rare slots keep the original SVG medallion.</p>
+  <div class="grid">${cards}</div>
+  ${extra?`<h2>Chase uniques from detail research</h2><div class="grid">${extra}</div>`:""}
+  <h2>Affix priorities by slot</h2><article class="card">${olist(gd("items").affixPriorities)}</article>
+  ${gapsBlock(gd("items").gaps,gd("items").sources,"Item detail gaps & sources")}`;
  },
- crafting(){ return `<p class="muted">Start with the beginner workflow card, then learn one system at a time. Currency is also your money — spend it on purpose.</p>${artCards(D.crafting,"effect")}`; },
- bosses(){ return `<p class="muted">Each boss tests something different. Read the test first, then decide if your build is ready.</p>${artCards(D.bosses)}`; },
- farming(){ return artCards(D.farming); },
- mechanics(){ return `<p class="muted">The rules under every build. Resistances first — they are the difference between playable and miserable.</p>${artCards(D.mechanics)}`; },
+ crafting(){
+  const c=gd("crafting");
+  const recipes=(c.recipes||[]).map(r=>`<article class="card">
+   <h3>${esc(r.title)}</h3>
+   <p class="small"><b>When to use:</b> ${esc(r.whenToUse)}</p>
+   <h4>Steps</h4>${olist(r.steps)}
+   <h4>Common mistakes</h4>${ulist(r.mistakes)}</article>`).join("");
+  return `<p class="muted">Start with the beginner workflow, then learn one system at a time. Currency is also your money — spend it on purpose.</p>
+  <h2>Currency priority</h2><article class="card">${olist(c.currencyPriority)}</article>
+  <h2>Recipes</h2><div class="grid wide">${recipes}</div>
+  <h2>Currency &amp; crafting reference</h2>
+  <p class="muted">Real orb/currency icons where sourced; benches and workflows keep original SVG art.</p>
+  ${artCards(D.crafting,"effect")}
+  ${gapsBlock(c.gaps,c.sources,"Crafting detail gaps & sources")}`;
+ },
+ bosses(){
+  const cards=D.bosses.map(b=>{const [g,deep,bright]=keyArt(b.name);
+   return `<article class="card">
+   <div class="card-head">${medallion(g,deep,bright)}<div><h3>${esc(b.name)}</h3>
+   <div class="sub">${esc(b.where||"")}</div></div></div>
+   ${b.test?`<p><b>What it tests:</b> ${esc(b.test)}</p>`:""}
+   ${b.howToUnlock?`<h4>How to unlock</h4><p>${esc(b.howToUnlock)}</p>`:""}
+   ${(b.mechanics||[]).length?`<h4>Mechanics</h4>${ulist(b.mechanics)}`:""}
+   ${(b.tips||[]).length?`<h4>Tips</h4>${ulist(b.tips)}`:""}
+   ${b.rewards?`<p class="small"><b>Rewards:</b> ${esc(b.rewards)}</p>`:""}
+   <p>${kindTag(b)}</p></article>`;}).join("");
+  return `<p class="muted">Each boss tests something different. Read the test first, then decide if your build is ready. Boss art stays original SVG (hybrid-art rule: real icons only for gems/items/currency).</p>
+  <div class="grid wide">${cards}</div>
+  ${gapsBlock(gd("bosses").gaps,gd("bosses").sources,"Boss detail gaps & sources")}`;
+ },
+ farming(){
+  const f=gd("farming");
+  const strategies=(f.strategies||[]).map(s=>`<article class="card">
+   <h3>${esc(s.title)}</h3>
+   <p class="small"><b>Investment:</b> ${esc(s.investment)}</p>
+   <p class="small"><b>Returns:</b> ${esc(s.returns)}</p>
+   <h4>Steps</h4>${olist(s.steps)}</article>`).join("");
+  return `<h2>Strategies</h2><div class="grid wide">${strategies}</div>
+  <h2>Atlas progression</h2><article class="card">${olist(f.atlasProgression)}</article>
+  <h2>Reference</h2>${artCards(D.farming)}
+  ${gapsBlock(f.gaps,f.sources,"Farming detail gaps & sources")}`;
+ },
+ mechanics(){
+  const cards=D.mechanics.map(m=>{const [g,deep,bright]=keyArt(m.name);
+   return `<article class="card">
+   <div class="card-head">${medallion(g,deep,bright)}<div><h3>${esc(m.name)}</h3></div></div>
+   <p>${esc(m.detail||"")}</p>
+   ${m.numbers?`<p class="small"><b>Numbers:</b> ${esc(m.numbers)}</p>`:""}
+   ${(m.howItWorks||[]).length?`<h4>How it works</h4>${ulist(m.howItWorks)}`:""}
+   ${(m.playerTips||[]).length?`<h4>Player tips</h4>${ulist(m.playerTips)}`:""}
+   <p>${kindTag(m)}</p></article>`;}).join("");
+  return `<p class="muted">The rules under every build. Resistances first — they are the difference between playable and miserable. Conflicting or unpublished numbers are shown as conflicts, not settled fact.</p>
+  <div class="grid wide">${cards}</div>
+  ${gapsBlock(gd("mechanics").gaps,gd("mechanics").sources,"Mechanics detail gaps & sources")}`;
+ },
  patches(){
   return D.patches.map(p=>{const [g,deep,bright]=keyArt("scroll patch");
    return `<article class="card" style="margin-bottom:18px">
@@ -418,7 +579,7 @@ const views = {
    <p>${esc(p.detail)}</p><p>${kindTag(p)} <a href="${esc(p.source)}" target="_blank" rel="noopener">source</a></p></article>`;}).join("");
  },
  sources(){
-  return `<p class="muted">${esc(D.meta.factPolicy)}</p>
+  return `<p class="muted">${esc(D.meta.factPolicy)}</p><div class="notice">${esc(D.meta.attribution||"")}<p class="small">${esc(D.meta.iconPolicy||"")}</p><p class="small">${esc(D.meta.detailResearch||"")}</p></div>
   <div class="grid">${D.sources.map(s=>{const [g,deep,bright]=keyArt("book source");
    return `<article class="card"><div class="card-head">${medallion(g,deep,bright)}
    <div><h3><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></h3>
@@ -521,7 +682,16 @@ function wireSkills(){
   const q=$("#skill-q").value.toLowerCase();
   const list=D.skills.filter(s=>!q||JSON.stringify(s).toLowerCase().includes(q));
   $("#skill-count").innerHTML=`${list.length} <span class="muted">of ${D.skills.length} skills</span>`;
-  out.innerHTML=artCards(list,"note",s=>`${esc(s.type)} · ${esc(s.weapon)} · ${esc(s.tags)}`);
+  out.innerHTML=`<div class="grid">${list.map(s=>`<article class="card">
+   <div class="card-head">${entryIcon(s)}<div><h3>${esc(s.name)}</h3>
+   <div class="sub">${esc(s.type)} · ${esc(s.weapon)} · ${esc(s.tags)}</div></div></div>
+   <p>${esc(s.note||"")}</p>
+   ${s.role?`<p class="small"><b>Role:</b> ${esc(s.role)}</p>`:""}
+   ${s.scaling?`<p class="small"><b>Scaling:</b> ${esc(s.scaling)}</p>`:""}
+   ${(s.synergies||[]).length?`<p class="small"><b>Synergies</b></p>${ulist(s.synergies)}`:""}
+   <p>${kindTag(s)}</p>
+   ${s.iconSource?`<p class="small faint">Icon: ${esc(s.iconSource)}</p>`:'<p class="small faint">Icon: original SVG (no clean game icon sourced)</p>'}
+   </article>`).join("")}</div>`;
  };
  $("#skill-q").addEventListener("input",apply); apply();
 }
