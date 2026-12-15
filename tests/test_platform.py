@@ -34,9 +34,9 @@ class TestKnowledge(unittest.TestCase):
     def test_counts_and_sources(self):
         self.assertGreaterEqual(len(self.k["skills"]), 24)
         self.assertGreaterEqual(len(self.k["items"]), 12)
-        self.assertGreaterEqual(len(self.k["sources"]), 13)
+        self.assertGreaterEqual(len(self.k["sources"]), 90)
         for s in self.k["sources"]:
-            self.assertRegex(s["url"], r"^https://")
+            self.assertRegex(s["url"], r"^https?://")  # a few researched guides are http-only
 
     def test_fact_opinion_separation(self):
         kinds = {"official-fact", "verified-community", "community-opinion", "ai-analysis"}
@@ -68,14 +68,108 @@ class TestKnowledge(unittest.TestCase):
         self.assertGreaterEqual(len(easy_low), 4)
 
 
+
+    def test_build_detail_schema_and_basis(self):
+        self.assertEqual(len(self.k["builds"]), 18)
+        basis = [b["detail"]["basis"] for b in self.k["builds"]]
+        self.assertEqual(basis.count("sourced"), 12)
+        self.assertEqual(basis.count("partial"), 6)
+        for b in self.k["builds"]:
+            d = b["detail"]
+            for field in ("leveling", "ascendancyOrder", "passivePriorities", "keyUniques",
+                          "rotation", "defenses", "budgetUpgrades", "endgameScaling",
+                          "mappingTips", "bossingTips", "gaps"):
+                self.assertTrue(d[field], f"{b['id']}:{field}")
+                self.assertTrue(all(isinstance(x, str) and x.strip() for x in d[field]), b["id"])
+            self.assertTrue(d["gemLinks"], b["id"])
+            for gl in d["gemLinks"]:
+                self.assertTrue(gl["skill"], b["id"])
+                self.assertIsInstance(gl["supports"], list, b["id"])
+            self.assertTrue(d["gearBySlot"], b["id"])
+            for g in d["gearBySlot"]:
+                for f in ("slot", "priorities", "budgetOption", "endgameOption"):
+                    self.assertTrue(g[f], f"{b['id']}:{f}")
+            self.assertTrue(d["confidence"] and d["verification"], b["id"])
+            self.assertTrue(d["sources"], b["id"])
+            for src in d["sources"]:
+                self.assertRegex(src["url"], r"^https?://", b["id"])
+                self.assertIn(src["url"], b["sources"], b["id"])
+
+    def test_guide_detail_present(self):
+        bp = self.k["beginnerPath"]
+        self.assertEqual(len(bp["steps"]), 10)
+        self.assertTrue(all(st["title"] and st["detail"] for st in bp["steps"]))
+        self.assertTrue(bp["gaps"] and bp["sources"])
+        gd = self.k["guideDetail"]
+        self.assertEqual(len(gd["crafting"]["recipes"]), 8)
+        for r in gd["crafting"]["recipes"]:
+            self.assertTrue(r["title"] and r["whenToUse"] and r["steps"] and r["mistakes"])
+        self.assertTrue(gd["crafting"]["currencyPriority"])
+        self.assertEqual(len(gd["farming"]["strategies"]), 6)
+        for st in gd["farming"]["strategies"]:
+            self.assertTrue(st["title"] and st["steps"] and st["investment"] and st["returns"])
+        self.assertTrue(gd["farming"]["atlasProgression"])
+        self.assertTrue(gd["passiveTree"]["principles"])
+        self.assertEqual(len(gd["passiveTree"]["byArchetype"]), 6)
+        self.assertTrue(gd["items"]["affixPriorities"])
+        for sec in ("crafting", "farming", "passiveTree", "items", "skills", "bosses", "mechanics"):
+            self.assertTrue(gd[sec]["gaps"] and gd[sec]["sources"], sec)
+        for b in self.k["bosses"]:
+            self.assertTrue(b["howToUnlock"] and b["mechanics"] and b["tips"] and b["rewards"], b["name"])
+        for m in self.k["mechanics"]:
+            self.assertTrue(m["howItWorks"] and m["numbers"] and m["playerTips"], m["name"])
+        detailed_skills = [s for s in self.k["skills"] if s.get("role")]
+        self.assertGreaterEqual(len(detailed_skills), 20)
+        for s in detailed_skills:
+            self.assertTrue(s["scaling"] and s["synergies"], s["name"])
+        detailed_items = [i for i in self.k["items"] if i.get("whyItMatters")]
+        self.assertGreaterEqual(len(detailed_items), 12)
+
+    def test_hybrid_icons_coverage_and_hosts(self):
+        allowed_hosts = {"www.poe2wiki.net", "assets.exiledata.com"}
+        expected = {"skills": (25, 26), "items": (11, 13), "crafting": (12, 15)}
+        for sec, (with_icon, total) in expected.items():
+            entries = self.k[sec]
+            self.assertEqual(len(entries), total, sec)
+            icons = [e for e in entries if e.get("iconUrl")]
+            self.assertEqual(len(icons), with_icon, sec)
+            for e in icons:
+                self.assertTrue(e["iconUrl"].startswith("https://"), e["name"])
+                host = e["iconUrl"].split("/")[2]
+                self.assertIn(host, allowed_hosts, e["name"])
+                self.assertTrue(e.get("iconSource"), e["name"])
+        # no icons anywhere else (banners/classes/bosses stay original SVG)
+        for sec in ("classes", "bosses", "builds", "mechanics", "farming", "passiveTree"):
+            for e in self.k[sec]:
+                self.assertNotIn("iconUrl", e, f"{sec}:{e.get('name')}")
+
+    def test_attribution_present(self):
+        verbatim = ("Unofficial fan site, not affiliated with or endorsed by Grinding Gear Games. "
+                    "Path of Exile 2 and game icons are trademarks/property of Grinding Gear Games, "
+                    "used for non-commercial guide/commentary purposes.")
+        self.assertEqual(self.k["meta"]["attribution"], verbatim)
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn(verbatim, html)
+
 class TestStaticSite(unittest.TestCase):
     def test_no_external_resources(self):
+        # Hybrid art: the ONLY external loaded resources allowed are game-icon
+        # <img> URLs from the two icon CDN hosts, stored in data (iconUrl).
+        # Frontend code itself must contain no literal external src/href/url().
         for rel in ("index.html", "assets/styles.css", "assets/app.js"):
             text = (ROOT / rel).read_text(encoding="utf-8")
-            # external links in <a href> are fine; loaded resources are not
             self.assertNotRegex(text, r'(?:src|href)\s*=\s*"https?://', rel)
             self.assertNotRegex(text, r"url\(\s*['\"]?https?://", rel)
             self.assertNotIn("@import", text, rel)
+        js = (ROOT / "assets/app.js").read_text(encoding="utf-8")
+        for needle in ('loading="lazy"', 'referrerpolicy="no-referrer"',
+                       'onerror="this.remove()"', "entryIcon", "game icon"):
+            self.assertIn(needle, js)
+        data = "".join(x.read_text(encoding="utf-8") for x in sorted((ROOT / "assets").glob("data-*.js")))
+        plain = data.replace(chr(92)+"/", "/").replace(chr(92)+chr(34), chr(34))
+        hosts = set(re.findall(r'"iconUrl":"https://([^/"]+)/', plain))
+        self.assertTrue(hosts)
+        self.assertLessEqual(hosts, {"www.poe2wiki.net", "assets.exiledata.com"})
 
     def test_relative_paths_and_pages_entry(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -116,7 +210,7 @@ class TestStaticSite(unittest.TestCase):
         for needle in ("font:17px/1.65", "prefers-reduced-motion", ":focus-visible",
                        "Georgia", "@media(max-width:860px)", "[hidden]{display:none!important}"):
             self.assertIn(needle, css)
-        # no binary images / hotlinks anywhere in the frontend
+        # no binary images in the frontend; icon hotlinks live only in data
         for rel in ("index.html", "assets/styles.css", "assets/app.js"):
             text = (ROOT / rel).read_text(encoding="utf-8")
             self.assertNotRegex(text, r"\.(png|jpe?g|webp|gif)\b", rel)
