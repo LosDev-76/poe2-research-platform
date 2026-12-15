@@ -225,7 +225,8 @@ class TestKnowledge(unittest.TestCase):
         planner = (ROOT / "assets/tree-planner.js").read_text(encoding="utf-8")
         for needle in ("skills.webp", "skills-disabled.webp", "frame.webp",
                        "drawImage", "onerror", "Tree data + node art",
-                       "applyRecommended", "tp-rec", "tp-stage", "nextTargets"):
+                       "applyRecommended", "tp-rec", "tp-stage", "nextTargets",
+                       "Dim other nodes", "tp-dim", "nodeDimmed", "tp-dim-others"):
             self.assertIn(needle, planner)
         # recommended allocations: valid, connected, within budget, stages subsets
         tree_parts = sorted((ROOT / "assets").glob("tree-[0-9]*.js"),

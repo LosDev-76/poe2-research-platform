@@ -75,7 +75,14 @@
     return { cls: p.get("c") || "", asc: p.get("a") || "", main: ids("n"), ascNodes: ids("m"),
              build: p.get("b") || "", stage: p.get("s") || "endgame" };
   }
-  const logic = { TYPE, buildGraph, shortestPath, reachable, toggleNode, encodeState, decodeState };
+  /* Grey-out decision: dim only when a recommended tree is loaded and the
+     toggle is on; recommended / next-target / user-allocated / root /
+     search-hit nodes always stay full colour. */
+  function nodeDimmed(o) {
+    if (!o.dimEnabled || !o.recActive) return false;
+    return !(o.isRecommended || o.isNextTarget || o.isAllocated || o.isRoot || o.isSearchHit);
+  }
+  const logic = { TYPE, buildGraph, shortestPath, reachable, toggleNode, encodeState, decodeState, nodeDimmed };
   if (typeof module !== "undefined" && module.exports) { module.exports = logic; return; }
 
   /* ---------- browser UI ---------- */
@@ -92,7 +99,9 @@
     };
     const state = { cls: "Witch", asc: "", main: new Set(), ascAlloc: new Set(),
                     view: { x: 0, y: 0, k: 0.02 }, hover: -1, searchHits: new Set(),
-                    recBuild: "", recStage: "endgame" };
+                    recBuild: "", recStage: "endgame",
+                    dimOthers: (() => { try { return localStorage.getItem("tp-dim-others") !== "0"; }
+                                         catch (e) { return true; } })() };
     const init = decodeState(initialHash);
     if (released.some(c => c.name === init.cls)) state.cls = init.cls;
     const clsObj = () => released.find(c => c.name === state.cls);
@@ -143,7 +152,8 @@
         <option value="earlyMaps">Early maps (~80 pts)</option>
         <option value="endgame">Endgame (full)</option>
       </select></label>
-      <button type="button" id="tp-reload-rec" hidden>Reload recommended</button>` : ""}
+      <button type="button" id="tp-reload-rec" hidden>Reload recommended</button>
+      <label id="tp-dim-wrap" hidden><input type="checkbox" id="tp-dim" ${state.dimOthers ? "checked" : ""}> Dim other nodes</label>` : ""}
     </div>
     <div class="tp-banner" id="tp-banner" hidden></div>
     <div class="tp-stage">
@@ -212,22 +222,30 @@
       1:["AscendancyFrameNotableUnallocated","AscendancyFrameNotableCanAllocate","AscendancyFrameNotableAllocated"],
       7:["AscendancyFrameNormalUnallocated","AscendancyFrameNormalCanAllocate","AscendancyFrameNormalAllocated"] };
     /* Draw real atlas icon+frame if loaded and big enough on screen; else circle. */
-    function drawArtNode(c2, i, n, sx, sy, k, allocated, canAlloc, inAsc) {
+    function drawArtNode(c2, i, n, sx, sy, k, allocated, canAlloc, inAsc, dimmed) {
       if (!art || !artImgs.frame || artImgs.frame === "loading") return false;
       const idx = art.nodeIcon[i];
-      const img = allocated ? artImgs.skills : artImgs.disabled;
+      const img = allocated && !dimmed ? artImgs.skills : artImgs.disabled;
       if (idx < 0 || !img || img === "loading") return false;
-      const rect = art.icons[idx], dia = rect[2] * 2 * k; // atlas scale 0.5
+      const rect = art.icons[idx];
+      const dia = rect[2] * 2 * k * (allocated && !dimmed ? 1.14 : 1); // atlas scale 0.5; allocated pops larger
       if (dia < (inAsc ? 7 : 9)) return false;
+      if (dimmed) c2.save(), c2.globalAlpha = 0.32;
       c2.drawImage(img, rect[0], rect[1], rect[2], rect[3],
                    sx - dia / 2, sy - dia / 2, dia, dia * rect[3] / rect[2]);
       const table = (inAsc && ASC_FRAME_FOR[n[3]]) || FRAME_FOR[n[3]];
-      const fname = table && table[allocated ? 2 : canAlloc ? 1 : 0];
+      const fname = table && table[allocated && !dimmed ? 2 : canAlloc && !dimmed ? 1 : 0];
       const fr = fname && art.frames[fname];
       if (fr) {
-        const fd = fr[2] * 2 * k;
+        const fd = fr[2] * 2 * k * (allocated && !dimmed ? 1.14 : 1);
         c2.drawImage(artImgs.frame, fr[0], fr[1], fr[2], fr[3],
                      sx - fd / 2, sy - fd * fr[3] / fr[2] / 2, fd, fd * fr[3] / fr[2]);
+      }
+      if (dimmed) { // cheap grey wash clipped to the node disc (no filters)
+        c2.globalAlpha = 1;
+        c2.beginPath(); c2.arc(sx, sy, dia * 0.52, 0, 7);
+        c2.fillStyle = "rgba(64,64,64,.55)"; c2.fill();
+        c2.restore();
       }
       return true;
     }
@@ -237,23 +255,33 @@
         for (const nb of graph.adj[i]) if (!allocated.has(nb) && nb !== root) s.add(nb);
       return s;
     }
-    function drawNode(c2, n, sx, sy, k, allocated, isRoot, i, canAlloc, inAsc) {
-      const t = n[3], r = Math.max(1.6, RADIUS[t] * k);
+    function drawNode(c2, n, sx, sy, k, allocated, isRoot, i, canAlloc, inAsc, dimmed) {
+      const t = n[3], r = Math.max(1.6, RADIUS[t] * k) * (allocated && !dimmed ? 1.18 : 1);
       const drewArt = i !== undefined && !isRoot && t !== TYPE.mastery && t !== TYPE.start &&
-        drawArtNode(c2, i, n, sx, sy, k, allocated, canAlloc, inAsc);
+        drawArtNode(c2, i, n, sx, sy, k, allocated, canAlloc, inAsc, dimmed);
       if (!drewArt) {
         c2.beginPath(); c2.arc(sx, sy, r, 0, 7);
-        if (t === TYPE.mastery) { c2.fillStyle = "rgba(160,140,90,.18)"; c2.fill(); return; }
-        c2.fillStyle = allocated || isRoot ? "#e8c15a" :
+        if (t === TYPE.mastery) { c2.fillStyle = dimmed ? "rgba(90,90,90,.10)" : "rgba(160,140,90,.18)"; c2.fill(); return; }
+        c2.fillStyle = dimmed ? "#333333" : allocated || isRoot ? "#e8c15a" :
           t === TYPE.keystone ? "#7a4a8c" : t === TYPE.notable ? "#8c6a2f" :
           t === TYPE.jewel ? "#3f7a6a" : t === TYPE.start ? (CLASS_COLORS[state.cls] || "#c9a13b") : "#4a4234";
+        if (dimmed) c2.globalAlpha = 0.45;
         c2.fill();
         c2.lineWidth = Math.max(1, (t === TYPE.keystone || t === TYPE.start ? 3.4 : 1.6) * Math.min(1, k * 6));
-        c2.strokeStyle = allocated || isRoot ? "#ffe9a8" : "#c9a13b";
+        c2.strokeStyle = dimmed ? "#5a5a5a" : allocated || isRoot ? "#ffe9a8" : "#c9a13b";
         c2.stroke();
+        if (dimmed) c2.globalAlpha = 1;
+      }
+      if (allocated && !dimmed && t !== TYPE.mastery) { // gold halo so allocated pops
+        c2.beginPath(); c2.arc(sx, sy, r + Math.max(2.5, 26 * k), 0, 7);
+        c2.strokeStyle = "rgba(255,214,106,.95)";
+        c2.lineWidth = Math.max(1.6, 20 * k); c2.stroke();
+        c2.beginPath(); c2.arc(sx, sy, r + Math.max(5, 44 * k), 0, 7);
+        c2.strokeStyle = "rgba(232,193,90,.35)";
+        c2.lineWidth = Math.max(2.5, 34 * k); c2.stroke();
       }
       if ((t === TYPE.start && k > 0.008) || (t === TYPE.keystone && k > 0.03)) {
-        c2.fillStyle = "#e8dcc0"; c2.font = `${Math.max(10, 150 * k)}px Georgia,serif`;
+        c2.fillStyle = dimmed ? "rgba(150,150,150,.55)" : "#e8dcc0"; c2.font = `${Math.max(10, 150 * k)}px Georgia,serif`;
         c2.textAlign = "center";
         const label = t === TYPE.start
           ? n[7].map(ci => (data.classes[ci] || {}).name).filter(x => x && x !== "Marauder" && x !== "Templar").join(" / ")
@@ -275,17 +303,31 @@
         ctx.drawImage(bgImg, rect[0], rect[1], rect[2], rect[3],
           N[root][1] * k + vx - size / 2, N[root][2] * k + vy - size / 2, size, size);
         ctx.restore();
-        ctx.fillStyle = "rgba(16,13,10,.38)"; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = (recData() && state.dimOthers) ? "rgba(10,10,10,.58)" : "rgba(16,13,10,.38)";
+        ctx.fillRect(0, 0, w, h);
       }
       const canAlloc = canAllocSet(state.main, root);
-      ctx.lineWidth = Math.max(0.6, 14 * k);
-      for (const pass of [0, 1]) {
-        ctx.strokeStyle = pass ? "#e8c15a" : "rgba(140,115,70,.45)";
+      const rec = recData();
+      const dimOn = !!(rec && state.dimOthers);
+      const recIds = rec ? (rec._idSet || (rec._idSet = new Set(rec.nodeIds))) : null;
+      const nextIds = rec ? new Set(rec.targets.filter(tg =>
+        ![...state.main].some(i => N[i][0] === tg.id)).map(tg => tg.id)) : null;
+      const kept = i => i === root || state.main.has(i) || state.searchHits.has(i) ||
+        (recIds && recIds.has(N[i][0])) || (nextIds && nextIds.has(N[i][0]));
+      // edges: 0 = dimmed grey, 1 = normal, 2 = allocated gold (double-stroke glow)
+      for (const pass of [0, 1, 2, 3]) {
+        ctx.lineWidth = pass === 3 ? Math.max(1.4, 26 * k)
+                      : pass === 2 ? Math.max(3, 52 * k)
+                      : Math.max(0.6, 14 * k);
+        ctx.strokeStyle = pass === 3 ? "#ffd76a"
+                        : pass === 2 ? "rgba(232,193,90,.38)"
+                        : pass === 1 ? "rgba(140,115,70,.45)" : "rgba(95,95,95,.20)";
         ctx.beginPath();
         for (const [a, b] of data.edges) {
           if (N[a][6] >= 0 || N[b][6] >= 0) continue;
           const hot = (state.main.has(a) || a === root) && (state.main.has(b) || b === root);
-          if (!!hot !== !!pass) continue;
+          const cls = hot ? 2 : (dimOn && !(kept(a) && kept(b))) ? 0 : 1;
+          if (pass < 2 ? cls !== pass : cls !== 2) continue;
           ctx.moveTo(N[a][1] * k + vx, N[a][2] * k + vy);
           ctx.lineTo(N[b][1] * k + vx, N[b][2] * k + vy);
         }
@@ -295,15 +337,18 @@
         const n = N[i]; if (n[6] >= 0) continue;
         const sx = n[1] * k + vx, sy = n[2] * k + vy;
         if (sx < -30 || sy < -30 || sx > w + 30 || sy > h + 30) continue;
-        drawNode(ctx, n, sx, sy, k, state.main.has(i), i === root, i, canAlloc.has(i), false);
-        if (state.recBuild && recData()) {
-          const recIds = recData()._idSet || (recData()._idSet = new Set(recData().nodeIds));
+        const dimmed = nodeDimmed({ dimEnabled: state.dimOthers, recActive: !!rec,
+          isRecommended: !!(recIds && recIds.has(n[0])),
+          isNextTarget: !!(nextIds && nextIds.has(n[0])),
+          isAllocated: state.main.has(i), isRoot: i === root,
+          isSearchHit: state.searchHits.has(i) });
+        drawNode(ctx, n, sx, sy, k, state.main.has(i), i === root, i, canAlloc.has(i), false, dimmed);
+        if (rec) {
           if (state.main.has(i) && !recIds.has(n[0])) {
-            ctx.beginPath(); ctx.arc(sx, sy, Math.max(5, RADIUS[n[3]] * k + 4), 0, 7);
-            ctx.strokeStyle = "#7fd4ff"; ctx.lineWidth = 1.6; ctx.stroke();
+            ctx.beginPath(); ctx.arc(sx, sy, Math.max(6, RADIUS[n[3]] * k * 1.18 + 6), 0, 7);
+            ctx.strokeStyle = "#7fd4ff"; ctx.lineWidth = 1.8; ctx.stroke();
           }
-          const nextIds = recData()._nextSet;
-          if (nextIds && nextIds.has(n[0]) && !state.main.has(i)) {
+          if (nextIds.has(n[0]) && !state.main.has(i)) {
             ctx.beginPath(); ctx.arc(sx, sy, Math.max(7, RADIUS[n[3]] * k + 8), 0, 7);
             ctx.strokeStyle = "#ffd76a"; ctx.lineWidth = 2; ctx.stroke();
           }
@@ -331,14 +376,20 @@
       actx.fillStyle = "rgba(16,13,10,.92)"; actx.fillRect(0, 0, w, h);
       const t = ascTransform(), root = ascRoot();
       const canAlloc = canAllocSet(state.ascAlloc, root);
-      actx.lineWidth = 1.4;
-      for (const pass of [0, 1]) {
-        actx.strokeStyle = pass ? "#e8c15a" : "rgba(140,115,70,.55)";
+      const rec = recData();
+      const dimOn = !!(rec && state.dimOthers);
+      const recAscIds = rec ? (rec._ascIdSet || (rec._ascIdSet = new Set(rec.ascendancyNodeIds))) : null;
+      const keptA = i => i === root || state.ascAlloc.has(i) || (recAscIds && recAscIds.has(N[i][0]));
+      for (const pass of [0, 1, 2, 3]) {
+        actx.lineWidth = pass === 3 ? 2.6 : pass === 2 ? 5 : 1.4;
+        actx.strokeStyle = pass === 3 ? "#ffd76a" : pass === 2 ? "rgba(232,193,90,.38)"
+                         : pass === 1 ? "rgba(140,115,70,.55)" : "rgba(95,95,95,.22)";
         actx.beginPath();
         for (const [a, b] of data.edges) {
           if (N[a][6] !== t.ai || N[b][6] !== t.ai) continue;
           const hot = (state.ascAlloc.has(a) || a === root) && (state.ascAlloc.has(b) || b === root);
-          if (!!hot !== !!pass) continue;
+          const cls = hot ? 2 : (dimOn && !(keptA(a) && keptA(b))) ? 0 : 1;
+          if (pass < 2 ? cls !== pass : cls !== 2) continue;
           actx.moveTo(N[a][1] * t.k + t.x, N[a][2] * t.k + t.y);
           actx.lineTo(N[b][1] * t.k + t.x, N[b][2] * t.k + t.y);
         }
@@ -346,8 +397,11 @@
       }
       for (let i = 0; i < N.length; i++) {
         if (N[i][6] !== t.ai) continue;
+        const dimmed = nodeDimmed({ dimEnabled: state.dimOthers, recActive: !!rec,
+          isRecommended: !!(recAscIds && recAscIds.has(N[i][0])), isNextTarget: false,
+          isAllocated: state.ascAlloc.has(i), isRoot: i === root, isSearchHit: false });
         drawNode(actx, N[i], N[i][1] * t.k + t.x, N[i][2] * t.k + t.y,
-                 Math.max(t.k, 0.045), state.ascAlloc.has(i), i === root, i, canAlloc.has(i), true);
+                 Math.max(t.k, 0.045), state.ascAlloc.has(i), i === root, i, canAlloc.has(i), true, dimmed);
       }
     }
     function pickMain(px, py) {
@@ -414,6 +468,7 @@
       const stSel = el.querySelector("#tp-stage"); if (stSel) stSel.value = state.recStage;
       el.querySelector("#tp-stage-wrap").hidden = false;
       el.querySelector("#tp-reload-rec").hidden = false;
+      const dimWrap = el.querySelector("#tp-dim-wrap"); if (dimWrap) dimWrap.hidden = false;
       syncAscOptions(); syncHash(); updateBanner(); draw();
     }
     function nextTargets() {
@@ -562,10 +617,18 @@
       state.recBuild = e.target.value;
       if (state.recBuild) applyRecommended("endgame");
       else { el.querySelector("#tp-stage-wrap").hidden = true;
-             el.querySelector("#tp-reload-rec").hidden = true; updateBanner(); syncHash(); draw(); }
+             el.querySelector("#tp-reload-rec").hidden = true;
+             const dw = el.querySelector("#tp-dim-wrap"); if (dw) dw.hidden = true;
+             updateBanner(); syncHash(); draw(); }
     });
     const stSel = el.querySelector("#tp-stage");
     if (stSel) stSel.addEventListener("change", e => applyRecommended(e.target.value));
+    const dimBox = el.querySelector("#tp-dim");
+    if (dimBox) dimBox.addEventListener("change", e => {
+      state.dimOthers = e.target.checked;
+      try { localStorage.setItem("tp-dim-others", state.dimOthers ? "1" : "0"); } catch (err) {}
+      draw();
+    });
     const reloadBtn = el.querySelector("#tp-reload-rec");
     if (reloadBtn) reloadBtn.addEventListener("click", () => applyRecommended(state.recStage));
     window.addEventListener("resize", draw);

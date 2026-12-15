@@ -41,3 +41,16 @@ console.log("tree planner logic OK:", data.nodes.length, "nodes,", data.edges.le
 const dec2 = L.decodeState("b=ed-contagion-lich&s=leveling");
 assert.strictEqual(dec2.build, "ed-contagion-lich");
 assert.strictEqual(dec2.stage, "leveling");
+
+// dim-other-nodes logic
+const dimBase = { dimEnabled: true, recActive: true, isRecommended: false,
+  isNextTarget: false, isAllocated: false, isRoot: false, isSearchHit: false };
+assert.strictEqual(L.nodeDimmed(dimBase), true, "non-recommended dims");
+assert.strictEqual(L.nodeDimmed({ ...dimBase, isRecommended: true }), false);
+assert.strictEqual(L.nodeDimmed({ ...dimBase, isNextTarget: true }), false);
+assert.strictEqual(L.nodeDimmed({ ...dimBase, isAllocated: true }), false, "user-added stays");
+assert.strictEqual(L.nodeDimmed({ ...dimBase, isRoot: true }), false);
+assert.strictEqual(L.nodeDimmed({ ...dimBase, isSearchHit: true }), false);
+assert.strictEqual(L.nodeDimmed({ ...dimBase, dimEnabled: false }), false, "toggle off");
+assert.strictEqual(L.nodeDimmed({ ...dimBase, recActive: false }), false, "free planning never dims");
+console.log("dim logic OK");
