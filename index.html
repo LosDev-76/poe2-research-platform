@@ -4,19 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PoE 2 Research Platform — 1.0 Conquerors of Wraeclast</title>
-<meta name="description" content="Unofficial Path of Exile 2 research platform: builds, tier list, skills, items, crafting, bosses, farming, mechanics and patch history for 1.0.">
+<meta name="description" content="Unofficial Path of Exile 2 research platform: beginner path, builds, tier list, skills, items, crafting, bosses, farming, mechanics and patch history for 1.0.">
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
 <div class="layout">
   <aside class="sidebar">
-    <div class="brand"><span class="brand-mark">◆</span><div><strong>PoE 2 Research</strong><small id="brand-sub">1.0 · Conquerors of Wraeclast</small></div></div>
-    <input id="global-search" type="search" placeholder="Search builds, skills, items…" aria-label="Global search">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#1e2431" stroke="#d9b45c" stroke-width="2.5"/><path d="M32 12 L44 32 L32 52 L20 32 Z" fill="none" stroke="#f0d48a" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="32" r="5" fill="#e07a4a"/></svg>
+      <div><strong>PoE 2 Research</strong><small id="brand-sub">1.0 · Conquerors of Wraeclast</small></div>
+    </div>
     <nav id="nav" aria-label="Sections"></nav>
-    <p class="side-note">Unofficial fan tool. Not affiliated with Grinding Gear Games. Works offline; research actions need the local server.</p>
+    <p class="side-note">Unofficial fan tool. Not affiliated with Grinding Gear Games. All artwork is original. Works offline; research actions need the local server.</p>
   </aside>
   <main class="main">
-    <header class="topbar"><button id="menu-btn" aria-label="Toggle menu">☰</button><h1 id="page-title">Dashboard</h1><span id="version-badge" class="badge"></span></header>
+    <header class="topbar">
+      <h1 id="page-title">Dashboard</h1>
+      <span id="version-badge" class="badge"></span>
+      <div class="search-wrap">
+        <input id="global-search" type="search" placeholder="Search builds, skills, items…" aria-label="Global search">
+      </div>
+    </header>
     <div id="search-results"></div>
     <section id="app" aria-live="polite"></section>
     <footer class="footer">Data researched <span id="researched-at"></span> · Tiers = AI synthesis of community opinion (launch week, will move) · Always check source dates before spending currency.</footer>
