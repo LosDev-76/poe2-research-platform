@@ -1,40 +1,254 @@
 "use strict";
+/* PoE 2 Research Platform — dark-fantasy atlas UI.
+   ALL artwork is original hand-authored SVG generated below.
+   No copied game art, no icon libraries, no external requests. */
 const D = window.POE2_DATA;
 const $ = (s, el=document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const score = n => `<span class="score" title="${n}/5">${"●".repeat(n)}<span class="off">${"●".repeat(5-n)}</span></span>`;
-const tierBadge = t => `<span class="tier tier-${esc(t)}">${esc(t)}</span>`;
+
+/* ================= original glyph set (64x64, stroke icons) ================= */
+const G = {
+ crossbow:'<path d="M10 22 Q32 8 54 22"/><path d="M10 22 L54 22"/><path d="M32 14 L32 50"/><path d="M24 50 L40 50"/><path d="M32 22 L32 38"/><path d="M26 34 L32 40 L38 34"/>',
+ trap:'<circle cx="32" cy="38" r="15"/><path d="M32 23 L32 12"/><path d="M22 16 L32 10 L42 16"/><path d="M20 32 L14 26 M44 32 L50 26 M32 53 L32 58"/>',
+ bow:'<path d="M20 6 Q46 32 20 58"/><path d="M20 6 L20 58"/><path d="M20 32 L50 32"/><path d="M42 25 L51 32 L42 39"/>',
+ spear:'<path d="M14 50 L42 22"/><path d="M42 22 L52 8 L50 26 L38 30 Z"/><path d="M18 42 L24 48"/>',
+ staff:'<path d="M32 24 L32 58"/><circle cx="32" cy="15" r="8"/><path d="M32 7 L32 3 M22 10 L19 6 M42 10 L45 6"/>',
+ sword:'<path d="M16 48 L44 20"/><path d="M44 20 L52 10 L50 26 L40 28"/><path d="M14 40 L24 50"/><path d="M12 52 L16 48"/>',
+ dagger:'<path d="M20 44 L42 22"/><path d="M42 22 L50 14 L48 28 L38 30"/><path d="M16 38 L26 48"/><circle cx="15" cy="51" r="3"/>',
+ mace:'<path d="M18 50 L38 30"/><circle cx="44" cy="20" r="11"/><path d="M44 6 L44 12 M56 14 L51 18 M32 14 L37 18 M58 26 L52 24"/>',
+ claw:'<path d="M14 8 Q24 30 34 50"/><path d="M30 6 Q38 28 46 46"/><path d="M46 8 Q52 26 56 40"/><path d="M12 52 Q26 44 40 52"/>',
+ skull:'<path d="M18 34 Q18 16 32 16 Q46 16 46 34 Q46 44 40 46 L40 54 L24 54 L24 46 Q18 44 18 34Z"/><circle cx="26" cy="34" r="3.4"/><circle cx="38" cy="34" r="3.4"/><path d="M29 54 L29 48 M35 54 L35 48"/>',
+ orb:'<circle cx="32" cy="32" r="17"/><path d="M20 26 Q32 18 44 26 M20 40 Q32 48 44 40"/>',
+ shield:'<path d="M32 8 L50 14 L50 32 Q50 48 32 56 Q14 48 14 32 L14 14 Z"/><path d="M32 16 L32 48 M20 24 L44 24"/>',
+ flask:'<path d="M27 8 L37 8 L37 20 L46 38 Q50 54 32 54 Q14 54 18 38 L27 20 Z"/><path d="M21 40 Q32 34 43 40"/>',
+ gem:'<path d="M20 14 L44 14 L54 28 L32 54 L10 28 Z"/><path d="M10 28 L54 28 M20 14 L26 28 L32 54 M44 14 L38 28 L32 54"/>',
+ flame:'<path d="M32 6 Q44 22 44 36 Q44 52 32 52 Q20 52 20 36 Q20 26 27 18 Q27 26 32 28 Q30 16 32 6Z"/>',
+ frost:'<path d="M32 8 L32 56 M14 18 L50 46 M50 18 L14 46"/><path d="M32 8 L26 16 M32 8 L38 16 M32 56 L26 48 M32 56 L38 48"/>',
+ lightning:'<path d="M38 6 L18 38 L30 38 L24 58 L48 26 L35 26 Z"/>',
+ poison:'<path d="M32 8 Q46 28 46 40 Q46 54 32 54 Q18 54 18 40 Q18 28 32 8Z"/><circle cx="27" cy="40" r="2.6"/><circle cx="37" cy="46" r="2"/>',
+ spiral:'<path d="M32 32 m0-4 a4 4 0 1 1-4 4 a9 9 0 1 1 9-9 a15 15 0 1 1-15 15 a22 22 0 1 1 22-22"/>',
+ totem:'<path d="M22 56 L22 20 L32 10 L42 20 L42 56"/><path d="M22 32 L42 32 M22 44 L42 44"/><circle cx="32" cy="25" r="3"/>',
+ vine:'<path d="M32 56 Q20 40 30 28 Q42 16 34 6"/><path d="M28 36 Q16 34 14 22 Q26 24 28 36Z"/><path d="M34 20 Q46 20 50 10 Q38 10 34 20Z"/>',
+ cyclone:'<path d="M14 26 Q32 14 50 26"/><path d="M10 38 Q32 24 54 38"/><path d="M20 50 Q32 42 44 50"/>',
+ bell:'<path d="M32 10 Q46 18 46 36 L50 46 L14 46 L18 36 Q18 18 32 10Z"/><circle cx="32" cy="53" r="4"/>',
+ hammer:'<path d="M14 50 L36 28"/><path d="M30 12 L50 12 L50 24 L36 24 L30 18 Z"/>',
+ eye:'<path d="M6 32 Q32 12 58 32 Q32 52 6 32Z"/><circle cx="32" cy="32" r="8"/>',
+ bone:'<path d="M20 20 L44 44"/><circle cx="17" cy="17" r="6"/><circle cx="25" cy="13" r="6"/><circle cx="39" cy="51" r="6"/><circle cx="47" cy="47" r="6"/>',
+ rune:'<path d="M32 8 L32 56 M32 18 L46 10 M32 30 L46 22"/>',
+ star:'<path d="M32 8 L38 26 L57 26 L42 38 L47 56 L32 45 L17 56 L22 38 L7 26 L26 26 Z"/>',
+ merge:'<path d="M14 12 L28 30 M50 12 L36 30 M32 30 L32 52"/><path d="M24 44 L32 53 L40 44"/>',
+ steps:'<path d="M10 54 L24 54 L24 40 L38 40 L38 26 L54 26"/><circle cx="54" cy="16" r="5"/>',
+ portal:'<path d="M32 6 L52 32 L32 58 L12 32 Z"/><path d="M32 18 L42 32 L32 46 L22 32 Z"/>',
+ atlas:'<circle cx="18" cy="20" r="4"/><circle cx="46" cy="14" r="4"/><circle cx="32" cy="38" r="5"/><circle cx="52" cy="48" r="4"/><circle cx="14" cy="50" r="4"/><path d="M21 23 L28 34 M43 17 L36 33 M36 41 L48 45 M28 41 L18 47 M22 19 L42 15"/>',
+ tablet:'<rect x="16" y="10" width="32" height="44" rx="4"/><path d="M24 22 L40 22 M24 32 L40 32 M24 42 L34 42"/>',
+ castle:'<path d="M14 56 L14 24 L22 24 L22 16 L30 16 L30 24 L38 24 L38 16 L46 16 L46 24 L50 24 L50 56 Z"/><path d="M27 56 L27 42 Q32 37 37 42 L37 56"/>',
+ coins:'<circle cx="24" cy="40" r="13"/><path d="M38 24 a13 13 0 1 1-8 22"/><path d="M24 33 L24 47 M19 37 Q24 34 29 37 M19 43 Q24 46 29 43"/>',
+ crown:'<path d="M10 46 L14 20 L26 34 L32 14 L38 34 L50 20 L54 46 Z"/><path d="M12 54 L52 54"/>',
+ wave:'<path d="M6 26 Q16 16 26 26 T46 26 T62 26"/><path d="M6 40 Q16 30 26 40 T46 40 T62 40"/>',
+ map:'<path d="M12 14 L26 10 L40 15 L54 11 L54 50 L40 54 L26 49 L12 53 Z"/><path d="M26 10 L26 49 M40 15 L40 54"/>',
+ wind:'<path d="M8 24 L40 24 Q50 24 48 16 Q46 9 38 12"/><path d="M6 38 L46 38 Q56 38 54 47 Q52 54 44 51"/>',
+ hexshield:'<path d="M32 8 L52 20 L52 44 L32 56 L12 44 L12 20 Z"/><path d="M32 20 L42 26 L42 38 L32 44 L22 38 L22 26 Z"/>',
+ burst:'<path d="M32 10 L32 24 M14 20 L24 29 M50 20 L40 29 M10 40 L24 38 M54 40 L40 38"/><circle cx="32" cy="42" r="7"/>',
+ wisp:'<path d="M32 8 Q46 24 42 40 Q38 54 32 46 Q26 54 22 40 Q18 24 32 8Z"/><circle cx="32" cy="32" r="3.4"/>',
+ triangle:'<path d="M32 10 L54 50 L10 50 Z"/><circle cx="32" cy="16" r="3"/><circle cx="15" cy="46" r="3"/><circle cx="49" cy="46" r="3"/>',
+ tree:'<path d="M32 56 L32 30"/><path d="M32 38 L18 26 M32 32 L46 20 M32 44 L20 38 M32 42 L44 34"/><circle cx="18" cy="22" r="5"/><circle cx="47" cy="16" r="5"/><circle cx="32" cy="24" r="5"/>',
+ wings:'<path d="M30 34 Q14 30 8 14 Q22 16 30 26"/><path d="M34 34 Q50 30 56 14 Q42 16 34 26"/><path d="M32 30 L32 52"/>',
+ refund:'<path d="M18 24 A17 17 0 1 1 14 40"/><path d="M12 14 L18 25 L28 20"/>',
+ scroll:'<path d="M20 10 L46 10 L46 48 Q46 56 38 54 L20 50"/><path d="M20 10 Q12 10 14 18 Q16 25 24 24 L46 24"/><path d="M27 34 L39 34 M27 42 L36 42"/>',
+ book:'<path d="M32 16 Q22 10 12 12 L12 50 Q22 48 32 54 Q42 48 52 50 L52 12 Q42 10 32 16Z"/><path d="M32 16 L32 54"/>',
+ home:'<path d="M12 30 L32 12 L52 30"/><path d="M18 26 L18 52 L46 52 L46 26"/><path d="M27 52 L27 38 L37 38 L37 52"/>',
+ compass:'<circle cx="32" cy="32" r="22"/><path d="M42 22 L36 36 L22 42 L28 28 Z"/>',
+ chart:'<path d="M12 54 L12 12 M12 54 L54 54"/><path d="M20 44 L20 32 M32 44 L32 22 M44 44 L44 16"/>',
+ compare:'<path d="M32 10 L32 50 M14 50 L50 50"/><path d="M32 16 L14 22 M32 16 L50 22"/><path d="M8 22 L20 22 L14 34 Z M44 22 L56 22 L50 34 Z"/>',
+ anvil:'<path d="M10 24 L54 24 Q46 36 34 36 L34 46 L44 46 L44 54 L20 54 L20 46 L30 46 L30 36 Q16 34 10 24Z"/>',
+ gear:'<circle cx="32" cy="32" r="9"/><path d="M32 10 L32 18 M32 46 L32 54 M10 32 L18 32 M46 32 L54 32 M16 16 L22 22 M42 42 L48 48 M48 16 L42 22 M22 42 L16 48"/>',
+ calendar:'<rect x="12" y="14" width="40" height="38" rx="4"/><path d="M12 26 L52 26 M22 8 L22 18 M42 8 L42 18"/>',
+ hourglass:'<path d="M20 8 L44 8 L36 30 L44 54 L20 54 L28 30 Z"/><path d="M24 46 L40 46"/>',
+};
+const glyph = (name, color="currentColor", w=3.2) =>
+ `<g fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${G[name]||G.gem}</g>`;
+
+/* class heraldry: [deep, bright, accent, glyph] */
+const CLASS_ART = {
+ Warrior:["#3a1712","#e07a4a","#f0d48a","mace"],
+ Ranger:["#12301c","#7cc98a","#d9f2c0","bow"],
+ Huntress:["#0f2e2a","#4fc9b0","#f0d48a","spear"],
+ Witch:["#241239","#b79ae0","#7ee0c3","skull"],
+ Sorceress:["#12263f","#84b3e8","#f0a35e","staff"],
+ Mercenary:["#33270f","#d9b45c","#e07a4a","crossbow"],
+ Monk:["#0f2b33","#5ec8d8","#f0d48a","bell"],
+ Druid:["#1c2f12","#a8c95e","#e0a35e","claw"],
+ Duelist:["#33141f","#e06a8a","#f0d48a","sword"],
+ Shadow:["#16162b","#8a8fe0","#7ee0c3","dagger"],
+};
+const artForClass = c => CLASS_ART[c] || ["#22283a","#d9b45c","#f0d48a","gem"];
+
+/* keyword -> [glyph, deep, bright] for skills/items/crafting/etc. */
+const KEY_ART = [
+ [/permafrost|ice|frost|cold|freeze/i,"frost","#10283f","#84c8e8"],
+ [/galvanic|lightning|storm|shock/i,"lightning","#2b2a10","#e8d84a"],
+ [/trap/i,"trap","#241a33","#b79ae0"],
+ [/cyclone|whirling|vortex/i,"cyclone","#12303a","#5ec8d8"],
+ [/poison|gas arrow|contagion|essence drain|chaos|soul|decay/i,"poison","#17301a","#7cc98a"],
+ [/spear|blood rage/i,"spear","#0f2e2a","#4fc9b0"],
+ [/shield|armour|block|ward/i,"shield","#2b2110","#d9b45c"],
+ [/bone|earthshatter|slam|molten|forge/i,"mace","#3a1c10","#e07a4a"],
+ [/minion|skull|infernal|spirit/i,"skull","#241239","#b79ae0"],
+ [/entangle|vine|plant|oracle|totem/i,"vine","#1c2f12","#a8c95e"],
+ [/shroud|shadow|dagger|blade/i,"dagger","#16162b","#8a8fe0"],
+ [/snipe|shot|arrow|bow|windripper/i,"bow","#12301c","#7cc98a"],
+ [/sword|benevolence|elysium|agnar/i,"sword","#33141f","#e06a8a"],
+ [/staff|sceptre|wand|ako|quarterstaff/i,"staff","#12263f","#84b3e8"],
+ [/boots|kaom/i,"wind","#2b2110","#d9b45c"],
+ [/helmet|abyssus/i,"crown","#33141f","#e06a8a"],
+ [/charm/i,"gem","#2b2110","#d9b45c"],
+ [/rune|soul core/i,"rune","#12303a","#5ec8d8"],
+ [/orb|transmut|augment|regal|exalted|chaos orb|divine|fractur/i,"orb","#22283a","#d9b45c"],
+ [/essence/i,"flask","#241239","#b79ae0"],
+ [/omen|eye/i,"eye","#2b2110","#e8d84a"],
+ [/desecrat|bone/i,"bone","#1e2431","#bcc3d1"],
+ [/quality/i,"star","#2b2a10","#f0d48a"],
+ [/bench|reforg/i,"anvil","#2b1c10","#e07a4a"],
+ [/recombin/i,"merge","#12303a","#5ec8d8"],
+ [/workflow|beginner/i,"steps","#12301c","#7cc98a"],
+ [/arbiter|ash|divinity/i,"flame","#3a1712","#e07a4a"],
+ [/xesht|breach/i,"portal","#241239","#b79ae0"],
+ [/king|mists/i,"crown","#12263f","#84b3e8"],
+ [/olroth|expedition/i,"compass","#2b2110","#d9b45c"],
+ [/simulacrum|delirium|wave/i,"wave","#12303a","#5ec8d8"],
+ [/campaign|act/i,"map","#1c2f12","#a8c95e"],
+ [/fail|death/i,"skull","#33141f","#e06a8a"],
+ [/waystone/i,"portal","#12303a","#5ec8d8"],
+ [/atlas/i,"atlas","#22283a","#d9b45c"],
+ [/tablet/i,"tablet","#2b2110","#d9b45c"],
+ [/conqueror|castle|league/i,"castle","#33141f","#e06a8a"],
+ [/currency|coin/i,"coins","#2b2a10","#f0d48a"],
+ [/week|plan|calendar/i,"calendar","#12301c","#7cc98a"],
+ [/resist/i,"hexshield","#2b2110","#d9b45c"],
+ [/evasion|deflect/i,"wind","#12301c","#7cc98a"],
+ [/energy shield/i,"hexshield","#12263f","#84b3e8"],
+ [/ailment/i,"flame","#3a1712","#e07a4a"],
+ [/crit/i,"burst","#33141f","#e06a8a"],
+ [/attribute/i,"triangle","#22283a","#d9b45c"],
+ [/tree|passive/i,"tree","#1c2f12","#a8c95e"],
+ [/jewel|socket/i,"gem","#241239","#b79ae0"],
+ [/ascend/i,"wings","#2b2a10","#f0d48a"],
+ [/refund/i,"refund","#12303a","#5ec8d8"],
+ [/support/i,"gem","#12303a","#5ec8d8"],
+];
+function keyArt(name){
+ for(const [re,g,deep,bright] of KEY_ART) if(re.test(name||"")) return [g,deep,bright];
+ return ["gem","#22283a","#d9b45c"];
+}
+
+let uid = 0;
+/* layered banner: gradient field, atlas contour rings, constellation, big emblem */
+function banner(glyphName, deep, bright, accent, cls="art-banner", label=""){
+ const id = "g"+(++uid);
+ const stars = [[8,18],[18,66],[30,26],[88,20],[94,58],[70,12],[55,78],[40,84]]
+   .map(([x,y],i)=>`<circle cx="${x*4}" cy="${y}" r="${i%3?1.6:2.4}" fill="${bright}" opacity=".55"/>`).join("");
+ return `<svg class="${cls}" viewBox="0 0 400 118" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(label)}">
+  <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0" stop-color="${deep}"/><stop offset=".62" stop-color="#141824"/><stop offset="1" stop-color="${deep}"/>
+  </linearGradient></defs>
+  <rect width="400" height="118" fill="url(#${id})"/>
+  <g fill="none" stroke="${bright}" opacity=".22">
+   <circle cx="256" cy="59" r="86"/><circle cx="256" cy="59" r="62"/><circle cx="256" cy="59" r="40"/>
+   <path d="M-10 96 Q90 62 190 88 T410 74" opacity=".7"/><path d="M-10 108 Q110 78 220 100 T410 92" opacity=".5"/>
+  </g>${stars}
+  <g transform="translate(212,15) scale(1.38)">${glyph(glyphName,bright,2.6)}</g>
+  <g transform="translate(92,34) scale(.78)" opacity=".5">${glyph(glyphName,accent||bright,2.6)}</g>
+ </svg>`;
+}
+function medallion(glyphName, deep, bright, cls="medallion"){
+ const id = "m"+(++uid);
+ return `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true">
+  <defs><radialGradient id="${id}" cx=".38" cy=".32" r=".95">
+   <stop offset="0" stop-color="${deep}"/><stop offset="1" stop-color="#10131b"/></radialGradient></defs>
+  <circle cx="32" cy="32" r="30" fill="url(#${id})" stroke="${bright}" stroke-width="2"/>
+  <circle cx="32" cy="32" r="25.5" fill="none" stroke="${bright}" stroke-width="1" opacity=".45"/>
+  <g transform="translate(13,13) scale(.6)">${glyph(glyphName,bright,3.6)}</g></svg>`;
+}
+const buildArt = b => { const [deep,bright,accent] = artForClass(b.class);
+  return banner(keyArt(b.mainSkill+" "+b.name)[0], deep, bright, accent, "art-banner", b.name+" artwork"); };
+const buildMedallion = b => { const [deep,bright] = artForClass(b.class);
+  return medallion(keyArt(b.mainSkill+" "+b.name)[0], deep, bright, "medallion sm"); };
+
+/* ================= shared bits ================= */
+const tierBadge = t => `<span class="tier tier-${esc(t)}" title="${esc(t)} tier">${esc(t)}</span>`;
 const kindTag = e => `<span class="tag">${esc(e.kind||"")}</span><span class="tag">confidence: ${esc(e.confidence||"?")}</span>`;
+const score = n => `<span class="score" title="${n}/5" aria-label="${n} of 5">${"●".repeat(n)}<span class="off">${"●".repeat(5-n)}</span></span>`;
+const bar = (label,n) => `<div class="bar-row"><span class="bar-label">${label}</span>
+  <span class="bar" role="img" aria-label="${label} ${n} of 5"><i style="width:${n*20}%"></i></span><span class="bar-val">${n}/5</span></div>`;
+const pills = b => `<span class="pill ${b.budget==="Low"?"good":""}">Budget <b>${esc(b.budget)}</b></span>
+  <span class="pill ${b.difficulty==="Easy"?"good":b.difficulty==="Hard"?"warn":""}">Difficulty <b>${esc(b.difficulty)}</b></span>`;
 
 const SECTIONS = [
- ["dashboard","Dashboard"],["beginner","Beginner Path"],["tiers","Class Tier List"],["builds","Build Database"],["compare","Build Comparison"],
- ["skills","Skill Gems"],["passive","Passive Skill Tree"],["items","Items & Equipment"],["crafting","Crafting"],
- ["bosses","Boss Guides"],["farming","Farming Guides"],["mechanics","Game Mechanics"],["patches","Patch History"],
- ["sources","Research Sources"],["control","Research Control Panel"]
+ ["dashboard","Dashboard","home"],["beginner","Beginner Path","compass"],["tiers","Class Tier List","chart"],
+ ["builds","Build Database","atlas"],["compare","Build Comparison","compare"],["skills","Skill Gems","gem"],
+ ["passive","Passive Skill Tree","tree"],["items","Items & Equipment","shield"],["crafting","Crafting","anvil"],
+ ["bosses","Boss Guides","crown"],["farming","Farming Guides","coins"],["mechanics","Game Mechanics","gear"],
+ ["patches","Patch History","scroll"],["sources","Research Sources","book"],["control","Research Control Panel","eye"]
 ];
-$("#nav").innerHTML = SECTIONS.map(([id,label])=>`<a href="#/${id}" data-nav="${id}">${label}</a>`).join("");
+$("#nav").innerHTML = SECTIONS.map(([id,label,g])=>
+ `<a href="#/${id}" data-nav="${id}"><svg viewBox="0 0 64 64" aria-hidden="true">${glyph(g,"currentColor",4)}</svg><span>${label}</span></a>`).join("");
 $("#version-badge").textContent = `PoE 2 ${D.meta.gameVersion} · ${D.meta.league}`;
 $("#brand-sub").textContent = `${D.meta.gameVersion} · ${D.meta.league}`;
 $("#researched-at").textContent = D.meta.researchedAt;
-$("#menu-btn").addEventListener("click",()=>$(".sidebar").classList.toggle("open"));
-document.addEventListener("click",e=>{ if(e.target.closest("#nav a")) $(".sidebar").classList.remove("open"); });
 
 function buildCard(b){
- return `<article class="card"><h3>${tierBadge(b.tier)} <a href="#/build/${esc(b.id)}">${esc(b.name)}</a></h3>
- <p class="muted small">${esc(b.class)} · ${esc(b.ascendancy)} · ${esc(b.mainSkill)}</p>
- <p>${esc(b.summary)}</p>
- <p class="small">Budget <b>${esc(b.budget)}</b> · Difficulty <b>${esc(b.difficulty)}</b><br>Mapping ${score(b.mapping)} Bossing ${score(b.bossing)}</p>
- <p>${(b.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</p>
- <p class="small muted">Confidence ${esc(b.confidence)} · ${esc(b.verification)}</p></article>`;
+ return `<article class="card build-card">${buildArt(b)}
+  <h3>${tierBadge(b.tier)} <a href="#/build/${esc(b.id)}">${esc(b.name)}</a></h3>
+  <p class="muted" style="margin-top:0">${esc(b.class)} · ${esc(b.ascendancy)} · ${esc(b.mainSkill)}</p>
+  <p>${esc(b.summary)}</p>
+  <div class="bars">${bar("Mapping",b.mapping)}${bar("Bossing",b.bossing)}</div>
+  <p>${pills(b)}</p><div class="spacer"></div>
+  <p>${(b.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</p>
+  <p class="small muted">Confidence ${esc(b.confidence)} · ${esc(b.verification)}</p></article>`;
 }
-function simpleCards(list, titleKey="name", bodyKey="detail"){
- return `<div class="grid">${list.map(e=>`<article class="card"><h3>${esc(e[titleKey])}</h3><p>${esc(e[bodyKey]||e.effect||e.note||"")}</p>${e.where?`<p class="small muted">${esc(e.where)}</p>`:""}${e.test?`<p class="small">Test: ${esc(e.test)}</p>`:""}<p>${kindTag(e)}</p></article>`).join("")}</div>`;
+/* card grid with medallion art for any named entry list */
+function artCards(list, bodyKey="detail", subFn=null){
+ return `<div class="grid">${list.map(e=>{
+  const [g,deep,bright] = keyArt(e.name);
+  return `<article class="card">
+   <div class="card-head">${medallion(g,deep,bright)}<div><h3>${esc(e.name)}</h3>
+   ${subFn?`<div class="sub">${subFn(e)}</div>`:""}</div></div>
+   <p>${esc(e[bodyKey]||e.effect||e.note||"")}</p>
+   ${e.where?`<p class="small muted"><b>Where:</b> ${esc(e.where)}</p>`:""}
+   ${e.test?`<p class="small"><b>What it tests:</b> ${esc(e.test)}</p>`:""}
+   <p>${kindTag(e)}</p></article>`;}).join("")}</div>`;
+}
+function heroArt(){
+ const id="hero"+(++uid);
+ const emblems = Object.entries(CLASS_ART).map(([name,[deep,bright,accent,g]],i)=>{
+   const x = 70 + i*86;
+   return `<g transform="translate(${x},118)"><circle r="34" fill="${deep}" stroke="${bright}" stroke-width="2"/>
+     <g transform="translate(-19,-19) scale(.6)">${glyph(g,bright,3.4)}</g></g>`;}).join("");
+ return `<svg viewBox="0 0 900 210" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Atlas of the ten classes">
+  <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#1b1730"/><stop offset=".55" stop-color="#12151f"/><stop offset="1" stop-color="#0c0e13"/>
+  </linearGradient></defs>
+  <rect width="900" height="210" fill="url(#${id})"/>
+  <g fill="none" stroke="#d9b45c" opacity=".18">
+   <circle cx="450" cy="105" r="150"/><circle cx="450" cy="105" r="108"/><circle cx="450" cy="105" r="68"/>
+   <path d="M0 168 Q180 128 360 156 T900 140"/><path d="M0 188 Q240 150 480 176 T900 164"/>
+   <path d="M70 118 L156 118 L242 118 L328 118 L414 118 L500 118 L586 118 L672 118 L758 118 L844 118" stroke-dasharray="3 7" opacity=".8"/>
+  </g>
+  ${[[60,36],[180,22],[330,44],[560,26],[720,40],[840,24],[450,18]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.2" fill="#f0d48a" opacity=".8"/>`).join("")}
+  <g transform="translate(418,8) scale(1)">${glyph("portal","#f0d48a",2.6)}</g>
+  ${emblems}
+ </svg>`;
 }
 
 const views = {
  dashboard(){
   const s = D.builds.filter(b=>b.tier==="S");
-  return `<div class="notice"><b>PoE 2 ${esc(D.meta.patch)}</b> — ${esc(D.meta.league)} league. ${esc(D.meta.disclaimer)}</div>
+  const picks = D.builds.filter(b=>b.difficulty==="Easy"&&b.budget==="Low");
+  return `<div class="hero">${heroArt()}<div class="hero-body">
+   <h2>The Atlas of Wraeclast — PoE 2 ${esc(D.meta.patch)}</h2>
+   <p>${esc(D.meta.league)} league. ${esc(D.meta.disclaimer)}</p>
+   <div class="btn-row"><a class="btn" href="#/beginner">Beginner Path: creation → endgame</a>
+   <a class="btn secondary" href="#/builds">Browse all ${D.builds.length} builds</a></div></div></div>
   <div class="stats">
    <div class="stat"><b>${D.classes.length}</b>Classes</div>
    <div class="stat"><b>${D.classes.reduce((a,c)=>a+c.ascendancies.length,0)}</b>Ascendancies</div>
@@ -42,121 +256,248 @@ const views = {
    <div class="stat"><b>${D.skills.length}</b>Skills tracked</div>
    <div class="stat"><b>${D.sources.length}</b>Sources</div>
   </div>
-  <h2>S-tier consensus starters</h2><p class="muted">AI synthesis of community lists, Dec 12–15 2026. Sources disagree — see each build's confidence.</p>
+  <h2>S-tier consensus starters</h2>
+  <p class="muted">Why these? They topped multiple independent community lists in launch week. Sources disagree on some — each build shows its confidence and provenance. Tiers will move with hotfixes.</p>
   <div class="grid">${s.map(buildCard).join("")}</div>
-  <h2>New player? Start here</h2><p><a class="btn" href="#/beginner">Beginner Path: character creation → endgame</a></p>
-  <h2>Beginner picks</h2><p>Easy + low budget: ${D.builds.filter(b=>b.difficulty==="Easy"&&b.budget==="Low").map(b=>`<a href="#/build/${esc(b.id)}">${esc(b.name)}</a>`).join(" · ")}</p>
-  <h2>Latest patch</h2>${simpleCards(D.patches.slice(0,2),"version","detail")}`;
+  <h2>Beginner picks (easy + low budget)</h2>
+  <div class="grid">${picks.slice(0,3).map(buildCard).join("")}</div>
+  <h2>Latest patch</h2>${artCards(D.patches.slice(0,2).map(p=>({...p,name:p.version+" — "+p.title})),"detail",p=>esc(p.date))}`;
  },
  beginner(){
   const bp=D.beginnerPath||{stages:[]};
   const picks=D.builds.filter(b=>b.difficulty==="Easy"&&b.budget==="Low");
-  const stages=bp.stages.map((st,i)=>`<article class="card stage"><div class="stage-num">${i}</div><div>
-   <h3>${esc(st.title)}</h3><p>${kindTag(st)}</p>
-   <ul>${st.bullets.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+  const stageGlyphs=["compass","sword","shield","portal","map","atlas","crown"];
+  const stages=bp.stages.map((st,i)=>{
+   const [g,deep,bright] = [stageGlyphs[i]||"gem","#22283a","#d9b45c"];
+   return `<article class="card stage">${banner(g,deep,bright,"#e07a4a","art-banner",st.title+" artwork")}
+   <div class="stage-top"><div class="stage-num">${i}</div><h3>${esc(st.title)}</h3></div>
+   <p>${kindTag(st)}</p>
+   <ol>${st.bullets.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
    ${i===0?`<p><b>Beginner-safe starters (Easy + Low budget):</b></p><div class="grid">${picks.map(buildCard).join("")}</div>`:""}
-   </div></article>`).join("");
+   </article>`;}).join("");
   return `<div class="notice"><b>Beginner Path</b> — ${esc(bp.intro||"")}</div>
-  <p class="muted">Every build page also has its own 3-stage progression (leveling → early maps → endgame). General rules here, build specifics there.</p>
+  <p class="muted">Follow the steps in order. Every build page also has its own 3-stage progression (leveling → early maps → endgame): general rules here, build specifics there.</p>
   <div class="timeline">${stages}</div>
-  <p><a class="btn secondary" href="#/builds">Browse all builds</a> <a class="btn secondary" href="#/mechanics">Mechanics</a> <a class="btn secondary" href="#/crafting">Crafting</a></p>`;
+  <div class="btn-row"><a class="btn secondary" href="#/builds">Browse all builds</a>
+  <a class="btn secondary" href="#/mechanics">Mechanics</a><a class="btn secondary" href="#/crafting">Crafting</a></div>`;
  },
  tiers(){
   const rows = ["S","A","B"].map(t=>`<div class="tier-row"><div class="tier-label tier-${t}">${t}</div><div class="tier-items">${
-    D.builds.filter(b=>b.tier===t).map(b=>`<a href="#/build/${esc(b.id)}">${esc(b.name)}<br><small class="muted">${esc(b.ascendancy)}</small></a>`).join("")||'<span class="muted">—</span>'}</div></div>`).join("");
-  const classes = D.classes.map(c=>`<tr><td>${tierBadge(c.tier)} <b>${esc(c.name)}</b>${c.note?`<br><small class="muted">${esc(c.note)}</small>`:""}</td><td>${esc(c.attributes)}</td><td>${esc(c.weapons)}</td><td>${c.ascendancies.map(esc).join(", ")}</td><td>${score(c.beginner)}</td><td>${esc(c.playstyle)}</td></tr>`).join("");
-  return `<p class="muted">Class facts are official; tiers are community-opinion synthesis (launch week). Templar and Marauder are not released yet.</p>${rows}
-  <h2>All classes &amp; ascendancies</h2><div class="table-wrap"><table><tr><th>Class</th><th>Attributes</th><th>Weapons</th><th>Ascendancies</th><th>Beginner</th><th>Playstyle</th></tr>${classes}</table></div>`;
+    D.builds.filter(b=>b.tier===t).map(b=>`<a href="#/build/${esc(b.id)}">${buildMedallion(b)}<span>${esc(b.name)}<small>${esc(b.class)} · ${esc(b.ascendancy)}</small></span></a>`).join("")||'<span class="muted">—</span>'}</div></div>`).join("");
+  const classes = D.classes.map(c=>{
+   const [deep,bright,accent,g] = artForClass(c.name);
+   return `<article class="card">${banner(g,deep,bright,accent,"art-banner",c.name+" heraldry")}
+   <h3>${tierBadge(c.tier)} ${esc(c.name)}</h3>
+   <p class="muted" style="margin-top:0">${esc(c.attributes)} · ${esc(c.weapons)}</p>
+   <p>${esc(c.playstyle)}</p>
+   ${c.note?`<p class="small muted">${esc(c.note)}</p>`:""}
+   <div class="bars">${bar("Beginner",c.beginner)}</div>
+   <div class="asc-chips">${c.ascendancies.map(a=>`<span class="asc-chip">${medallion(g,deep,bright,"medallion sm")}${esc(a)}</span>`).join("")}</div>
+   </article>`;}).join("");
+  return `<div class="notice"><b>How to read this list.</b> Class facts are official; tiers are an AI synthesis of community
+   opinion from launch week (Dec 12–15, 2026), cross-checked across the sources in
+   <a href="#/sources">Research Sources</a>. S = topped most lists, A = strong with one caveat, B = solid but slower or
+   less proven. Hotfixes move tiers — check each build's confidence before committing currency.
+   Templar and Marauder are not released yet.</div>
+  ${rows}
+  <h2>All classes &amp; ascendancies</h2><div class="grid wide">${classes}</div>`;
  },
  builds(){
   const uniq = k => [...new Set(D.builds.map(b=>b[k]))].sort();
-  const sel = (id,label,vals)=>`<label>${label} <select id="f-${id}"><option value="">All</option>${vals.map(v=>`<option>${esc(v)}</option>`).join("")}</select></label>`;
-  return `<div class="filters">
-   <input id="f-q" type="search" placeholder="Search builds…">
-   <label class="toggle"><input type="checkbox" id="f-beginner"> Beginner friendly (Easy + Low budget)</label>
-   ${sel("class","Class",uniq("class"))}${sel("ascendancy","Ascendancy",uniq("ascendancy"))}${sel("mainSkill","Main skill",uniq("mainSkill"))}
-   ${sel("budget","Budget",uniq("budget"))}${sel("difficulty","Difficulty",uniq("difficulty"))}${sel("version","Version",uniq("version"))}
-   <label>Min mapping <select id="f-mapping"><option value="0">Any</option><option>3</option><option>4</option><option>5</option></select></label>
-   <label>Min bossing <select id="f-bossing"><option value="0">Any</option><option>3</option><option>4</option><option>5</option></select></label>
-  </div><p id="build-count" class="muted"></p><div id="build-grid" class="grid"></div>`;
+  const sel = (id,label,vals)=>`<label>${label}<select id="f-${id}"><option value="">All</option>${vals.map(v=>`<option>${esc(v)}</option>`).join("")}</select></label>`;
+  return `<p class="muted">Filter instantly. Start with class or the beginner toggle; open <b>More filters</b> for the rest.</p>
+  <div class="filters">
+   <label class="f-search">Search<input id="f-q" type="search" placeholder="Build, skill, ascendancy…"></label>
+   <label class="toggle"><input type="checkbox" id="f-beginner"> Beginner friendly</label>
+   ${sel("class","Class",uniq("class"))}
+   <label>Sort by<select id="f-sort">
+     <option value="tier">Tier (S first)</option><option value="mapping">Mapping</option>
+     <option value="bossing">Bossing</option><option value="budget">Budget (low first)</option>
+     <option value="name">Name</option></select></label>
+  </div>
+  <div class="btn-row" style="margin-top:0">
+    <button class="btn secondary" id="f-more" aria-expanded="false">More filters</button>
+    <button class="btn secondary" id="f-reset">Reset all</button>
+  </div>
+  <div class="filters" id="f-advanced" hidden>
+   ${sel("ascendancy","Ascendancy",uniq("ascendancy"))}${sel("mainSkill","Main skill",uniq("mainSkill"))}
+   ${sel("budget","Budget",uniq("budget"))}${sel("difficulty","Difficulty",uniq("difficulty"))}
+   ${sel("tier","Tier",uniq("tier"))}${sel("version","Version",uniq("version"))}
+   <label>Min mapping<select id="f-mapping"><option value="0">Any</option><option>3</option><option>4</option><option>5</option></select></label>
+   <label>Min bossing<select id="f-bossing"><option value="0">Any</option><option>3</option><option>4</option><option>5</option></select></label>
+  </div>
+  <div id="active-chips" aria-live="polite"></div>
+  <p id="build-count" class="result-count"></p><div id="build-grid" class="grid"></div>`;
  },
  build(id){
   const b = D.builds.find(x=>x.id===id);
   if(!b) return `<div class="notice error">Build not found. <a href="#/builds">Back to database</a></div>`;
+  const [deep,bright,accent] = artForClass(b.class);
   const list = arr => `<ul>${(arr||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+  const gemColor = s => keyArt(s)[2];
+  const skillGems = (b.skills||[]).map(s=>`<li style="list-style:none;margin:.55em 0">
+    <span aria-hidden="true" style="display:inline-block;width:15px;height:15px;border-radius:50%;vertical-align:-2px;margin-right:10px;
+    background:radial-gradient(circle at 35% 30%,#fff8,${gemColor(s)} 45%,#10131b);border:1px solid ${gemColor(s)}"></span>${esc(s)}</li>`).join("");
+  const prog = b.progression ? `<div class="timeline">
+   ${[["Stage 1 · Leveling (Acts 1–6)",b.progression.leveling,"sword"],
+      ["Stage 2 · Early maps",b.progression.earlyMaps,"map"],
+      ["Stage 3 · Endgame",b.progression.endgame,"crown"]].map(([t,arr,g],i)=>`
+    <article class="card stage">${banner(g,deep,bright,accent,"art-banner",t+" artwork")}
+     <div class="stage-top"><div class="stage-num">${i+1}</div><h3>${t}</h3></div>
+     <ol>${(arr||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ol></article>`).join("")}
+   </div><p class="small muted">${esc(b.progression.kind)} — ${esc(b.progression.note)}
+   General journey: <a href="#/beginner">Beginner Path</a>.</p>`
+   : '<p class="muted">No progression recorded yet.</p>';
   return `<p><a href="#/builds">← Build Database</a></p>
-  <h2>${tierBadge(b.tier)} ${esc(b.name)}</h2>
+  ${banner(keyArt(b.mainSkill+" "+b.name)[0],deep,bright,accent,"art-banner tall",b.name+" hero artwork")}
+  <h2 style="margin-top:.2em">${tierBadge(b.tier)} ${esc(b.name)}</h2>
   <p class="muted">${esc(b.class)} · ${esc(b.ascendancy)} · Main skill: ${esc(b.mainSkill)} · Version ${esc(b.version)}</p>
-  <div class="stats"><div class="stat"><b>${esc(b.budget)}</b>Budget</div><div class="stat"><b>${esc(b.difficulty)}</b>Difficulty</div>
-  <div class="stat"><b>${b.mapping}/5</b>Mapping</div><div class="stat"><b>${b.bossing}/5</b>Bossing</div></div>
-  <p>${esc(b.summary)}</p>
-  <h2>Skill setup</h2>${list(b.skills)}<p class="small muted">Supports: ${esc(b.supports)}</p>
-  <h2>Equipment priorities</h2>${list(b.gear)}
-  <h2>Passive tree plan (directional)</h2><p>${esc(b.passive)}</p>
-  <div class="grid"><article class="card"><h3>Strengths</h3>${list(b.strengths)}</article>
-  <article class="card"><h3>Weaknesses</h3>${list(b.weaknesses)}</article></div>
-  <h2>Progression: leveling → early maps → endgame</h2>
-  ${b.progression?`<div class="timeline">
-   ${[["1 · Leveling (Acts 1–6)",b.progression.leveling],["2 · Early maps",b.progression.earlyMaps],["3 · Endgame",b.progression.endgame]].map(([t,arr])=>`<article class="card stage"><div><h3>${t}</h3><ul>${(arr||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></article>`).join("")}
-   </div><p class="small muted">${esc(b.progression.kind)} — ${esc(b.progression.note)} General journey: <a href="#/beginner">Beginner Path</a>.</p>`:'<p class="muted">No progression recorded yet.</p>'}
-  <h2>Provenance</h2><p>Creator/source: ${esc(b.creator)}<br>Kind: ${esc(b.kind)} · Confidence: ${esc(b.confidence)} · Verification: ${esc(b.verification)}</p>
-  <ul>${b.sources.map(u=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a></li>`).join("")}</ul>
-  <p><a class="btn secondary" href="#/compare">Compare with other builds</a></p>`;
+  <p>${pills(b)}</p>
+  <div class="bars" style="max-width:520px">${bar("Mapping",b.mapping)}${bar("Bossing",b.bossing)}</div>
+  <div class="tabs" role="tablist" aria-label="Build sections">
+   ${["Overview","Skills","Gear","Passives","Progression"].map((t,i)=>
+     `<button class="tab${i===0?" active":""}" role="tab" aria-selected="${i===0}" data-tab="${t.toLowerCase()}">${t}</button>`).join("")}
+  </div>
+  <section class="tab-panel" data-panel="overview">
+   <h2>Why this build</h2><p>${esc(b.summary)}</p>
+   <div class="grid">
+    <article class="card"><h3>Strengths</h3>${list(b.strengths)}</article>
+    <article class="card"><h3>Weaknesses</h3>${list(b.weaknesses)}</article>
+   </div>
+   <h2>Provenance</h2>
+   <p>Creator/source: ${esc(b.creator)}<br>Kind: ${esc(b.kind)} · Confidence: ${esc(b.confidence)} · Verification: ${esc(b.verification)}</p>
+   <ul>${b.sources.map(u=>`<li><a class="source-url" href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a></li>`).join("")}</ul>
+  </section>
+  <section class="tab-panel" data-panel="skills" hidden>
+   <h2>Skill setup</h2><ul style="padding-left:0">${skillGems}</ul>
+   <p class="muted">Supports: ${esc(b.supports)}</p>
+   <p>Why: the main skill carries clear and boss damage; the rest cover movement, defence, or single-target swaps.
+   Verify exact support links in the source guide — 1.0 changed several.</p>
+  </section>
+  <section class="tab-panel" data-panel="gear" hidden>
+   <h2>Equipment priorities</h2>
+   <p class="muted">In upgrade order — fix the top of the list first.</p>
+   <ol>${(b.gear||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+  </section>
+  <section class="tab-panel" data-panel="passives" hidden>
+   <h2>Passive tree plan (directional)</h2><p>${esc(b.passive)}</p>
+   <p>Why defence first: resistances and life pool decide whether maps feel playable; damage nodes come after caps.
+   Use a 1.0 planner for node-by-node — do not copy 0.5 trees (crit nodes were removed).</p>
+  </section>
+  <section class="tab-panel" data-panel="progression" hidden>
+   <h2>Progression: leveling → early maps → endgame</h2>${prog}
+  </section>
+  <div class="btn-row"><a class="btn secondary" href="#/compare">Compare with other builds</a>
+  <a class="btn secondary" href="#/beginner">Beginner Path</a></div>`;
  },
  compare(){
   const opts = D.builds.map(b=>`<option value="${esc(b.id)}">${esc(b.name)}</option>`).join("");
   return `<p class="muted">Pick 2–3 builds. Scores are synthesis ratings, not measured DPS.</p>
-  <div class="filters">${[0,1,2].map(i=>`<select id="cmp-${i}"><option value="">— none —</option>${opts}</select>`).join("")}</div>
+  <div class="filters">${[0,1,2].map(i=>`<label>Build ${i+1}<select id="cmp-${i}"><option value="">— none —</option>${opts}</select></label>`).join("")}</div>
   <div id="cmp-out"></div>`;
  },
  skills(){
-  return `<div class="filters"><input id="skill-q" type="search" placeholder="Search skills…"></div><div id="skill-out"></div>`;
+  return `<div class="filters"><label class="f-search">Search skills<input id="skill-q" type="search" placeholder="Skill, weapon, tag…"></label></div>
+  <p id="skill-count" class="result-count"></p><div id="skill-out"></div>`;
  },
- passive(){ return `<p class="muted">Directional guide — use a 1.0 planner for node-by-node trees. Do not copy 0.5 trees (crit nodes removed).</p>${simpleCards(D.passiveTree)}`; },
+ passive(){ return `<p class="muted">Directional guide — use a 1.0 planner for node-by-node trees. Do not copy 0.5 trees (crit nodes removed).</p>${artCards(D.passiveTree)}`; },
  items(){
-  return `<p class="muted">Unique notes are community opinion; verify rolls in game / PoE2DB before buying. Upgrade order: weapon → life/resists → movement speed → uniques that enable the build.</p>
-  <div class="table-wrap"><table><tr><th>Item</th><th>Slot</th><th>Why it matters</th><th>Kind / confidence</th></tr>
-  ${D.items.map(i=>`<tr><td><b>${esc(i.name)}</b>${i.source?`<br><small><a href="${esc(i.source)}" target="_blank" rel="noopener">source</a></small>`:""}</td><td>${esc(i.slot)}</td><td>${esc(i.note)}</td><td>${kindTag(i)}</td></tr>`).join("")}</table></div>`;
+  return `<p class="muted">Unique notes are community opinion; verify rolls in game / PoE2DB before buying.
+  Upgrade order: weapon → life/resists → movement speed → uniques that enable the build.</p>
+  ${artCards(D.items,"note",i=>esc(i.slot)+(i.source?` · <a href="${esc(i.source)}" target="_blank" rel="noopener">source</a>`:""))}`;
  },
- crafting(){ return simpleCards(D.crafting,"name","effect"); },
- bosses(){ return simpleCards(D.bosses); },
- farming(){ return simpleCards(D.farming); },
- mechanics(){ return simpleCards(D.mechanics); },
+ crafting(){ return `<p class="muted">Start with the beginner workflow card, then learn one system at a time. Currency is also your money — spend it on purpose.</p>${artCards(D.crafting,"effect")}`; },
+ bosses(){ return `<p class="muted">Each boss tests something different. Read the test first, then decide if your build is ready.</p>${artCards(D.bosses)}`; },
+ farming(){ return artCards(D.farming); },
+ mechanics(){ return `<p class="muted">The rules under every build. Resistances first — they are the difference between playable and miserable.</p>${artCards(D.mechanics)}`; },
  patches(){
-  return D.patches.map(p=>`<article class="card" style="margin-bottom:12px"><h3>${esc(p.version)} — ${esc(p.title)}</h3>
-  <p class="muted small">${esc(p.date)}</p><p>${esc(p.detail)}</p><p>${kindTag(p)} <a href="${esc(p.source)}" target="_blank" rel="noopener">source</a></p></article>`).join("");
+  return D.patches.map(p=>{const [g,deep,bright]=keyArt("scroll patch");
+   return `<article class="card" style="margin-bottom:18px">
+   <div class="card-head">${medallion(g,deep,bright)}<div><h3>${esc(p.version)} — ${esc(p.title)}</h3>
+   <div class="sub">${esc(p.date)}</div></div></div>
+   <p>${esc(p.detail)}</p><p>${kindTag(p)} <a href="${esc(p.source)}" target="_blank" rel="noopener">source</a></p></article>`;}).join("");
  },
  sources(){
-  return `<p class="muted">${esc(D.meta.factPolicy)}</p><div class="table-wrap"><table><tr><th>Source</th><th>Type</th><th>Used for</th></tr>
-  ${D.sources.map(s=>`<tr><td><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a><br><small class="muted">${esc(s.url)}</small></td><td>${esc(s.type)}</td><td>${esc(s.use)}</td></tr>`).join("")}</table></div>`;
+  return `<p class="muted">${esc(D.meta.factPolicy)}</p>
+  <div class="grid">${D.sources.map(s=>{const [g,deep,bright]=keyArt("book source");
+   return `<article class="card"><div class="card-head">${medallion(g,deep,bright)}
+   <div><h3><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></h3>
+   <div class="sub">${esc(s.type)}</div></div></div>
+   <p>${esc(s.use)}</p><p class="source-url muted">${esc(s.url)}</p></article>`;}).join("")}</div>`;
  },
  control(){
   return `<div id="control-status" class="notice">Checking for local research server…</div>
   <h2>Research a topic / URLs</h2>
   <label>Topic <input type="text" id="topic" placeholder="e.g. trap infiltrator 1.0"></label>
   <label>URLs (one per line, optional — blank = seed sources) <textarea id="urls" rows="4" placeholder="https://…"></textarea></label>
-  <button class="btn" id="run-research">Start research</button>
-  <button class="btn secondary" id="refresh-stats">Refresh stats / logs</button>
+  <div class="btn-row"><button class="btn" id="run-research">Start research</button>
+  <button class="btn secondary" id="refresh-stats">Refresh stats / logs</button></div>
   <h2>Database statistics</h2><pre id="stats-out">—</pre>
   <h2>Outdated entries</h2><pre id="outdated-out">—</pre>
   <h2>Research log</h2><pre id="logs-out">—</pre>`;
  }
 };
 
+/* ================= wiring ================= */
 function wireBuilds(){
  const grid=$("#build-grid"); if(!grid) return;
+ const FILTERS=[["class","Class"],["ascendancy","Ascendancy"],["mainSkill","Main skill"],
+   ["budget","Budget"],["difficulty","Difficulty"],["tier","Tier"],["version","Version"]];
+ const get=id=>$("#f-"+id).value;
+ const reset=()=>{
+   $("#f-q").value=""; $("#f-beginner").checked=false; $("#f-sort").value="tier";
+   FILTERS.forEach(([k])=>$("#f-"+k).value="");
+   $("#f-mapping").value="0"; $("#f-bossing").value="0"; apply();
+ };
  const apply=()=>{
   const q=$("#f-q").value.toLowerCase();
-  const get=id=>$("#f-"+id).value;
-  const out=D.builds.filter(b=>
+  let out=D.builds.filter(b=>
    (!q||JSON.stringify(b).toLowerCase().includes(q)) &&
-   ["class","ascendancy","mainSkill","budget","difficulty","version"].every(k=>!get(k)||b[k]===get(k)) &&
+   FILTERS.every(([k])=>!get(k)||b[k]===get(k)) &&
    b.mapping>=+get("mapping") && b.bossing>=+get("bossing") &&
    (!$("#f-beginner").checked || (b.difficulty==="Easy"&&b.budget==="Low")));
-  $("#build-count").textContent=`${out.length} of ${D.builds.length} builds`;
-  grid.innerHTML=out.map(buildCard).join("")||'<p class="muted">No builds match those filters.</p>';
+  const sort=get("sort"), tierRank={S:0,A:1,B:2,C:3}, budgetRank={Low:0,Medium:1,High:2};
+  out.sort((a,b)=> sort==="mapping" ? b.mapping-a.mapping || b.bossing-a.bossing
+    : sort==="bossing" ? b.bossing-a.bossing || b.mapping-a.mapping
+    : sort==="budget" ? (budgetRank[a.budget]??9)-(budgetRank[b.budget]??9)
+    : sort==="name" ? a.name.localeCompare(b.name)
+    : tierRank[a.tier]-tierRank[b.tier] || (b.mapping+b.bossing)-(a.mapping+a.bossing));
+  $("#build-count").innerHTML=`${out.length} <span class="muted">of ${D.builds.length} builds</span>`;
+  grid.innerHTML=out.map(buildCard).join("")||'<p class="muted">No builds match those filters. Try Reset all.</p>';
+  const chips=[];
+  if(q) chips.push(["q","Search: "+$("#f-q").value]);
+  if($("#f-beginner").checked) chips.push(["beginner","Beginner friendly"]);
+  FILTERS.forEach(([k,label])=>{ if(get(k)) chips.push([k,label+": "+get(k)]); });
+  if(+get("mapping")) chips.push(["mapping","Mapping ≥ "+get("mapping")]);
+  if(+get("bossing")) chips.push(["bossing","Bossing ≥ "+get("bossing")]);
+  $("#active-chips").innerHTML = chips.length
+    ? `<p class="small muted" style="margin-bottom:4px">Active filters (tap × to remove):</p>` +
+      chips.map(([k,label])=>`<button class="chip" data-clear="${k}" aria-label="Remove filter ${esc(label)}">${esc(label)} <b aria-hidden="true">×</b></button>`).join("")
+    : "";
+  document.querySelectorAll("[data-clear]").forEach(btn=>btn.addEventListener("click",()=>{
+    const k=btn.dataset.clear;
+    if(k==="q") $("#f-q").value="";
+    else if(k==="beginner") $("#f-beginner").checked=false;
+    else if(k==="mapping"||k==="bossing") $("#f-"+k).value="0";
+    else $("#f-"+k).value="";
+    apply();
+  }));
  };
- document.querySelectorAll(".filters input,.filters select").forEach(el=>el.addEventListener("input",apply)); apply();
+ document.querySelectorAll(".filters input,.filters select").forEach(el=>el.addEventListener("input",apply));
+ $("#f-reset").addEventListener("click",reset);
+ $("#f-more").addEventListener("click",e=>{
+   const adv=$("#f-advanced"), open=adv.hidden;
+   adv.hidden=!open; e.currentTarget.setAttribute("aria-expanded",String(open));
+   e.currentTarget.textContent=open?"Fewer filters":"More filters";
+ });
+ apply();
+}
+function wireTabs(){
+ const tabs=document.querySelectorAll(".tab"); if(!tabs.length) return;
+ tabs.forEach(tab=>tab.addEventListener("click",()=>{
+   tabs.forEach(t=>{t.classList.toggle("active",t===tab);t.setAttribute("aria-selected",String(t===tab));});
+   document.querySelectorAll(".tab-panel").forEach(p=>p.hidden = p.dataset.panel!==tab.dataset.tab);
+ }));
 }
 function wireCompare(){
  const out=$("#cmp-out"); if(!out) return;
@@ -165,7 +506,7 @@ function wireCompare(){
   const picked=[0,1,2].map(i=>D.builds.find(b=>b.id===$("#cmp-"+i).value)).filter(Boolean);
   if(picked.length<2){out.innerHTML='<p class="muted">Pick at least two builds.</p>';return;}
   const row=(label,f)=>`<tr><th>${label}</th>${picked.map(b=>`<td>${f(b)}</td>`).join("")}</tr>`;
-  out.innerHTML=`<div class="table-wrap"><table>${row("",b=>`<b>${tierBadge(b.tier)} ${esc(b.name)}</b>`)}
+  out.innerHTML=`<div class="table-wrap"><table>${row("",b=>`${buildMedallion(b)} <b>${tierBadge(b.tier)} <a href="#/build/${esc(b.id)}">${esc(b.name)}</a></b>`)}
   ${row("Class / Ascendancy",b=>esc(b.class+" / "+b.ascendancy))}${row("Main skill",b=>esc(b.mainSkill))}
   ${row("Budget",b=>esc(b.budget))}${row("Difficulty",b=>esc(b.difficulty))}
   ${row("Mapping",b=>score(b.mapping))}${row("Bossing",b=>score(b.bossing))}
@@ -179,8 +520,8 @@ function wireSkills(){
  const apply=()=>{
   const q=$("#skill-q").value.toLowerCase();
   const list=D.skills.filter(s=>!q||JSON.stringify(s).toLowerCase().includes(q));
-  out.innerHTML=`<div class="table-wrap"><table><tr><th>Skill</th><th>Type</th><th>Weapon</th><th>Tags</th><th>Note</th></tr>
-  ${list.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.type)}</td><td>${esc(s.weapon)}</td><td>${esc(s.tags)}</td><td>${esc(s.note)}<br>${kindTag(s)}</td></tr>`).join("")}</table></div>`;
+  $("#skill-count").innerHTML=`${list.length} <span class="muted">of ${D.skills.length} skills</span>`;
+  out.innerHTML=artCards(list,"note",s=>`${esc(s.type)} · ${esc(s.weapon)} · ${esc(s.tags)}`);
  };
  $("#skill-q").addEventListener("input",apply); apply();
 }
@@ -220,7 +561,7 @@ function render(){
  $("#page-title").textContent=title; document.title=title+" · PoE 2 Research Platform";
  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("active",a.dataset.nav===page||(page==="build"&&a.dataset.nav==="builds")));
  $("#app").innerHTML = page==="build" ? views.build(arg) : (views[page]||views.dashboard)();
- wireBuilds(); wireCompare(); wireSkills(); wireControl();
+ wireBuilds(); wireTabs(); wireCompare(); wireSkills(); wireControl();
  window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",render);
