@@ -201,6 +201,69 @@ class TestKnowledge(unittest.TestCase):
                              capture_output=True, text=True)
         self.assertEqual(out.returncode, 0, out.stderr)
 
+    def test_tree_art_and_recommended_allocations(self):
+        # art coordinate parts parse; coverage; CDN host allowlist
+        parts = sorted((ROOT / "assets").glob("tree-art-[0-9]*.js"),
+                       key=lambda x: int(x.stem.split("-")[2]))
+        self.assertGreaterEqual(len(parts), 1)
+        payload = "".join(json.loads(x.read_text(encoding="utf-8")
+                          .split(".push(", 1)[1].rstrip(");\n")) for x in parts)
+        art = json.loads(payload)
+        self.assertEqual(art["meta"]["tag"], "1.0.0")
+        self.assertTrue(art["meta"]["cdn"].startswith(
+            "https://cdn.jsdelivr.net/gh/grindinggear/poe2-skilltree-export@1.0.0/"))
+        cov = art["meta"]["coverage"]
+        self.assertEqual(cov["total"], 5592)
+        self.assertGreaterEqual(cov["mapped"] / cov["total"], 0.85)
+        self.assertEqual(len(art["nodeIcon"]), 5592)
+        self.assertEqual(cov["byType"]["keystone"], [38, 38])
+        self.assertEqual(cov["byType"]["notable"], [1324, 1324])
+        for frame in ("KeystoneFrameAllocated", "NotableFrameUnallocated",
+                      "PSSkillFrameActive", "JewelFrameAllocated"):
+            self.assertIn(frame, art["frames"])
+        self.assertEqual(len(art["backgrounds"]), 10)
+        planner = (ROOT / "assets/tree-planner.js").read_text(encoding="utf-8")
+        for needle in ("skills.webp", "skills-disabled.webp", "frame.webp",
+                       "drawImage", "onerror", "Tree data + node art",
+                       "applyRecommended", "tp-rec", "tp-stage", "nextTargets"):
+            self.assertIn(needle, planner)
+        # recommended allocations: valid, connected, within budget, stages subsets
+        tree_parts = sorted((ROOT / "assets").glob("tree-[0-9]*.js"),
+                            key=lambda x: int(x.stem.split("-")[1]))
+        tpayload = "".join(json.loads(x.read_text(encoding="utf-8")
+                           .split(".push(", 1)[1].rstrip(");\n")) for x in tree_parts)
+        tree = json.loads(tpayload)
+        nodes = tree["nodes"]
+        by_id = {n[0]: i for i, n in enumerate(nodes)}
+        adj = [[] for _ in nodes]
+        for a, b in tree["edges"]:
+            adj[a].append(b); adj[b].append(a)
+        cls_index = {c["name"]: c["index"] for c in tree["classes"]}
+        for b in self.k["builds"]:
+            ta = b["detail"]["treeAllocation"]
+            self.assertEqual(ta["basis"], "derived-from-priorities", b["id"])
+            self.assertLessEqual(len(ta["nodeIds"]), 123, b["id"])
+            self.assertLessEqual(len(ta["ascendancyNodeIds"]), 8, b["id"])
+            self.assertTrue(all(i in by_id for i in ta["nodeIds"]), b["id"])
+            root = next(i for i, n in enumerate(nodes)
+                        if n[3] == 4 and cls_index[b["class"]] in n[7])
+            alloc = {by_id[i] for i in ta["nodeIds"]}
+            seen, stack = {root}, [root]
+            while stack:
+                cur = stack.pop()
+                for nb in adj[cur]:
+                    if nb in alloc and nb not in seen:
+                        seen.add(nb); stack.append(nb)
+            self.assertEqual(seen - {root}, alloc, b["id"] + " connected")
+            ai = tree["ascIds"].index(ta["ascendancy"])
+            self.assertTrue(all(nodes[by_id[i]][6] == ai
+                                for i in ta["ascendancyNodeIds"]), b["id"])
+            st = ta["stages"]
+            self.assertTrue(set(st["leveling"]) <= set(st["earlyMaps"])
+                            <= set(st["endgame"]) == set(ta["nodeIds"]), b["id"])
+            for tg in ta["targets"]:
+                self.assertIn(tg["id"], by_id, b["id"])
+
     def test_attribution_present(self):
         verbatim = ("Unofficial fan site, not affiliated with or endorsed by Grinding Gear Games. "
                     "Path of Exile 2 and game icons are trademarks/property of Grinding Gear Games, "

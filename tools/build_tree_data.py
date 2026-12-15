@@ -6,10 +6,12 @@ Usage:
   curl -L -o /tmp/data.json https://raw.githubusercontent.com/grindinggear/poe2-skilltree-export/1.0.0/data.json
   python3 tools/build_tree_data.py /tmp/data.json [--tag 1.0.0] [--commit <sha>]
 Writes assets/tree-1.js..tree-N.js (chunked <60KB each for GitHub push limits).
-Only factual tree data (positions, connections, names, stat text) is kept;
-no GGG sprite atlases/art are bundled — rendering is original canvas code.
+Tree data + atlas COORDINATES are kept locally; the atlas IMAGES themselves
+(skills/frame/background webp) are hotlinked at runtime from jsDelivr's mirror
+of the official repo at the same tag, with styled-circle fallback offline.
+Binary art is never bundled or pushed.
 """
-import argparse, json, sys
+import argparse, json, sys, urllib.request
 from datetime import date
 from pathlib import Path
 
@@ -71,25 +73,84 @@ def convert(d, tag, commit):
         "edges": [list(e) for e in sorted(edges)],
     }
 
+CDN = "https://cdn.jsdelivr.net/gh/grindinggear/poe2-skilltree-export@{tag}/assets/"
+CLASSES_BG = ["warrior","ranger","huntress","witch","sorceress","mercenary",
+              "monk","druid","duelist","shadow"]
+
+def fetch_json(url):
+    with urllib.request.urlopen(url, timeout=60) as r:
+        return json.load(r)
+
+def build_art(d, tag, assets_dir=None):
+    """Atlas coordinate maps: node -> icon rect, frames, class backgrounds."""
+    def load(name):
+        if assets_dir:
+            return json.load(open(Path(assets_dir) / name, encoding="utf-8"))
+        return fetch_json(CDN.format(tag=tag) + name)
+    skills = load("skills.json")["frames"]
+    icon_rect, icons = {}, []
+    for key, v in skills.items():
+        path = key.split(":", 1)[1]
+        f = v["frame"]
+        icon_rect[path] = len(icons)
+        icons.append([f["x"], f["y"], f["w"], f["h"]])
+    nodes = {k: v for k, v in d["nodes"].items() if "x" in v}
+    node_icon, by_type = [], {}
+    type_names = {v: k for k, v in T.items()}
+    for n in nodes.values():
+        idx = icon_rect.get(n.get("icon") or "", -1)
+        node_icon.append(idx)
+        tn = type_names[node_type(n)]
+        tot, got = by_type.get(tn, (0, 0))
+        by_type[tn] = (tot + 1, got + (1 if idx >= 0 else 0))
+    frames = {k.split(":", 1)[1]: [v["frame"]["x"], v["frame"]["y"],
+                                    v["frame"]["w"], v["frame"]["h"]]
+              for k, v in load("frame.json")["frames"].items()}
+    backgrounds = {}
+    for cls in CLASSES_BG:
+        bj = load(f"background-{cls}.json")["frames"]
+        rects = [bj[k]["frame"] for k in sorted(bj, key=lambda k: int(k.rsplit("Class",1)[1]))]
+        backgrounds[cls] = {"file": f"background-{cls}.webp",
+                            "rects": [[r["x"], r["y"], r["w"], r["h"]] for r in rects]}
+    mapped = sum(1 for i in node_icon if i >= 0)
+    return {"meta": {"source": "GGG official poe2-skilltree-export atlas coordinates",
+                     "tag": tag, "cdn": CDN.format(tag=tag),
+                     "coverage": {"mapped": mapped, "total": len(node_icon),
+                                  "byType": {k: list(v) for k, v in sorted(by_type.items())}}},
+            "icons": icons, "nodeIcon": node_icon, "frames": frames,
+            "backgrounds": backgrounds}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("data_json")
     ap.add_argument("--tag", default="1.0.0")
     ap.add_argument("--commit", default="73854d1d3484e99dac5a4f82f3b6e0ab9ee45c18")
+    ap.add_argument("--assets-dir", default=None,
+                    help="dir with atlas JSONs; default: fetch from jsDelivr mirror of the tag")
     a = ap.parse_args()
     d = json.load(open(a.data_json, encoding="utf-8"))
     payload = json.dumps(convert(d, a.tag, a.commit), ensure_ascii=False, separators=(",", ":"))
     chunks = [payload[i:i + CHUNK] for i in range(0, len(payload), CHUNK)]
     assets = ROOT / "assets"
-    for old in assets.glob("tree-*.js"):
-        if old.name != "tree-planner.js":
-            old.unlink()
+    for old in assets.glob("tree-[0-9]*.js"):
+        old.unlink()
     for i, chunk in enumerate(chunks, 1):
         (assets / f"tree-{i}.js").write_text(
             "window.__TREE_PARTS=(window.__TREE_PARTS||[]);"
             f"window.__TREE_PARTS.push({json.dumps(chunk, ensure_ascii=False)});\n", encoding="utf-8")
     (assets / "tree-parts.json").write_text(json.dumps({"parts": len(chunks)}), encoding="utf-8")
     print(f"wrote {len(chunks)} parts, {len(payload)} chars payload")
+    art = build_art(d, a.tag, a.assets_dir)
+    apayload = json.dumps(art, ensure_ascii=False, separators=(",", ":"))
+    achunks = [apayload[i:i + CHUNK] for i in range(0, len(apayload), CHUNK)]
+    for old in assets.glob("tree-art-*.js"):
+        old.unlink()
+    for i, chunk in enumerate(achunks, 1):
+        (assets / f"tree-art-{i}.js").write_text(
+            "window.__TREE_ART_PARTS=(window.__TREE_ART_PARTS||[]);"
+            f"window.__TREE_ART_PARTS.push({json.dumps(chunk, ensure_ascii=False)});\n", encoding="utf-8")
+    print(f"wrote {len(achunks)} art parts, coverage {art['meta']['coverage']['mapped']}/{art['meta']['coverage']['total']}")
     print(json.dumps(json.loads(payload)["meta"], indent=1))
 
 if __name__ == "__main__":

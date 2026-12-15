@@ -314,11 +314,11 @@ function itemCard(i){
 function treeAtlas(){
  const a=D.passiveTreeAtlas; if(!a) return "";
  return `<h2>Full passive tree planner — exact 1.0 tree</h2>
- <p class="muted">Every node, connection and stat from GGG's official export (poe2-skilltree-export, tag 1.0.0, fetched 2026-12-15), rendered in this site's own style. Allocate with auto-pathing, search, zoom, share via the address-bar link.</p>
+ <p class="muted">Every node, connection and stat from GGG's official export (poe2-skilltree-export, tag 1.0.0, fetched 2026-12-15), with the real in-game node icons and frames. Allocate with auto-pathing, search, zoom, share via the address-bar link.</p>
  <p class="planner-links"><a class="planner-btn" href="${esc(a.plannerUrl)}" target="_blank" rel="noopener">Open Maxroll Passive Tree planner \u2197</a>
  <a class="planner-btn alt" href="${esc(a.officialUrl)}" target="_blank" rel="noopener">Official tree page \u2197</a></p>
  <div id="tree-planner"><p class="muted">Loading exact tree data\u2026</p></div>
- <p class="small faint">Tree data: GGG official poe2-skilltree-export 1.0.0 (github.com/grindinggear/poe2-skilltree-export); rendering original; unofficial fan site, not affiliated with or endorsed by Grinding Gear Games.</p>
+ <p class="small faint">Tree data + node art: GGG official poe2-skilltree-export 1.0.0 (github.com/grindinggear/poe2-skilltree-export), atlas images via cdn.jsdelivr.net; unofficial fan site, not affiliated with or endorsed by Grinding Gear Games.</p>
  <div class="grid">${a.regions.map(r=>`<article class="card"><h3>${esc(r.name)}</h3><p>${esc(r.focus)}</p></article>`).join("")}</div>`;
 }
 let treeLoadPromise=null;
@@ -329,13 +329,16 @@ function loadTreePlanner(){
   treeLoadPromise=(async()=>{
    for(let i=1;i<=40;i++){ try{ await load("assets/tree-"+i+".js"); }catch(e){ break; } }
    if(!window.__TREE_PARTS||!window.__TREE_PARTS.length) throw new Error("no tree parts");
+   for(let i=1;i<=10;i++){ try{ await load("assets/tree-art-"+i+".js"); }catch(e){ break; } }
    await load("assets/tree-planner.js");
   })();
  }
  treeLoadPromise.then(()=>{
   const el2=document.querySelector("#tree-planner"); if(!el2||el2.dataset.mounted) return;
   const data=JSON.parse(window.__TREE_PARTS.join(""));
-  window.TreePlanner.mount(el2,data,window.__passiveQuery||"");
+  let art=null; try{ art=JSON.parse((window.__TREE_ART_PARTS||[]).join("")); }catch(e){}
+  const rec={}; D.builds.forEach(b=>{ if(b.detail&&b.detail.treeAllocation) rec[b.id]={name:b.name,...b.detail.treeAllocation}; });
+  window.TreePlanner.mount(el2,data,window.__passiveQuery||"",art,rec);
   el2.dataset.mounted="1";
  }).catch(()=>{ const el2=document.querySelector("#tree-planner");
   if(el2) el2.innerHTML='<p class="notice">Tree data failed to load \u2014 use the Maxroll planner link above.</p>'; });
@@ -516,6 +519,10 @@ const views = {
    <h2>Key uniques</h2>${ulist(d.keyUniques)}
   </section>
   <section class="tab-panel" data-panel="passives" hidden>
+   ${d.treeAllocation?`<article class="card"><h2>Recommended tree — auto-allocate</h2>
+   <p>${d.treeAllocation.points}/123 passive + ${d.treeAllocation.ascendancyPoints}/8 ascendancy points · ${d.treeAllocation.targets.length} target notables/keystones · basis: ${esc(d.treeAllocation.basis)} (confidence ${esc(d.treeAllocation.confidence)})</p>
+   <p class="muted">${esc(d.treeAllocation.source)}</p>
+   <p><a class="planner-btn" href="#/passive?b=${esc(b.id)}&s=endgame">Load recommended tree in planner</a></p></article>`:""}
    <h2>Ascendancy order</h2>${olist(d.ascendancyOrder)}
    <h2>Passive priorities</h2>${olist(d.passivePriorities)}
    <p class="muted">Direction: ${esc(b.passive)}</p>

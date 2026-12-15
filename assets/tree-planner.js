@@ -1,7 +1,9 @@
 "use strict";
 /* Full passive tree planner — original canvas rendering.
-   Tree DATA: GGG official poe2-skilltree-export (see meta in tree parts);
-   no Maxroll code/art/data, no GGG sprite art. Unofficial fan site. */
+   Tree data + node art: GGG official poe2-skilltree-export 1.0.0
+   (github.com/grindinggear/poe2-skilltree-export); atlas images hotlinked
+   from cdn.jsdelivr.net mirror of that repo, styled-circle fallback offline.
+   No Maxroll code/art/data. Unofficial fan site. */
 (function () {
   const TYPE = { small:0, notable:1, keystone:2, jewel:3, start:4, ascStart:5, mastery:6, attribute:7, choice:8 };
   const TYPE_NAME = ["Passive","Notable","Keystone","Jewel Socket","Class Start","Ascendancy Start","Mastery","Attribute","Choice"];
@@ -70,7 +72,8 @@
   function decodeState(str) {
     const p = new URLSearchParams(str || "");
     const ids = k => (p.get(k) || "").split(".").filter(Boolean).map(Number).filter(Number.isFinite);
-    return { cls: p.get("c") || "", asc: p.get("a") || "", main: ids("n"), ascNodes: ids("m") };
+    return { cls: p.get("c") || "", asc: p.get("a") || "", main: ids("n"), ascNodes: ids("m"),
+             build: p.get("b") || "", stage: p.get("s") || "endgame" };
   }
   const logic = { TYPE, buildGraph, shortestPath, reachable, toggleNode, encodeState, decodeState };
   if (typeof module !== "undefined" && module.exports) { module.exports = logic; return; }
@@ -79,7 +82,7 @@
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
   const cleanStats = s => s.replace(/\[([^|\]]+)\|([^\]]+)\]/g, "$2").replace(/\[([^\]]+)\]/g, "$1");
 
-  function mount(el, data, initialHash) {
+  function mount(el, data, initialHash, art, recommended) {
     const graph = buildGraph(data);
     const N = data.nodes;
     const released = data.classes.filter(c => c.ascendancies.length);
@@ -88,7 +91,8 @@
       return N.findIndex(n => n[3] === TYPE.start && n[7].includes(c.index));
     };
     const state = { cls: "Witch", asc: "", main: new Set(), ascAlloc: new Set(),
-                    view: { x: 0, y: 0, k: 0.02 }, hover: -1, searchHits: new Set() };
+                    view: { x: 0, y: 0, k: 0.02 }, hover: -1, searchHits: new Set(),
+                    recBuild: "", recStage: "endgame" };
     const init = decodeState(initialHash);
     if (released.some(c => c.name === init.cls)) state.cls = init.cls;
     const clsObj = () => released.find(c => c.name === state.cls);
@@ -96,6 +100,25 @@
     for (const id of init.main) { const i = graph.byId.get(id); if (i !== undefined && N[i][6] < 0) state.main.add(i); }
     for (const id of init.ascNodes) { const i = graph.byId.get(id); if (i !== undefined && data.ascIds[N[i][6]] === state.asc) state.ascAlloc.add(i); }
     pruneMain(); pruneAsc();
+    /* real GGG atlas art (hotlinked, optional — circles are the fallback) */
+    const artImgs = {};
+    function loadArtImg(key, file) {
+      if (!art || artImgs[key]) return;
+      const img = new Image();
+      img.referrerPolicy = "no-referrer";
+      img.onload = () => { artImgs[key] = img; draw(); };
+      img.onerror = () => { artImgs[key] = null; };
+      artImgs[key] = "loading";
+      img.src = art.meta.cdn + file;
+    }
+    function ensureArt() {
+      if (!art) return;
+      loadArtImg("skills", "skills.webp");
+      loadArtImg("disabled", "skills-disabled.webp");
+      loadArtImg("frame", "frame.webp");
+      const bg = art.backgrounds[state.cls.toLowerCase()];
+      if (bg) loadArtImg("bg:" + state.cls, bg.file);
+    }
 
     el.innerHTML = `
     <div class="tp-controls">
@@ -110,7 +133,19 @@
       <button type="button" id="tp-reset">Reset</button>
       <button type="button" id="tp-export">Export</button>
       <button type="button" id="tp-import">Import</button>
+      ${recommended ? `<label>Recommended build trees <select id="tp-rec">
+        <option value="">— pick a build —</option>
+        ${Object.entries(recommended).map(([id, r]) =>
+          `<option value="${id}">${esc(r.name)} (${r.points} pts)</option>`).join("")}
+      </select></label>
+      <label id="tp-stage-wrap" hidden>Stage <select id="tp-stage">
+        <option value="leveling">Leveling (~40 pts)</option>
+        <option value="earlyMaps">Early maps (~80 pts)</option>
+        <option value="endgame">Endgame (full)</option>
+      </select></label>
+      <button type="button" id="tp-reload-rec" hidden>Reload recommended</button>` : ""}
     </div>
+    <div class="tp-banner" id="tp-banner" hidden></div>
     <div class="tp-stage">
       <canvas id="tp-canvas" aria-label="Passive skill tree planner canvas"></canvas>
       <div class="tp-ascbox"><div class="tp-asc-title" id="tp-asc-title"></div>
@@ -145,7 +180,8 @@
     function syncHash() {
       const q = encodeState(state.cls, state.asc,
         [...state.main].map(i => N[i][0]), [...state.ascAlloc].map(i => N[i][0]));
-      history.replaceState(null, "", "#/passive?" + q);
+      history.replaceState(null, "", "#/passive?" + q +
+        (state.recBuild ? `&b=${state.recBuild}&s=${state.recStage}` : ""));
       el.querySelector("#tp-points").textContent =
         `Passive ${state.main.size}/123 · Ascendancy ${state.ascAlloc.size}/8`;
     }
@@ -164,17 +200,58 @@
       return { w: r.width, h: r.height, dpr };
     }
     const RADIUS = { 0:26, 1:52, 2:88, 3:58, 4:120, 5:80, 6:30, 7:30, 8:64 };
-    function drawNode(c2, n, sx, sy, k, allocated, isRoot) {
+    const FRAME_FOR = { // [unallocated, canAllocate, allocated] frame-atlas names
+      0:["PSSkillFrame","PSSkillFrameHighlighted","PSSkillFrameActive"],
+      1:["NotableFrameUnallocated","NotableFrameCanAllocate","NotableFrameAllocated"],
+      2:["KeystoneFrameUnallocated","KeystoneFrameCanAllocate","KeystoneFrameAllocated"],
+      3:["JewelFrameUnallocated","JewelFrameCanAllocate","JewelFrameAllocated"],
+      7:["PSSkillFrame","PSSkillFrameHighlighted","PSSkillFrameActive"],
+      8:["AscendancyFrameMultichoiceUnallocated","AscendancyFrameMultichoiceCanAllocate","AscendancyFrameMultichoiceAllocated"] };
+    const ASC_FRAME_FOR = {
+      0:["AscendancyFrameNormalUnallocated","AscendancyFrameNormalCanAllocate","AscendancyFrameNormalAllocated"],
+      1:["AscendancyFrameNotableUnallocated","AscendancyFrameNotableCanAllocate","AscendancyFrameNotableAllocated"],
+      7:["AscendancyFrameNormalUnallocated","AscendancyFrameNormalCanAllocate","AscendancyFrameNormalAllocated"] };
+    /* Draw real atlas icon+frame if loaded and big enough on screen; else circle. */
+    function drawArtNode(c2, i, n, sx, sy, k, allocated, canAlloc, inAsc) {
+      if (!art || !artImgs.frame || artImgs.frame === "loading") return false;
+      const idx = art.nodeIcon[i];
+      const img = allocated ? artImgs.skills : artImgs.disabled;
+      if (idx < 0 || !img || img === "loading") return false;
+      const rect = art.icons[idx], dia = rect[2] * 2 * k; // atlas scale 0.5
+      if (dia < (inAsc ? 7 : 9)) return false;
+      c2.drawImage(img, rect[0], rect[1], rect[2], rect[3],
+                   sx - dia / 2, sy - dia / 2, dia, dia * rect[3] / rect[2]);
+      const table = (inAsc && ASC_FRAME_FOR[n[3]]) || FRAME_FOR[n[3]];
+      const fname = table && table[allocated ? 2 : canAlloc ? 1 : 0];
+      const fr = fname && art.frames[fname];
+      if (fr) {
+        const fd = fr[2] * 2 * k;
+        c2.drawImage(artImgs.frame, fr[0], fr[1], fr[2], fr[3],
+                     sx - fd / 2, sy - fd * fr[3] / fr[2] / 2, fd, fd * fr[3] / fr[2]);
+      }
+      return true;
+    }
+    function canAllocSet(allocated, root) {
+      const s = new Set();
+      for (const i of [root, ...allocated])
+        for (const nb of graph.adj[i]) if (!allocated.has(nb) && nb !== root) s.add(nb);
+      return s;
+    }
+    function drawNode(c2, n, sx, sy, k, allocated, isRoot, i, canAlloc, inAsc) {
       const t = n[3], r = Math.max(1.6, RADIUS[t] * k);
-      c2.beginPath(); c2.arc(sx, sy, r, 0, 7);
-      if (t === TYPE.mastery) { c2.fillStyle = "rgba(160,140,90,.18)"; c2.fill(); return; }
-      c2.fillStyle = allocated || isRoot ? "#e8c15a" :
-        t === TYPE.keystone ? "#7a4a8c" : t === TYPE.notable ? "#8c6a2f" :
-        t === TYPE.jewel ? "#3f7a6a" : t === TYPE.start ? (CLASS_COLORS[state.cls] || "#c9a13b") : "#4a4234";
-      c2.fill();
-      c2.lineWidth = Math.max(1, (t === TYPE.keystone || t === TYPE.start ? 3.4 : 1.6) * Math.min(1, k * 6));
-      c2.strokeStyle = allocated || isRoot ? "#ffe9a8" : "#c9a13b";
-      c2.stroke();
+      const drewArt = i !== undefined && !isRoot && t !== TYPE.mastery && t !== TYPE.start &&
+        drawArtNode(c2, i, n, sx, sy, k, allocated, canAlloc, inAsc);
+      if (!drewArt) {
+        c2.beginPath(); c2.arc(sx, sy, r, 0, 7);
+        if (t === TYPE.mastery) { c2.fillStyle = "rgba(160,140,90,.18)"; c2.fill(); return; }
+        c2.fillStyle = allocated || isRoot ? "#e8c15a" :
+          t === TYPE.keystone ? "#7a4a8c" : t === TYPE.notable ? "#8c6a2f" :
+          t === TYPE.jewel ? "#3f7a6a" : t === TYPE.start ? (CLASS_COLORS[state.cls] || "#c9a13b") : "#4a4234";
+        c2.fill();
+        c2.lineWidth = Math.max(1, (t === TYPE.keystone || t === TYPE.start ? 3.4 : 1.6) * Math.min(1, k * 6));
+        c2.strokeStyle = allocated || isRoot ? "#ffe9a8" : "#c9a13b";
+        c2.stroke();
+      }
       if ((t === TYPE.start && k > 0.008) || (t === TYPE.keystone && k > 0.03)) {
         c2.fillStyle = "#e8dcc0"; c2.font = `${Math.max(10, 150 * k)}px Georgia,serif`;
         c2.textAlign = "center";
@@ -190,6 +267,17 @@
       ctx.fillStyle = "#100d0a"; ctx.fillRect(0, 0, w, h);
       const { x: vx, y: vy, k } = state.view;
       const root = startFor(state.cls);
+      const bgImg = art && artImgs["bg:" + state.cls];
+      const bg = art && art.backgrounds[state.cls.toLowerCase()];
+      if (bg && bgImg && bgImg !== "loading" && root >= 0) {
+        const rect = bg.rects[0], size = rect[2] * 2 * k; // 1500px @0.5 = 3000 units
+        ctx.save(); ctx.globalAlpha = 0.55;
+        ctx.drawImage(bgImg, rect[0], rect[1], rect[2], rect[3],
+          N[root][1] * k + vx - size / 2, N[root][2] * k + vy - size / 2, size, size);
+        ctx.restore();
+        ctx.fillStyle = "rgba(16,13,10,.38)"; ctx.fillRect(0, 0, w, h);
+      }
+      const canAlloc = canAllocSet(state.main, root);
       ctx.lineWidth = Math.max(0.6, 14 * k);
       for (const pass of [0, 1]) {
         ctx.strokeStyle = pass ? "#e8c15a" : "rgba(140,115,70,.45)";
@@ -207,7 +295,19 @@
         const n = N[i]; if (n[6] >= 0) continue;
         const sx = n[1] * k + vx, sy = n[2] * k + vy;
         if (sx < -30 || sy < -30 || sx > w + 30 || sy > h + 30) continue;
-        drawNode(ctx, n, sx, sy, k, state.main.has(i), i === root);
+        drawNode(ctx, n, sx, sy, k, state.main.has(i), i === root, i, canAlloc.has(i), false);
+        if (state.recBuild && recData()) {
+          const recIds = recData()._idSet || (recData()._idSet = new Set(recData().nodeIds));
+          if (state.main.has(i) && !recIds.has(n[0])) {
+            ctx.beginPath(); ctx.arc(sx, sy, Math.max(5, RADIUS[n[3]] * k + 4), 0, 7);
+            ctx.strokeStyle = "#7fd4ff"; ctx.lineWidth = 1.6; ctx.stroke();
+          }
+          const nextIds = recData()._nextSet;
+          if (nextIds && nextIds.has(n[0]) && !state.main.has(i)) {
+            ctx.beginPath(); ctx.arc(sx, sy, Math.max(7, RADIUS[n[3]] * k + 8), 0, 7);
+            ctx.strokeStyle = "#ffd76a"; ctx.lineWidth = 2; ctx.stroke();
+          }
+        }
         if (state.searchHits.has(i)) {
           ctx.beginPath(); ctx.arc(sx, sy, Math.max(6, RADIUS[n[3]] * k + 7), 0, 7);
           ctx.strokeStyle = "#7fd4ff"; ctx.lineWidth = 2; ctx.stroke();
@@ -230,6 +330,7 @@
       actx.setTransform(dpr, 0, 0, dpr, 0, 0);
       actx.fillStyle = "rgba(16,13,10,.92)"; actx.fillRect(0, 0, w, h);
       const t = ascTransform(), root = ascRoot();
+      const canAlloc = canAllocSet(state.ascAlloc, root);
       actx.lineWidth = 1.4;
       for (const pass of [0, 1]) {
         actx.strokeStyle = pass ? "#e8c15a" : "rgba(140,115,70,.55)";
@@ -246,7 +347,7 @@
       for (let i = 0; i < N.length; i++) {
         if (N[i][6] !== t.ai) continue;
         drawNode(actx, N[i], N[i][1] * t.k + t.x, N[i][2] * t.k + t.y,
-                 Math.max(t.k, 0.045), state.ascAlloc.has(i), i === root);
+                 Math.max(t.k, 0.045), state.ascAlloc.has(i), i === root, i, canAlloc.has(i), true);
       }
     }
     function pickMain(px, py) {
@@ -286,7 +387,7 @@
       state.main = res.allocated;
       status.textContent = res.added.length ? `Allocated ${res.added.length} node(s).` :
         `Deallocated ${res.removed.length} node(s).`;
-      syncHash(); draw();
+      syncHash(); updateBanner(); draw();
     }
     function toggleAsc(i) {
       const res = toggleNode(data, graph, state.ascAlloc, ascRoot(), i, 8,
@@ -296,6 +397,40 @@
       status.textContent = res.added.length ? `Allocated ${res.added.length} ascendancy node(s).` :
         `Deallocated ${res.removed.length} ascendancy node(s).`;
       syncHash(); draw();
+    }
+    function recData() { return recommended && recommended[state.recBuild]; }
+    function applyRecommended(stage) {
+      const r = recData(); if (!r) return;
+      state.recStage = stage || state.recStage || "endgame";
+      state.cls = r.class; state.asc = r.ascendancy;
+      const stageIds = r.stages[state.recStage] || r.nodeIds;
+      state.main = new Set(stageIds.map(id => graph.byId.get(id)).filter(i => i !== undefined));
+      const ascCount = state.recStage === "leveling" ? 4 : state.recStage === "earlyMaps" ? 6 : 8;
+      state.ascAlloc = new Set(r.ascendancyNodeIds.slice(0, ascCount)
+        .map(id => graph.byId.get(id)).filter(i => i !== undefined));
+      pruneMain(); pruneAsc(); ensureArt();
+      el.querySelector("#tp-class").value = state.cls;
+      const recSel = el.querySelector("#tp-rec"); if (recSel) recSel.value = state.recBuild;
+      const stSel = el.querySelector("#tp-stage"); if (stSel) stSel.value = state.recStage;
+      el.querySelector("#tp-stage-wrap").hidden = false;
+      el.querySelector("#tp-reload-rec").hidden = false;
+      syncAscOptions(); syncHash(); updateBanner(); draw();
+    }
+    function nextTargets() {
+      const r = recData(); if (!r) return [];
+      const have = new Set([...state.main].map(i => N[i][0]));
+      return r.targets.filter(tg => !have.has(tg.id));
+    }
+    function updateBanner() {
+      const r = recData(), banner = el.querySelector("#tp-banner");
+      if (!r) { banner.hidden = true; return; }
+      const next = nextTargets();
+      r._nextSet = new Set(next.map(tg => tg.id));
+      banner.hidden = false;
+      banner.innerHTML = `<b>Recommended: ${esc(r.name)}</b> — ${state.main.size}/${r.points} passive pts shown (${esc(state.recStage)}), ` +
+        `basis ${esc(r.basis)}, confidence ${esc(r.confidence)}. Not the guide author's exact tree; modify freely.` +
+        (next.length ? `<br>Next target notables: ${next.slice(0, 8).map(tg => esc(tg.name)).join(", ")}${next.length > 8 ? "…" : ""}` : "") +
+        (r.points < 123 ? `<br>${123 - r.points} points left for life / jewels / attributes of your choice.` : "");
     }
     /* interactions */
     let drag = null, pinch = null, moved = false;
@@ -351,7 +486,7 @@
     });
     el.querySelector("#tp-class").addEventListener("change", e => {
       state.cls = e.target.value; state.asc = clsObj().ascendancies[0].id;
-      state.main.clear(); state.ascAlloc.clear(); syncAscOptions(); syncHash(); draw();
+      state.main.clear(); state.ascAlloc.clear(); ensureArt(); syncAscOptions(); syncHash(); draw();
     });
     el.querySelector("#tp-asc").addEventListener("change", e => {
       state.asc = e.target.value; state.ascAlloc.clear(); syncAscOptions(); syncHash(); draw();
@@ -360,7 +495,7 @@
     el.querySelector("#tp-zoomout").addEventListener("click", () => { const r = canvas.getBoundingClientRect(); zoomAt(r.width/2, r.height/2, 1/1.35); });
     el.querySelector("#tp-fit").addEventListener("click", () => { fit(); draw(); });
     el.querySelector("#tp-reset").addEventListener("click", () => {
-      state.main.clear(); state.ascAlloc.clear(); syncHash(); draw(); status.textContent = "Tree reset.";
+      state.main.clear(); state.ascAlloc.clear(); syncHash(); updateBanner(); draw(); status.textContent = "Tree reset. Reload recommended restores the build tree.";
     });
     const io = el.querySelector("#tp-io");
     el.querySelector("#tp-export").addEventListener("click", () => {
@@ -379,6 +514,25 @@
         state.ascAlloc = new Set((j.ascendancyNodes || []).map(id => graph.byId.get(id))
           .filter(i => i !== undefined && data.ascIds[N[i][6]] === state.asc));
         pruneMain(); pruneAsc();
+    /* real GGG atlas art (hotlinked, optional — circles are the fallback) */
+    const artImgs = {};
+    function loadArtImg(key, file) {
+      if (!art || artImgs[key]) return;
+      const img = new Image();
+      img.referrerPolicy = "no-referrer";
+      img.onload = () => { artImgs[key] = img; draw(); };
+      img.onerror = () => { artImgs[key] = null; };
+      artImgs[key] = "loading";
+      img.src = art.meta.cdn + file;
+    }
+    function ensureArt() {
+      if (!art) return;
+      loadArtImg("skills", "skills.webp");
+      loadArtImg("disabled", "skills-disabled.webp");
+      loadArtImg("frame", "frame.webp");
+      const bg = art.backgrounds[state.cls.toLowerCase()];
+      if (bg) loadArtImg("bg:" + state.cls, bg.file);
+    }
         el.querySelector("#tp-class").value = state.cls;
         syncAscOptions(); syncHash(); draw(); status.textContent = "Imported allocation.";
       } catch (err) { status.textContent = "Import failed: invalid JSON."; }
@@ -403,7 +557,23 @@
       state.view.y = r.height / 2 - N[first][2] * state.view.k;
       draw();
     });
+    const recSel = el.querySelector("#tp-rec");
+    if (recSel) recSel.addEventListener("change", e => {
+      state.recBuild = e.target.value;
+      if (state.recBuild) applyRecommended("endgame");
+      else { el.querySelector("#tp-stage-wrap").hidden = true;
+             el.querySelector("#tp-reload-rec").hidden = true; updateBanner(); syncHash(); draw(); }
+    });
+    const stSel = el.querySelector("#tp-stage");
+    if (stSel) stSel.addEventListener("change", e => applyRecommended(e.target.value));
+    const reloadBtn = el.querySelector("#tp-reload-rec");
+    if (reloadBtn) reloadBtn.addEventListener("click", () => applyRecommended(state.recStage));
     window.addEventListener("resize", draw);
+    ensureArt();
+    if (recommended && init.build && recommended[init.build]) {
+      state.recBuild = init.build;
+      requestAnimationFrame(() => applyRecommended(init.stage));
+    }
     syncAscOptions(); syncHash();
     requestAnimationFrame(() => { fit(); draw(); });
     return state;

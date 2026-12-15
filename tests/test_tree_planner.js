@@ -35,5 +35,9 @@ res = L.toggleNode(data, g, new Set(), aRoot, aTarget, 8, j => data.nodes[j][6] 
 assert(res && res.allocated.has(aTarget) && res.allocated.size <= 8, "ascendancy path");
 // hash roundtrip
 const enc = L.encodeState("Witch", "Witch1", [123, 456], [789]);
-assert.deepStrictEqual(L.decodeState(enc), { cls: "Witch", asc: "Witch1", main: [123, 456], ascNodes: [789] });
+assert.deepStrictEqual(L.decodeState(enc), { cls: "Witch", asc: "Witch1", main: [123, 456], ascNodes: [789], build: "", stage: "endgame" });
 console.log("tree planner logic OK:", data.nodes.length, "nodes,", data.edges.length, "edges");
+
+const dec2 = L.decodeState("b=ed-contagion-lich&s=leveling");
+assert.strictEqual(dec2.build, "ed-contagion-lich");
+assert.strictEqual(dec2.stage, "leveling");
