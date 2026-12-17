@@ -1,6 +1,6 @@
 # PROJECT_STATUS — PoE 2 Research Platform
 
-Updated: 2026-12-15. Game version: 1.0 (Conquerors of Wraeclast, launched Dec 11, 2026).
+Updated: 2026-12-18. Game version: 1.0 (Conquerors of Wraeclast, launched Dec 11, 2026).
 Hosting decision: GitHub + GitHub Pages (free, public).
 Jack creates the empty public repo + taps allow on push first.
 
@@ -21,7 +21,7 @@ Jack creates the empty public repo + taps allow on push first.
 - Windows: START_POE2_PLATFORM.bat, OPEN_OFFLINE.bat
 
 ## Phase 3 — PoE 2 Database ✅ (launch-week snapshot)
-- 10 classes / 26 ascendancies, 18 builds, 26 skills, 13 items/uniques,
+- 10 classes / 26 ascendancies, 18 builds, 31 skills, 13 items/uniques,
   15 crafting entries, 8 bosses, 6 farming, 10 mechanics, 6 passive-tree,
   4 patch entries, 18 sources
 - Fact/opinion/analysis separation + confidence + verification on entries
@@ -187,3 +187,17 @@ Jack creates the empty public repo + taps allow on push first.
   "when available", never invented.
 - Data chunks regenerated (assets/data-1..11.js,
   data/knowledge-1..11.part). Tests 25/25. Not pushed yet.
+
+## Mercenary Tactician skill gems (2026-12-18, local, NOT pushed)
+- Added the 5 missing Tactician build skills to Skill Gems (26 -> 31
+  entries, 26 detailed, icon coverage 30/31; Soul Extraction still SVG
+  fallback): Fragmentation Rounds (Tier I), Herald of Ice (Tier IV,
+  30 Spirit), Freezing Mark (Tier VII, 25-35% more freeze buildup),
+  Frost Bomb (Tier I, 20% + 2%/pulse Elemental Exposure to 50% cap),
+  Shard Scavenger (Tier VIII). Facts from PoE2 Wiki game data/version
+  history via API; all 5 inventory-icon URLs curl-verified HTTP 200
+  image/png 2026-12-18. Fragmentation Rounds removed from the
+  guideDetail "More skills" extras (now a main entry; 2 extras remain).
+- Conflicts flagged, not invented: Shard Scavenger Spirit 30 (wiki +
+  1.0 Spirit guides) vs 60 in the Tactician build guide — 30 used;
+  Fragmentation Rounds mana at gem level 20 wiki 53 vs guide-derived 47.

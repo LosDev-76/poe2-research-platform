@@ -159,7 +159,7 @@ class TestKnowledge(unittest.TestCase):
 
     def test_hybrid_icons_coverage_and_hosts(self):
         allowed_hosts = {"www.poe2wiki.net", "assets.exiledata.com"}
-        expected = {"skills": (25, 26), "items": (13, 13), "crafting": (12, 15)}
+        expected = {"skills": (30, 31), "items": (13, 13), "crafting": (12, 15)}
         for sec, (with_icon, total) in expected.items():
             entries = self.k[sec]
             self.assertEqual(len(entries), total, sec)

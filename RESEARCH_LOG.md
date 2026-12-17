@@ -93,3 +93,14 @@
 - 11 builds sourced order, 7 derived; conflicts (Toxic Growth 12 vs
   14, Lightning Spear 5 vs 6, trap ascendancy order, Branching
   Fissures retired?) flagged in gemPickOrderGaps, shown in UI.
+
+## 2026-12-18 — Tactician skill gems added
+- Frost Bomb, Fragmentation Rounds, Herald of Ice, Freezing Mark,
+  Shard Scavenger researched from PoE2 Wiki API (item game data +
+  version history; Frost Bomb/Fragmentation have 1.0.0 rows, the other
+  three unchanged since 0.2/0.4) and added to skills (26 -> 31,
+  icons 30/31, all 5 new icon URLs HTTP 200 image/png).
+- Shard Scavenger 30 Spirit corroborated by 1.0 Spirit tables
+  (ConquestCapped/VietRPG) against the Tactician guide's 60; conflict
+  flagged in the entry and guideDetail gaps. Earlier dated counts in
+  this log/PROJECT_STATUS are historical snapshots for their dates.

@@ -48,3 +48,7 @@
 - [ ] Replace derived gem pick orders with guide-published orders when
       partial builds (trap, gemling, lightning spear, cyclone,
       spirit walker, witchhunter, poisonburst) get full guides
+- [ ] Push Tactician skill-gems update (Jack tap): data chunks,
+      knowledge parts, tests, docs (31 skills, icons 30/31)
+- [ ] Resolve Shard Scavenger Spirit conflict in Tactician build text
+      (guide says 60, wiki/1.0 Spirit tables say 30)
