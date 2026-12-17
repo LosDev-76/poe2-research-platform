@@ -499,6 +499,22 @@ const views = {
      <div><h3>${esc(gl.skill)}</h3></div></div>
      <p>${(gl.supports||[]).length?gl.supports.map(s=>`<span class="tag support-chip">${esc(s)}</span>`).join(""):'<span class="muted small">No supports listed</span>'}</p>
      ${gl.notes?`<p class="small">${esc(gl.notes)}</p>`:""}</article>`;}).join("");
+  const gemPickOrder = (()=>{ const steps=d.gemPickOrder||[]; if(!steps.length) return "";
+   const groups=[["skill","Skill gems"],["spirit","Spirit gems"],["support","Support gems"],["jeweller","Sockets (Jeweller's Orbs)"]];
+   const basis=d.gemPickOrderBasis||"derived";
+   const groupHtml=groups.map(([type,label])=>{
+    const rows=steps.filter(s=>s.gemType===type); if(!rows.length) return "";
+    return `<h3>${label}</h3><ol class="pick-list">${rows.map(s=>{
+     const sk=skillByName(s.forSkill||s.pick);
+     const icon=sk?entryIcon(sk,"sm"):medallion(keyArt(s.pick)[0],keyArt(s.pick)[1],keyArt(s.pick)[2],"medallion sm");
+     return `<li>${icon}<div><b>${s.order}. ${esc(s.pick)}</b>${s.forSkill?` <span class="muted">→ ${esc(s.forSkill)}</span>`:""}
+      <span class="tag">${esc(s.when)}</span><div class="small muted">${esc(s.why)}</div></div></li>`;}).join("")}</ol>`;}).join("");
+   return `<article class="card pick-order"><h2>Gem pick order</h2>
+    <p><span class="basis basis-${basis==="sourced"?"sourced":"partial"}">${basis==="sourced"?"Guide order":"Derived order"}</span>
+    <span class="pill">Confidence <b>${esc(cap(d.gemPickOrderConfidence||"—"))}</b></span></p>
+    <p class="small muted">What to cut from each uncut gem, in order. Wrong pick? The Hooded One reshapes a cut gem back to uncut for gold.</p>
+    ${groupHtml}
+    ${(d.gemPickOrderGaps||[]).length?more("Pick-order gaps",ulist(d.gemPickOrderGaps)):""}</article>`; })();
   const gearCards = (d.gearBySlot||[]).map(g=>`<article class="card gear-slot">
      <div class="card-head">${entryIcon(slotIconEntry(b.class,g.slot))}<div><h3>${esc(g.slot)}</h3></div></div>
      ${statChips(String(g.priorities||"").split(/[,;]/).map(x=>x.trim()).filter(Boolean),4)}
@@ -540,6 +556,7 @@ const views = {
    <article class="card">${olist(d.leveling)}</article>
   </section>
   <section class="tab-panel" data-panel="gem-links"${tabHidden("gem-links",openTab)}>
+   ${gemPickOrder}
    <h2>Gem links</h2>
 
    <div class="grid">${gemLinks}</div>

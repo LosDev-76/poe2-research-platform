@@ -95,6 +95,38 @@ class TestKnowledge(unittest.TestCase):
                 self.assertRegex(src["url"], r"^https?://", b["id"])
                 self.assertIn(src["url"], b["sources"], b["id"])
 
+    def test_gem_pick_order_all_builds(self):
+        self.assertEqual(len(self.k["builds"]), 18)
+        bases = [b["detail"]["gemPickOrderBasis"] for b in self.k["builds"]]
+        self.assertEqual(bases.count("sourced"), 11)
+        self.assertEqual(bases.count("derived"), 7)
+        for b in self.k["builds"]:
+            d = b["detail"]
+            steps = d["gemPickOrder"]
+            self.assertGreaterEqual(len(steps), 10, b["id"])
+            self.assertEqual([s["order"] for s in steps],
+                             list(range(1, len(steps) + 1)), b["id"])
+            types = {s["gemType"] for s in steps}
+            self.assertLessEqual(types, {"skill", "spirit", "support", "jeweller"}, b["id"])
+            self.assertLessEqual({"skill", "support", "jeweller"}, types, b["id"])
+            for s in steps:
+                for f in ("when", "pick", "why"):
+                    self.assertTrue(isinstance(s[f], str) and s[f].strip(),
+                                    f"{b['id']}:{s['order']}:{f}")
+                if s["gemType"] in ("support", "jeweller"):
+                    self.assertTrue(s.get("forSkill"), f"{b['id']}:{s['order']}")
+            self.assertTrue(d["gemPickOrderConfidence"], b["id"])
+            self.assertIsInstance(d["gemPickOrderGaps"], list, b["id"])
+        tact = next(b for b in self.k["builds"] if b["id"] == "crossbow-tactician")
+        picks = [s["pick"] for s in tact["detail"]["gemPickOrder"]]
+        self.assertEqual(picks[:2], ["Permafrost Bolts", "Fragmentation Rounds"])
+        self.assertIn("Herald of Ice", picks)
+        self.assertIn("Shard Scavenger", picks)
+        js = (ROOT / "assets/app.js").read_text(encoding="utf-8")
+        for needle in ("Gem pick order", "gemPickOrder", "Guide order", "Derived order",
+                       "Spirit gems", "Sockets (Jeweller's Orbs)"):
+            self.assertIn(needle, js)
+
     def test_guide_detail_present(self):
         bp = self.k["beginnerPath"]
         self.assertEqual(len(bp["steps"]), 10)

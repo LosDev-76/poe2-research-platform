@@ -83,3 +83,13 @@
   Baymard listing UX, WCAG contrast/line-length/target numbers.
   Adopted: <=40-word cards, summary-first + expanders, ranked stat
   chips, 65ch prose cap, sticky tabs, 44px targets.
+
+## 2026-12-18 — Gem pick order
+- Per-build gem pick order derived from existing researched detail
+  (leveling steps + gem links); gem-system schedule (skill tiers
+  I/III/V/VII/IX/XI/XIII, spirit IV/VIII/XIV, uncut support L1-5 drop
+  areas, Jeweller's Orb slots/drop areas, Hooded One reshape) as
+  verified 2026-12-15/18 from RaidDex/Maxroll/PoE2DB summaries.
+- 11 builds sourced order, 7 derived; conflicts (Toxic Growth 12 vs
+  14, Lightning Spear 5 vs 6, trap ascendancy order, Branching
+  Fissures retired?) flagged in gemPickOrderGaps, shown in UI.

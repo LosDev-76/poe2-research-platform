@@ -446,3 +446,11 @@ details.more .more-body{padding:2px 0 6px}
 .tp-controls select,.tp-controls input{max-width:100%;min-width:0}
 
 .gear-meta{align-items:start}
+
+/* ---------- gem pick order ---------- */
+.pick-order h3{margin:18px 0 6px;color:var(--gold2)}
+.pick-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pick-list li{display:flex;gap:12px;align-items:flex-start}
+.pick-list li>div{min-width:0}
+.pick-list .tag{margin-left:6px;white-space:nowrap}
+@media(max-width:560px){.pick-list .tag{white-space:normal}}

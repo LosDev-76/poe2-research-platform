@@ -42,3 +42,9 @@
       index.html, data chunks, knowledge parts, tests, docs, tools/merge_gear_guide.py
 - [ ] Deepen Duelist gear guide when 1.0 guides settle (low confidence now)
 - [ ] Swap representative slot icons for newest 1.0 base icons as wiki adds them
+- [ ] Push gem pick order update (Jack tap): app.js, styles.css,
+      index.html, data chunks, knowledge parts, tests, docs,
+      tools/build_gem_pick_order.py
+- [ ] Replace derived gem pick orders with guide-published orders when
+      partial builds (trap, gemling, lightning spear, cyclone,
+      spirit walker, witchhunter, poisonburst) get full guides
