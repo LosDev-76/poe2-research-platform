@@ -107,3 +107,10 @@
 - 2026-12-18: poe.ninja character HowWhyWhereWhat (Spirit Walker lvl 99) read via rendered page; builds API is internal/Cloudflare-blocked, rare mods + node ids not exposed — flagged as gaps.
 - 2026-12-18: poe.ninja TopzKung_ (Assassin lvl 98) snapshot stats verified via Assassin ladder index; character model endpoint protected/not for third-party use, character page not indexed — exact gems/gear/resists/node ids unavailable, flagged as gaps, archetype route derived from 1.0 Assassin guides.
 - 2026-12-18: poe.ninja TopzKung_ exact character page read: elemental crit dagger ambush (Dagger Stab 945k lvl25, Blade of Night 355k, Shadow Assault 272k, Shadow Extraction 239k), exact links/gear/ascendancy/stats supersede earlier poison archetype derivation. Node ids still not exposed — tree derived from snapshot aggregate stats.
+
+## 2026-12-18 — build detail icons
+- PoE2 Wiki MediaWiki API (imageinfo + allimages) for skill/support/item
+  icons; 240 unique URLs HEAD-verified 200 + image/*. Support tier II/III
+  reuse tier I art where wiki has no tier file. Missing icons are mostly
+  1.0-new skills (Blade of Night, Shadow Assault/Extraction, Eclipse,
+  Grim Bargain, companions) — re-run tools/fetch_build_icons.py later.

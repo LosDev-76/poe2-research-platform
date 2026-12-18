@@ -387,6 +387,164 @@ function ascendancyPanels(){
    return `<article class="card"><h3>${esc(c.name)}</h3><div class="sub">${esc(c.attributes)} · ${esc(c.weapons)}</div>
    <p>${c.ascendancies.map(x=>`<span class="tag">${esc(x)}</span>`).join(" ")}</p>${orders||'<p class="small muted">No node order researched yet.</p>'}</article>`;}).join("")}</div>`;
 }
+/* ================= build detail rework: icons + sockets + roadmap ================= */
+const cleanGem = name => String(name||"").replace(/\s*\(.*\)\s*$/,"").trim()
+  .split(" / ")[0].split(" + ")[0].split(" -> ")[0].trim()
+  .replace(/\s*\(.*\)\s*$/,"").trim();
+const supportBase = name => cleanGem(name).replace(/\s+(I|II|III|IV|V)$/,"").trim();
+function gemIconEntry(name){
+ const clean = cleanGem(name);
+ const hit = (D.gemIcons||{})[clean] || (D.gemIcons||{})[supportBase(name)];
+ if(hit) return {name:clean, iconUrl:hit.iconUrl, iconSource:hit.iconSource};
+ const sk = skillByName(clean);
+ if(sk && sk.iconUrl) return {name:clean, iconUrl:sk.iconUrl, iconSource:sk.iconSource};
+ return {name:clean};
+}
+const gemIcon = (name,cls="") => entryIcon(gemIconEntry(name),cls);
+const SUPPORT_COLORS = [
+ [/fire|ignite|rage|brutal|melee|close combat|heft|overpower|armour|stun|slam|ancestral|war|blood|life|strength/i,"#e06a5e"],
+ [/cold|ice|frost|freeze|lightning|chaos|spell|cast|curse|arcane|mana|clarity|elemental|penetration|exposure|efficiency|duration|area|concentrated|magnified|intelligence/i,"#84b3e8"],
+ [/poison|trap|projectile|attack speed|rapid|fork|chain|ricochet|dexterity|evasion|movement|mobility|precision|critical|ambush|stealth|shade/i,"#7cc98a"],
+];
+function supportColor(name){
+ for(const [re,c] of SUPPORT_COLORS) if(re.test(name)) return c;
+ return "#d9b45c";
+}
+/* in-game style socket row: filled = support icon, empty = ring + orb hint */
+function socketRow(supports, opts={}){
+ const list = supports||[];
+ const total = opts.total ?? Math.max(2, Math.min(5, list.length || 2));
+ const shown = list.slice(0,total);
+ const orbFor = n => n===3 ? "Lesser Jeweller's Orb" : n===4 ? "Greater Jeweller's Orb" : "Perfect Jeweller's Orb";
+ let html = `<div class="socket-row${opts.mini?" mini":""}" role="list" aria-label="Support sockets">`;
+ shown.forEach((s,i)=>{
+  const e = gemIconEntry(s);
+  const inner = e.iconUrl
+   ? `<span class="socket filled" title="${esc(s)}"><img src="${esc(e.iconUrl)}" alt="${esc(s)} support icon" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"><i class="socket-init" style="color:${supportColor(s)}">${esc(s.trim()[0]||"?")}</i></span>`
+   : `<span class="socket filled noimg" title="${esc(s)}"><i class="socket-init" style="color:${supportColor(s)}">${esc(s.trim()[0]||"?")}</i></span>`;
+  html += `${i?'<span class="socket-link" aria-hidden="true"></span>':""}<span class="socket-cell" role="listitem">${inner}<span class="socket-name">${esc(s)}</span></span>`;
+ });
+ for(let n=shown.length+1;n<=total;n++){
+  const ord=n===1?"1st":n===2?"2nd":n===3?"3rd":n+"th";
+  const hint=n<=2?"empty socket":`${ord} slot · ${orbFor(n).split(" ")[0]} orb`;
+  html += `${n>1?'<span class="socket-link dim" aria-hidden="true"></span>':""}<span class="socket-cell empty"><span class="socket empty-ring" title="${n<=2?"Empty support socket":ord+" slot: "+orbFor(n)}"></span><span class="socket-name faint">${hint}</span></span>`;
+ }
+ return html + "</div>";
+}
+function roleTag(gl,b){
+ const n = gl.skill.toLowerCase();
+ if(/optional|variant/.test(n)) return "Optional";
+ if(cleanGem(gl.skill)===cleanGem(b.mainSkill) || b.mainSkill.toLowerCase().includes(cleanGem(gl.skill).toLowerCase())) return "Main skill";
+ if(/herald|blasphemy|arctic armour|purity|wind dancer|ghost dance|shard scavenger|grim bargain|trinity|presence|sigil|banner|convalescence/.test(n)) return "Spirit / buff";
+ if(/shroud|mark|bomb|offering|curse|despair|cull|intimidate|fortifying|infernal cry|escape/.test(n)) return "Utility";
+ return "Damage";
+}
+const checkList = (arr,mark="✓") => `<ul class="check-list">${(arr||[]).map(x=>
+ `<li><span class="check-mark" aria-hidden="true">${mark}</span><span>${esc(cap(shortLine(x,22)))}</span></li>`).join("")}</ul>`;
+function stepCards(arr,glyphName="steps"){
+ return `<ol class="step-cards">${(arr||[]).map((x,i)=>{
+  const full=String(x).replace(/^\d+\.\s*/,"");
+  const head=full.split(/[:—–-]\s/)[0];
+  const hasHead=head.length<42 && head.length<full.length;
+  return `<li class="step-card"><span class="step-num">${i+1}</span>
+   <div><b>${esc(hasHead?head:shortLine(full,10))}</b>
+   ${hasHead?`<div class="small muted">${esc(shortLine(full.slice(head.length).replace(/^[:—–-]\s*/,""),20))}</div>`:""}
+   ${full.split(/\s+/).length>26?more("Full detail",`<p class="small">${esc(full)}</p>`):""}</div></li>`;}).join("")}</ol>`;
+}
+function ascendancyChips(order){
+ if(!(order||[]).length) return '<p class="muted">No ascendancy order researched yet.</p>';
+ return `<div class="asc-steps">${order.map((a,i)=>{
+  const name=a.split(" (")[0].split(" — ")[0];
+  const note=(a.match(/\(([^)]*)\)/)||[])[1]||a.split(" — ")[1]||"";
+  return `${i?'<span class="asc-arrow" aria-hidden="true">→</span>':""}
+  <span class="asc-step"><span class="asc-num">${i+1}</span><span><b>${esc(name)}</b>
+  ${note?`<small>${esc(shortLine(note,9))}</small>`:""}</span></span>`;}).join("")}</div>`;
+}
+/* ---- Start -> Endgame roadmap, derived from existing detail only ---- */
+const ROAD_STAGES = [
+ ["Act 1","Levels ~1–15","sword"],["Act 2","Levels ~16–27 · 1st ascendancy","wings"],
+ ["Act 3","Levels ~28–40 · 2nd ascendancy","shield"],["Acts 4–6","Levels ~41–65","portal"],
+ ["First maps","Waystone T1–T5","map"],["Early endgame","Waystone T6–T10","atlas"],
+ ["Late maps","Waystone T11–T15","castle"],["Pinnacle","Boss endgame","crown"],
+];
+function stageOfText(t){
+ const s=String(t||"").toLowerCase();
+ if(/pinnacle|arbiter|simulacrum/.test(s)) return 7;
+ if(/late maps|t11|t12|t13|t14|t15|t16/.test(s)) return 6;
+ if(/early endgame|t6|t7|t8|t9|t10/.test(s)) return 5;
+ if(/early maps|first maps|mapping|waystone|maps:/.test(s)) return 4;
+ if(/acts 4|act 4|act 5|act 6|acts 4-6|acts 4–6|late campaign/.test(s)) return 3;
+ if(/act 3/.test(s)) return 2;
+ if(/act 2|first trial|1st ascendancy|first ascendancy/.test(s)) return 1;
+ if(/act 1|level 1|starting/.test(s)) return 0;
+ const lvl=(s.match(/(?:level|char|area)\s*~?(\d+)/)||[])[1];
+ if(lvl){ const n=+lvl;
+  return n<=15?0:n<=27?1:n<=40?2:n<=65?3:n<=75?4:5; }
+ if(/endgame/.test(s)) return 5;
+ return -1;
+}
+function roadmap(b){
+ const d=b.detail||{};
+ const main={...((d.gemLinks||[])[0]||{skill:b.mainSkill,supports:[]})};
+ const extraSupports=(d.gemPickOrder||[]).filter(p=>p.gemType==="support"&&cleanGem(p.forSkill||"")===cleanGem(main.skill))
+  .flatMap(p=>p.pick.split(",").map(x=>x.replace(/\s*\(3rd support\)/,"").trim()))
+  .filter(x=>x&&!/upgrade|then/i.test(x)&&!(main.supports||[]).includes(x));
+ main.supports=[...(main.supports||[]),...extraSupports].slice(0,5);
+ const secondary=(d.gemLinks||[]).slice(1,4);
+ const ta=d.treeAllocation||{};
+ const totalPts=ta.points||0;
+ const frac=[.16,.32,.48,.7,.84,.93,1,1];
+ const socketsAt=[2,2,3,3,4,4,5,5];
+ const ascAt={1:0,2:1,3:2,5:3};
+ const generic=[
+  ["Cut main skill first","Movement-speed boots","Spirit skull: Act 1 (+30)"],
+  ["1st Ascension Trial","Upgrade weapon base","Keep resistances climbing"],
+  ["Spirit skull: Act 3 (+30)","3rd socket: Lesser Jeweller's Orb (area 25+)","Life + resistances on rares"],
+  ["Spirit skull: Act 5 (+30)","4th socket: Greater Jeweller's Orb (area 45+)","Cap resistances before maps"],
+  ["Cap elemental resistances 75%","Run Waystones boss-first","Reforge 3 same-tier Waystones up"],
+  ["Atlas points + one mechanic deep","5th socket: Perfect Jeweller's Orb (area 65+)","Upgrade weakest slot first"],
+  ["Chase endgame weapon / uniques","Jewels + quality upgrades","Deathless sustain check"],
+  ["Caps checked, single-target plan ready","Six fail-on-death maps — no deaths","Pinnacle order by boss test"],
+ ];
+ const levelingByStage=ROAD_STAGES.map(()=>[]);
+ (d.leveling||[]).forEach(line=>{ const s=stageOfText(line); if(s>=0) levelingByStage[s].push(line); });
+ const picksByStage=ROAD_STAGES.map(()=>[]);
+ (d.gemPickOrder||[]).forEach(p=>{ const s=stageOfText(p.when+" "+p.pick); if(s>=0) picksByStage[s].push(p); });
+ const gear=d.gearBySlot||[];
+ const gearForStage=i=>{
+  if(i===7) return (d.keyUniques||[]).filter(u=>!/^(none|optional|cheap|variant|unique charms|unique jewels|from nothing diamond)/i.test(u)).slice(0,3).map(u=>({slot:cleanGem(u.split(" — ")[0]),icon:gemIconEntry(u.split(" — ")[0]),chips:[]}));
+  const picks=[0,1,2,3,0,1,0,0][i];
+  return gear.slice(picks,picks+2).map(g=>({slot:g.slot,icon:{name:g.slot,iconUrl:g.iconUrl,iconSource:g.iconSource},
+   chips:String(g.priorities||"").split(/[,;]/).map(x=>x.trim()).filter(Boolean).slice(0,2)}));
+ };
+ const cards=ROAD_STAGES.map(([title,range,g],i)=>{
+  const ascIdx=ascAt[i];
+  const asc=ascIdx!==undefined?(d.ascendancyOrder||[])[ascIdx]:null;
+  const checks=[...levelingByStage[i].slice(0,2).map(x=>shortLine(x.replace(/^[^:]{0,28}:\s*/,""),16)),
+                ...generic[i]].slice(0,4);
+  const picks=picksByStage[i].filter(p=>p.gemType!=="jeweller").slice(0,3);
+  const pts=totalPts?Math.round(totalPts*frac[i]):0;
+  return `<article class="card road-card">
+   <div class="road-head"><span class="road-node">${medallion(g,"#22283a","#d9b45c","medallion sm")}</span>
+    <div><h3>${i+1}. ${title}</h3><div class="sub">${range}</div></div>
+    ${pts?`<span class="pill road-pts">~${pts} passive pts</span>`:""}</div>
+   <div class="road-skill">${gemIcon(main.skill,"lg")}
+    <div class="road-skill-body"><b>${esc(cleanGem(main.skill))}</b>
+    ${socketRow((main.supports||[]).slice(0,socketsAt[i]),{total:socketsAt[i],mini:true})}</div>
+    ${secondary.length?`<div class="road-secondary" title="Also running">${secondary.map(gl=>gemIcon(gl.skill,"sm")).join("")}</div>`:""}
+   </div>
+   ${picks.length?`<div class="road-picks">${picks.map(p=>`${gemIcon(p.pick.split(",")[0].split(" then ")[0],"sm")}<span><b>${esc(shortLine(p.pick,7))}</b> <span class="faint">${esc(p.when)}</span></span>`).join("")}</div>`:""}
+   ${asc?`<p class="road-asc"><span class="tag">Ascendancy</span> <b>${esc(asc.split(" (")[0].split(" — ")[0])}</b></p>`:""}
+   <div class="road-gear">${gearForStage(i).map(g=>`<span class="road-gear-slot">${entryIcon(g.icon,"sm")}<span><b>${esc(shortLine(g.slot,5))}</b>${g.chips.length?`<small>${esc(g.chips.join(" · "))}</small>`:""}</span></span>`).join("")}</div>
+   ${checkList(checks)}
+   ${!levelingByStage[i].length&&i<4?'<p class="small faint">Stage detail thin in guide — milestones above are general.</p>':""}
+  </article>`;}).join("");
+ return `<div class="notice"><b>Start → Endgame.</b> One path: creation to pinnacle. Derived from this guide's leveling, gem order, gear and tree stages.</div>
+  <div class="roadmap">${cards}</div>
+  <div class="btn-row"><a class="planner-btn" href="#/passive?b=${esc(b.id)}&s=leveling">Tree: leveling stage</a>
+  <a class="planner-btn alt" href="#/passive?b=${esc(b.id)}&s=endgame">Tree: endgame</a></div>`;
+}
+
 const views = {
  dashboard(){
   const s = D.builds.filter(b=>b.tier==="S");
@@ -481,66 +639,95 @@ const views = {
   const b = D.builds.find(x=>x.id===id);
   if(!b) return `<div class="notice error"><b>Build not found.</b> <a href="#/builds">Back to all builds</a></div>`;
   const d = b.detail||{};
+  const tab = openTab||"roadmap";
   const [deep,bright,accent] = artForClass(b.class);
+  const mainLink=(d.gemLinks||[])[0]||{skill:b.mainSkill,supports:[]};
   const prog = b.progression ? `<div class="timeline">
    ${[["Stage 1 · Leveling (Acts 1–6)",b.progression.leveling,"sword"],
       ["Stage 2 · Early maps",b.progression.earlyMaps,"map"],
       ["Stage 3 · Endgame",b.progression.endgame,"crown"]].map(([t,arr,g],i)=>`
-    <article class="card stage">${banner(g,deep,bright,accent,"art-banner",t+" artwork")}
-     <div class="stage-top"><div class="stage-num">${i+1}</div><h3>${t}</h3></div>
-     ${olist(arr)}</article>`).join("")}
-   </div><p class="small muted">${esc(b.progression.kind)} — ${esc(b.progression.note)}
-   General journey: <a href="#/beginner">Beginner Path</a>. Researched step-by-step leveling is in the Leveling tab.</p>`
+    <article class="card stage">
+     <div class="stage-top"><span class="stage-num">${i+1}</span>${medallion(g,deep,bright,"medallion sm")}<h3>${t}</h3></div>
+     ${checkList(arr)}</article>`).join("")}
+   </div><p class="small muted">${esc(b.progression.kind)} — ${esc(shortLine(b.progression.note,18))}
+   General journey: <a href="#/beginner">Beginner Path</a></p>`
    : '<p class="muted">No progression recorded yet.</p>';
-  const gemLinks = (d.gemLinks||[]).map(gl=>{
-    const sk = skillByName(gl.skill);
-    return `<article class="card">
-     <div class="card-head">${sk?entryIcon(sk):medallion(keyArt(gl.skill)[0],keyArt(gl.skill)[1],keyArt(gl.skill)[2])}
-     <div><h3>${esc(gl.skill)}</h3></div></div>
-     <p>${(gl.supports||[]).length?gl.supports.map(s=>`<span class="tag support-chip">${esc(s)}</span>`).join(""):'<span class="muted small">No supports listed</span>'}</p>
-     ${gl.notes?`<p class="small">${esc(gl.notes)}</p>`:""}</article>`;}).join("");
+  const gemLinks = (d.gemLinks||[]).map(gl=>`
+    <article class="card gem-card">
+     <div class="gem-head">${gemIcon(gl.skill,"lg")}
+      <div><h3>${esc(gl.skill)}</h3><span class="tag role-tag">${roleTag(gl,b)}</span>
+      <span class="tag">${(gl.supports||[]).length} supports</span></div></div>
+     ${socketRow(gl.supports,{total:Math.max(2,Math.min(5,(gl.supports||[]).length+((gl.supports||[]).length<5?1:0)))})}
+     ${gl.notes?`<p class="gem-note">${esc(shortLine(gl.notes,16))}</p>
+     ${gl.notes.split(/\s+/).length>16?more("Full note",`<p class="small">${esc(gl.notes)}</p>`):""}`:""}
+    </article>`).join("");
   const gemPickOrder = (()=>{ const steps=d.gemPickOrder||[]; if(!steps.length) return "";
    const groups=[["skill","Skill gems"],["spirit","Spirit gems"],["support","Support gems"],["jeweller","Sockets (Jeweller's Orbs)"]];
    const basis=d.gemPickOrderBasis||"derived";
    const groupHtml=groups.map(([type,label])=>{
     const rows=steps.filter(s=>s.gemType===type); if(!rows.length) return "";
     return `<h3>${label}</h3><ol class="pick-list">${rows.map(s=>{
-     const sk=skillByName(s.forSkill||s.pick);
-     const icon=sk?entryIcon(sk,"sm"):medallion(keyArt(s.pick)[0],keyArt(s.pick)[1],keyArt(s.pick)[2],"medallion sm");
-     return `<li>${icon}<div><b>${s.order}. ${esc(s.pick)}</b>${s.forSkill?` <span class="muted">→ ${esc(s.forSkill)}</span>`:""}
-      <span class="tag">${esc(s.when)}</span><div class="small muted">${esc(s.why)}</div></div></li>`;}).join("")}</ol>`;}).join("");
+     const pickName=s.pick.split(",")[0].split(" then ")[0];
+     return `<li><span class="pick-num">${s.order}</span>${gemIcon(type==="jeweller"?"Uncut Support Gem":pickName,"sm")}
+      <div><b>${esc(s.pick)}</b>${s.forSkill?` <span class="muted">→ ${esc(s.forSkill)}</span>`:""}
+      <span class="tag">${esc(s.when)}</span><div class="small muted">${esc(shortLine(s.why,16))}</div></div></li>`;}).join("")}</ol>`;}).join("");
    return `<article class="card pick-order"><h2>Gem pick order</h2>
     <p><span class="basis basis-${basis==="sourced"?"sourced":"partial"}">${basis==="sourced"?"Guide order":"Derived order"}</span>
     <span class="pill">Confidence <b>${esc(cap(d.gemPickOrderConfidence||"—"))}</b></span></p>
     <p class="small muted">What to cut from each uncut gem, in order. Wrong pick? The Hooded One reshapes a cut gem back to uncut for gold.</p>
     ${groupHtml}
     ${(d.gemPickOrderGaps||[]).length?more("Pick-order gaps",ulist(d.gemPickOrderGaps)):""}</article>`; })();
-  const gearCards = (d.gearBySlot||[]).map(g=>`<article class="card gear-slot">
-     <div class="card-head">${entryIcon(slotIconEntry(b.class,g.slot))}<div><h3>${esc(g.slot)}</h3></div></div>
+  const SLOT_ORDER=["weapon","crossbow","bow","spear","wand","staff","quarterstaff","sword","mace","sceptre","dagger","trap","talisman","offhand","off hand","quiver","focus","shield","buckler","helmet","body","gloves","boots","amulet","ring","belt","flask","charm","jewel"];
+  const slotRank=s=>{const low=s.toLowerCase();const i=SLOT_ORDER.findIndex(k=>low.includes(k));return i<0?99:i;};
+  const gearCards = [...(d.gearBySlot||[])].sort((a,c)=>slotRank(a.slot)-slotRank(c.slot)).map(g=>`
+    <article class="card gear-slot doll-slot">
+     <div class="doll-head">${entryIcon({name:g.slot,iconUrl:g.iconUrl,iconSource:g.iconSource},"lg")}
+      <h3>${esc(g.slot)}</h3></div>
      ${statChips(String(g.priorities||"").split(/[,;]/).map(x=>x.trim()).filter(Boolean),4)}
-     ${more("Budget · Endgame",`<p class="small"><b>Budget:</b> ${esc(g.budgetOption)}</p>
-     <p class="small"><b>Endgame:</b> ${esc(g.endgameOption)}</p>`)}</article>`).join("");
-  const tabs = ["Overview","Leveling","Gem Links","Gear","Passives","Playstyle","Upgrades","Tips","Progression"];
+     <div class="doll-rows">
+      <p><span class="doll-label budget">Budget</span>${esc(shortLine(g.budgetOption,13))}</p>
+      <p><span class="doll-label endgame">Endgame</span>${esc(shortLine(g.endgameOption,13))}</p>
+     </div>
+     ${(String(g.budgetOption).split(/\s+/).length>13||String(g.endgameOption).split(/\s+/).length>13)
+       ?more("Full gear detail",`<p class="small"><b>Budget:</b> ${esc(g.budgetOption)}</p><p class="small"><b>Endgame:</b> ${esc(g.endgameOption)}</p>`):""}
+    </article>`).join("");
+  const tabs = ["Roadmap","Overview","Leveling","Gem Links","Gear","Passives","Playstyle","Upgrades","Tips","Progression"];
+  const tiles = `<div class="build-tiles">
+   <div class="tile main-tile">${gemIcon(mainLink.skill,"lg")}<div><small>Main skill</small><b>${esc(cleanGem(mainLink.skill))}</b></div></div>
+   <div class="tile"><small>Tier</small><b>${tierBadge(b.tier)}</b></div>
+   <div class="tile"><small>Budget</small><b>${esc(b.budget)}</b></div>
+   <div class="tile"><small>Difficulty</small><b>${esc(b.difficulty)}</b></div>
+   <div class="tile"><small>Mapping</small><b>${b.mapping}/5</b>${bar("",b.mapping)}</div>
+   <div class="tile"><small>Bossing</small><b>${b.bossing}/5</b>${bar("",b.bossing)}</div>
+  </div>`;
   return `<p class="crumbs"><a href="#/builds">Builds</a> <span aria-hidden="true">/</span> <span aria-current="page">${esc(b.name)}</span></p>
   ${banner(keyArt(b.mainSkill+" "+b.name)[0],deep,bright,accent,"art-banner tall",b.name+" hero artwork")}
   <h2 style="margin-top:.2em">${tierBadge(b.tier)} ${esc(b.name)}</h2>
-  <p class="muted">${esc(b.class)} · ${esc(b.ascendancy)} · Main skill: ${esc(b.mainSkill)} · Version ${esc(b.version)}</p>
-  <p>${pills(b)} ${basisBadge(d)} <span class="pill">Confidence <b>${esc(cap(d.confidence||b.confidence))}</b></span>
+  <p class="muted">${esc(b.class)} · ${esc(b.ascendancy)} · Version ${esc(b.version)}</p>
+  ${tiles}
+  <p>${basisBadge(d)} <span class="pill">Confidence <b>${esc(cap(d.confidence||b.confidence))}</b></span>
   ${classGear(b.class)?`<span class="pill">Defence <b>${esc(shortLine(classGear(b.class).defence.split(/[;(]/)[0],7))}</b></span>`:""}</p>
   ${d.basis==="partial"?`<div class="notice"><b>Partial guide.</b> Fewer primary sources than other builds — treat exact links and order as provisional. Gaps are listed under Overview.</div>`:""}
-  <div class="bars" style="max-width:520px">${bar("Mapping",b.mapping)}${bar("Bossing",b.bossing)}</div>
   <div class="tabs" role="tablist" aria-label="Build sections">
-   ${tabs.map(t=>{const key=t.toLowerCase().replace(/ /g,"-");const on=key===(openTab||"overview");
+   ${tabs.map(t=>{const key=t.toLowerCase().replace(/ /g,"-");const on=key===tab;
     return `<button class="tab${on?" active":""}" role="tab" aria-selected="${on}" data-tab="${key}">${t}</button>`;}).join("")}
   </div>
-  <section class="tab-panel" data-panel="overview"${tabHidden("overview",openTab)}>
-   <h2>Why this build</h2><p>${esc(b.summary)}</p>
+  <section class="tab-panel" data-panel="roadmap"${tabHidden("roadmap",tab)}>
+   ${roadmap(b)}
+  </section>
+  <section class="tab-panel" data-panel="overview"${tabHidden("overview",tab)}>
+   <h2>Why this build</h2><p class="lead-line">${esc(shortLine(b.summary,30))}</p>
+   ${b.summary.split(/\s+/).length>30?more("Full summary",`<p>${esc(b.summary)}</p>`):""}
    <div class="grid">
-    <article class="card"><h3>Strengths</h3>${ulist(b.strengths)}</article>
-    <article class="card"><h3>Weaknesses</h3>${ulist(b.weaknesses)}</article>
+    <article class="card"><h3>✓ Strengths</h3>${checkList(b.strengths,"✓")}</article>
+    <article class="card"><h3>✕ Weaknesses</h3>${checkList(b.weaknesses,"✕")}</article>
    </div>
-   <h2>Ascendancy order</h2>${olist(d.ascendancyOrder)}
-   ${more("Key uniques",ulist(d.keyUniques))}
+   <h2>Ascendancy order</h2>${ascendancyChips(d.ascendancyOrder)}
+   <h2>Main link</h2>
+   <article class="card gem-card"><div class="gem-head">${gemIcon(mainLink.skill,"lg")}
+    <div><h3>${esc(mainLink.skill)}</h3><span class="tag role-tag">Main skill</span></div></div>
+    ${socketRow(mainLink.supports,{total:Math.max(2,Math.min(5,(mainLink.supports||[]).length+((mainLink.supports||[]).length<5?1:0)))})}</article>
+   ${more("Key uniques",`<div class="unique-row">${(d.keyUniques||[]).map(u=>`<span class="unique-chip">${gemIcon(u.split(" — ")[0].split(" - ")[0],"sm")}<span>${esc(shortLine(u,12))}</span></span>`).join("")}</div>`)}
    ${more("Sources &amp; confidence",`
    <p>Creator: ${esc(b.creator)} · ${esc(KIND_LABEL[b.kind]||b.kind)} · Confidence: ${esc(cap(b.confidence))} · ${esc(cap(b.verification))}<br>
    Guide: <b>${d.basis==="partial"?"Partial":"Full"}</b> · Confidence: ${esc(cap(d.confidence||"—"))} · ${esc(cap(d.verification||"—"))}</p>
@@ -550,47 +737,52 @@ const views = {
    <ul>${b.sources.map(u=>`<li><a class="source-url" href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a></li>`).join("")}</ul>`)}
    ${gapsBlock(d.gaps,[])}
   </section>
-  <section class="tab-panel" data-panel="leveling"${tabHidden("leveling",openTab)}>
+  <section class="tab-panel" data-panel="leveling"${tabHidden("leveling",tab)}>
    <h2>Leveling, step by step</h2>
-
-   <article class="card">${olist(d.leveling)}</article>
+   ${stepCards(d.leveling)}
   </section>
-  <section class="tab-panel" data-panel="gem-links"${tabHidden("gem-links",openTab)}>
-   ${gemPickOrder}
+  <section class="tab-panel" data-panel="gem-links"${tabHidden("gem-links",tab)}>
    <h2>Gem links</h2>
-
-   <div class="grid">${gemLinks}</div>
+   <div class="grid gem-grid">${gemLinks}</div>
+   ${gemPickOrder}
   </section>
-  <section class="tab-panel" data-panel="gear"${tabHidden("gear",openTab)}>
+  <section class="tab-panel" data-panel="gear"${tabHidden("gear",tab)}>
    <h2>Gear by slot</h2>
    <p><a class="planner-btn" href="#/gear/${esc(b.class)}">${esc(b.class)} gear guide</a></p>
-   <div class="grid">${gearCards}</div>
-   ${more("Key uniques",ulist(d.keyUniques))}
+   <div class="doll-grid">${gearCards}</div>
+   ${more("Key uniques",`<div class="unique-row">${(d.keyUniques||[]).map(u=>`<span class="unique-chip">${gemIcon(u.split(" — ")[0].split(" - ")[0],"sm")}<span>${esc(shortLine(u,12))}</span></span>`).join("")}</div>`)}
   </section>
-  <section class="tab-panel" data-panel="passives"${tabHidden("passives",openTab)}>
-   ${d.treeAllocation?`<article class="card"><h2>Recommended passive tree</h2>
-   <p>${d.treeAllocation.points}/123 passive + ${d.treeAllocation.ascendancyPoints}/8 ascendancy points · ${d.treeAllocation.targets.length} target notables/keystones · derived from guide priorities (confidence: ${esc(cap(d.treeAllocation.confidence))})</p>
-   <p class="muted">${esc(d.treeAllocation.source)}</p>
-   <p><a class="planner-btn" href="#/passive?b=${esc(b.id)}&s=endgame">Load tree in planner</a></p></article>`:""}
-   <h2>Ascendancy order</h2>${olist(d.ascendancyOrder)}
-   <h2>Passive priorities</h2>${olist(d.passivePriorities)}
+  <section class="tab-panel" data-panel="passives"${tabHidden("passives",tab)}>
+   ${d.treeAllocation?`<article class="card tree-cta"><h2>Recommended passive tree</h2>
+   <div class="build-tiles">
+    <div class="tile"><small>Passive</small><b>${d.treeAllocation.points}/123</b></div>
+    <div class="tile"><small>Ascendancy</small><b>${d.treeAllocation.ascendancyPoints}/8</b></div>
+    <div class="tile"><small>Targets</small><b>${d.treeAllocation.targets.length}</b></div>
+    <div class="tile"><small>Confidence</small><b>${esc(cap(d.treeAllocation.confidence))}</b></div>
+   </div>
+   <p class="muted">${esc(shortLine(d.treeAllocation.source,18))}</p>
+   <p><a class="btn" href="#/passive?b=${esc(b.id)}&s=endgame">Load recommended tree</a></p></article>`:""}
+   <h2>Ascendancy order</h2>${ascendancyChips(d.ascendancyOrder)}
+   <h2>Target notables</h2>
+   <div class="target-chips">${((d.treeAllocation||{}).targets||[]).map(t=>`<span class="tag target-chip">${esc(t.name)}</span>`).join("")||'<span class="muted">No targets recorded.</span>'}</div>
+   <h2>Passive priorities</h2>${stepCards(d.passivePriorities)}
    <p class="muted">${esc(shortLine(b.passive,18))}</p>
   </section>
-  <section class="tab-panel" data-panel="playstyle"${tabHidden("playstyle",openTab)}>
-   <h2>Rotation</h2><article class="card">${olist(d.rotation)}</article>
-   <h2>Defenses</h2><article class="card">${ulist(d.defenses)}</article>
+  <section class="tab-panel" data-panel="playstyle"${tabHidden("playstyle",tab)}>
+   <h2>Rotation</h2>${stepCards(d.rotation)}
+   <h2>Defenses</h2><article class="card">${checkList(d.defenses,"🛡")}</article>
   </section>
-  <section class="tab-panel" data-panel="upgrades"${tabHidden("upgrades",openTab)}>
-   <h2>Upgrade order</h2><article class="card">${olist(d.budgetUpgrades)}</article>
-   <h2>Endgame scaling</h2><article class="card">${ulist(d.endgameScaling)}</article>
+  <section class="tab-panel" data-panel="upgrades"${tabHidden("upgrades",tab)}>
+   <h2>Upgrade order</h2>${stepCards(d.budgetUpgrades)}
+   <h2>Endgame scaling</h2><article class="card">${checkList(d.endgameScaling,"↑")}</article>
   </section>
-  <section class="tab-panel" data-panel="tips"${tabHidden("tips",openTab)}>
+  <section class="tab-panel" data-panel="tips"${tabHidden("tips",tab)}>
    <div class="grid">
-    <article class="card"><h3>Mapping tips</h3>${ulist(d.mappingTips)}</article>
-    <article class="card"><h3>Bossing tips</h3>${ulist(d.bossingTips)}</article>
+    <article class="card"><h3>🗺 Mapping tips</h3>${checkList(d.mappingTips)}</article>
+    <article class="card"><h3>👑 Bossing tips</h3>${checkList(d.bossingTips)}</article>
    </div>
   </section>
-  <section class="tab-panel" data-panel="progression"${tabHidden("progression",openTab)}>
+  <section class="tab-panel" data-panel="progression"${tabHidden("progression",tab)}>
    <h2>Progression</h2>${prog}
   </section>
   <div class="btn-row"><a class="btn secondary" href="#/compare">Compare builds</a>

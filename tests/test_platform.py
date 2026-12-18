@@ -194,7 +194,7 @@ class TestKnowledge(unittest.TestCase):
 
     def test_hybrid_icons_coverage_and_hosts(self):
         allowed_hosts = {"www.poe2wiki.net", "assets.exiledata.com"}
-        expected = {"skills": (30, 31), "items": (13, 13), "crafting": (12, 15)}
+        expected = {"skills": (31, 31), "items": (13, 13), "crafting": (12, 15)}
         for sec, (with_icon, total) in expected.items():
             entries = self.k[sec]
             self.assertEqual(len(entries), total, sec)
@@ -209,6 +209,37 @@ class TestKnowledge(unittest.TestCase):
         for sec in ("classes", "bosses", "builds", "mechanics", "farming", "passiveTree"):
             for e in self.k[sec]:
                 self.assertNotIn("iconUrl", e, f"{sec}:{e.get('name')}")
+
+
+    def test_build_detail_rework_icons_sockets_roadmap(self):
+        # Real icons fetched + HEAD-verified by tools/fetch_build_icons.py
+        gi = self.k.get("gemIcons") or {}
+        self.assertGreaterEqual(len(gi), 290)
+        for name, e in gi.items():
+            self.assertTrue(e["iconUrl"].startswith("https://"), name)
+            self.assertIn(e["iconUrl"].split("/")[2],
+                          {"www.poe2wiki.net", "assets.exiledata.com"}, name)
+            self.assertTrue(e.get("iconSource"), name)
+        gl = [g for b in self.k["builds"] for g in b["detail"]["gemLinks"]]
+        self.assertGreaterEqual(sum(1 for g in gl if g.get("iconUrl")), 110)
+        gear = [g for b in self.k["builds"] for g in b["detail"]["gearBySlot"]]
+        self.assertGreaterEqual(sum(1 for g in gear if g.get("iconUrl")),
+                                int(len(gear) * 0.9))
+        js = (ROOT / "assets/app.js").read_text(encoding="utf-8")
+        for needle in ("socketRow", "socket empty-ring", "Jeweller's Orb",
+                       "gemIcon", "doll-grid", "build-tiles", "ascendancyChips",
+                       "ROAD_STAGES", "roadmap(b)", '"Roadmap"',
+                       "Start → Endgame", "Waystone T1–T5", "Pinnacle",
+                       "Load recommended tree", "target-chips", "stepCards",
+                       "checkList"):
+            self.assertIn(needle, js)
+        # Roadmap is the first/default tab
+        self.assertIn('const tabs = ["Roadmap","Overview"', js)
+        self.assertIn('const tab = openTab||"roadmap"', js)
+        css = (ROOT / "assets/styles.css").read_text(encoding="utf-8")
+        for needle in (".socket-row", ".roadmap", ".doll-grid", ".build-tiles",
+                       ".asc-steps", ".step-card"):
+            self.assertIn(needle, css)
 
     def test_gear_guide_all_classes(self):
         self.assertEqual(len(self.k["classes"]), 10)

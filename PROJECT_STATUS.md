@@ -213,3 +213,24 @@ Jack creates the empty public repo + taps allow on push first.
 - 2026-12-18: Added 19th build Companion Spirit Walker (HowWhyWhereWhat) from poe.ninja level-99 character snapshot (phivu#2783): exact gem links/keystones/ascendancy/stats, derived tree (87/123, Giant's Blood + Trusted Kinship), derived gem pick order. Tests 25/25. Not pushed yet.
 - 2026-12-18: Added 20th build CI Dagger Assassin (TopzKung_) from poe.ninja level-98 snapshot stats (1 life/5,349 ES, 39k EHP, 945k DPS). Exact links/gear not exposed (protected model endpoint, page unindexed) — guide partial/low-confidence, archetype-derived, derived tree 116/123 incl. Chaos Inoculation, ascendancy 8/8. Tests 25/25. Not pushed yet.
 - 2026-12-18: CI Dagger Assassin upgraded with EXACT poe.ninja character data (read from character page): elemental crit ambush (not poison), Dagger Stab 945k exact links x12, exact gear (Empyrean Impaler 793 DPS dagger, Sacred Flame, Mageblood, Kalandra's Touch), ascendancy Marked for Death/Prospero's Blade/Reaper's Touch/Soul Collector, resists 75/75/75/100. Basis partial/low -> sourced/medium-high (14 sourced, 6 partial). Derived tree rebuilt 117/123 incl. Chaos Inoculation matching snapshot tree totals; gem pick order rebuilt derived/medium. Not pushed yet.
+
+## Build detail rework + Start→Endgame roadmap (2026-12-18, not pushed)
+- Roadmap is now the FIRST/default tab on all 20 build pages: 8-stage visual
+  timeline Act 1 → Act 2 (1st ascendancy) → Act 3 → Acts 4-6 → First maps
+  T1-T5 → Early endgame T6-T10 → Late maps T11-T15 → Pinnacle. Each stage:
+  level range, main skill large icon + mini support socket row, secondary
+  skill icons, gem picks for that stage, ascendancy pick, gear-focus slot
+  icons + stat chips, passive-points target, short checklist. Derived only
+  from existing leveling/gemPickOrder/gearBySlot/treeAllocation data.
+- Gem Links: large real skill icons, role tags, in-game socket rows (filled
+  support icons, empty rings with Jeweller's Orb slot hints), one-line notes
+  with full note behind expander. Gem pick order steps get real icons.
+- Gear: paper-doll slot grid, large slot icons, stat chips, visible
+  Budget → Endgame mini-rows. Overview: stat tiles (main skill/tier/budget/
+  difficulty/mapping/bossing), check/cross lists, ascendancy step chips.
+  Leveling/Playstyle/Upgrades: numbered step cards. Passives: tree tiles,
+  prominent Load recommended tree, target notable chips.
+- Icons: tools/fetch_build_icons.py (PoE2 Wiki API, HEAD-verified).
+  gemIcons 301 entries; gemLinks 114/136 with real icon, supports 311/325,
+  skills 31/31. Missing = new 1.0 skills not on wiki yet (SVG fallback).
+- Tests 26/26. Screenshots desktop+mobile inspected, overflow 0.
