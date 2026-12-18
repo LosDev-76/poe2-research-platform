@@ -70,9 +70,9 @@ class TestKnowledge(unittest.TestCase):
 
 
     def test_build_detail_schema_and_basis(self):
-        self.assertEqual(len(self.k["builds"]), 19)
+        self.assertEqual(len(self.k["builds"]), 20)
         basis = [b["detail"]["basis"] for b in self.k["builds"]]
-        self.assertEqual(basis.count("sourced"), 13)
+        self.assertEqual(basis.count("sourced"), 14)
         self.assertEqual(basis.count("partial"), 6)
         for b in self.k["builds"]:
             d = b["detail"]
@@ -96,10 +96,10 @@ class TestKnowledge(unittest.TestCase):
                 self.assertIn(src["url"], b["sources"], b["id"])
 
     def test_gem_pick_order_all_builds(self):
-        self.assertEqual(len(self.k["builds"]), 19)
+        self.assertEqual(len(self.k["builds"]), 20)
         bases = [b["detail"]["gemPickOrderBasis"] for b in self.k["builds"]]
         self.assertEqual(bases.count("sourced"), 11)
-        self.assertEqual(bases.count("derived"), 8)
+        self.assertEqual(bases.count("derived"), 9)
         for b in self.k["builds"]:
             d = b["detail"]
             steps = d["gemPickOrder"]
@@ -130,6 +130,33 @@ class TestKnowledge(unittest.TestCase):
         tact_text = " ".join(tact["detail"]["leveling"] +
                              [g["notes"] for g in tact["detail"]["gemLinks"]])
         self.assertNotIn("60 Spirit", tact_text)
+        # Exact snapshot upgrade 2026-12-18: elemental crit, not poison.
+        ass = next(b for b in self.k["builds"]
+                   if b["id"] == "ci-dagger-assassin-topzkung")
+        self.assertEqual(ass["detail"]["basis"], "sourced")
+        self.assertEqual(ass["detail"]["confidence"], "medium-high")
+        self.assertEqual(ass["mainSkill"], "Dagger Stab")
+        links = {g["skill"]: g["supports"] for g in ass["detail"]["gemLinks"]}
+        self.assertEqual(links["Dagger Stab"],
+                         ["Rapid Attacks II", "Elemental Armament II",
+                          "Close Combat II", "Elemental Penetration",
+                          "Blazing Critical"])
+        self.assertIn("Herald of Ash", links)
+        self.assertNotIn("Viper Strike", links)
+        asc = [a.split(" (")[0] for a in ass["detail"]["ascendancyOrder"]]
+        self.assertEqual(set(asc), {"Marked for Death", "Prospero's Blade",
+                                    "Reaper's Touch", "Soul Collector"})
+        gear_text = " ".join(g["endgameOption"]
+                             for g in ass["detail"]["gearBySlot"])
+        for needle in ("Empyrean Impaler", "Sacred Flame", "Mageblood",
+                       "Kalandra's Touch"):
+            self.assertIn(needle, gear_text)
+        self.assertIn("75/75/75/100", " ".join(ass["detail"]["defenses"]))
+        ta = ass["detail"]["treeAllocation"]
+        self.assertIn("Chaos Inoculation",
+                      [tg["name"] for tg in ta["targets"]])
+        self.assertEqual({tg["name"] for tg in ta["ascendancyTargets"]},
+                         set(asc))
         js = (ROOT / "assets/app.js").read_text(encoding="utf-8")
         for needle in ("Gem pick order", "gemPickOrder", "Guide order", "Derived order",
                        "Spirit gems", "Sockets (Jeweller's Orbs)"):

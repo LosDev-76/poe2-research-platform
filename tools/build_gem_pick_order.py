@@ -541,6 +541,36 @@ ORDERS = {
   S("Every higher uncut gem", "Level companion gems first (Zekoa/Wild Protector)",
     LEVEL_RULE),
  ] + jewellers("Wild Protector", "Companion: Zekoa, the Headcrusher", "Pain Offering")),
+
+# Exact final links read from poe.ninja character page 2026-12-18
+# (TopzKung_ lvl 98); leveling pick order derived from those links.
+"ci-dagger-assassin-topzkung": ("derived", "medium",
+ ["Final links exact from snapshot; leveling pick order derived, not published by the character owner. Assassin's Mark comes from Marked for Death ascendancy, Purity of Fire from Sacred Flame sceptre — neither is a gem pick."],
+ [S("Level 1 · tier I", "Dagger Stab",
+    "Main skill from the first gem; elemental crit dagger damage all game (snapshot lvl 25, 945k DPS)."),
+  S("Level 1 · tier I", "Shroud",
+    "Stealth entry; Ambush setup for every pack."),
+  SUP("First uncut supports", "Elemental Armament I, then Rapid Attacks I",
+      "Elemental damage + speed first; upgrade to II when higher uncut supports drop.", "Dagger Stab"),
+  S("Level 6 · tier III", "Blade of Night",
+    "Pack clear Ambush (snapshot trigger link, 355k DPS)."),
+  SUP("Next uncut supports", "Elemental Armament I, then Close Combat I",
+      "Clear damage; upgrade to II later.", "Blade of Night"),
+  SP("Char 10 · spirit tier IV", "Herald of Ash",
+     "Clear explosions; supports Magnified Area / Elemental Focus as sockets allow."),
+  S("Level 22 · tier VII", "Shadow Assault",
+    "Ambush burst for rares/bosses (snapshot 272k DPS)."),
+  S("When available", "Shadow Extraction",
+    "Second ambush burst (snapshot 239k DPS); exact unlock tier unverified."),
+  SP("When Spirit allows", "Wind Dancer + Ghost Dance",
+     "Defensive triggers from snapshot; add Grim Bargain endgame."),
+  S("Level 52 · tier XIII", "Eclipse",
+    "Burst window; snapshot supports Delayed Gratification, Glorious Carnage, Rapid Casting II, Reprieve."),
+  SUP("Area 33+ supports", "Elemental Armament II, Rapid Attacks II, Close Combat II",
+      "Tier upgrades on Dagger Stab first, then Blade of Night; add Elemental Penetration + Blazing Critical as sockets open.", "Dagger Stab"),
+  S("Every higher uncut gem", "Level Dagger Stab first, then Blade of Night",
+    LEVEL_RULE),
+ ] + jewellers("Dagger Stab", "Blade of Night", "Shroud")),
 }
 
 

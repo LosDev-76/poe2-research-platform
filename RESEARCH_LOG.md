@@ -105,3 +105,5 @@
   flagged in the entry and guideDetail gaps. Earlier dated counts in
   this log/PROJECT_STATUS are historical snapshots for their dates.
 - 2026-12-18: poe.ninja character HowWhyWhereWhat (Spirit Walker lvl 99) read via rendered page; builds API is internal/Cloudflare-blocked, rare mods + node ids not exposed — flagged as gaps.
+- 2026-12-18: poe.ninja TopzKung_ (Assassin lvl 98) snapshot stats verified via Assassin ladder index; character model endpoint protected/not for third-party use, character page not indexed — exact gems/gear/resists/node ids unavailable, flagged as gaps, archetype route derived from 1.0 Assassin guides.
+- 2026-12-18: poe.ninja TopzKung_ exact character page read: elemental crit dagger ambush (Dagger Stab 945k lvl25, Blade of Night 355k, Shadow Assault 272k, Shadow Extraction 239k), exact links/gear/ascendancy/stats supersede earlier poison archetype derivation. Node ids still not exposed — tree derived from snapshot aggregate stats.

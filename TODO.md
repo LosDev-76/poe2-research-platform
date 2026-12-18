@@ -54,3 +54,4 @@
       (30 Spirit per wiki/1.0 Spirit tables; Frost Bomb Tier I in gem
       pick order too — fixed locally 2026-12-18, awaiting push tap)
 - Push companion-spirit-walker-phivu build (batch) on Jack's allow tap.
+- [ ] Push ci-dagger-assassin-topzkung exact-data upgrade (batch) on Jack's allow tap. Exact links/gear/ascendancy integrated 2026-12-18; tree/gem order remain derived (node ids not exposed).
