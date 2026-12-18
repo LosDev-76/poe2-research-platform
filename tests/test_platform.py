@@ -122,6 +122,14 @@ class TestKnowledge(unittest.TestCase):
         self.assertEqual(picks[:2], ["Permafrost Bolts", "Fragmentation Rounds"])
         self.assertIn("Herald of Ice", picks)
         self.assertIn("Shard Scavenger", picks)
+        # Corrected 2026-12-18: Frost Bomb is Tier I, Shard Scavenger 30
+        # Spirit — build page must agree with the Skill Gems entries.
+        steps = {s["pick"]: s for s in tact["detail"]["gemPickOrder"]}
+        self.assertEqual(steps["Frost Bomb"]["when"], "Level 1 · tier I")
+        self.assertIn("30 Spirit", steps["Shard Scavenger"]["why"])
+        tact_text = " ".join(tact["detail"]["leveling"] +
+                             [g["notes"] for g in tact["detail"]["gemLinks"]])
+        self.assertNotIn("60 Spirit", tact_text)
         js = (ROOT / "assets/app.js").read_text(encoding="utf-8")
         for needle in ("Gem pick order", "gemPickOrder", "Guide order", "Derived order",
                        "Spirit gems", "Sockets (Jeweller's Orbs)"):

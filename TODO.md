@@ -50,5 +50,6 @@
       spirit walker, witchhunter, poisonburst) get full guides
 - [ ] Push Tactician skill-gems update (Jack tap): data chunks,
       knowledge parts, tests, docs (31 skills, icons 30/31)
-- [ ] Resolve Shard Scavenger Spirit conflict in Tactician build text
-      (guide says 60, wiki/1.0 Spirit tables say 30)
+- [x] Resolve Shard Scavenger Spirit conflict in Tactician build text
+      (30 Spirit per wiki/1.0 Spirit tables; Frost Bomb Tier I in gem
+      pick order too — fixed locally 2026-12-18, awaiting push tap)

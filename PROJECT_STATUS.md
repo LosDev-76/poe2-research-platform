@@ -201,3 +201,12 @@ Jack creates the empty public repo + taps allow on push first.
 - Conflicts flagged, not invented: Shard Scavenger Spirit 30 (wiki +
   1.0 Spirit guides) vs 60 in the Tactician build guide — 30 used;
   Fragmentation Rounds mana at gem level 20 wiki 53 vs guide-derived 47.
+
+## Tactician build-page correction sweep (2026-12-18, local, NOT pushed)
+- The 5-skill-entries push corrected Skill Gems, but the Crossbow
+  Tactician build page still said Frost Bomb Char 6/tier III (gem pick
+  order) and Shard Scavenger 60 Spirit (pick order, leveling, gem-link
+  note). Fixed all three to Tier I / 30 Spirit, Frost Bomb moved to
+  pick #3, source tool tools/build_gem_pick_order.py updated, data
+  chunks regenerated, regression assertions added. Tests 25/25.
+  One batch push awaiting Jack's allow tap.
