@@ -210,3 +210,4 @@ Jack creates the empty public repo + taps allow on push first.
   pick #3, source tool tools/build_gem_pick_order.py updated, data
   chunks regenerated, regression assertions added. Tests 25/25.
   One batch push awaiting Jack's allow tap.
+- 2026-12-18: Added 19th build Companion Spirit Walker (HowWhyWhereWhat) from poe.ninja level-99 character snapshot (phivu#2783): exact gem links/keystones/ascendancy/stats, derived tree (87/123, Giant's Blood + Trusted Kinship), derived gem pick order. Tests 25/25. Not pushed yet.

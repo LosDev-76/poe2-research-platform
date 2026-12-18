@@ -511,6 +511,36 @@ ORDERS = {
     "On Entangle.", "Entangle"),
   J("Area 65+", "Perfect Jeweller's Orb → 5th slot", "Finish Entangle.", "Entangle"),
  ]),
+
+# Derived from the level-99 poe.ninja snapshot (HowWhyWhereWhat): final
+# links are exact, leveling order is assembled from Spirit Walker unlocks.
+"companion-spirit-walker-phivu": ("derived", "medium",
+ ["Final links exact from snapshot; leveling pick order derived, not published by the character owner."],
+ [S("Acts 1–2", "Huntress spear skills / early Skeletal minions",
+    "Leveling kit; snapshot setup cannot be copied at league start."),
+  S("Act 2 trial", "Wild Protector (ascendancy)",
+    "Permanent bear companion, scales to endgame."),
+  S("When available", "Tame Beast",
+    "Tame strongest beast; Unique beasts after The Natural Order (Act 3)."),
+  SUP("First uncut supports", "Minion Splash I, then Rapid Attacks I",
+      "Companion clear/speed; upgrade to II when higher uncut supports drop.",
+      "Wild Protector"),
+  SUP("Next uncut supports", "Feeding Frenzy II, then Minion Mastery",
+      "Snapshot companion package; add Rage III as 5th support.",
+      "Wild Protector"),
+  SP("Act 3+", "Skeletal Warriors",
+     "Expendable bodies for Pain Offering."),
+  S("Act 3+", "Pain Offering",
+    "Sacrifice skeletons to buff companions; snapshot supports: Sacrificial Offering, Danse Macabre, Magnified Area II, Prolonged Duration II, Efficiency II."),
+  SP("Acts 4–6", "Blasphemy + Temporal Chains",
+     "Defensive curse aura (Magnified Area II, Ritualistic Curse, Heightened Curse)."),
+  SP("Early maps", "Wind Dancer + Arctic Armour",
+     "Defence triggers/reservations from snapshot."),
+  S("Endgame", "Second companion (Diretusk Boar) via Trusted Kinship",
+    "Snapshot links: Magnified Area II, Romira's Requital, Meat Shield I, Lightning Attunement."),
+  S("Every higher uncut gem", "Level companion gems first (Zekoa/Wild Protector)",
+    LEVEL_RULE),
+ ] + jewellers("Wild Protector", "Companion: Zekoa, the Headcrusher", "Pain Offering")),
 }
 
 

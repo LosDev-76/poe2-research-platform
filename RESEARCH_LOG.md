@@ -104,3 +104,4 @@
   (ConquestCapped/VietRPG) against the Tactician guide's 60; conflict
   flagged in the entry and guideDetail gaps. Earlier dated counts in
   this log/PROJECT_STATUS are historical snapshots for their dates.
+- 2026-12-18: poe.ninja character HowWhyWhereWhat (Spirit Walker lvl 99) read via rendered page; builds API is internal/Cloudflare-blocked, rare mods + node ids not exposed — flagged as gaps.

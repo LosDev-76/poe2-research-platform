@@ -53,3 +53,4 @@
 - [x] Resolve Shard Scavenger Spirit conflict in Tactician build text
       (30 Spirit per wiki/1.0 Spirit tables; Frost Bomb Tier I in gem
       pick order too — fixed locally 2026-12-18, awaiting push tap)
+- Push companion-spirit-walker-phivu build (batch) on Jack's allow tap.

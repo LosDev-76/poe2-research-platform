@@ -70,9 +70,9 @@ class TestKnowledge(unittest.TestCase):
 
 
     def test_build_detail_schema_and_basis(self):
-        self.assertEqual(len(self.k["builds"]), 18)
+        self.assertEqual(len(self.k["builds"]), 19)
         basis = [b["detail"]["basis"] for b in self.k["builds"]]
-        self.assertEqual(basis.count("sourced"), 12)
+        self.assertEqual(basis.count("sourced"), 13)
         self.assertEqual(basis.count("partial"), 6)
         for b in self.k["builds"]:
             d = b["detail"]
@@ -96,10 +96,10 @@ class TestKnowledge(unittest.TestCase):
                 self.assertIn(src["url"], b["sources"], b["id"])
 
     def test_gem_pick_order_all_builds(self):
-        self.assertEqual(len(self.k["builds"]), 18)
+        self.assertEqual(len(self.k["builds"]), 19)
         bases = [b["detail"]["gemPickOrderBasis"] for b in self.k["builds"]]
         self.assertEqual(bases.count("sourced"), 11)
-        self.assertEqual(bases.count("derived"), 7)
+        self.assertEqual(bases.count("derived"), 8)
         for b in self.k["builds"]:
             d = b["detail"]
             steps = d["gemPickOrder"]
