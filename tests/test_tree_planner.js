@@ -54,3 +54,32 @@ assert.strictEqual(L.nodeDimmed({ ...dimBase, isSearchHit: true }), false);
 assert.strictEqual(L.nodeDimmed({ ...dimBase, dimEnabled: false }), false, "toggle off");
 assert.strictEqual(L.nodeDimmed({ ...dimBase, recActive: false }), false, "free planning never dims");
 console.log("dim logic OK");
+
+// shared class-start presentation: label + background follow SELECTED class
+const shared = [["Duelist","Mercenary"],["Witch","Sorceress"],["Ranger","Huntress"],
+                ["Shadow","Monk"],["Warrior","Marauder"],["Druid","Templar"]];
+for (const [a, b] of shared) {
+  assert.strictEqual(L.startLabel(a, [a, b]), a, `${a} start label`);
+  if (!["Marauder","Templar"].includes(b))
+    assert.strictEqual(L.startLabel(b, [a, b]), b, `${b} start label`);
+}
+// non-selected start keeps context names (unreleased filtered)
+assert.strictEqual(L.startLabel("Witch", ["Duelist","Mercenary"]), "Duelist / Mercenary");
+assert.strictEqual(L.startLabel("Witch", ["Warrior","Marauder"]), "Warrior");
+// real start nodes in official data
+for (const n of data.nodes.filter(n => n[3] === L.TYPE.start)) {
+  const names = n[7].map(ci => data.classes[ci].name);
+  for (const name of names.filter(x => !["Marauder","Templar"].includes(x)))
+    assert.strictEqual(L.startLabel(name, names), name);
+}
+// background art: exact class file only, never the shared-start partner's
+const artStub = { backgrounds: {
+  duelist: { file: "background-duelist.webp", rects: [[0,0,1500,1500]] },
+  mercenary: { file: "background-mercenary.webp", rects: [[0,0,1500,1500]] } } };
+assert.strictEqual(L.classBackground(artStub, "Duelist").file, "background-duelist.webp");
+assert.strictEqual(L.classBackground(artStub, "Mercenary").file, "background-mercenary.webp");
+assert.strictEqual(L.classBackground(artStub, "Witch"), null);
+assert.strictEqual(L.classBackground(null, "Duelist"), null);
+assert.strictEqual(L.classBackground({ backgrounds: { duelist: { file: "background-mercenary.webp" } } }, "Duelist"), null,
+  "mismatched art rejected");
+console.log("shared-start label/background OK");

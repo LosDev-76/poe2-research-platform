@@ -82,7 +82,22 @@
     if (!o.dimEnabled || !o.recActive) return false;
     return !(o.isRecommended || o.isNextTarget || o.isAllocated || o.isRoot || o.isSearchHit);
   }
-  const logic = { TYPE, buildGraph, shortestPath, reachable, toggleNode, encodeState, decodeState, nodeDimmed };
+  /* Shared class starts (Duelist/Mercenary, Witch/Sorceress, Ranger/Huntress,
+     Shadow/Monk, Warrior/Marauder, Druid/Templar): presentation follows the
+     SELECTED class, never the shared start node. */
+  const UNRELEASED = ["Marauder", "Templar"];
+  function startLabel(selectedCls, nodeClassNames) {
+    const names = (nodeClassNames || []).filter(x => x && !UNRELEASED.includes(x));
+    if (selectedCls && names.includes(selectedCls)) return selectedCls;
+    return names.join(" / ");
+  }
+  function classBackground(art, cls) {
+    if (!art || !cls || !art.backgrounds) return null;
+    const bg = art.backgrounds[cls.toLowerCase()];
+    // Guard: never show another class's art for a shared start.
+    return bg && bg.file === `background-${cls.toLowerCase()}.webp` ? bg : null;
+  }
+  const logic = { TYPE, buildGraph, shortestPath, reachable, toggleNode, encodeState, decodeState, nodeDimmed, startLabel, classBackground };
   if (typeof module !== "undefined" && module.exports) { module.exports = logic; return; }
 
   /* ---------- browser UI ---------- */
@@ -125,7 +140,7 @@
       loadArtImg("skills", "skills.webp");
       loadArtImg("disabled", "skills-disabled.webp");
       loadArtImg("frame", "frame.webp");
-      const bg = art.backgrounds[state.cls.toLowerCase()];
+      const bg = classBackground(art, state.cls);
       if (bg) loadArtImg("bg:" + state.cls, bg.file);
     }
 
@@ -296,7 +311,7 @@
         c2.fillStyle = dimmed ? "rgba(150,150,150,.55)" : "#e8dcc0"; c2.font = `${Math.max(10, 150 * k)}px Georgia,serif`;
         c2.textAlign = "center";
         const label = t === TYPE.start
-          ? n[7].map(ci => (data.classes[ci] || {}).name).filter(x => x && x !== "Marauder" && x !== "Templar").join(" / ")
+          ? startLabel(state.cls, n[7].map(ci => (data.classes[ci] || {}).name))
           : n[4];
         if (label) c2.fillText(label, sx, sy - r - 6);
       }
@@ -308,7 +323,7 @@
       const { x: vx, y: vy, k } = state.view;
       const root = startFor(state.cls);
       const bgImg = art && artImgs["bg:" + state.cls];
-      const bg = art && art.backgrounds[state.cls.toLowerCase()];
+      const bg = classBackground(art, state.cls);
       if (bg && bgImg && bgImg !== "loading" && root >= 0) {
         const rect = bg.rects[0], size = rect[2] * 2 * k; // 1500px @0.5 = 3000 units
         ctx.save(); ctx.globalAlpha = 0.55;
@@ -439,7 +454,10 @@
     function showTip(i, px, py, inAsc) {
       if (i < 0) { tip.hidden = true; return; }
       const n = N[i], alloc = inAsc ? state.ascAlloc.has(i) : state.main.has(i);
-      tip.innerHTML = `<b>${esc(n[4] || TYPE_NAME[n[3]])}</b> <span class="tp-type">${TYPE_NAME[n[3]]}${alloc ? " · allocated" : ""}</span>` +
+      const tipName = n[3] === TYPE.start
+        ? startLabel(state.cls, n[7].map(ci => (data.classes[ci] || {}).name))
+        : n[4];
+      tip.innerHTML = `<b>${esc(tipName || TYPE_NAME[n[3]])}</b> <span class="tp-type">${TYPE_NAME[n[3]]}${alloc ? " · allocated" : ""}</span>` +
         (n[5] ? `<div>${esc(cleanStats(n[5])).replace(/\n/g, "<br>")}</div>` : "");
       tip.hidden = false;
       const stage = el.querySelector(".tp-stage").getBoundingClientRect();
@@ -596,7 +614,7 @@
       loadArtImg("skills", "skills.webp");
       loadArtImg("disabled", "skills-disabled.webp");
       loadArtImg("frame", "frame.webp");
-      const bg = art.backgrounds[state.cls.toLowerCase()];
+      const bg = classBackground(art, state.cls);
       if (bg) loadArtImg("bg:" + state.cls, bg.file);
     }
         el.querySelector("#tp-class").value = state.cls;

@@ -234,3 +234,6 @@ Jack creates the empty public repo + taps allow on push first.
   gemIcons 301 entries; gemLinks 114/136 with real icon, supports 311/325,
   skills 31/31. Missing = new 1.0 skills not on wiki yet (SVG fallback).
 - Tests 26/26. Screenshots desktop+mobile inspected, overflow 0.
+- 2026-12-19 planner shared-start fix: start label + background art follow
+  the selected class/build (Duelist no longer shows "Duelist / Mercenary");
+  pure startLabel/classBackground logic + regression tests, screenshots verified.
