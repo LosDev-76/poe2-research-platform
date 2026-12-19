@@ -621,6 +621,17 @@ class TestStaticSite(unittest.TestCase):
                        "grid-template-columns:minmax(0,1fr)", ".nav-group{"):
             self.assertIn(needle, css)
 
+        # ascendancy tree panel: prominent in planner + build Passives tab
+        for needle in ("Ascendancy Tree", "tp-ascbox", "mountAscendancy",
+                       "ascendancyArt", "drawAscPanel"):
+            self.assertIn(needle, planner)
+        for needle in ("asc-tree-panel", "mountAscendancy", "Ascendancy Tree"):
+            self.assertIn(needle, js)
+        for needle in (".tp-ascbox{position:static", ".asc-tree-canvas",
+                       "grid-template-columns:minmax(0,1fr) 400px"):
+            self.assertIn(needle, css)
+        self.assertNotIn("position:absolute;right:10px;bottom:10px;width:300px", css)
+
         # no binary images in the frontend; icon hotlinks live only in data
         for rel in ("index.html", "assets/styles.css", "assets/app.js"):
             text = (ROOT / rel).read_text(encoding="utf-8")

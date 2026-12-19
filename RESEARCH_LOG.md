@@ -160,3 +160,18 @@
   Boss elements: Geonor cold, Jamanra lightning, Doryani all, Tavakai
   phys/fire/cold, Lumerius phys/lightning/fire, Beast mixed (RaidDex).
 - Sulphite Potion remains disputed, excluded. Icons 27/27 HEAD-verified.
+- 2026-12-20 ascendancy tree panel (Jack: in-game ascendancy tree missing
+  on site): planner ascendancy inset replaced by a prominent side panel
+  (stacked below main tree on mobile) titled "<Ascendancy> — Ascendancy
+  Tree" with points, circular in-game-style layout at official node
+  positions, gold allocated path/halo, dim non-recommended, click/tooltip
+  allocate, 8-point budget unchanged. Character art: GGG export has no
+  per-ascendancy files; class background atlases carry rect 0 = base class,
+  rect N = ascendancy N (Master at Arms rect 1 verified vs Jack's in-game
+  screenshot; Witch3b Abyssal Lich rect 4) — 27/27 ascendancies covered,
+  all 10 background webp HEAD 200 image/webp on jsDelivr mirror, hotlinked,
+  plain-circle fallback offline. Same tree added to build Passives tab
+  (recommended allocation, hover stats). Tests 29/29 + planner node tests,
+  screenshots Master at Arms planner/passives desktop+mobile and Lich
+  passives (CDN route-fulfilled locally; fallback also screenshotted),
+  overflow 0. Not pushed.

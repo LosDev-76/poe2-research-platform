@@ -91,13 +91,26 @@
     if (selectedCls && names.includes(selectedCls)) return selectedCls;
     return names.join(" / ");
   }
+  /* Ascendancy art lives in the class background atlas: rect 0 = base class,
+     rect N = ascendancy N (Duelist1 Master at Arms = rect 1, verified against
+     in-game screenshot; Witch3b Abyssal Lich = rect 4). Falls back to the
+     base-class rect, labelled, when an ascendancy rect is missing. */
+  function ascendancyArt(art, cls, ascId) {
+    const bg = classBackground(art, cls);
+    if (!bg || !bg.rects || !bg.rects.length) return null;
+    const m = /^([A-Za-z]+)(\d+)(b?)$/.exec(ascId || "");
+    let idx = m ? parseInt(m[2], 10) + (m[3] ? 1 : 0) : 0;
+    const isAscArt = idx > 0 && idx < bg.rects.length;
+    if (!isAscArt) idx = 0;
+    return { file: bg.file, rect: bg.rects[idx], index: idx, isAscArt };
+  }
   function classBackground(art, cls) {
     if (!art || !cls || !art.backgrounds) return null;
     const bg = art.backgrounds[cls.toLowerCase()];
     // Guard: never show another class's art for a shared start.
     return bg && bg.file === `background-${cls.toLowerCase()}.webp` ? bg : null;
   }
-  const logic = { TYPE, buildGraph, shortestPath, reachable, toggleNode, encodeState, decodeState, nodeDimmed, startLabel, classBackground };
+  const logic = { TYPE, buildGraph, shortestPath, reachable, toggleNode, encodeState, decodeState, nodeDimmed, startLabel, classBackground, ascendancyArt };
   if (typeof module !== "undefined" && module.exports) { module.exports = logic; return; }
 
   /* ---------- browser UI ---------- */
@@ -184,9 +197,13 @@
     </div>
     <div class="tp-banner" id="tp-banner" hidden></div>
     <div class="tp-stage">
-      <canvas id="tp-canvas" aria-label="Passive skill tree planner canvas"></canvas>
-      <div class="tp-ascbox"><div class="tp-asc-title" id="tp-asc-title"></div>
-        <canvas id="tp-asc-canvas" aria-label="Ascendancy tree"></canvas></div>
+      <div class="tp-mainwrap"><canvas id="tp-canvas" aria-label="Passive skill tree planner canvas"></canvas></div>
+      <aside class="tp-ascbox" aria-label="Ascendancy tree panel">
+        <div class="tp-asc-title" id="tp-asc-title"></div>
+        <div class="tp-asc-sub" id="tp-asc-sub"></div>
+        <canvas id="tp-asc-canvas" aria-label="Ascendancy tree — click a node to allocate"></canvas>
+        <p class="tp-asc-hint">Ascendancy tree — click nodes to allocate (8 points). Gold = allocated.</p>
+      </aside>
       <div class="tp-tip" id="tp-tip" hidden></div>
     </div>
     <p class="small muted" id="tp-status">Drag to pan · scroll or pinch to zoom · click a node to allocate or remove it. Paths fill in automatically.</p>
@@ -211,8 +228,12 @@
     function syncAscOptions() {
       el.querySelector("#tp-asc").innerHTML = clsObj().ascendancies
         .map(a => `<option value="${a.id}" ${a.id===state.asc?"selected":""}>${esc(a.name)}</option>`).join("");
-      el.querySelector("#tp-asc-title").textContent =
-        (clsObj().ascendancies.find(a => a.id === state.asc) || {}).name + " ascendancy";
+      const ascName = (clsObj().ascendancies.find(a => a.id === state.asc) || {}).name || "";
+      el.querySelector("#tp-asc-title").textContent = ascName + " — Ascendancy Tree";
+      el.querySelector("#tp-asc-sub").textContent =
+        state.cls + " · " + state.ascAlloc.size + "/8 points" +
+        (art && ascendancyArt(art, state.cls, state.asc) && !ascendancyArt(art, state.cls, state.asc).isAscArt
+          ? " · class art (no ascendancy art in export)" : "");
     }
     function syncHash() {
       const q = encodeState(state.cls, state.asc,
@@ -221,6 +242,7 @@
         (state.recBuild ? `&b=${state.recBuild}&s=${state.recStage}` : ""));
       el.querySelector("#tp-points").textContent =
         `Passive ${state.main.size}/123 · Ascendancy ${state.ascAlloc.size}/8`;
+      syncAscOptions();
     }
     function fit() {
       const r = canvas.getBoundingClientRect();
@@ -391,45 +413,17 @@
       const ai = data.ascIds.indexOf(state.asc);
       const pts = N.filter(n => n[6] === ai);
       const r = ascCanvas.getBoundingClientRect();
-      const xs = pts.map(n => n[1]), ys = pts.map(n => n[2]);
-      const w = Math.max(...xs) - Math.min(...xs) || 1, h = Math.max(...ys) - Math.min(...ys) || 1;
-      const k = Math.min((r.width - 36) / w, (r.height - 36) / h);
-      return { k, x: r.width / 2 - ((Math.max(...xs) + Math.min(...xs)) / 2) * k,
-               y: r.height / 2 - ((Math.max(...ys) + Math.min(...ys)) / 2) * k, ai };
+      return { ...ascLayout(pts, r.width, r.height), ai };
     }
     function drawAsc() {
       const { w, h, dpr } = sizeCanvas(ascCanvas);
       actx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      actx.fillStyle = "rgba(16,13,10,.92)"; actx.fillRect(0, 0, w, h);
       const t = ascTransform(), root = ascRoot();
-      const canAlloc = canAllocSet(state.ascAlloc, root);
       const rec = recData();
-      const dimOn = !!(rec && state.dimOthers);
       const recAscIds = rec ? (rec._ascIdSet || (rec._ascIdSet = new Set(rec.ascendancyNodeIds))) : null;
-      const keptA = i => i === root || state.ascAlloc.has(i) || (recAscIds && recAscIds.has(N[i][0]));
-      for (const pass of [0, 1, 2, 3]) {
-        actx.lineWidth = pass === 3 ? 2.6 : pass === 2 ? 5 : 1.4;
-        actx.strokeStyle = pass === 3 ? "#ffd76a" : pass === 2 ? "rgba(232,193,90,.38)"
-                         : pass === 1 ? "rgba(140,115,70,.55)" : "rgba(95,95,95,.22)";
-        actx.beginPath();
-        for (const [a, b] of data.edges) {
-          if (N[a][6] !== t.ai || N[b][6] !== t.ai) continue;
-          const hot = (state.ascAlloc.has(a) || a === root) && (state.ascAlloc.has(b) || b === root);
-          const cls = hot ? 2 : (dimOn && !(keptA(a) && keptA(b))) ? 0 : 1;
-          if (pass < 2 ? cls !== pass : cls !== 2) continue;
-          actx.moveTo(N[a][1] * t.k + t.x, N[a][2] * t.k + t.y);
-          actx.lineTo(N[b][1] * t.k + t.x, N[b][2] * t.k + t.y);
-        }
-        actx.stroke();
-      }
-      for (let i = 0; i < N.length; i++) {
-        if (N[i][6] !== t.ai) continue;
-        const dimmed = nodeDimmed({ dimEnabled: state.dimOthers, recActive: !!rec,
-          isRecommended: !!(recAscIds && recAscIds.has(N[i][0])), isNextTarget: false,
-          isAllocated: state.ascAlloc.has(i), isRoot: i === root, isSearchHit: false });
-        drawNode(actx, N[i], N[i][1] * t.k + t.x, N[i][2] * t.k + t.y,
-                 Math.max(t.k, 0.045), state.ascAlloc.has(i), i === root, i, canAlloc.has(i), true, dimmed);
-      }
+      drawAscPanel(actx, w, h, { data, graph, art, artImgs, cls: state.cls, ascId: state.asc,
+        alloc: state.ascAlloc, root, recIds: recAscIds,
+        dimOn: !!(rec && state.dimOthers), layout: t });
     }
     function pickMain(px, py) {
       const { x: vx, y: vy, k } = state.view;
@@ -449,7 +443,8 @@
         const dx = N[i][1] * t.k + t.x - px, dy = N[i][2] * t.k + t.y - py, d = dx * dx + dy * dy;
         if (d < bd) { bd = d; best = i; }
       }
-      return bd <= 20 * 20 ? best : -1;
+      const tol = Math.max(22, ascCanvas.getBoundingClientRect().width * 0.055);
+      return bd <= tol * tol ? best : -1;
     }
     function showTip(i, px, py, inAsc) {
       if (i < 0) { tip.hidden = true; return; }
@@ -565,7 +560,7 @@
     }
     ascCanvas.addEventListener("click", e => {
       const r = ascCanvas.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
-      const i = pickAsc(px, py); if (i >= 0) { toggleAsc(i); showTip(i, px + r.left - el.querySelector(".tp-stage").getBoundingClientRect().left, py, true); }
+      const i = pickAsc(px, py); if (i >= 0) { const st = el.querySelector(".tp-stage").getBoundingClientRect(); toggleAsc(i); showTip(i, px + r.left - st.left, py + r.top - st.top, true); }
     });
     ascCanvas.addEventListener("mousemove", e => {
       const r = ascCanvas.getBoundingClientRect(), s = el.querySelector(".tp-stage").getBoundingClientRect();
@@ -576,7 +571,7 @@
       state.main.clear(); state.ascAlloc.clear(); ensureArt(); syncAscOptions(); syncHash(); draw();
     });
     el.querySelector("#tp-asc").addEventListener("change", e => {
-      state.asc = e.target.value; state.ascAlloc.clear(); syncAscOptions(); syncHash(); draw();
+      state.asc = e.target.value; state.ascAlloc.clear(); ensureArt(); syncAscOptions(); syncHash(); draw();
     });
     el.querySelector("#tp-zoomin").addEventListener("click", () => { const r = canvas.getBoundingClientRect(); zoomAt(r.width/2, r.height/2, 1.35); });
     el.querySelector("#tp-zoomout").addEventListener("click", () => { const r = canvas.getBoundingClientRect(); zoomAt(r.width/2, r.height/2, 1/1.35); });
@@ -673,5 +668,163 @@
     requestAnimationFrame(() => { fit(); draw(); });
     return state;
   }
-  window.TreePlanner = { mount, logic };
+  /* ---- shared ascendancy panel: circular in-game-style tree ---- */
+  function ascLayout(pts, w, h) {
+    const xs = pts.map(n => n[1]), ys = pts.map(n => n[2]);
+    const bw = Math.max(...xs) - Math.min(...xs) || 1, bh = Math.max(...ys) - Math.min(...ys) || 1;
+    const D = Math.min(w, h), cx = w / 2, cy = h / 2;
+    const k = Math.min((D * 0.80) / bw, (D * 0.80) / bh);
+    return { k, cx, cy, R: D / 2 - 4,
+             x: cx - ((Math.max(...xs) + Math.min(...xs)) / 2) * k,
+             y: cy - ((Math.max(...ys) + Math.min(...ys)) / 2) * k };
+  }
+  function drawAscPanel(c2, w, h, o) {
+    const N = o.data.nodes, ai = o.data.ascIds.indexOf(o.ascId);
+    const pts = N.filter(n => n[6] === ai);
+    const t = o.layout || ascLayout(pts, w, h);
+    const root = o.root !== undefined ? o.root : N.findIndex(n => n[3] === TYPE.ascStart && n[6] === ai);
+    c2.clearRect(0, 0, w, h);
+    // character art backdrop, clipped to the in-game circle
+    c2.save();
+    c2.beginPath(); c2.arc(t.cx, t.cy, t.R, 0, 7); c2.clip();
+    c2.fillStyle = "#14100c"; c2.fillRect(t.cx - t.R, t.cy - t.R, t.R * 2, t.R * 2);
+    const aa = o.art && ascendancyArt(o.art, o.cls, o.ascId);
+    const img = aa && o.artImgs["bg:" + o.cls];
+    if (aa && img && img !== "loading") {
+      c2.globalAlpha = 0.92;
+      c2.drawImage(img, aa.rect[0], aa.rect[1], aa.rect[2], aa.rect[3],
+                   t.cx - t.R, t.cy - t.R, t.R * 2, t.R * 2);
+      c2.globalAlpha = 1;
+      c2.fillStyle = "rgba(8,8,12,.34)"; c2.fillRect(t.cx - t.R, t.cy - t.R, t.R * 2, t.R * 2);
+    }
+    const canAlloc = new Set();
+    for (const i of [root, ...o.alloc])
+      for (const nb of o.graph.adj[i]) if (!o.alloc.has(nb) && nb !== root) canAlloc.add(nb);
+    const keptA = i => i === root || o.alloc.has(i) || (o.recIds && o.recIds.has(N[i][0]));
+    for (const pass of [0, 1, 2, 3]) {
+      c2.lineWidth = pass === 3 ? 3 : pass === 2 ? 6 : 1.8;
+      c2.strokeStyle = pass === 3 ? "#ffd76a" : pass === 2 ? "rgba(232,193,90,.45)"
+                     : pass === 1 ? "rgba(220,190,120,.75)" : "rgba(120,120,120,.30)";
+      c2.beginPath();
+      for (const [a, b] of o.data.edges) {
+        if (N[a][6] !== ai || N[b][6] !== ai) continue;
+        const hot = (o.alloc.has(a) || a === root) && (o.alloc.has(b) || b === root);
+        const clsE = hot ? 2 : (o.dimOn && !(keptA(a) && keptA(b))) ? 0 : 1;
+        if (pass < 2 ? clsE !== pass : clsE !== 2) continue;
+        c2.moveTo(N[a][1] * t.k + t.x, N[a][2] * t.k + t.y);
+        c2.lineTo(N[b][1] * t.k + t.x, N[b][2] * t.k + t.y);
+      }
+      c2.stroke();
+    }
+    const nodeK = Math.max(t.k, (t.R * 2) / 5200);
+    for (let i = 0; i < N.length; i++) {
+      if (N[i][6] !== ai) continue;
+      const sx = N[i][1] * t.k + t.x, sy = N[i][2] * t.k + t.y;
+      const dimmed = nodeDimmed({ dimEnabled: o.dimOn, recActive: !!o.recIds,
+        isRecommended: !!(o.recIds && o.recIds.has(N[i][0])), isNextTarget: false,
+        isAllocated: o.alloc.has(i), isRoot: i === root, isSearchHit: false });
+      drawAscNode(c2, o, i, sx, sy, nodeK, canAlloc.has(i), dimmed, i === root);
+      if (o.recIds && o.recIds.has(N[i][0]) && !o.alloc.has(i) && i !== root) {
+        c2.beginPath(); c2.arc(sx, sy, Math.max(13, 95 * nodeK), 0, 7);
+        c2.strokeStyle = "#ffd76a"; c2.lineWidth = 2.2; c2.stroke();
+      }
+    }
+    c2.restore();
+    // ornate double ring like the in-game panel frame
+    c2.beginPath(); c2.arc(t.cx, t.cy, t.R, 0, 7);
+    c2.strokeStyle = "#c9a13b"; c2.lineWidth = 3; c2.stroke();
+    c2.beginPath(); c2.arc(t.cx, t.cy, t.R - 6, 0, 7);
+    c2.strokeStyle = "rgba(201,161,59,.45)"; c2.lineWidth = 1.4; c2.stroke();
+    return t;
+  }
+  const ASC_R = { 0:52, 1:88, 5:80, 7:52, 8:96 };
+  function drawAscNode(c2, o, i, sx, sy, k, canAlloc, dimmed, isRoot) {
+    const n = o.data.nodes[i], alloc = o.alloc.has(i);
+    const r = Math.max(7, (ASC_R[n[3]] || 52) * k) * (alloc && !dimmed ? 1.15 : 1);
+    let drew = false;
+    if (o.art && o.artImgs.frame && o.artImgs.frame !== "loading" && !isRoot) {
+      const idx = o.art.nodeIcon[i];
+      const img = alloc && !dimmed ? o.artImgs.skills : o.artImgs.disabled;
+      if (idx >= 0 && img && img !== "loading") {
+        const rect = o.art.icons[idx], dia = Math.max(16, rect[2] * 2 * k * 1.5);
+        if (dimmed) c2.save(), c2.globalAlpha = 0.35;
+        c2.drawImage(img, rect[0], rect[1], rect[2], rect[3], sx - dia / 2, sy - dia / 2, dia, dia);
+        const table = { 0:["AscendancyFrameNormalUnallocated","AscendancyFrameNormalCanAllocate","AscendancyFrameNormalAllocated"],
+                        1:["AscendancyFrameNotableUnallocated","AscendancyFrameNotableCanAllocate","AscendancyFrameNotableAllocated"],
+                        7:["AscendancyFrameNormalUnallocated","AscendancyFrameNormalCanAllocate","AscendancyFrameNormalAllocated"],
+                        8:["AscendancyFrameMultichoiceUnallocated","AscendancyFrameMultichoiceCanAllocate","AscendancyFrameMultichoiceAllocated"] }[n[3]];
+        const fr = table && o.art.frames[table[alloc && !dimmed ? 2 : canAlloc && !dimmed ? 1 : 0]];
+        if (fr) { const fd = dia * 1.55;
+          c2.drawImage(o.artImgs.frame, fr[0], fr[1], fr[2], fr[3], sx - fd / 2, sy - fd / 2, fd, fd * fr[3] / fr[2]); }
+        if (dimmed) c2.restore();
+        drew = true;
+      }
+    }
+    if (!drew) {
+      c2.beginPath(); c2.arc(sx, sy, r, 0, 7);
+      c2.fillStyle = dimmed ? "#333333" : alloc || isRoot ? "#e8c15a" : n[3] === 1 ? "#8c6a2f" : "#4a4234";
+      if (dimmed) c2.globalAlpha = 0.5;
+      c2.fill(); c2.globalAlpha = 1;
+      c2.lineWidth = 2; c2.strokeStyle = dimmed ? "#5a5a5a" : "#ffe9a8"; c2.stroke();
+    }
+    if (alloc && !dimmed) {
+      c2.beginPath(); c2.arc(sx, sy, r + 5, 0, 7);
+      c2.strokeStyle = "rgba(255,214,106,.95)"; c2.lineWidth = 2.4; c2.stroke();
+      c2.beginPath(); c2.arc(sx, sy, r + 10, 0, 7);
+      c2.strokeStyle = "rgba(232,193,90,.35)"; c2.lineWidth = 4; c2.stroke();
+    }
+  }
+  /* Standalone read-only ascendancy tree (build Passives tab). */
+  function mountAscendancy(el, data, art, opts) {
+    const graph = buildGraph(data), N = data.nodes;
+    const ai = data.ascIds.indexOf(opts.ascId);
+    const alloc = new Set((opts.allocatedIds || []).map(id => graph.byId.get(id)).filter(i => i !== undefined));
+    const recIds = new Set(opts.recommendedIds || opts.allocatedIds || []);
+    el.innerHTML = `<canvas class="asc-tree-canvas" aria-label="${esc(opts.ascName || opts.ascId)} ascendancy tree"></canvas>
+      <div class="tp-tip asc-tree-tip" hidden></div>`;
+    const canvas = el.querySelector("canvas"), c2 = canvas.getContext("2d");
+    const tip = el.querySelector(".asc-tree-tip");
+    const artImgs = {};
+    function load(key, file) {
+      if (!art || artImgs[key]) return;
+      const img = new Image(); img.referrerPolicy = "no-referrer";
+      img.onload = () => { artImgs[key] = img; redraw(); };
+      img.onerror = () => { artImgs[key] = null; };
+      artImgs[key] = "loading"; img.src = art.meta.cdn + file;
+    }
+    let layout = null;
+    function redraw() {
+      const r = canvas.getBoundingClientRect(); if (r.width < 10) return;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr);
+      c2.setTransform(dpr, 0, 0, dpr, 0, 0);
+      layout = drawAscPanel(c2, r.width, r.height, { data, graph, art, artImgs,
+        cls: opts.cls, ascId: opts.ascId, alloc, recIds, dimOn: true });
+    }
+    if (art) { load("skills", "skills.webp"); load("disabled", "skills-disabled.webp");
+      load("frame", "frame.webp");
+      const bg = classBackground(art, opts.cls); if (bg) load("bg:" + opts.cls, bg.file); }
+    canvas.addEventListener("mousemove", e => {
+      if (!layout) return;
+      const r = canvas.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+      let best = -1, bd = 1e18;
+      for (let i = 0; i < N.length; i++) {
+        if (N[i][6] !== ai || N[i][3] === TYPE.mastery) continue;
+        const dx = N[i][1] * layout.k + layout.x - px, dy = N[i][2] * layout.k + layout.y - py;
+        const d = dx * dx + dy * dy; if (d < bd) { bd = d; best = i; }
+      }
+      if (best < 0 || bd > 26 * 26) { tip.hidden = true; return; }
+      const n = N[best];
+      tip.innerHTML = `<b>${esc(n[4] || TYPE_NAME[n[3]])}</b> <span class="tp-type">${TYPE_NAME[n[3]]}${alloc.has(best) ? " · recommended" : ""}</span>` +
+        (n[5] ? `<div>${esc(cleanStats(n[5])).replace(/\n/g, "<br>")}</div>` : "");
+      tip.hidden = false;
+      tip.style.left = Math.min(px + 14, r.width - 270) + "px";
+      tip.style.top = Math.max(4, py + 14) + "px";
+    });
+    canvas.addEventListener("mouseleave", () => { tip.hidden = true; });
+    window.addEventListener("resize", redraw);
+    requestAnimationFrame(redraw);
+    return { redraw };
+  }
+  window.TreePlanner = { mount, mountAscendancy, logic };
 })();

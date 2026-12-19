@@ -35,7 +35,7 @@
 - [ ] Verify drop sources for drop-restricted uniques when published; add sourced prices when economy stabilizes.
 - [ ] Exact keystone positions if a planner data source becomes usable; atlas is schematic by design.
 - Tree planner v2: weapon-set points, attribute picker, jewel socketing, multiple-choice exclusivity, stat totals. (Build-page recommended-tree links + stages + dim-other-nodes focus mode done 2026-12-15; real GGG node icons/frames/class backgrounds hotlinked from jsDelivr mirror of poe2-skilltree-export@1.0.0.)
-- Recommended trees: replace derived allocations with guide authors' exact planner allocations if/when extractable + verifiable; mastery markers have no skill-atlas icon (faint circles); ascendancy background art not drawn (base class background only).
+- Recommended trees: replace derived allocations with guide authors' exact planner allocations if/when extractable + verifiable; mastery markers have no skill-atlas icon (faint circles); ascendancy tree panel + per-ascendancy art done 2026-12-20 (rect N of class background atlas).
 - UI refinement follow-ups: none blocking; consider per-build tree stage
   labels in planner banner if Jack wants them.
 - [ ] Push Gear by Class + readability pass (Jack tap): app.js, styles.css,

@@ -360,7 +360,9 @@ function treeAtlas(){
 }
 let treeLoadPromise=null;
 function loadTreePlanner(){
- const el=document.querySelector("#tree-planner"); if(!el) return;
+ const el=document.querySelector("#tree-planner");
+ const ascPanels=document.querySelectorAll(".asc-tree-panel[data-build]");
+ if(!el&&!ascPanels.length) return;
  if(!treeLoadPromise){
   const load=src=>new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});
   treeLoadPromise=(async()=>{
@@ -371,14 +373,27 @@ function loadTreePlanner(){
   })();
  }
  treeLoadPromise.then(()=>{
-  const el2=document.querySelector("#tree-planner"); if(!el2||el2.dataset.mounted) return;
   const data=JSON.parse(window.__TREE_PARTS.join(""));
   let art=null; try{ art=JSON.parse((window.__TREE_ART_PARTS||[]).join("")); }catch(e){}
-  const rec={}; D.builds.forEach(b=>{ if(b.detail&&b.detail.treeAllocation) rec[b.id]={name:b.name,...b.detail.treeAllocation}; });
-  window.TreePlanner.mount(el2,data,window.__passiveQuery||"",art,rec);
-  el2.dataset.mounted="1";
+  const el2=document.querySelector("#tree-planner");
+  if(el2&&!el2.dataset.mounted){
+   const rec={}; D.builds.forEach(b=>{ if(b.detail&&b.detail.treeAllocation) rec[b.id]={name:b.name,...b.detail.treeAllocation}; });
+   window.TreePlanner.mount(el2,data,window.__passiveQuery||"",art,rec);
+   el2.dataset.mounted="1";
+  }
+  document.querySelectorAll(".asc-tree-panel[data-build]").forEach(panel=>{
+   if(panel.dataset.mounted) return;
+   const b=D.builds.find(x=>x.id===panel.dataset.build);
+   const ta=b&&b.detail&&b.detail.treeAllocation; if(!ta) return;
+   window.TreePlanner.mountAscendancy(panel,data,art,{cls:ta.class,ascId:ta.ascendancy,
+     ascName:ta.ascendancyName||b.ascendancy,allocatedIds:ta.ascendancyNodeIds,
+     recommendedIds:ta.ascendancyNodeIds});
+   panel.dataset.mounted="1";
+  });
  }).catch(()=>{ const el2=document.querySelector("#tree-planner");
-  if(el2) el2.innerHTML='<p class="notice error"><b>Tree data failed to load.</b> Use the Maxroll planner link above.</p>'; });
+  if(el2) el2.innerHTML='<p class="notice error"><b>Tree data failed to load.</b> Use the Maxroll planner link above.</p>';
+  document.querySelectorAll(".asc-tree-panel[data-build]").forEach(panel=>{
+   panel.innerHTML='<p class="notice error"><b>Ascendancy tree failed to load.</b> Use the planner link above.</p>'; }); });
 }
 function ascendancyPanels(){
  return `<h2>Ascendancies by class</h2><p class="muted">Unlocked by Ascension Trials: 2 points per difficulty, 8 total. Node order is from the build guides.</p>
@@ -775,6 +790,9 @@ const views = {
    </div>
    <p class="muted">${esc(shortLine(d.treeAllocation.source,18))}</p>
    <p><a class="btn" href="#/passive?b=${esc(b.id)}&s=endgame">Load recommended tree</a></p></article>`:""}
+   ${d.treeAllocation?`<article class="card"><h2>${esc(d.treeAllocation.ascendancyName||b.ascendancy)} — Ascendancy Tree</h2>
+   <div class="asc-tree-panel" data-build="${esc(b.id)}"><p class="muted">Loading ascendancy tree…</p></div>
+   <p class="muted small">Gold path = recommended ${d.treeAllocation.ascendancyPoints}/8 allocation. Hover a node for its stats; open the planner to change it.</p></article>`:""}
    <h2>Ascendancy order</h2>${ascendancyChips(d.ascendancyOrder)}
    <h2>Target notables</h2>
    <div class="target-chips">${((d.treeAllocation||{}).targets||[]).map(t=>`<span class="tag target-chip" title="${esc(t.note||t.why||"")}">${esc(t.name)}${t.role&&t.role!=="core"?` <small class="target-role">${esc(t.role)}</small>`:""}</span>`).join("")||'<span class="muted">No targets recorded.</span>'}</div>
@@ -1084,6 +1102,7 @@ function wireTabs(){
  tabs.forEach(tab=>tab.addEventListener("click",()=>{
    tabs.forEach(t=>{t.classList.toggle("active",t===tab);t.setAttribute("aria-selected",String(t===tab));});
    document.querySelectorAll(".tab-panel").forEach(p=>p.hidden = p.dataset.panel!==tab.dataset.tab);
+   window.dispatchEvent(new Event("resize"));
  }));
 }
 function wireCompare(){

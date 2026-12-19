@@ -83,3 +83,35 @@ assert.strictEqual(L.classBackground(null, "Duelist"), null);
 assert.strictEqual(L.classBackground({ backgrounds: { duelist: { file: "background-mercenary.webp" } } }, "Duelist"), null,
   "mismatched art rejected");
 console.log("shared-start label/background OK");
+
+// ascendancy art: rect N of class background atlas = ascendancy N
+const artAsc = { backgrounds: {
+  duelist: { file: "background-duelist.webp", rects: [[0,0,1500,1500],[1500,0,1500,1500],[0,1500,1500,1500],[1500,1500,1500,1500]] },
+  witch: { file: "background-witch.webp", rects: [[0,0,1500,1500],[1500,0,1500,1500],[3000,0,1500,1500],[0,1500,1500,1500],[1500,1500,1500,1500]] },
+  ranger: { file: "background-ranger.webp", rects: [[0,0,1500,1500],[1500,0,1500,1500],[0,1500,1500,1500],[1500,1500,1500,1500]] } } };
+assert.strictEqual(L.ascendancyArt(artAsc, "Duelist", "Duelist1").index, 1, "Master at Arms rect 1");
+assert.strictEqual(L.ascendancyArt(artAsc, "Duelist", "Duelist1").isAscArt, true);
+assert.strictEqual(L.ascendancyArt(artAsc, "Duelist", "Duelist2").index, 2, "Knight rect 2");
+assert.strictEqual(L.ascendancyArt(artAsc, "Witch", "Witch3").index, 3, "Lich rect 3");
+assert.strictEqual(L.ascendancyArt(artAsc, "Witch", "Witch3b").index, 4, "Abyssal Lich rect 4");
+assert.strictEqual(L.ascendancyArt(artAsc, "Ranger", "Ranger3").index, 3, "Pathfinder rect 3 (Ranger2 unreleased)");
+// every released ascendancy in official data maps to a real rect in shipped art data
+global.window = {};
+for (let i = 1; ; i++) {
+  const f = path.join(root, "assets", `tree-art-${i}.js`);
+  if (!fs.existsSync(f)) break;
+  eval(fs.readFileSync(f, "utf8"));
+}
+const realArt = JSON.parse(window.__TREE_ART_PARTS.join(""));
+let ascCovered = 0, ascTotal = 0;
+for (const c of data.classes) for (const a of c.ascendancies) {
+  ascTotal++;
+  const aa = L.ascendancyArt(realArt, c.name, a.id);
+  assert(aa && aa.isAscArt, `${c.name}/${a.id} has ascendancy art rect`);
+  ascCovered++;
+}
+assert.strictEqual(ascCovered, ascTotal);
+assert.strictEqual(L.ascendancyArt(null, "Duelist", "Duelist1"), null, "offline fallback");
+assert.strictEqual(L.ascendancyArt({ backgrounds: { duelist: { file: "background-mercenary.webp", rects: [[0,0,1,1]] } } }, "Duelist", "Duelist1"), null,
+  "mismatched class art rejected");
+console.log(`ascendancy art OK: ${ascCovered}/${ascTotal} ascendancies`);
