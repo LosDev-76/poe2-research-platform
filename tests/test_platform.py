@@ -475,6 +475,9 @@ class TestKnowledge(unittest.TestCase):
         # Elemental gear is labelled variant-only, not endgame default.
         rings = next(g for g in cyc["gearBySlot"] if g["slot"] == "Rings")
         self.assertIn("only for the elemental", rings["endgameOption"])
+        # One Herald at a time: Ash swaps to Blood, Trinity is variant-only.
+        self.assertIn("swap (not add)", json.dumps(cyc["gemPickOrder"]))
+        self.assertIn("elemental-variant only", json.dumps(cyc["gemLinks"]))
         # Nonexistent / pre-1.0 support names are gone everywhere.
         blob = json.dumps(self.k["builds"])
         for gone in ("Unleash II", "Overpower", "Fire Infusion"):
