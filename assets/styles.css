@@ -580,3 +580,9 @@ details.more .more-body{padding:2px 0 6px}
 .target-role{opacity:.75;font-size:.72em;text-transform:uppercase;letter-spacing:.04em}
 .target-note{margin:2px 0}
 .tp-note{margin-top:4px;opacity:.85;font-style:italic}
+
+/* ===== resistance guide (2026-12-19) ===== */
+.resist-stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.resist-tile small{display:block;color:var(--muted);margin-top:4px;line-height:1.35}
+.resist-pen{color:#e07a4a;font-weight:700}
+@media(max-width:640px){.resist-table table{font-size:.86rem}.resist-table th,.resist-table td{padding:8px 7px}}

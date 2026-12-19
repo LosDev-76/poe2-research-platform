@@ -60,3 +60,8 @@
 - [ ] Push tree-target audit fix (Jack tap): app.js, styles.css,
       tree-planner.js, data chunks, knowledge parts, tests, docs,
       tools/fix_tree_targets.py
+- [ ] Push Resistance guide batch (Jack tap): app.js, styles.css, index.html,
+      data chunks 1-14, knowledge parts 1-14, tools/build_resistance_guide.py,
+      tests, docs
+- [ ] Verify Act 5/6 penalty steps + Vorana's Boon in game when Jack reaches
+      them (reported, not GGG-published)

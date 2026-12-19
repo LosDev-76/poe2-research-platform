@@ -551,6 +551,33 @@ class TestStaticSite(unittest.TestCase):
             self.assertIn(label, js)
 
 
+    def test_resistance_guide(self):
+        k = engine.load_knowledge()
+        r = k["guideDetail"]["resistances"]
+        self.assertEqual([p["penalty"] for p in r["penalty"]],
+                         [0, -10, -20, -30, -40, -50, -60])
+        self.assertEqual([p["needed"] for p in r["penalty"]],
+                         [75, 85, 95, 105, 115, 125, 135])
+        # Act 5-6 steps reported, not official
+        self.assertEqual([p["status"] for p in r["penalty"]],
+                         ["confirmed"] * 4 + ["reported"] * 2 + ["confirmed"])
+        self.assertGreaterEqual(len(r["checkpoints"]), 8)
+        self.assertGreaterEqual(len(r["slots"]), 6)
+        self.assertGreaterEqual(len(r["sourcesRanked"]), 8)
+        self.assertTrue(any("Sulphite" in g for g in r["gaps"]))
+        icons = [x for x in r["slots"] + r["essences"] + r["runes"] if x.get("iconUrl")]
+        self.assertGreaterEqual(len(icons), 12)
+        for x in icons:
+            self.assertIn("poe2wiki.net", x["iconUrl"])
+        js = (ROOT / "assets/app.js").read_text(encoding="utf-8")
+        self.assertIn('["resistances","Resistance Guide","hexshield","Resistances","Guides"]', js)
+        self.assertIn("resistances(){", js)
+        # linked from beginner, mechanics, gear, roadmap, search
+        self.assertGreaterEqual(js.count("#/resistances"), 5)
+        mech = [m for m in k["mechanics"] if m["name"] == "Resistances"][0]
+        self.assertIn("135% total", mech["numbers"])
+        self.assertNotIn("Acts 5-6 steps unpublished", mech["numbers"])
+
     def test_beginner_ui_wiring(self):
         js = (ROOT / "assets/app.js").read_text(encoding="utf-8")
         self.assertIn('["beginner","Beginner Path","compass","Beginner","Start"]', js)

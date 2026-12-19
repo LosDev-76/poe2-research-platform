@@ -253,6 +253,7 @@ const SECTIONS = [
  ["skills","Skill Gems","gem","Skills","Database"],["passive","Passive Skill Tree","tree","Passive Tree","Database"],
  ["items","Items & Equipment","shield","Items","Database"],["crafting","Crafting","anvil","Crafting","Database"],
  ["bosses","Boss Guides","crown","Bosses","Guides"],["farming","Farming Guides","coins","Farming","Guides"],
+ ["resistances","Resistance Guide","hexshield","Resistances","Guides"],
  ["mechanics","Game Mechanics","gear","Mechanics","Guides"],
  ["patches","Patch History","scroll","Patches","System"],["sources","Research Sources","book","Sources","System"],
  ["control","Research Control Panel","eye","Control","System"]
@@ -552,6 +553,7 @@ function roadmap(b){
   </article>`;}).join("");
  return `<div class="notice"><b>Start → Endgame.</b> One path: creation to pinnacle. Derived from this guide's leveling, gem order, gear and tree stages.</div>
   <div class="roadmap">${cards}</div>
+  <p class="small">Resistance checkpoints above: <a href="#/resistances">Resistance Guide</a> — penalty by act, cap targets, where to get it.</p>
   <div class="btn-row"><a class="planner-btn" href="#/passive?b=${esc(b.id)}&s=leveling">Tree: leveling stage</a>
   <a class="planner-btn alt" href="#/passive?b=${esc(b.id)}&s=endgame">Tree: endgame</a></div>`;
 }
@@ -600,7 +602,7 @@ const views = {
   <details class="gaps"><summary>Stage summary (7 stages)</summary>
   <div class="timeline">${stages}</div></details>
   <div class="btn-row"><a class="btn secondary" href="#/builds">Browse all builds</a>
-  <a class="btn secondary" href="#/mechanics">Mechanics</a><a class="btn secondary" href="#/crafting">Crafting</a></div>`;
+  <a class="btn secondary" href="#/mechanics">Mechanics</a><a class="btn secondary" href="#/resistances">Resistance Guide</a><a class="btn secondary" href="#/crafting">Crafting</a></div>`;
  },
  tiers(){
   const rows = ["S","A","B"].map(t=>`<div class="tier-row"><div class="tier-label tier-${t}">${t}</div><div class="tier-items">${
@@ -831,6 +833,7 @@ const views = {
   </div>
   <h2>Archetypes</h2><div class="grid">${arch}</div>
   <h2>Slots — what to wear</h2><div class="grid wide">${slots}</div>
+  <div class="btn-row"><a class="btn secondary" href="#/resistances">Resistance Guide — cap 75% before maps</a></div>
   ${gapsBlock(g.gaps,g.sources)}`;
  },
  compare(){
@@ -916,12 +919,77 @@ const views = {
   <h2>Reference</h2>${artCards(D.farming)}
   ${gapsBlock(f.gaps,f.sources)}`;
  },
+ resistances(){
+  const r=gd("resistances");
+  if(!r.caps) return `<div class="notice error"><b>Resistance guide data missing.</b></div>`;
+  const tiles=r.caps.map(c=>`<div class="stat resist-tile"><b>${esc(c.value)}</b>${esc(c.label)}<small>${esc(c.note)}</small></div>`).join("");
+  const penalty=r.penalty.map(p=>`<tr><td><b>${esc(p.stage)}</b></td><td>${esc(p.areaLevel)}</td>
+   <td class="resist-pen">${p.penalty}%</td><td><b>${p.needed}%</b></td>
+   <td><span class="tag">${esc(p.status)}</span></td></tr>`).join("");
+  const dmg=r.damageTable.map(d=>`<tr><td><b>${esc(d.resistance)}</b></td><td>${d.taken}</td><td>${esc(d.note)}</td></tr>`).join("");
+  const checks=r.checkpoints.map((c,i)=>`<article class="card road-card">
+   <div class="road-head"><span class="road-node">${medallion(["sword","wings","shield","portal","castle","map","atlas","crown"][i]||"gem","#22283a","#d9b45c","medallion sm")}</span>
+    <div><h3>${esc(c.stage)}</h3><div class="sub">${esc(c.boss)}</div></div>
+    <span class="pill road-pts">${esc(c.target)}</span></div>
+   <p class="small"><b>Floor:</b> ${esc(c.floor)}</p>
+   <p class="card-line">${esc(c.action)}</p></article>`).join("");
+  const rewards=r.campaignRewards.map(x=>`<article class="card">
+   <h3>${esc(x.act)} <span class="pill good"><b>${esc(x.reward)}</b></span></h3>
+   <p class="card-line">${esc(x.source)}</p></article>`).join("");
+  const slots=r.slots.map(s=>`<article class="card gear-slot">
+   <div class="card-head">${entryIcon(s)}
+   <div><h3>${esc(s.slot)}</h3><div class="sub">Priority ${s.rank} · ${esc(s.name)}</div></div></div>
+   ${ulist(s.lines)}<p class="small"><b>Tip:</b> ${esc(s.tip)}</p></article>`).join("");
+  const ranked=r.sourcesRanked.map(s=>`<article class="card">
+   <h3><span class="tier tier-S">${s.rank}</span> ${esc(s.title)}</h3>
+   <p class="card-line">${esc(s.detail)}</p></article>`).join("");
+  const iconRows=list=>`<div class="grid">${list.map(x=>`<article class="card">
+   <div class="card-head">${entryIcon(x)}<div><h3>${esc(x.name)}</h3></div></div>
+   <p class="card-line">${esc(x.gives)}</p></article>`).join("")}</div>`;
+  const listCard=(title,items)=>`<article class="card"><h3>${esc(title)}</h3>${ulist(items)}</article>`;
+  return `<div class="notice"><b>Cap 75% fire / cold / lightning before maps.</b> ${esc(r.summary)}
+   <span class="tag">Verified</span><span class="tag">Confidence: High</span>
+   <span class="tag">Researched ${esc(r.researchedAt)}</span></div>
+  <div class="stats resist-stats">${tiles}</div>
+  <h2>Penalty by act — total needed for 75%</h2>
+  <div class="table-wrap resist-table"><table><thead><tr><th>Stage</th><th>Area level</th><th>Penalty</th><th>Total needed</th><th>Status</th></tr></thead>
+  <tbody>${penalty}</tbody></table></div>
+  <p class="small muted">${esc(r.penaltyNote)}</p>
+  <h2>Why the last points matter — 1,000 damage hit</h2>
+  <div class="table-wrap resist-table"><table><thead><tr><th>Your resistance</th><th>Damage taken</th><th>Note</th></tr></thead>
+  <tbody>${dmg}</tbody></table></div>
+  <h2>Checkpoints: Act 1 → maps</h2>
+  <p class="small muted">${esc(r.checkpointBasis)}</p>
+  <div class="roadmap">${checks}</div>
+  <h2>Permanent campaign rewards — never skip</h2>
+  <div class="grid">${rewards}</div>
+  <h2>Where resistance comes from — slots</h2>
+  <div class="grid wide">${slots}</div>
+  <h2>Sources ranked</h2>
+  <div class="grid wide">${ranked}</div>
+  <h2>Essences — guaranteed resistance</h2>${iconRows(r.essences)}
+  <h2>Runes &amp; Soul Cores — armour sockets</h2>${iconRows(r.runes)}
+  <h2>Raising the cap past 75% (max 90%)</h2>${iconRows(r.maxResist)}
+  <div class="grid wide">
+   ${listCard("Chaos resistance",r.chaos)}
+   ${listCard("Overcap: Exposure & curses",r.overcap)}
+   ${listCard("Resistance vs armour / evasion / ES",r.defenceInteraction)}
+   ${listCard("Trade search",r.trade)}
+   ${listCard("Vendor",r.vendor)}
+  </div>
+  <div class="btn-row"><a class="btn secondary" href="#/beginner">Beginner Path</a>
+  <a class="btn secondary" href="#/gear">Gear by Class</a>
+  <a class="btn secondary" href="#/mechanics">Mechanics</a>
+  <a class="btn secondary" href="#/crafting">Crafting</a></div>
+  ${gapsBlock(r.gaps,r.sources)}`;
+ },
  mechanics(){
   const cards=D.mechanics.map(m=>{const [g,deep,bright]=keyArt(m.name);
    return `<article class="card">
    <div class="card-head">${medallion(g,deep,bright)}<div><h3>${esc(m.name)}</h3></div></div>
    <p class="card-line">${esc(shortLine(m.detail||"",20))}</p>
    ${m.numbers?`<p class="small"><b>Numbers:</b> ${esc(shortLine(m.numbers,16))}</p>`:""}
+   ${m.name==="Resistances"?`<p><a class="planner-btn" href="#/resistances">Full Resistance Guide</a></p>`:""}
    ${more("How it works · Tips",`${(m.howItWorks||[]).length?`<h4>How it works</h4>${ulist(m.howItWorks)}`:""}
    ${(m.playerTips||[]).length?`<h4>Player tips</h4>${ulist(m.playerTips)}`:""}`)}
    </article>`;}).join("");
@@ -1102,6 +1170,7 @@ $("#global-search").addEventListener("input",e=>{
  const hits=[];
  D.builds.filter(b=>JSON.stringify(b).toLowerCase().includes(q)).slice(0,6).forEach(b=>hits.push(`<li><span class="tag">Build</span> <a href="#/build/${esc(b.id)}">${esc(b.name)}</a></li>`));
  D.skills.filter(s=>JSON.stringify(s).toLowerCase().includes(q)).slice(0,4).forEach(s=>hits.push(`<li><span class="tag">Skill</span> <a href="#/skills">${esc(s.name)}</a></li>`));
+ if(/resist|cap|chaos/.test(q)) hits.push(`<li><span class="tag">Guide</span> <a href="#/resistances">Resistance Guide</a></li>`);
  D.items.filter(i=>JSON.stringify(i).toLowerCase().includes(q)).slice(0,4).forEach(i=>hits.push(`<li><span class="tag">Item</span> <a href="#/items">${esc(i.name)}</a></li>`));
  box.innerHTML=`<div class="notice search-results"><b>Results</b><ul>${hits.join("")||"<li>No matches. Try a build, skill or item name.</li>"}</ul></div>`;
 });

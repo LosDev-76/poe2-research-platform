@@ -133,3 +133,30 @@
   Behemoth/Captivating Companionship (keyword-derived slam/companion),
   ci-dagger Sharpened Storm (projectile doubling, not in snapshot totals).
   Mixed/optional remainder labelled role+note; regression test added.
+
+## 2026-12-19 — Resistance guide research
+- Penalty steps corroborated across PoE2 Wiki Resistance, ConquestCapped
+  resistances (1.0 game data, updated 13 Dec), RaidDex resistances (1.0),
+  ExileDB (game files, updated 17 Dec): Act1 0, Act2 -10 (area 16),
+  Act3 -20 (33), Act4 -30 (45), Act5 -40 (54), Act6 -50 (60), maps -60 (65).
+  Penalty follows area level (late Act3 area45 already -30; late Act5
+  area60 already -50). GGG 1.0 notes never published Act5-6 steps, so those
+  two are labelled "reported" in UI; older poe2source/Smaw pages still flag
+  them unpublished — dispute noted, not hidden.
+- Cap 75% default all four, hard ceiling 90%; chaos no penalty, double ES
+  drain, poison bypasses ES. Campaign rewards +10% cold/lightning/fire
+  Acts1-3, Act4 tattoos +5% each (or attribute); Vorana's Boon +5% all
+  elemental reported by RaidDex only — flagged.
+- Sources ranked: gear suffixes/ring implicits (Ruby/Sapphire/Topaz
+  +20-30%, Prismatic +7-10% all, Amethyst chaos +7-13%, single suffix to
+  +45% ilvl82, all-elemental ring +15-16% ilvl68 / amulet +17-18% ilvl80,
+  chaos to +27%), campaign rewards, armour runes (+10/+14/+18/+22%),
+  essences Insulation/Thawing/Grounding/Ruin guaranteed values, trade
+  (life+double resist, exact-gap minimums), tree/ascendancy filler,
+  sceptre Purity/Impurity auras, charms +25% on hit. No vendor recipe or
+  resistance flask verified — stated as such.
+- Checkpoints: ~30% sheet floor campaign + cap before first Waystone
+  (ConquestCapped guide-sourced); chaos ~30% early maps community target.
+  Boss elements: Geonor cold, Jamanra lightning, Doryani all, Tavakai
+  phys/fire/cold, Lumerius phys/lightning/fire, Beast mixed (RaidDex).
+- Sulphite Potion remains disputed, excluded. Icons 27/27 HEAD-verified.

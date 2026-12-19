@@ -246,3 +246,14 @@ Jack creates the empty public repo + taps allow on push first.
   slam/companion, ci-dagger projectile-doubling); remaining mixed/optional
   targets carry role+note labels in passives tab + planner tooltip/banner.
   tools/fix_tree_targets.py (idempotent), tests 27/27, screenshots verified.
+- 2026-12-19 Resistance guide (Jack asked, tapped build): new Guides →
+  Resistances page (#/resistances). Cap/penalty tiles + table (Act1 0% …
+  Act6 -50% reported, maps -60% = 135% total needed), damage table,
+  checkpoint timeline Act1→late maps with boss elements, campaign permanent
+  rewards, slot grid with real icons (27/27 HEAD-verified PoE2 Wiki),
+  sources ranked, essences/runes/max-resist cards, chaos/overcap/defence
+  interaction/trade/vendor cards. Linked from Beginner, Mechanics, Gear by
+  Class, build Roadmap, search. Mechanics/Beginner penalty text updated to
+  reported Act5-6 steps. Data: guideDetail.resistances via
+  tools/build_resistance_guide.py; chunks regenerated (14). Tests 29/29,
+  screenshots desktop+mobile, overflow 0. Not pushed.
