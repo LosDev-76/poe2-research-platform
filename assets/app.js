@@ -254,6 +254,7 @@ const SECTIONS = [
  ["items","Items & Equipment","shield","Items","Database"],["crafting","Crafting","anvil","Crafting","Database"],
  ["bosses","Boss Guides","crown","Bosses","Guides"],["farming","Farming Guides","coins","Farming","Guides"],
  ["resistances","Resistance Guide","hexshield","Resistances","Guides"],
+ ["charms","Charms Guide","flask","Charms","Guides"],
  ["mechanics","Game Mechanics","gear","Mechanics","Guides"],
  ["patches","Patch History","scroll","Patches","System"],["sources","Research Sources","book","Sources","System"],
  ["control","Research Control Panel","eye","Control","System"]
@@ -617,7 +618,7 @@ const views = {
   <details class="gaps"><summary>Stage summary (7 stages)</summary>
   <div class="timeline">${stages}</div></details>
   <div class="btn-row"><a class="btn secondary" href="#/builds">Browse all builds</a>
-  <a class="btn secondary" href="#/mechanics">Mechanics</a><a class="btn secondary" href="#/resistances">Resistance Guide</a><a class="btn secondary" href="#/crafting">Crafting</a></div>`;
+  <a class="btn secondary" href="#/mechanics">Mechanics</a><a class="btn secondary" href="#/resistances">Resistance Guide</a><a class="btn secondary" href="#/charms">Charms Guide</a><a class="btn secondary" href="#/crafting">Crafting</a></div>`;
  },
  tiers(){
   const rows = ["S","A","B"].map(t=>`<div class="tier-row"><div class="tier-label tier-${t}">${t}</div><div class="tier-items">${
@@ -851,7 +852,7 @@ const views = {
   </div>
   <h2>Archetypes</h2><div class="grid">${arch}</div>
   <h2>Slots — what to wear</h2><div class="grid wide">${slots}</div>
-  <div class="btn-row"><a class="btn secondary" href="#/resistances">Resistance Guide — cap 75% before maps</a></div>
+  <div class="btn-row"><a class="btn secondary" href="#/resistances">Resistance Guide — cap 75% before maps</a><a class="btn secondary" href="#/charms">Charms Guide — 6 slots, belt + quest first</a></div>
   ${gapsBlock(g.gaps,g.sources)}`;
  },
  compare(){
@@ -995,11 +996,74 @@ const views = {
    ${listCard("Trade search",r.trade)}
    ${listCard("Vendor",r.vendor)}
   </div>
-  <div class="btn-row"><a class="btn secondary" href="#/beginner">Beginner Path</a>
+  <div class="btn-row"><a class="btn secondary" href="#/charms">Charms Guide — resistance charms + slots</a>
+  <a class="btn secondary" href="#/beginner">Beginner Path</a>
   <a class="btn secondary" href="#/gear">Gear by Class</a>
   <a class="btn secondary" href="#/mechanics">Mechanics</a>
   <a class="btn secondary" href="#/crafting">Crafting</a></div>
   ${gapsBlock(r.gaps,r.sources)}`;
+ },
+ charms(){
+  const c=gd("charms");
+  if(!c.caps) return `<div class="notice error"><b>Charms guide data missing.</b></div>`;
+  const tiles=c.caps.map(x=>`<div class="stat resist-tile"><b>${esc(x.value)}</b>${esc(x.label)}<small>${esc(x.note)}</small></div>`).join("");
+  const prog=c.progression.map((x,i)=>`<article class="card road-card">
+   <div class="road-head"><span class="road-node">${medallion(["sword","wings","shield","portal","crown"][i]||"flask","#22283a","#d9b45c","medallion sm")}</span>
+    <div><h3>${esc(x.stage)}</h3><div class="sub">${esc(x.how)}</div></div>
+    <span class="pill road-pts">${esc(x.slots)} slots</span></div>
+   <p class="card-line"><b>Run:</b> ${esc(x.pick)}</p></article>`).join("");
+  const sources=c.slotSources.map(x=>`<article class="card gear-slot">
+   <h3><span class="tier tier-S">${x.rank}</span> ${esc(x.title)} <span class="pill good"><b>${esc(x.slots)}</b></span></h3>
+   <div class="sub">${esc(x.when)}</div>${ulist(x.lines)}
+   <p class="small"><b>Tip:</b> ${esc(x.tip)}</p></article>`).join("");
+  const av=c.ancientVows;
+  const choices=av.choices.map((x,i)=>`<article class="card${i===0?" charm-pick":""}">
+   <h3>${esc(x.clan)} ${i===0?'<span class="pill good"><b>Take first</b></span>':""}</h3>
+   <p class="card-line">${esc(x.bonus)}</p><p class="small muted">${esc(x.verdict)}</p></article>`).join("");
+  const bases=c.bases.map(b=>`<tr><td><span class="charm-cell">${entryIcon(b,"sm")}<b>${esc(b.name)}</b></span></td>
+   <td>${b.level}</td><td>${esc(b.trigger)}</td><td>${esc(b.effect)}</td>
+   <td><b>${esc(b.charges)}</b></td><td>${b.uses}</td>
+   <td><span class="tag">${esc(b.stage)}</span></td></tr>`).join("");
+  const byName=n=>c.bases.find(b=>b.name===n)||{name:n};
+  const stages=c.stages.map(x=>`<article class="card">
+   <h3>${esc(x.stage)}</h3>
+   <div class="charm-chips">${x.picks.map(n=>`<span class="charm-chip">${entryIcon(byName(n),"sm")}${esc(n.replace(" Charm",""))}</span>`).join("")}</div>
+   <p class="card-line">${esc(x.note)}</p></article>`).join("");
+  const alts=c.alternatives.map(x=>`<article class="card">
+   <div class="card-head">${entryIcon(x)}<div><h3>${esc(x.name)}</h3>
+   <div class="sub">Confidence: ${esc(x.confidence||"")}</div></div></div>
+   <p class="card-line">${esc(x.gives)}</p></article>`).join("");
+  const listCard=(title,items)=>`<article class="card"><h3>${esc(title)}</h3>${ulist(items)}</article>`;
+  return `<div class="notice"><b>3 slots while leveling: 2-slot belt + Ancient Vows.</b> ${esc(c.summary)}
+   <span class="tag">Verified</span><span class="tag">Confidence: High</span>
+   <span class="tag">Researched ${esc(c.researchedAt)}</span></div>
+  <div class="stats resist-stats">${tiles}</div>
+  <h2>Slot progression: 1 → 3 → 6</h2>
+  <div class="roadmap">${prog}</div>
+  <h2>Where slots come from — in order</h2>
+  <div class="grid wide">${sources}</div>
+  <h2>Ancient Vows (Act 2) — free +1 slot</h2>
+  <article class="card">${olist(av.steps)}</article>
+  <div class="grid">${choices}</div>
+  <p class="small muted"><b>Why Kabala first:</b> ${esc(av.why)}</p>
+  <div class="notice error"><b>⚠ ${esc(c.weaponSetWarning.title)}</b>${ulist(c.weaponSetWarning.lines)}</div>
+  <h2>All charm bases</h2>
+  <div class="table-wrap resist-table charm-table"><table><thead><tr><th>Charm</th><th>Lvl</th><th>Trigger</th><th>Effect</th><th>Charges</th><th>Uses</th><th>Stage</th></tr></thead>
+  <tbody>${bases}</tbody></table></div>
+  <p class="small muted">${esc(c.chargesNote)}</p>
+  <h2>Which charms, which stage</h2>
+  <div class="grid wide">${stages}</div>
+  <h2>Alternative slot sources</h2>
+  <div class="grid wide">${alts}</div>
+  <div class="grid wide">
+   ${listCard("Belt buying",c.belt)}
+   ${listCard("Rules that bite",c.rules)}
+  </div>
+  <div class="btn-row"><a class="btn secondary" href="#/resistances">Resistance Guide</a>
+  <a class="btn secondary" href="#/beginner">Beginner Path</a>
+  <a class="btn secondary" href="#/gear">Gear by Class</a>
+  <a class="btn secondary" href="#/mechanics">Mechanics</a></div>
+  ${gapsBlock(c.gaps,c.sources)}`;
  },
  mechanics(){
   const cards=D.mechanics.map(m=>{const [g,deep,bright]=keyArt(m.name);
@@ -1007,7 +1071,7 @@ const views = {
    <div class="card-head">${medallion(g,deep,bright)}<div><h3>${esc(m.name)}</h3></div></div>
    <p class="card-line">${esc(shortLine(m.detail||"",20))}</p>
    ${m.numbers?`<p class="small"><b>Numbers:</b> ${esc(shortLine(m.numbers,16))}</p>`:""}
-   ${m.name==="Resistances"?`<p><a class="planner-btn" href="#/resistances">Full Resistance Guide</a></p>`:""}
+   ${m.name==="Resistances"?`<p><a class="planner-btn" href="#/resistances">Full Resistance Guide</a></p>`:""}${m.name==="Charms"?`<p><a class="planner-btn" href="#/charms">Full Charms Guide</a></p>`:""}
    ${more("How it works · Tips",`${(m.howItWorks||[]).length?`<h4>How it works</h4>${ulist(m.howItWorks)}`:""}
    ${(m.playerTips||[]).length?`<h4>Player tips</h4>${ulist(m.playerTips)}`:""}`)}
    </article>`;}).join("");
@@ -1190,6 +1254,7 @@ $("#global-search").addEventListener("input",e=>{
  D.builds.filter(b=>JSON.stringify(b).toLowerCase().includes(q)).slice(0,6).forEach(b=>hits.push(`<li><span class="tag">Build</span> <a href="#/build/${esc(b.id)}">${esc(b.name)}</a></li>`));
  D.skills.filter(s=>JSON.stringify(s).toLowerCase().includes(q)).slice(0,4).forEach(s=>hits.push(`<li><span class="tag">Skill</span> <a href="#/skills">${esc(s.name)}</a></li>`));
  if(/resist|cap|chaos/.test(q)) hits.push(`<li><span class="tag">Guide</span> <a href="#/resistances">Resistance Guide</a></li>`);
+ if(/charm|thawing|ancient vows|belt slot/.test(q)) hits.push(`<li><span class="tag">Guide</span> <a href="#/charms">Charms Guide</a></li>`);
  D.items.filter(i=>JSON.stringify(i).toLowerCase().includes(q)).slice(0,4).forEach(i=>hits.push(`<li><span class="tag">Item</span> <a href="#/items">${esc(i.name)}</a></li>`));
  box.innerHTML=`<div class="notice search-results"><b>Results</b><ul>${hits.join("")||"<li>No matches. Try a build, skill or item name.</li>"}</ul></div>`;
 });

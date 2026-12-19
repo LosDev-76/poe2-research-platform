@@ -602,3 +602,12 @@ details.more .more-body{padding:2px 0 6px}
   .tp-ascbox{border-left:0;border-top:1px solid var(--line)}
   #tp-asc-canvas{max-width:min(440px,100%)}
 }
+
+/* ===== charms guide (2026-12-20) ===== */
+.charm-cell{display:inline-flex;align-items:center;gap:8px}
+.charm-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.charm-chip{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 5px;font-size:.92rem}
+.charm-pick{border-color:#7cc98a}
+@media(max-width:640px){.charm-table table{font-size:.82rem}.charm-table th,.charm-table td{padding:7px 6px}}
+@media(max-width:640px){.charm-table th:nth-child(6),.charm-table td:nth-child(6),.charm-table th:nth-child(7),.charm-table td:nth-child(7){display:none}}
+@media(max-width:640px){.charm-table table{min-width:0}.charm-cell{gap:5px}.charm-table th:nth-child(3),.charm-table td:nth-child(3){display:none}}

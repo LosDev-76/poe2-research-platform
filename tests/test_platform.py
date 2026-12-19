@@ -650,6 +650,44 @@ class TestStaticSite(unittest.TestCase):
         self.assertIn("135% total", mech["numbers"])
         self.assertNotIn("Acts 5-6 steps unpublished", mech["numbers"])
 
+    def test_charms_guide(self):
+        k = engine.load_knowledge()
+        c = k["guideDetail"]["charms"]
+        self.assertEqual([b["name"] for b in c["bases"]],
+            ["Ruby Charm","Sapphire Charm","Topaz Charm","Stone Charm",
+             "Silver Charm","Thawing Charm","Staunching Charm","Antidote Charm",
+             "Dousing Charm","Grounding Charm","Amethyst Charm",
+             "Cleansing Charm","Golden Charm"])
+        self.assertEqual([b["level"] for b in c["bases"]],
+            [5,5,5,8,10,12,18,24,32,32,40,40,50])
+        charges = {b["name"]: b["charges"] for b in c["bases"]}
+        self.assertEqual(charges["Thawing Charm"], "40 / 40")
+        self.assertEqual(charges["Golden Charm"], "80 / 80")
+        self.assertEqual(charges["Ruby Charm"], "20 / 40")
+        icons = [b for b in c["bases"] if b.get("iconUrl")]
+        self.assertGreaterEqual(len(icons), 12)
+        for b in icons:
+            self.assertIn("poe2wiki.net", b["iconUrl"])
+        # slot sources + ancient vows + weapon-set trap present
+        blob = json.dumps(c)
+        for needle in ("Ancient Vows", "Kabala", "Sun Clan", "Valley of the Titans",
+                       "Hunter's Talisman", "Rune of Liberation", "Idol of Maxarius",
+                       "weapon set", "ilvl 30+", "Bijouborne", "Pragmatism",
+                       "Intricate Sigils", "17 points", "+9"):
+            self.assertIn(needle, blob)
+        # stale belt lines swept everywhere
+        whole = json.dumps(k)
+        self.assertNotIn("2-3 charm slots (ilvl 60+)", whole)
+        self.assertNotIn("3-charm rare", whole)
+        self.assertNotIn("belt implicits can add", whole)
+        js = (ROOT / "assets/app.js").read_text(encoding="utf-8")
+        self.assertIn('["charms","Charms Guide","flask","Charms","Guides"]', js)
+        self.assertIn("charms(){", js)
+        self.assertGreaterEqual(js.count("#/charms"), 5)
+        mech = [m for m in k["mechanics"] if m["name"] == "Charms"]
+        self.assertEqual(len(mech), 1)
+        self.assertIn("ilvl 30+", mech[0]["numbers"])
+
     def test_beginner_ui_wiring(self):
         js = (ROOT / "assets/app.js").read_text(encoding="utf-8")
         self.assertIn('["beginner","Beginner Path","compass","Beginner","Start"]', js)
