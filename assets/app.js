@@ -392,6 +392,17 @@ const cleanGem = name => String(name||"").replace(/\s*\(.*\)\s*$/,"").trim()
   .split(" / ")[0].split(" + ")[0].split(" -> ")[0].trim()
   .replace(/\s*\(.*\)\s*$/,"").trim();
 const supportBase = name => cleanGem(name).replace(/\s+(I|II|III|IV|V)$/,"").trim();
+/* Main link = the gemLinks entry matching b.mainSkill, NOT gemLinks[0]:
+   leveling-first builds (Cyclone Master at Arms) list the campaign skill
+   first, and the tile/overview/roadmap must still show the real main. */
+function mainLinkOf(b){
+ const links=(b.detail&&b.detail.gemLinks)||[];
+ const want=cleanGem(b.mainSkill).toLowerCase();
+ return links.find(gl=>cleanGem(gl.skill).toLowerCase()===want)
+  || links.find(gl=>{ const got=cleanGem(gl.skill).toLowerCase();
+       return got && (want.includes(got) || got.includes(want)); })
+  || links[0] || {skill:b.mainSkill,supports:[]};
+}
 function gemIconEntry(name){
  const clean = cleanGem(name);
  const hit = (D.gemIcons||{})[clean] || (D.gemIcons||{})[supportBase(name)];
@@ -477,7 +488,7 @@ function stageOfText(t){
  if(/act 3/.test(s)) return 2;
  if(/act 2|first trial|1st ascendancy|first ascendancy/.test(s)) return 1;
  if(/act 1|level 1|starting/.test(s)) return 0;
- const lvl=(s.match(/(?:level|char|area)\s*~?(\d+)/)||[])[1];
+ const lvl=(s.match(/(?:levels?|char|area)\s*~?(\d+)/)||[])[1];
  if(lvl){ const n=+lvl;
   return n<=15?0:n<=27?1:n<=40?2:n<=65?3:n<=75?4:5; }
  if(/endgame/.test(s)) return 5;
@@ -485,12 +496,12 @@ function stageOfText(t){
 }
 function roadmap(b){
  const d=b.detail||{};
- const main={...((d.gemLinks||[])[0]||{skill:b.mainSkill,supports:[]})};
+ const main={...mainLinkOf(b)};
  const extraSupports=(d.gemPickOrder||[]).filter(p=>p.gemType==="support"&&cleanGem(p.forSkill||"")===cleanGem(main.skill))
   .flatMap(p=>p.pick.split(",").map(x=>x.replace(/\s*\(3rd support\)/,"").trim()))
   .filter(x=>x&&!/upgrade|then/i.test(x)&&!(main.supports||[]).includes(x));
  main.supports=[...(main.supports||[]),...extraSupports].slice(0,5);
- const secondary=(d.gemLinks||[]).slice(1,4);
+ const secondary=(d.gemLinks||[]).filter(gl=>gl.skill!==main.skill).slice(0,3);
  const ta=d.treeAllocation||{};
  const totalPts=ta.points||0;
  const frac=[.16,.32,.48,.7,.84,.93,1,1];
@@ -641,7 +652,7 @@ const views = {
   const d = b.detail||{};
   const tab = openTab||"roadmap";
   const [deep,bright,accent] = artForClass(b.class);
-  const mainLink=(d.gemLinks||[])[0]||{skill:b.mainSkill,supports:[]};
+  const mainLink=mainLinkOf(b);
   const prog = b.progression ? `<div class="timeline">
    ${[["Stage 1 · Leveling (Acts 1–6)",b.progression.leveling,"sword"],
       ["Stage 2 · Early maps",b.progression.earlyMaps,"map"],

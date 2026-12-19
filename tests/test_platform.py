@@ -129,7 +129,11 @@ class TestKnowledge(unittest.TestCase):
         self.assertIn("30 Spirit", steps["Shard Scavenger"]["why"])
         tact_text = " ".join(tact["detail"]["leveling"] +
                              [g["notes"] for g in tact["detail"]["gemLinks"]])
-        self.assertNotIn("60 Spirit", tact_text)
+        # Shard Scavenger alone is 30 Spirit; 60 is Herald + Shard total
+        # after the Act 3 skull (mismatch audit 2026-12-19).
+        self.assertNotIn("Shard Scavenger (60 Spirit)", tact_text)
+        self.assertIn("60 Spirit (Herald of Ice 30 + Shard Scavenger 30)",
+                      tact_text)
         # Exact snapshot upgrade 2026-12-18: elemental crit, not poison.
         ass = next(b for b in self.k["builds"]
                    if b["id"] == "ci-dagger-assassin-topzkung")
@@ -437,6 +441,68 @@ class TestKnowledge(unittest.TestCase):
         self.assertIn("target-role", app); self.assertIn("target-note", app)
         planner = (ROOT / "assets/tree-planner.js").read_text(encoding="utf-8")
         self.assertIn("tg.note", planner); self.assertIn("tg.role", planner)
+
+    def test_no_known_build_mismatches(self):
+        # Mismatch audit 2026-12-19 (after Jack caught projectile nodes on
+        # melee Cyclone): main-skill rendering, wrong-slot uniques,
+        # nonexistent/renamed supports, tier-vs-timing, Spirit math.
+        builds = {b["id"]: b for b in self.k["builds"]}
+        app = (ROOT / "assets/app.js").read_text(encoding="utf-8")
+        # Tile/overview/roadmap main link matches mainSkill, not gemLinks[0]
+        # (Cyclone lists campaign Bloodied Blade first).
+        self.assertIn("function mainLinkOf(b)", app)
+        self.assertEqual(app.count("mainLinkOf(b)"), 3)
+        self.assertNotIn("(d.gemLinks||[])[0]", app)
+        # Roadmap stage mapping handles "Levels 1-23:" leveling lines.
+        self.assertIn("levels?|char|area", app)
+        cyc = builds["cyclone-master-at-arms"]["detail"]
+        self.assertEqual(cyc["gemLinks"][0]["skill"], "Bloodied Blade")
+        self.assertIn("Cyclone", [g["skill"] for g in cyc["gemLinks"]])
+        # Blood Price is a helmet, never a chest option.
+        gear_text = " ".join(g["budgetOption"] + g["endgameOption"]
+                             for g in cyc["gearBySlot"])
+        self.assertNotIn("Blood Price chest", gear_text)
+        self.assertIn("Blood Price helmet", gear_text)
+        duelist = next(c for c in self.k["classes"] if c["name"] == "Duelist")
+        body = next(s for s in duelist["gearGuide"]["slots"]
+                    if s["slot"] == "Body armour")
+        self.assertNotIn("Blood Price", body["endgame"])
+        # Trinity reserves 100 Spirit; the ~50 target is on top of campaign.
+        self.assertIn("Trinity reserves 100", gear_text)
+        # Leveling supports in links appear in the pick order.
+        picks = " ".join(s["pick"] for s in cyc["gemPickOrder"])
+        self.assertIn("Lightning Attunement", picks)
+        # Elemental gear is labelled variant-only, not endgame default.
+        rings = next(g for g in cyc["gearBySlot"] if g["slot"] == "Rings")
+        self.assertIn("only for the elemental", rings["endgameOption"])
+        # Nonexistent / pre-1.0 support names are gone everywhere.
+        blob = json.dumps(self.k["builds"])
+        for gone in ("Unleash II", "Overpower", "Fire Infusion"):
+            self.assertNotIn(gone, blob)
+        # Tier-vs-timing spot checks.
+        whirl = builds["whirling-martial-artist"]["detail"]
+        fm = next(s for s in whirl["gemPickOrder"] if "Freezing Mark" in s["pick"])
+        self.assertIn("tier VII", fm["pick"])
+        self.assertNotIn("frees Spirit", json.dumps(whirl))
+        ice = builds["ice-nova-stormweaver"]["detail"]
+        snap = next(s for s in ice["gemPickOrder"] if s["pick"].startswith("Snap"))
+        self.assertIn("Level 6", snap["when"])
+        # Spirit math: Herald of Ice + Shard Scavenger is 30 each, not total.
+        perma = builds["permafrost-witchhunter"]["detail"]
+        self.assertNotIn("30 Spirit total", json.dumps(perma))
+        # Snapshot contradiction is flagged, not presented as a link to copy.
+        ci = builds["ci-dagger-assassin-topzkung"]["detail"]
+        herald = next(g for g in ci["gemLinks"] if g["skill"] == "Herald of Ash")
+        self.assertIn("WARNING", herald["notes"])
+        # Target "why" text never cites removed mismatched notables.
+        removed = {"cyclone-master-at-arms": ("Remorseless", "Ricochet"),
+                   "minion-infernalist": ("Raw Power", "Empowering Remains"),
+                   "ci-dagger-assassin-topzkung": ("Sharpened Storm",)}
+        for bid, names in removed.items():
+            for tg in builds[bid]["detail"]["treeAllocation"]["targets"]:
+                for name in names:
+                    self.assertNotIn(name, tg.get("why") or "",
+                                     f"{bid} {tg['name']} why cites {name}")
 
     def test_attribution_present(self):
         verbatim = ("Unofficial fan site, not affiliated with or endorsed by Grinding Gear Games. "
