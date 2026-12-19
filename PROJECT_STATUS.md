@@ -272,3 +272,13 @@ Jack creates the empty public repo + taps allow on push first.
   screenshots Master at Arms planner/passives desktop+mobile and Lich
   passives (CDN route-fulfilled locally; fallback also screenshotted),
   overflow 0. Not pushed.
+- 2026-12-20 Greentusk hand-placement fix (local, NOT pushed): one
+  Greentusk = weapon set 3 OFF-HAND + 1H sword main hand (Engage applies
+  Parried, second Engage consumes it for a Frenzy Charge, Gladiator's
+  Prowess = both stances; Engage/Gladiator's Prowess locked set 3 only,
+  rest set 1); x2 = one each hand, QoL. Greentusk does not grant Parry.
+  Fixed Cyclone gear/leveling/rotation/budget/key uniques + Duelist gear
+  guide (archetype, upgrade order, Offhand slot); Knight has no build
+  page, its shield wording in the Duelist slot kept. Sources updated
+  (research-gear-warrior-duelist.json, tools/build_gem_pick_order.py),
+  chunks regenerated, regression assertions added. Tests 29/29.

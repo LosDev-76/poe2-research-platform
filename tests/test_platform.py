@@ -478,6 +478,40 @@ class TestKnowledge(unittest.TestCase):
         # One Herald at a time: Ash swaps to Blood, Trinity is variant-only.
         self.assertIn("swap (not add)", json.dumps(cyc["gemPickOrder"]))
         self.assertIn("elemental-variant only", json.dumps(cyc["gemLinks"]))
+        # Greentusk hand placement (wiki mods + Skycoach weapon-set table):
+        # x1 goes in set 3 OFF-HAND (Engage applies Parried, second Engage
+        # consumes it for a Frenzy Charge, Gladiator's Prowess = both
+        # stances); x2 = one each hand, QoL. It does not grant Parry.
+        set3 = next(g for g in cyc["gearBySlot"] if g["slot"] == "Weapon set 3")
+        self.assertIn("OFF-HAND", set3["budgetOption"])
+        self.assertIn("main hand", set3["budgetOption"])
+        self.assertIn("one each hand", set3["endgameOption"])
+        self.assertIn("locked set 3 only", set3["endgameOption"])
+        self.assertIn("Off-hand Greentusk", set3["priorities"])
+        self.assertIn("Engage applies Parried", set3["priorities"])
+        self.assertIn("not a Parry grant", set3["priorities"])
+        self.assertIn("Frenzy Charge", set3["priorities"])
+        switch = next(s for s in cyc["leveling"] if s.startswith("Switch to Cyclone"))
+        self.assertIn("Greentusk off-hand", switch)
+        self.assertIn("locked set 3 only", switch)
+        self.assertIn("rest set 1", switch)
+        self.assertTrue(any("Greentusk x1 (set 3 off-hand)" in s
+                            for s in cyc["budgetUpgrades"]))
+        self.assertTrue(any("Greentusk x1 (set 3 off-hand)" in s
+                            for s in cyc["keyUniques"]))
+        self.assertIn("Engage again (consume, Frenzy Charge)",
+                      " ".join(cyc["rotation"]))
+        offhand = next(s for s in duelist["gearGuide"]["slots"]
+                       if s["slot"] == "Offhand")
+        self.assertIn("set 3 off-hand", offhand["budget"])
+        self.assertIn("one each hand set 3", offhand["endgame"])
+        self.assertTrue(any("set 3 off-hand" in s for s in offhand["mustHave"]))
+        self.assertTrue(any("Greentusk x1 set 3 off-hand" in s
+                            for s in duelist["gearGuide"]["upgradeOrder"]))
+        stale = json.dumps(self.k["builds"]) + json.dumps(self.k["classes"])
+        for gone in ("One Greentusk acceptable", "Greentusk x1 then x2",
+                     "Greentusk x2 (weapon set 3", "Greentusk x2 in weapon set 3"):
+            self.assertNotIn(gone, stale)
         # Nonexistent / pre-1.0 support names are gone everywhere.
         blob = json.dumps(self.k["builds"])
         for gone in ("Unleash II", "Overpower", "Fire Infusion"):

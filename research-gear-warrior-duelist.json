@@ -1,0 +1,556 @@
+{
+  "classes": [
+    {
+      "name": "Warrior",
+      "defence": "Armour + life + block; Armour also applies to elemental damage endgame",
+      "needs": "Strength main; cap elemental resistances 75%, then chaos; Spirit for Herald of Ash/persistent skills, extra ~50 reported for some setups",
+      "archetypes": [
+        {
+          "name": "Titan slam (Boneshatter/Earthshatter)",
+          "note": "Weapon physical damage drives damage; highest-Armour body, shield swap in maps"
+        },
+        {
+          "name": "Warbringer Shield Wall",
+          "note": "Shield Armour is damage; weapon damage largely irrelevant, +melee levels/skill speed instead"
+        },
+        {
+          "name": "Smith of Kitava",
+          "note": "Normal (white) body armour only with Smith's Masterwork; stack fire resistance, other slots cover life/resists"
+        }
+      ],
+      "upgradeOrder": [
+        "Weapon or shield Armour (by archetype)",
+        "Movement-speed boots",
+        "Life/resistance rares to cap",
+        "Mana leech on ring or gloves",
+        "Thrillsteel / Armour-to-elemental pieces"
+      ],
+      "confidence": "medium",
+      "basis": "full",
+      "gaps": [
+        "No single 1.0 Maxroll page fetched directly; priorities cross-checked via 1.0 guides summarising it",
+        "Charm and belt endgame picks are derived from general 1.0 charm/belt rules, not Warrior-specific guides",
+        "Exact Spirit target varies by persistent-skill setup"
+      ],
+      "sources": [
+        {
+          "title": "Shield Wall Warbringer Build - ConquestCapped (1.0)",
+          "url": "https://conquestcapped.com/guides/path-of-exile-2/shield-wall-warbringer-build/"
+        },
+        {
+          "title": "Boneshatter Titan Build - ConquestCapped (1.0)",
+          "url": "https://conquestcapped.com/guides/path-of-exile-2/boneshatter-titan-build/"
+        },
+        {
+          "title": "PoE 2 Item Bases Guide (1.0) - ConquestCapped",
+          "url": "https://conquestcapped.com/guides/path-of-exile-2/item-bases/"
+        },
+        {
+          "title": "PoE 2 Warrior Guide - Mobalytics",
+          "url": "https://mobalytics.gg/poe-2/guides/warrior-overview"
+        },
+        {
+          "title": "PoE2 1.0 Meta League Starter Builds - Smaw",
+          "url": "http://therealsmaw.com/gameguides/poe2/classes/meta-league-starter-builds/"
+        }
+      ],
+      "slots": [
+        {
+          "slot": "Weapon",
+          "iconUrl": "https://www.poe2wiki.net/images/1/15/Studded_Greatclub_inventory_icon.png",
+          "iconSource": "PoE2 Wiki file: Studded Greatclub inventory icon.png (representative base)",
+          "bases": "Two-hand mace (Titan); one-hand mace + shield (Warbringer/maps)",
+          "mustHave": [
+            "Flat + % increased physical damage (Titan)",
+            "Attack speed",
+            "+Melee skill levels (Warbringer priority)"
+          ],
+          "niceToHave": [
+            "Added physical damage",
+            "Stun buildup / slam implicit",
+            "Iron Runes in sockets"
+          ],
+          "avoid": [
+            "Elemental-only damage - slams scale physical",
+            "Crit-first rolls - low base crit, wasted budget"
+          ],
+          "budget": "Rare physical mace, upgrade ~every 10 levels; Sadist's Mercy option",
+          "endgame": "High physical DPS rare; Warbringer: +melee levels + attack speed rare"
+        },
+        {
+          "slot": "Offhand",
+          "iconUrl": "https://www.poe2wiki.net/images/7/7d/Blacksteel_Tower_Shield_inventory_icon.png",
+          "iconSource": "PoE2 Wiki file: Blacksteel Tower Shield inventory icon.png (representative base)",
+          "bases": "Tower shield (Armour/block); Tawhoan Tower Shield top base reported",
+          "mustHave": [
+            "Maximum Armour (Shield Wall damage)",
+            "Block chance",
+            "Maximum life"
+          ],
+          "niceToHave": [
+            "Armour also applies to elemental damage",
+            "Resistances",
+            "Strength"
+          ],
+          "avoid": [
+            "Evasion/ES shield - no Armour for Shield Wall/block scaling",
+            "Low-Armour shield with damage mods - Armour is the stat"
+          ],
+          "budget": "Highest-Armour rare shield; gamble gold at level 22 for Shield Wall",
+          "endgame": "High-Armour + block rare with Armour-to-elemental"
+        },
+        {
+          "slot": "Helmet",
+          "iconUrl": "https://www.poe2wiki.net/images/7/76/Warrior_Greathelm_inventory_icon.png",
+          "iconSource": "PoE2 Wiki file: Warrior Greathelm inventory icon.png (representative base)",
+          "bases": "Armour helmet; Imperial Greathelm top base reported",
+          "mustHave": [
+            "Maximum life",
+            "Armour",
+            "Elemental resistances"
+          ],
+          "niceToHave": [
+            "Strength",
+            "Accuracy / attributes to fix requirements",
+            "Armour also applies to elemental damage"
+          ],
+          "avoid": [
+            "Energy Shield helmet - wrong defence, no Armour scaling",
+            "Damage-only unique with no life/resists early"
+          ],
+          "budget": "Life/Armour/resistance rare",
+          "endgame": "Thrillsteel (skill + movement speed) or high-Armour rare; Constricting Command alt"
+        },
+        {
+          "slot": "Body armour",
+          "iconUrl": "https://www.poe2wiki.net/images/6/61/Abyssal_Cuirass_inventory_icon.png",
+          "iconSource": "PoE2 Wiki file: Abyssal Cuirass inventory icon.png (representative base)",
+          "bases": "Armour body; Abyssal Cuirass (raw Armour) / Warlord Cuirass (elemental implicit); Smith: Normal only",
+          "mustHave": [
+            "Highest Armour base",
+            "Maximum life",
+            "Elemental resistances to cap"
+          ],
+          "niceToHave": [
+            "Armour also applies to elemental damage",
+            "Spirit",
+            "Strength"
+          ],
+          "avoid": [
+            "Evasion/ES chest - Titan Stone Skin boosts body Armour only",
+            "Rare/unique chest as Smith Masterwork - cannot equip"
+          ],
+          "budget": "Highest-Armour rare with life/resistances",
+          "endgame": "High-Armour rare + Armour-to-elemental; Smith: best Normal base + Masterwork notables"
+        },
+        {
+          "slot": "Gloves",
+          "iconUrl": "https://www.poe2wiki.net/images/1/1c/Detailed_Mitts_inventory_icon.png",
+          "iconSource": "PoE2 Wiki file: Detailed Mitts inventory icon.png (representative base)",
+          "bases": "Armour gloves; Massive Mitts top base reported",
+          "mustHave": [
+            "+Melee skill levels / attack speed",
+            "Maximum life",
+            "Mana leech (one piece fixes mana)"
+          ],
+          "niceToHave": [
+            "Flat physical damage to attacks",
+            "Resistances",
+            "Armour also applies to elemental damage"
+          ],
+          "avoid": [
+            "Cast speed / spell damage - no spells in core kit",
+            "No life roll - gloves must carry defence too"
+          ],
+          "budget": "Rare with mana leech, life, resistances",
+          "endgame": "+melee/attack-speed rare with Armour-to-elemental"
+        },
+        {
+          "slot": "Boots",
+          "iconUrl": "https://www.poe2wiki.net/images/4/4f/Iron_Greaves_inventory_icon.png",
+          "iconSource": "PoE2 Wiki file: Iron Greaves inventory icon.png (representative base)",
+          "bases": "Armour boots; Tasalian Greaves top base reported",
+          "mustHave": [
+            "Movement speed 30%+ (35% reported endgame)",
+            "Maximum life",
+            "Armour + resistances"
+          ],
+          "niceToHave": [
+            "Strength",
+            "Chaos resistance",
+            "Stun/ailment threshold"
+          ],
+          "avoid": [
+            "No movement speed - slow slams feel worse, deaths follow",
+            "Evasion-only boots with no life"
+          ],
+          "budget": "Movement-speed rare with life/resistances",
+          "endgame": "35% movement speed Armour rare with life/resistances"
+        },
+        {
+          "slot": "Belt",
+          "iconUrl": "https://www.poe2wiki.net/images/8/83/Heavy_Belt_inventory_icon.png",
+          "iconSource": "PoE2 Wiki file: Heavy Belt inventory icon.png (representative base)",
+          "bases": "Heavy/Plate/Utility Belt; 2 charm slots implicit in 1.0",
+          "mustHave": [
+            "Maximum life",
+            "Elemental resistances",
+            "Charm slots (implicit)"
+          ],
+          "niceToHave": [
+            "Strength",
+            "Flask life recovery / charges",
+            "Chaos resistance"
+          ],
+          "avoid": [
+            "Rarity-only belt - life/resists needed in melee",
+            "1 charm slot endgame - gives up free defence"
+          ],
+          "budget": "Life/resistance rare belt",
+          "endgame": "Life/resistance/Strength rare, max charm slots"
+        },
+        {
+          "slot": "Amulet",
+          "iconUrl": "https://www.poe2wiki.net/images/9/93/Amber_Amulet_inventory_icon.png",
+          "iconSource": "PoE2 Wiki file: Amber Amulet inventory icon.png (representative base)",
+          "bases": "Amber Amulet (Strength implicit) or attribute-fixing base",
+          "mustHave": [
+            "+Melee skill levels",
+            "Maximum life / Strength",
+            "Resistances / attributes as needed"
+          ],
+          "niceToHave": [
+            "Spirit",
+            "Skill speed (desecrated, reported)",
+            "Mana regeneration"
+          ],
+          "avoid": [
+            "Spell levels / cast speed - wrong scaling",
+            "Crit-only amulet before life/resists capped"
+          ],
+          "budget": "Attribute/life/resistance rare",
+          "endgame": "+melee levels + Spirit/skill-speed rare"
+        },
+        {
+          "slot": "Rings",
+          "iconUrl": "https://www.poe2wiki.net/images/9/9b/Ruby_Ring_inventory_icon.png",
+          "iconSource": "PoE2 Wiki file: Ruby Ring inventory icon.png (representative base)",
+          "bases": "Ruby/Sapphire/Topaz resistance rings; Iron Ring for flat physical",
+          "mustHave": [
+            "Life + elemental resistances",
+            "Mana leech (one ring) / life leech",
+            "Flat physical damage to attacks"
+          ],
+          "niceToHave": [
+            "Strength",
+            "Chaos resistance",
+            "Accuracy"
+          ],
+          "avoid": [
+            "Elemental damage rings over life/resists early - caps first",
+            "Rarity rings in melee - survivability loss"
+          ],
+          "budget": "Leech + life/resistance rares",
+          "endgame": "Life/resistance rares keeping leech; flat physical luxury"
+        },
+        {
+          "slot": "Charm",
+          "iconUrl": "https://www.poe2wiki.net/images/9/94/Stone_Charm_inventory_icon.png",
+          "iconSource": "PoE2 Wiki file: Stone Charm inventory icon.png (representative base)",
+          "bases": "Stone/Thawing/Staunching/Ruby/Sapphire/Topaz/Amethyst Charms",
+          "mustHave": [
+            "Ailment immunity matching deaths (freeze/bleed/stun)",
+            "Resistance charm for weakest element",
+            "Charges/duration rolls"
+          ],
+          "niceToHave": [
+            "Life/Guard restored on use",
+            "Reduced charges used",
+            "Quality for duration"
+          ],
+          "avoid": [
+            "Golden Charm rarity first - defence charms prevent deaths",
+            "Duplicate trigger charms - wasted slot"
+          ],
+          "budget": "Thawing + Staunching/Stone as found",
+          "endgame": "Full set covering freeze, bleed, stun + chaos/elemental gaps"
+        }
+      ]
+    },
+    {
+      "name": "Duelist",
+      "defence": "Armour/Evasion hybrid + life + leech; Knight adds block/Guard, Master at Arms adds stance/leech sustain",
+      "needs": "Strength/Dexterity; cap elemental resistances 75%, then chaos; ~50 Spirit reported for Trinity/persistent setup, verify per build",
+      "archetypes": [
+        {
+          "name": "Master at Arms Cyclone (platform build)",
+          "note": "Two-hand sword physical first; elemental ground/Trinity variant reported weaker in T15+, swap physical"
+        },
+        {
+          "name": "Knight Charged Slash / Eviscerate",
+          "note": "Two-hand sword, shield after Giant's Blood for block/Guard; Squire gear is extra, not core slots"
+        },
+        {
+          "name": "Dual-wield / weapon-set stance setup",
+          "note": "Set 3 stance setup: Greentusk off-hand (x1) + 1H sword main hand, x2 both hands QoL; Engage/Gladiator's Prowess locked set 3"
+        }
+      ],
+      "upgradeOrder": [
+        "Physical two-handed sword (Hiltless leveling if available)",
+        "Life/resistance rares + movement boots",
+        "Greentusk x1 set 3 off-hand, then x2 both hands QoL (stance setup)",
+        "Wake of Destruction / Berek's rings (elemental variant)",
+        "Physical endgame swap for T15+; Yoke of Suffering"
+      ],
+      "confidence": "low",
+      "basis": "partial",
+      "gaps": [
+        "Duelist new in 1.0 (Dec 2026); main Cyclone guide marked work-in-progress and revised Dec 14",
+        "Elemental vs physical Cyclone unsettled; T15+ physical swap is guide author's test claim",
+        "Traditions of Combat choice, Blood Price slot, Greentusk/Wake prices and full endgame links unverified in platform data",
+        "Knight gear beyond sword/shield/Squire is thinly sourced; helmet/belt/charm picks derived",
+        "Sources disagree on Master at Arms availability/timing in one secondary wiki - platform treats it as live"
+      ],
+      "sources": [
+        {
+          "title": "[1.0] Cyclone / Charged Slash Master at Arms Duelist - Mobalytics",
+          "url": "https://mobalytics.gg/poe-2/builds/cyclone-duelist-build-leveling-starter?weaponSet=set2&ws-ngf5-f7d82102-7e77-4a44-ad24-33b67e8ae7bf=activeVariantId,default-variant"
+        },
+        {
+          "title": "Charged Slash Knight Build (1.0) - ConquestCapped",
+          "url": "https://conquestcapped.com/guides/path-of-exile-2/charged-slash-knight-build/"
+        },
+        {
+          "title": "PoE 2 Item Bases Guide (1.0) - ConquestCapped",
+          "url": "https://conquestcapped.com/guides/path-of-exile-2/item-bases/"
+        },
+        {
+          "title": "Charm - Path of Exile 2 Wiki",
+          "url": "https://www.poe2wiki.net/index.php?title=Charm&direction=prev&oldid=110774"
+        }
+      ],
+      "slots": [
+        {
+          "slot": "Weapon",
+          "iconUrl": "https://www.poe2wiki.net/images/8/84/Arced_Blade_inventory_icon.png",
+          "iconSource": "PoE2 Wiki file: Arced Blade inventory icon.png (representative base)",
+          "bases": "Two-handed sword (main); one-hand swords for dual-wield sets",
+          "mustHave": [
+            "Physical damage (flat + %)",
+            "+Melee skill levels",
+            "Attack speed"
+          ],
+          "niceToHave": [
+            "Lightning/cold damage (elemental variant only)",
+            "Accuracy",
+            "Strength/Dexterity to equip"
+          ],
+          "avoid": [
+            "Elemental-only sword early - guides rank physical first",
+            "Crit-first before physical DPS - unproven scaling"
+          ],
+          "budget": "Rare physical sword; Hiltless leveling unique if available",
+          "endgame": "High physical DPS rare two-hand sword; +melee levels endgame"
+        },
+        {
+          "slot": "Offhand",
+          "iconUrl": "https://www.poe2wiki.net/images/b/b1/Vampiric_Longsword_inventory_icon.png",
+          "iconSource": "PoE2 Wiki file: Vampiric Longsword inventory icon.png (representative base)",
+          "bases": "1H swords set 3 (Greentusk off-hand) or Targe/shield (Knight, Giant's Blood)",
+          "mustHave": [
+            "Greentusk set 3 off-hand (Engage applies Parried); x2 both hands QoL",
+            "Physical damage + attack speed (rare sword)",
+            "Block + Armour/Evasion (shield variant)"
+          ],
+          "niceToHave": [
+            "Life/resistances on shield",
+            "Parry-granting Targe for Blood Stance",
+            "Accuracy"
+          ],
+          "avoid": [
+            "Shield with Cyclone - reported incompatible, needs dual/two-hand sword",
+            "Stat-stick sword with no physical damage - Cyclone hits with it"
+          ],
+          "budget": "1 Greentusk (set 3 off-hand) + rare 1H sword main hand",
+          "endgame": "2 Greentusk, one each hand set 3 (QoL), Engage/Gladiator's Prowess locked set 3; Knight: block shield, life/resists"
+        },
+        {
+          "slot": "Helmet",
+          "iconUrl": "https://www.poe2wiki.net/images/0/0f/Closed_Helm_inventory_icon.png",
+          "iconSource": "PoE2 Wiki file: Closed Helm inventory icon.png (representative base)",
+          "bases": "Armour/Evasion helmet (Str/Dex hybrid)",
+          "mustHave": [
+            "Maximum life",
+            "Elemental resistances",
+            "Armour/Evasion"
+          ],
+          "niceToHave": [
+            "Strength/Dexterity",
+            "Accuracy",
+            "Chaos resistance"
+          ],
+          "avoid": [
+            "Energy Shield helmet - wrong defence hybrid",
+            "Unique helmet breaking resistance cap early"
+          ],
+          "budget": "Life/resistance hybrid rare",
+          "endgame": "Life/resistance hybrid rare; Constricting Command only if build uses it"
+        },
+        {
+          "slot": "Body armour",
+          "iconUrl": "https://www.poe2wiki.net/images/9/94/Ancestral_Mail_inventory_icon.png",
+          "iconSource": "PoE2 Wiki file: Ancestral Mail inventory icon.png (representative base)",
+          "bases": "Armour or Armour/Evasion body; Thane Mail top hybrid reported",
+          "mustHave": [
+            "Maximum life",
+            "Elemental resistances",
+            "Armour/Evasion base"
+          ],
+          "niceToHave": [
+            "Spirit (~50 target reported)",
+            "Strength/Dexterity",
+            "Chaos resistance"
+          ],
+          "avoid": [
+            "Pure ES chest - no Armour/Evasion scaling",
+            "Chasing links before resistances capped"
+          ],
+          "budget": "Armour or Armour/ES rare with life/resistances (guide)",
+          "endgame": "Armour/Evasion rare with Spirit; Blood Price Blood Magic option - verify slot"
+        },
+        {
+          "slot": "Gloves",
+          "iconUrl": "https://www.poe2wiki.net/images/4/43/Moulded_Mitts_inventory_icon.png",
+          "iconSource": "PoE2 Wiki file: Moulded Mitts inventory icon.png (representative base)",
+          "bases": "Armour/Evasion gloves; Blacksteel Gauntlets top hybrid reported",
+          "mustHave": [
+            "Flat physical damage to attacks",
+            "Attack speed",
+            "Maximum life"
+          ],
+          "niceToHave": [
+            "Resistances",
+            "Accuracy",
+            "Leech"
+          ],
+          "avoid": [
+            "Cast speed/spell damage - attack build",
+            "Elemental flat only - physical ranked first"
+          ],
+          "budget": "Physical/attack-speed rare",
+          "endgame": "High physical + attack speed rare with life/resistances"
+        },
+        {
+          "slot": "Boots",
+          "iconUrl": "https://www.poe2wiki.net/images/0/0c/Bronze_Greaves_inventory_icon.png",
+          "iconSource": "PoE2 Wiki file: Bronze Greaves inventory icon.png (representative base)",
+          "bases": "Armour/Evasion boots",
+          "mustHave": [
+            "Movement speed",
+            "Maximum life",
+            "Elemental resistances"
+          ],
+          "niceToHave": [
+            "Armour/Evasion",
+            "Chaos resistance",
+            "Strength/Dexterity"
+          ],
+          "avoid": [
+            "No movement speed - Cyclone positioning suffers",
+            "Ground-effect unique before life/resists capped"
+          ],
+          "budget": "Movement-speed rare",
+          "endgame": "Wake of Destruction (Shocked Ground) or Birth of Fury; else fast rare - physical swap may drop it"
+        },
+        {
+          "slot": "Belt",
+          "iconUrl": "https://www.poe2wiki.net/images/0/0f/Rawhide_Belt_inventory_icon.png",
+          "iconSource": "PoE2 Wiki file: Rawhide Belt inventory icon.png (representative base)",
+          "bases": "Rawhide Belt (flask life recovery implicit reported) / Heavy Belt",
+          "mustHave": [
+            "Maximum life",
+            "Elemental resistances",
+            "Charm slots (implicit)"
+          ],
+          "niceToHave": [
+            "Strength/Dexterity",
+            "Flask recovery/charges",
+            "Chaos resistance"
+          ],
+          "avoid": [
+            "Rarity-only belt - melee needs life/resists",
+            "1 charm slot endgame - free defence lost"
+          ],
+          "budget": "Life/resistance rare; Meginord's Girdle leveling option (Knight)",
+          "endgame": "Life/resistance rare, max charm slots"
+        },
+        {
+          "slot": "Amulet",
+          "iconUrl": "https://www.poe2wiki.net/images/a/a1/Jade_Amulet_inventory_icon.png",
+          "iconSource": "PoE2 Wiki file: Jade Amulet inventory icon.png (representative base)",
+          "bases": "Jade/Amber attribute amulet or attribute-fixing base",
+          "mustHave": [
+            "+Melee skill levels",
+            "Attributes (Str/Dex)",
+            "Maximum life"
+          ],
+          "niceToHave": [
+            "Resistances",
+            "Spirit",
+            "Attack speed / skill speed"
+          ],
+          "avoid": [
+            "Spell levels - wrong scaling",
+            "Yoke of Suffering before ailment setup exists"
+          ],
+          "budget": "Attribute-fixing rare with life/resistances",
+          "endgame": "Yoke of Suffering (ailment variant) or +melee rare - verify current guide"
+        },
+        {
+          "slot": "Rings",
+          "iconUrl": "https://www.poe2wiki.net/images/3/3e/Iron_Ring_inventory_icon.png",
+          "iconSource": "PoE2 Wiki file: Iron Ring inventory icon.png (representative base)",
+          "bases": "Iron Ring (flat physical) or resistance rings",
+          "mustHave": [
+            "Flat physical damage",
+            "Maximum life",
+            "Elemental resistances"
+          ],
+          "niceToHave": [
+            "Lightning/cold damage (elemental variant)",
+            "Accuracy",
+            "Chaos resistance"
+          ],
+          "avoid": [
+            "Elemental rings over physical early - physical ranked first",
+            "The Taming assumed best - 1.0 chance-based, often worse than rare (platform)"
+          ],
+          "budget": "Physical/life rares",
+          "endgame": "Physical/life rares; Berek's Grip + Pass only for elemental ground variant"
+        },
+        {
+          "slot": "Charm",
+          "iconUrl": "https://www.poe2wiki.net/images/2/2a/Staunching_Charm_inventory_icon.png",
+          "iconSource": "PoE2 Wiki file: Staunching Charm inventory icon.png (representative base)",
+          "bases": "Staunching/Thawing/Stone/Silver/Amethyst Charms",
+          "mustHave": [
+            "Bleed immunity (melee exposure)",
+            "Freeze/stun immunity",
+            "Resistance charm for weakest element"
+          ],
+          "niceToHave": [
+            "Life/Guard on use",
+            "Reduced charges used",
+            "Quality for duration"
+          ],
+          "avoid": [
+            "Golden Charm rarity first - defence first on new class",
+            "Duplicate triggers - wasted slot"
+          ],
+          "budget": "Staunching + Thawing as found",
+          "endgame": "Full ailment/resistance coverage set"
+        }
+      ]
+    }
+  ]
+}

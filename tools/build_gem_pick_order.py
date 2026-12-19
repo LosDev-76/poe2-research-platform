@@ -242,7 +242,7 @@ ORDERS = {
  ]),
 
 "cyclone-master-at-arms": ("derived", "medium",
- ["Guide is WIP; Cyclone swap depends on owning Wake of Destruction + Greentusk."],
+ ["Guide is WIP; Cyclone swap depends on owning Wake of Destruction + Greentusk (set 3 off-hand)."],
  [S("Level 1 · tier I", "Bloodied Blade", "Hold to enter Ready Stance."),
   SUP("First uncut support", "Rage I", "ASAP per guide.", "Bloodied Blade"),
   S("Act 1, when available", "Charged Slash", "Campaign main skill."),
@@ -257,7 +257,7 @@ ORDERS = {
   S("Act 1–2, when available", "Intimidate", "Warcry shockwaves snapshot into Cyclone."),
   SUP("Next uncut supports", "Tireless, then Second Wind I", "Intimidate link.", "Intimidate"),
   SUP("At Cyclone swap", "Rage, Burgeon I, Close Combat I, Ancestral Call I",
-      "Ancestral Call once Wake of Destruction/Greentusk owned; always run a Rage support.",
+      "Ancestral Call once Wake of Destruction + Greentusk (set 3 off-hand) owned; always run a Rage support.",
       "Cyclone"),
   S("Every higher uncut skill gem", "Level Charged Slash first, Cyclone after swap",
     LEVEL_RULE),
