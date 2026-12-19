@@ -175,3 +175,16 @@
   screenshots Master at Arms planner/passives desktop+mobile and Lich
   passives (CDN route-fulfilled locally; fallback also screenshotted),
   overflow 0. Not pushed.
+- 2026-12-20 support rules verified (Jack told wrongly in chat that a
+  support can't repeat across skills; Life Drain called leech): duplicate
+  normal supports allowed across skills since 0.3.0 (Rapid Attacks I on
+  both Charged Slash + Bloodied Blade per Ronarray/ARPGDB staging);
+  exceptions same category/family per skill, Lineage 1 copy/character,
+  flat-Spirit-reservation 1 copy/rank; missing attribute capacity
+  disables only that support. Normal support cost multiplier does not
+  raise Spirit reservation (Herald 30); flat-Spirit supports (Precision,
+  Deadly Herald, Clarity, Herbalism) add on top. Life Drain: recover 12%
+  max Life over 4s when supported skill culls — not leech, not a Hiltless
+  sustain fix. Weapon-set-3 UI steps added to Cyclone leveling (Manifold
+  Master set III; inventory I numerals; skills G checkboxes; auto-swap;
+  X cycles). tools/fix_support_weaponset.py, tests 31/31. Not pushed.

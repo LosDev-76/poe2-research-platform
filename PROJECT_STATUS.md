@@ -282,3 +282,15 @@ Jack creates the empty public repo + taps allow on push first.
   page, its shield wording in the Duelist slot kept. Sources updated
   (research-gear-warrior-duelist.json, tools/build_gem_pick_order.py),
   chunks regenerated, regression assertions added. Tests 29/29.
+- 2026-12-20 support-rules + weapon-set-3 steps fix (local, NOT pushed):
+  duplicate normal supports allowed across skills since 0.3.0 (verified;
+  exceptions: same category/family one skill, Lineage 1/character,
+  flat-Spirit 1/rank), missing attribute capacity disables only that
+  support, normal cost multiplier does not raise Spirit reservation
+  (Herald stays 30; flat-Spirit supports add on top), Life Drain = cull
+  recovery (12% max Life/4s) not leech. Cyclone page: Rapid Attacks I on
+  Charged Slash + Bloodied Blade labelled intended; exact set-3 UI steps
+  added (Manifold Master III, inventory I → click III, skills G → expand
+  → checkboxes III/I/all-sets, auto-swap, X cycles, don't lock pre-
+  Greentusk). tools/fix_support_weaponset.py (idempotent), chunks
+  regenerated, regression test added. Tests 31/31 + planner node OK.

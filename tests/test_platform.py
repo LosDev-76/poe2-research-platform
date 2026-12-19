@@ -579,6 +579,50 @@ class TestKnowledge(unittest.TestCase):
                     self.assertNotIn(name, tg.get("why") or "",
                                      f"{bid} {tg['name']} why cites {name}")
 
+    def test_support_rules_and_weapon_set_3_steps(self):
+        # 2026-12-20 (Jack told wrongly in chat that a support can't repeat
+        # across skills; Life Drain described as leech): duplicate normal
+        # supports allowed since 0.3.0 with exceptions, attribute capacity
+        # disables only that support, cost multiplier != Spirit reservation,
+        # Life Drain = cull recovery, exact weapon-set-3 UI steps on site.
+        builds = {b["id"]: b for b in self.k["builds"]}
+        cyc = builds["cyclone-master-at-arms"]["detail"]
+        leveling = " ".join(cyc["leveling"])
+        for frag in ("Manifold Master grants set III", "Inventory (I)",
+                     "click III above the weapon slots",
+                     "Gladiator's Prowess needs dual wield",
+                     "Skills panel (G)", "weapon-set checkboxes at bottom",
+                     "Engage + Gladiator's Prowess: III only",
+                     "Cyclone / Charged Slash / Bloodied Blade: I only",
+                     "Herald: all sets (no lock)", "auto-swap to set 3",
+                     "X manually cycles sets", "don't lock before"):
+            self.assertIn(frag, leveling)
+        links = {g["skill"]: g for g in cyc["gemLinks"]}
+        self.assertIn("Rapid Attacks I", links["Bloodied Blade"]["supports"])
+        self.assertIn("Rapid Attacks I", links["Charged Slash"]["supports"])
+        self.assertIn("duplicate supports across skills allowed since 0.3",
+                      links["Bloodied Blade"]["notes"])
+        self.assertIn("duplicate with Bloodied Blade is intended",
+                      links["Charged Slash"]["notes"])
+        herald = links["Herald of Ash / Herald of Blood / Trinity"]["notes"]
+        self.assertIn("Normal supports don't raise the 30 Spirit", herald)
+        self.assertIn("flat-Spirit supports (Precision, Deadly Herald, "
+                      "Clarity, Herbalism) add on top", herald)
+        self.assertIn("Life Drain = recover 12% max Life over 4s", herald)
+        self.assertIn("cull recovery, not leech", herald)
+        support = next(s for s in self.k["skills"]
+                       if s["name"] == "Support Gems (general)")
+        syn = " ".join(support["synergies"])
+        self.assertIn("Duplicate normal supports allowed across skills "
+                      "since 0.3.0 (verified)", syn)
+        self.assertNotIn("(reported)", syn)
+        for frag in ("same category/family can't share one skill",
+                     "Lineage supports = 1 copy per character",
+                     "flat-Spirit-reservation supports = 1 copy per rank",
+                     "disables only that support",
+                     "does not raise Spirit reservation"):
+            self.assertIn(frag, syn)
+
     def test_attribution_present(self):
         verbatim = ("Unofficial fan site, not affiliated with or endorsed by Grinding Gear Games. "
                     "Path of Exile 2 and game icons are trademarks/property of Grinding Gear Games, "
