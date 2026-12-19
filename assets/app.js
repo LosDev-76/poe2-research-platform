@@ -405,7 +405,7 @@ function ascendancyPanels(){
 }
 /* ================= build detail rework: icons + sockets + roadmap ================= */
 const cleanGem = name => String(name||"").replace(/\s*\(.*\)\s*$/,"").trim()
-  .split(" / ")[0].split(" + ")[0].split(" -> ")[0].trim()
+  .split(" / ")[0].split(" + ")[0].split(" -> ")[0].split(" — ")[0].trim()
   .replace(/\s*\(.*\)\s*$/,"").trim();
 const supportBase = name => cleanGem(name).replace(/\s+(I|II|III|IV|V)$/,"").trim();
 /* Main link = the gemLinks entry matching b.mainSkill, NOT gemLinks[0]:

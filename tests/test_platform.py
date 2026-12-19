@@ -508,6 +508,44 @@ class TestKnowledge(unittest.TestCase):
         self.assertTrue(any("set 3 off-hand" in s for s in offhand["mustHave"]))
         self.assertTrue(any("Greentusk x1 set 3 off-hand" in s
                             for s in duelist["gearGuide"]["upgradeOrder"]))
+        # Cyclone gem staging (2026-12-20, Jack at level 23 asked about
+        # Uncut VII): Engage tier I early, first Uncut VII cuts Cyclone but
+        # Charged Slash stays main 23-46, tier IX pair at char 31 from two
+        # Uncut IX gems, swap ~46 on items (not forced at 31), first Lesser
+        # Jeweller's Orb to Charged Slash. Utility gems have links with no
+        # invented supports.
+        order = cyc["gemPickOrder"]
+        picks = [s["pick"] for s in order]
+        engage = next(s for s in order if s["pick"] == "Engage")
+        self.assertIn("tier I", engage["when"])
+        self.assertIn("weapon set 3", engage["why"])
+        cyclone_cut = next(s for s in order if s["pick"].startswith("Cyclone"))
+        self.assertIn("first Uncut VII", cyclone_cut["when"])
+        self.assertIn("do not main it yet", cyclone_cut["pick"])
+        self.assertIn("Charged Slash stays main levels 23–46", cyclone_cut["why"])
+        self.assertIn("higher uncut gems after this level Charged Slash first",
+                      cyclone_cut["why"])
+        for name in ("Gladiator's Prowess", "Blade Conduit"):
+            step = next(s for s in order if s["pick"] == name)
+            self.assertIn("Char 31", step["when"], name)
+            self.assertIn("tier IX", step["when"], name)
+            self.assertIn("Uncut IX", step["when"], name)
+        swap = next(s for s in order if "Cyclone swap" in s["when"])
+        self.assertIn("~46", swap["when"])
+        self.assertIn("do not force the swap at 31", swap["why"])
+        self.assertIn("Blade Conduit shocked ground until Wake", swap["why"])
+        lesser = next(s for s in order
+                      if s["pick"].startswith("Lesser Jeweller"))
+        self.assertEqual(lesser["forSkill"], "Charged Slash")
+        self.assertIn("not Cyclone", lesser["why"])
+        links = {g["skill"]: g for g in cyc["gemLinks"]}
+        for name in ("Engage", "Gladiator's Prowess", "Blade Conduit"):
+            self.assertIn(name, links)
+            self.assertEqual(links[name]["supports"], [], name)
+            self.assertIn("No supports sourced", links[name]["notes"], name)
+            self.assertIn("assets.exiledata.com", links[name]["iconUrl"], name)
+        self.assertTrue(any("Defensive Stance" in p and "Ancestral Advantage" in p
+                            for p in picks))
         stale = json.dumps(self.k["builds"]) + json.dumps(self.k["classes"])
         for gone in ("One Greentusk acceptable", "Greentusk x1 then x2",
                      "Greentusk x2 (weapon set 3", "Greentusk x2 in weapon set 3"):
