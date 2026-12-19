@@ -388,6 +388,55 @@ class TestKnowledge(unittest.TestCase):
                             <= set(st["endgame"]) == set(ta["nodeIds"]), b["id"])
             for tg in ta["targets"]:
                 self.assertIn(tg["id"], by_id, b["id"])
+                self.assertIn(tg.get("role"), ("core", "mixed", "travel", "optional", "leveling"),
+                              b["id"] + " target role " + tg["name"])
+                if tg["role"] != "core":
+                    self.assertTrue(tg.get("note"), b["id"] + " non-core target needs note: " + tg["name"])
+
+    def test_no_unlabelled_mismatched_targets(self):
+        # Tree audit 2026-12-19: allocated notables whose main stat mismatches
+        # the archetype must be removed or carry a non-core role + note.
+        tree_parts = sorted((ROOT / "assets").glob("tree-[0-9]*.js"),
+                            key=lambda x: int(x.stem.split("-")[1]))
+        tpayload = "".join(json.loads(x.read_text(encoding="utf-8")
+                           .split(".push(", 1)[1].rstrip(");\n")) for x in tree_parts)
+        nodes = json.loads(tpayload)["nodes"]
+        by_id = {n[0]: n for n in nodes}
+        forbid = {
+            "cyclone-master-at-arms": ["projectile", "spell damage", "minion", "bow", "crossbow", "dagger"],
+            "minion-spirit-walker": ["projectile damage", "spell damage", "melee damage"],
+            "minion-infernalist": ["spell damage", "projectile", "melee damage"],
+            "entangle-oracle": ["companion", "slam", "melee", "projectile", "minion"],
+            "ci-dagger-assassin-topzkung": ["projectile", "spell damage", "bow", "sword"],
+            "crossbow-tactician": ["melee damage", "spell damage", "minion", "sword", "dagger"],
+            "permafrost-witchhunter": ["melee damage", "spell damage", "minion", "sword"],
+            "ed-contagion-lich": ["melee", "projectile damage", "minion", "bow", "sword"],
+            "ice-nova-stormweaver": ["melee", "projectile damage", "minion"],
+            "slam-titan": ["projectile", "spell damage", "minion", "bow", "sword"],
+            "shield-wall-warbringer": ["projectile", "spell damage", "minion", "bow"],
+            "whirling-martial-artist": ["projectile", "spell damage", "minion", "sword", "dagger", "bow"],
+        }
+        removed = {"cyclone-master-at-arms": {"Remorseless", "Ricochet"},
+                   "minion-spirit-walker": {"Honed Instincts", "Heavy Ammunition", "Careful Aim"},
+                   "minion-infernalist": {"Raw Power", "Empowering Remains"},
+                   "entangle-oracle": {"Behemoth", "Captivating Companionship"},
+                   "ci-dagger-assassin-topzkung": {"Sharpened Storm"}}
+        for b in self.k["builds"]:
+            ta = b["detail"]["treeAllocation"]
+            names = {tg["name"] for tg in ta["targets"]}
+            self.assertFalse(names & removed.get(b["id"], set()),
+                             b["id"] + " removed mismatched target back")
+            for tg in ta["targets"]:
+                stats = by_id[tg["id"]][5].lower()
+                hits = [f for f in forbid.get(b["id"], []) if f in stats]
+                if hits:
+                    self.assertNotEqual(tg.get("role"), "core",
+                                        f"{b['id']} {tg['name']} mismatched {hits} unlabelled")
+                    self.assertTrue(tg.get("note"), b["id"] + " " + tg["name"])
+        app = (ROOT / "assets/app.js").read_text(encoding="utf-8")
+        self.assertIn("target-role", app); self.assertIn("target-note", app)
+        planner = (ROOT / "assets/tree-planner.js").read_text(encoding="utf-8")
+        self.assertIn("tg.note", planner); self.assertIn("tg.role", planner)
 
     def test_attribution_present(self):
         verbatim = ("Unofficial fan site, not affiliated with or endorsed by Grinding Gear Games. "

@@ -57,3 +57,6 @@
 - [ ] Push ci-dagger-assassin-topzkung exact-data upgrade (batch) on Jack's allow tap. Exact links/gear/ascendancy integrated 2026-12-18; tree/gem order remain derived (node ids not exposed).
 - [ ] Re-run tools/fetch_build_icons.py when PoE2 Wiki adds 1.0-new skill icons (Blade of Night, Shadow Assault, Eclipse, companions...)
 - [ ] Push build-detail rework + roadmap batch (parent/Jack tap)
+- [ ] Push tree-target audit fix (Jack tap): app.js, styles.css,
+      tree-planner.js, data chunks, knowledge parts, tests, docs,
+      tools/fix_tree_targets.py

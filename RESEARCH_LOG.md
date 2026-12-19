@@ -114,3 +114,22 @@
   reuse tier I art where wiki has no tier file. Missing icons are mostly
   1.0-new skills (Blade of Night, Shadow Assault/Extraction, Eclipse,
   Grim Bargain, companions) — re-run tools/fetch_build_icons.py later.
+
+## 2026-12-19 — tree target audit
+- Cyclone Master at Arms: ConquestCapped (updated Dec 16) + Metaroad list
+  Remorseless/Ricochet in levels 1-23 while stating the goal as Overwhelm/
+  two-handed damage; official tree stats: Remorseless = 15% projectile
+  damage + 30% stun buildup within 2m +5 Str/Dex, Ricochet = 15% projectile
+  damage + projectile chain from terrain (leaf). Neither is on the shortest
+  path to Feel no Pain/Overwhelm/Devastation; Ronarray (via ARPGDB) and
+  RaidDex early notables omit both. Removed from recommended tree as a
+  labelled deviation; west melee path instead.
+- Crossbows count as two-handed weapons, so Overwhelm is core on
+  crossbow-tactician/permafrost-witchhunter (labelled in data).
+- Sweep (official node stats vs archetype, all 20 builds): removed
+  minion-spirit-walker Honed Instincts/Heavy Ammunition/Careful Aim
+  (crossbow leveling phase, respec at 22), minion-infernalist Raw Power/
+  Empowering Remains (campaign spell, guide says drop), entangle-oracle
+  Behemoth/Captivating Companionship (keyword-derived slam/companion),
+  ci-dagger Sharpened Storm (projectile doubling, not in snapshot totals).
+  Mixed/optional remainder labelled role+note; regression test added.

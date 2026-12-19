@@ -577,3 +577,6 @@ details.more .more-body{padding:2px 0 6px}
 }
 .main-tile>div{display:flex;flex-direction:column;gap:2px;min-width:0}
 .main-tile b{overflow-wrap:anywhere}
+.target-role{opacity:.75;font-size:.72em;text-transform:uppercase;letter-spacing:.04em}
+.target-note{margin:2px 0}
+.tp-note{margin-top:4px;opacity:.85;font-style:italic}

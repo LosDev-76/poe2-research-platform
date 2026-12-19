@@ -457,8 +457,11 @@
       const tipName = n[3] === TYPE.start
         ? startLabel(state.cls, n[7].map(ci => (data.classes[ci] || {}).name))
         : n[4];
-      tip.innerHTML = `<b>${esc(tipName || TYPE_NAME[n[3]])}</b> <span class="tp-type">${TYPE_NAME[n[3]]}${alloc ? " · allocated" : ""}</span>` +
-        (n[5] ? `<div>${esc(cleanStats(n[5])).replace(/\n/g, "<br>")}</div>` : "");
+      const rec = recData();
+      const tg = rec && rec.targets.find(x => x.id === n[0]);
+      tip.innerHTML = `<b>${esc(tipName || TYPE_NAME[n[3]])}</b> <span class="tp-type">${TYPE_NAME[n[3]]}${alloc ? " · allocated" : ""}${tg && tg.role && tg.role !== "core" ? " · " + esc(tg.role) : ""}</span>` +
+        (n[5] ? `<div>${esc(cleanStats(n[5])).replace(/\n/g, "<br>")}</div>` : "") +
+        (tg && tg.note ? `<div class="tp-note">${esc(tg.note)}</div>` : "");
       tip.hidden = false;
       const stage = el.querySelector(".tp-stage").getBoundingClientRect();
       tip.style.left = Math.min(px + 14, stage.width - 270) + "px";
@@ -513,7 +516,7 @@
       r._nextSet = new Set(next.map(tg => tg.id));
       banner.hidden = false;
       banner.innerHTML = `<b>${esc(r.name)}</b> — ${state.main.size}/${r.points} points shown. Derived from guide priorities (confidence: ${esc(r.confidence)}), not the author's exact tree. Change it freely.` +
-        (next.length ? `<br>Next targets: ${next.slice(0, 8).map(tg => esc(tg.name)).join(", ")}${next.length > 8 ? "…" : ""}` : "") +
+        (next.length ? `<br>Next targets: ${next.slice(0, 8).map(tg => esc(tg.name) + (tg.role && tg.role !== "core" ? ` (${esc(tg.role)})` : "")).join(", ")}${next.length > 8 ? "…" : ""}` : "") +
         (r.points < 123 ? `<br>${123 - r.points} points left — spend them on life, jewels or attributes.` : "");
     }
     /* interactions */

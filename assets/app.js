@@ -764,7 +764,8 @@ const views = {
    <p><a class="btn" href="#/passive?b=${esc(b.id)}&s=endgame">Load recommended tree</a></p></article>`:""}
    <h2>Ascendancy order</h2>${ascendancyChips(d.ascendancyOrder)}
    <h2>Target notables</h2>
-   <div class="target-chips">${((d.treeAllocation||{}).targets||[]).map(t=>`<span class="tag target-chip">${esc(t.name)}</span>`).join("")||'<span class="muted">No targets recorded.</span>'}</div>
+   <div class="target-chips">${((d.treeAllocation||{}).targets||[]).map(t=>`<span class="tag target-chip" title="${esc(t.note||t.why||"")}">${esc(t.name)}${t.role&&t.role!=="core"?` <small class="target-role">${esc(t.role)}</small>`:""}</span>`).join("")||'<span class="muted">No targets recorded.</span>'}</div>
+   ${((d.treeAllocation||{}).targets||[]).filter(t=>t.note).map(t=>`<p class="small muted target-note"><b>${esc(t.name)}</b> (${esc(t.role)}): ${esc(t.note)}</p>`).join("")}
    <h2>Passive priorities</h2>${stepCards(d.passivePriorities)}
    <p class="muted">${esc(shortLine(b.passive,18))}</p>
   </section>

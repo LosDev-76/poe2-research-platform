@@ -237,3 +237,12 @@ Jack creates the empty public repo + taps allow on push first.
 - 2026-12-19 planner shared-start fix: start label + background art follow
   the selected class/build (Duelist no longer shows "Duelist / Mercenary");
   pure startLabel/classBackground logic + regression tests, screenshots verified.
+- 2026-12-19 tree-target audit (Jack: Cyclone allocating projectile
+  Remorseless): guide lists Remorseless/Ricochet at 1-23 but both are
+  projectile notables and neither is needed for travel — removed, Cyclone
+  tree rebuilt west/melee path 121/123 in guide stage order. Sweep of all
+  20 builds removed leveling-phase/keyword-derived mismatched targets
+  (minion-spirit-walker crossbow, minion-infernalist spell, entangle-oracle
+  slam/companion, ci-dagger projectile-doubling); remaining mixed/optional
+  targets carry role+note labels in passives tab + planner tooltip/banner.
+  tools/fix_tree_targets.py (idempotent), tests 27/27, screenshots verified.
