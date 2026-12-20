@@ -294,3 +294,14 @@ Jack creates the empty public repo + taps allow on push first.
   → checkboxes III/I/all-sets, auto-swap, X cycles, don't lock pre-
   Greentusk). tools/fix_support_weaponset.py (idempotent), chunks
   regenerated, regression test added. Tests 31/31 + planner node OK.
+- 2026-12-20 Cyclone shopping guardrails (local, NOT pushed): body armour
+  slot now names bases with attribute requirements — Cloaked Mail (26,
+  25 Str/25 Dex) only if Dex met in set 1, Steel Plate (27, 45 Str)
+  fallback, Explorer Armour/Belly of the Beast (33) need 31 Dex,
+  Pariah's Embrace (26, +50 Spirit, no life/resistances) optional only.
+  Greentusk: buy cheapest non-corrupted copy, rolls barely matter,
+  Parried +1s implicit fixed, Parry skill from any 1H sword off-hand.
+  tools/fix_cyclone_shopping.py (idempotent), chunks regenerated,
+  regression assertions added. Tests 31/31.
+
+- 2026-12-20: planner banner now shows numbered path order (notables in take order, checkmarks when allocated), attribute guidance per class, and next-target line.

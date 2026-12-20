@@ -510,8 +510,17 @@
       const next = nextTargets();
       r._nextSet = new Set(next.map(tg => tg.id));
       banner.hidden = false;
+      const ATTR = { Warrior: "Strength", Duelist: "Strength (Dexterity only for gem/gear requirements)",
+        Ranger: "Dexterity", Huntress: "Dexterity", Witch: "Intelligence", Sorceress: "Intelligence",
+        Mercenary: "Dexterity (Strength/Intelligence only for requirements)", Monk: "Dexterity / Intelligence for requirements",
+        Druid: "Strength / Intelligence for requirements", Shadow: "Dexterity / Intelligence for requirements" };
+      const have = new Set([...state.main].map(i => N[i][0]));
+      const steps = (r.targets || []).map((tg, ix) =>
+        `<span class="tp-step${have.has(tg.id) ? " done" : ""}">${have.has(tg.id) ? "✓" : ix + 1}. ${esc(tg.name)}${tg.role && tg.role !== "core" ? ` (${esc(tg.role)})` : ""}</span>`).join("");
       banner.innerHTML = `<b>${esc(r.name)}</b> — ${state.main.size}/${r.points} points shown. Derived from guide priorities (confidence: ${esc(r.confidence)}), not the author's exact tree. Change it freely.` +
-        (next.length ? `<br>Next targets: ${next.slice(0, 8).map(tg => esc(tg.name) + (tg.role && tg.role !== "core" ? ` (${esc(tg.role)})` : "")).join(", ")}${next.length > 8 ? "…" : ""}` : "") +
+        `<br><b>Attribute:</b> take ${esc(ATTR[r.class] || "your main attribute")} on attribute nodes. Other attributes only when a gem or item requires them.` +
+        (steps ? `<br><b>Path order — take notables in this order:</b><span class="tp-steps">${steps}</span>` : "") +
+        (next.length ? `<br><b>Next:</b> ${esc(next[0].name)}${next[1] ? ", then " + esc(next[1].name) : ""}. Use the Stage selector above to see Leveling → Early maps → Endgame.` : "") +
         (r.points < 123 ? `<br>${123 - r.points} points left — spend them on life, jewels or attributes.` : "");
     }
     /* interactions */
