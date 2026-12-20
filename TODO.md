@@ -65,3 +65,4 @@
       tests, docs
 - [ ] Verify Act 5/6 penalty steps + Vorana's Boon in game when Jack reaches
       them (reported, not GGG-published)
+- Eviscerate: verify icon, Spirit variant (Attrition vs War Banner), ascendancy order vs RaidDex.

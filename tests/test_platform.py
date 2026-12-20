@@ -70,9 +70,9 @@ class TestKnowledge(unittest.TestCase):
 
 
     def test_build_detail_schema_and_basis(self):
-        self.assertEqual(len(self.k["builds"]), 20)
+        self.assertEqual(len(self.k["builds"]), 21)
         basis = [b["detail"]["basis"] for b in self.k["builds"]]
-        self.assertEqual(basis.count("sourced"), 14)
+        self.assertEqual(basis.count("sourced"), 15)
         self.assertEqual(basis.count("partial"), 6)
         for b in self.k["builds"]:
             d = b["detail"]
@@ -96,10 +96,10 @@ class TestKnowledge(unittest.TestCase):
                 self.assertIn(src["url"], b["sources"], b["id"])
 
     def test_gem_pick_order_all_builds(self):
-        self.assertEqual(len(self.k["builds"]), 20)
+        self.assertEqual(len(self.k["builds"]), 21)
         bases = [b["detail"]["gemPickOrderBasis"] for b in self.k["builds"]]
         self.assertEqual(bases.count("sourced"), 11)
-        self.assertEqual(bases.count("derived"), 9)
+        self.assertEqual(bases.count("derived"), 10)
         for b in self.k["builds"]:
             d = b["detail"]
             steps = d["gemPickOrder"]
@@ -491,6 +491,18 @@ class TestKnowledge(unittest.TestCase):
         self.assertIn("Engage applies Parried", set3["priorities"])
         self.assertIn("not a Parry grant", set3["priorities"])
         self.assertIn("Frenzy Charge", set3["priorities"])
+        # Shopping guardrails (2026-12-20): cheapest Greentusk, fixed
+        # implicit; named body bases with Dexterity requirements (Cloaked
+        # Mail 25 Dex, Steel Plate Str-only fallback, Explorer/Belly 31).
+        self.assertIn("cheapest non-corrupted", set3["priorities"])
+        self.assertIn("Parried +1s implicit is fixed", set3["priorities"])
+        body = next(g for g in cyc["gearBySlot"] if g["slot"] == "Body armour")
+        self.assertIn("Cloaked Mail", body["budgetOption"])
+        self.assertIn("25 Dex", body["budgetOption"])
+        self.assertIn("Steel Plate", body["budgetOption"])
+        self.assertIn("31 Dex", body["budgetOption"])
+        self.assertIn("Pariah's Embrace", body["budgetOption"])
+        self.assertIn("no life/resistances", body["budgetOption"])
         switch = next(s for s in cyc["leveling"] if s.startswith("Switch to Cyclone"))
         self.assertIn("Greentusk off-hand", switch)
         self.assertIn("locked set 3 only", switch)

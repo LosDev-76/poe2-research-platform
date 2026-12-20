@@ -188,3 +188,4 @@
   sustain fix. Weapon-set-3 UI steps added to Cyclone leveling (Manifold
   Master set III; inventory I numerals; skills G checkboxes; auto-swap;
   X cycles). tools/fix_support_weaponset.py, tests 31/31. Not pushed.
+- 2026-12-21 Eviscerate Master at Arms: RaidDex guide, KeenGamer supports, Mobalytics Definitiv variant. Engage lvl16 max, two Greentusks, swap at 41.

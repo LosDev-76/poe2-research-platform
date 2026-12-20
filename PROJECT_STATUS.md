@@ -305,3 +305,4 @@ Jack creates the empty public repo + taps allow on push first.
   regression assertions added. Tests 31/31.
 
 - 2026-12-20: planner banner now shows numbered path order (notables in take order, checkmarks when allocated), attribute guidance per class, and next-target line.
+- 2026-12-21: Eviscerate Master at Arms build added (21 builds). RaidDex-sourced, derived gem order/tree.

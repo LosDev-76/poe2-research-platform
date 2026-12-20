@@ -522,6 +522,28 @@ ORDERS = {
   J("Spare orbs", "Extra slots", "Utility links last.", "Shroud"),
  ]),
 
+"eviscerate-master-at-arms": ("derived", "medium",
+ ["Support order derived from RaidDex leveling + KeenGamer/Mobalytics links; no single published pick order.",
+  "Spirit variant: Herald of Blood + Attrition (60) vs War Banner + Herald of Blood (66) — pick one."],
+ [
+  S("Level 1 · tier I", "Bloodied Blade", "Hold to enter Ready Stance."),
+  S("Act 1, when available", "Charged Slash", "Leveling main 1-40."),
+  SUP("First uncut supports", "Rage I, then Rapid Attacks I", "Bloodied Blade link.", "Bloodied Blade"),
+  SUP("Next uncut supports", "Rapid Attacks I, then Elemental Armament I, then Lightning Attunement", "Charged Slash link.", "Charged Slash"),
+  S("Level 1 · tier I (cut early)", "Engage", "Frenzy Charge generator. Level it to gem 16 max (3 charges/hit), never past 16."),
+  S("Char 14 · tier V", "Perforate", "Boss skill while leveling."),
+  SP("First Spirit gem", "Herald of Ash, swap to Herald of Blood after Blood of the Arena", "30 Spirit; one Herald at a time."),
+  SP("Act 3, 60 Spirit", "Attrition", "Second persistent: Herald of Blood + Attrition = 60."),
+  S("Char 31 · tier IX", "Echoing Strikes", "Spend charges on bosses until Eviscerate."),
+  S("Char 41 · tier XI · Uncut XI", "Eviscerate", "Main skill swap. Gem 11 needs 41 Str / 41 Dex in set 1. Lock set 1; Engage set 3."),
+  SUP("At swap", "Heightened Charges, then Close Combat, then Heavy Swing", "Eviscerate link; later Vampirism / Atalui's Bloodletting.", "Eviscerate"),
+  SUP("Next uncut supports", "Rapid Attacks, then Charge Profusion, then Ancestral Call", "Engage link.", "Engage"),
+  S("Every higher uncut skill gem", "Level Eviscerate first (Charged Slash before 41); Engage stops at 16", "Gems do not level from combat."),
+  J("Area 25+", "Lesser Jeweller's Orb → 3rd slot", "Charged Slash now, Eviscerate after swap.", "Charged Slash / Eviscerate"),
+  J("Area 45+", "Greater Jeweller's Orb → 4th slot", "Main skill again.", "Eviscerate"),
+  J("Area 65+", "Perfect Jeweller's Orb → 5th slot", "Finish main link.", "Eviscerate"),
+ ]),
+
 }
 
 
