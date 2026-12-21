@@ -80,6 +80,26 @@ STAGES = [
   ("Defences", "Capped resistances, ~2,000 life", "Stacked Sabatons", "T15", "75% elemental cap (135% total needed in maps before campaign rewards), chaos resistance after"),
  ]),
 ]
+RES_MAX = {
+ "title": "If resistances max (75/75/75) — best gear",
+ "note": "Elemental resistances capped? Stop buying resistance mods — every suffix now buys damage, life, or chaos resistance. Floors are derived so each buy wears 10–20 levels; keep caps after every swap (check character sheet, campaign penalty grows).",
+ "rows": [
+  ("1 · Crossbow (both sets)", "Rare Bombard → Cannonade → Infernal Crossbow", "Bombard Crossbow", "33 → 59 → endgame", "Priority #1: physical/fire DPS highest you can afford (110+ at 33, 300–400 maps), +1–2 Projectile Skills; no cold/lightning, no crit"),
+  ("2 · Amulet", "Rare Stellar Amulet +Projectile Skills", "Stellar Amulet", "25+", "+1 Projectile Skills now, +2 later; life 60+, attributes/Intelligence; resistance suffix only if a swap uncaps you"),
+  ("3 · Gloves", "Rare Doubled Gauntlets", "Doubled Gauntlets", "33", "Flat fire + flat physical damage to attacks, life 60+; attack speed bonus"),
+  ("4 · Rings ×2", "Rare Prismatic Ring / Ruby Ring", "Prismatic Ring", "35 / 8", "Flat fire/physical, life 70+; implicit resistance is free cap insurance, don't pay for more resistance suffixes"),
+  ("5 · Boots", "Rare Stacked Sabatons", "Stacked Sabatons", "33", "Movement speed 30%, life 60+; chaos resistance suffix next"),
+  ("6 · Helmet", "Rare Cowled Helm", "Cowled Helm", "26", "Life 70+, armour/evasion, chaos resistance; skip Thrillsteel (no life)"),
+  ("7 · Belt", "Rare Ornate Belt / Plate Belt", "Ornate Belt", "31 / 24", "Life 90+, 2 charm slots (item level 30+), chaos resistance; no-life belt = wasted slot"),
+  ("8 · Body armour", "Belly of the Beast", "Belly of the Beast", "33", "Life roll 130+, non-corrupted; instant flask sustain, wear to endgame"),
+  ("Later · Amulet", "Defiance of Destiny", "Defiance of Destiny", "Endgame", "Expensive tank amulet (~30% missing life before hit); buy only after crossbow + caps secure"),
+ ],
+ "priorities": [
+  "Spend order: crossbow DPS/projectile levels → amulet +Projectile → flat fire/physical gloves+rings → life everywhere → chaos resistance (0–30% campaign, toward 75% maps).",
+  "Wasted mods now: extra elemental resistance (over cap), critical damage bonus (Ignite build, no crit scaling), life leech (Ignite is DoT).",
+  "After every buy re-check 75/75/75 — one resistance swap can uncap you as campaign penalty steps up.",
+ ],
+}
 WARNINGS = [
  "Don't buy Thrillsteel as main helmet: Onslaught only, no life/resistances — rare Cowled Helm is safer.",
  "Don't chase Astramentis: expensive, no life/resistances; rare Stellar Amulet covers attributes.",
@@ -92,7 +112,7 @@ WARNINGS = [
 def main():
     k = json.loads(KJ.read_text(encoding="utf-8"))
     b = next(x for x in k["builds"] if x["id"] == "oil-grenade-gemling")
-    icon_names = sorted({r[2] for _, _, _, rows in STAGES for r in rows})
+    icon_names = sorted({r[2] for _, _, _, rows in STAGES for r in rows} | {r[2] for r in RES_MAX["rows"]})
     icons = resolve(icon_names)
     print("icons resolved", len(icons), "/", len(icon_names), "missing:", [n for n in icon_names if n not in icons])
     stages = []
@@ -104,7 +124,13 @@ def main():
     b["detail"]["gearProgression"] = {
         "basis": "sourced stages + derived minima (labelled)",
         "note": "Researched Dec 2026 (VietRPG / josiahyeet / ConquestCapped / Phandrel guides + item databases). Minimum numbers are derived shopping floors raised so each stage wears 10–20 levels (31→~45, 33→~50, 41–45→~60, 58–65→maps/endgame), not guide-published exact rolls; verify price/resistance total before buying.",
-        "stages": stages, "warnings": WARNINGS}
+        "stages": stages, "warnings": WARNINGS,
+        "resMax": {"title": RES_MAX["title"], "note": RES_MAX["note"],
+                   "priorities": RES_MAX["priorities"],
+                   "rows": [{"slot": s, "name": n, "req": req, "minStats": ms,
+                             **icons.get(icon, {"iconUrl": "", "iconSource": ""})}
+                            for s, n, icon, req, ms in RES_MAX["rows"]]}}
+    print("resMax rows", len(RES_MAX["rows"]))
     KJ.write_text(json.dumps(k, ensure_ascii=False, indent=1), encoding="utf-8")
     print("gearProgression stages", len(stages), "rows", sum(len(s["rows"]) for s in stages))
 

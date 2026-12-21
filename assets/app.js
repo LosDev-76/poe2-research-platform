@@ -727,8 +727,15 @@ const views = {
     <tbody>${st.rows.map(r=>`<tr><td>${esc(r.slot)}</td>
      <td><span class="charm-cell">${entryIcon({name:r.name,iconUrl:r.iconUrl,iconSource:r.iconSource},"sm")}<b>${esc(r.name)}</b></span></td>
      <td>${esc(r.req)}</td><td>${esc(r.minStats)}</td></tr>`).join("")}</tbody></table></div>`).join("");
+   const rm=gp.resMax; const resMaxHtml=(!rm||!(rm.rows||[]).length)?"":`<h3>${esc(rm.title)}</h3>
+    <p class="small muted">${esc(rm.note)}</p>
+    <div class="table-wrap gear-prog-table"><table><thead><tr><th>Priority / slot</th><th>Best gear name</th><th>Req</th><th>Minimum stats (wear 10–20 levels)</th></tr></thead>
+    <tbody>${rm.rows.map(r=>`<tr><td>${esc(r.slot)}</td>
+     <td><span class="charm-cell">${entryIcon({name:r.name,iconUrl:r.iconUrl,iconSource:r.iconSource},"sm")}<b>${esc(r.name)}</b></span></td>
+     <td>${esc(r.req)}</td><td>${esc(r.minStats)}</td></tr>`).join("")}</tbody></table></div>
+    ${(rm.priorities||[]).length?`<article class="card"><h3>✓ Spend order when capped</h3>${checkList(rm.priorities,"✓")}</article>`:""}`;
    return `<h2>Gear progression: level 31 → endgame</h2>
-    <p class="small muted">${esc(gp.basis)} — ${esc(gp.note)}</p>${stageHtml}
+    <p class="small muted">${esc(gp.basis)} — ${esc(gp.note)}</p>${stageHtml}${resMaxHtml}
     ${(gp.warnings||[]).length?`<article class="card"><h3>⚠ Don't buy wrong</h3>${checkList(gp.warnings,"✕")}</article>`:""}`; })();
   const tabs = ["Roadmap","Overview","Leveling","Gem Links","Gear","Passives","Playstyle","Upgrades","Tips","Progression"];
   const tiles = `<div class="build-tiles">
