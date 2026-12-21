@@ -306,3 +306,12 @@ Jack creates the empty public repo + taps allow on push first.
 
 - 2026-12-20: planner banner now shows numbered path order (notables in take order, checkmarks when allocated), attribute guidance per class, and next-target line.
 - 2026-12-21: Eviscerate Master at Arms build added (21 builds). RaidDex-sourced, derived gem order/tree.
+- 2026-12-21: platform updated to game 1.0.0c Hotfix 5 (local, NOT pushed):
+  patch history 1.0.0b/1.0.0c/Hotfix 5 added from GGG official notes;
+  Conquerors economy (halved troop Gold, owner Gold cache, Veteran/Elite,
+  1800 army floor) + 10 maps in Farming; Sanguar Resin/Thread/Oil renames
+  in Crafting; Path Seeker fixed/re-pick on Pathfinder; Cyclone chilled
+  ground (buffs not shipped) on Cyclone/Gemling; Shroud limit removed;
+  Keeper of the Flame, Eviscerate text, Festering Wounds 8s, Fragmentation
+  Rounds notes. tools/update_patch_100c.py (idempotent), chunks regenerated.
+- 2026-12-21: Oil Grenade Gemling Legionnaire build added (22 builds) on top of pending 1.0.0c + Cyclone guardrails batch. VietRPG ladder (poe.ninja 82% Gemlings) + josiahyeet Mobalytics + Metaroad; derived gem order/tree (69/123). Not pushed.

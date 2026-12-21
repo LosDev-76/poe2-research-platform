@@ -189,3 +189,4 @@
   Master set III; inventory I numerals; skills G checkboxes; auto-swap;
   X cycles). tools/fix_support_weaponset.py, tests 31/31. Not pushed.
 - 2026-12-21 Eviscerate Master at Arms: RaidDex guide, KeenGamer supports, Mobalytics Definitiv variant. Engage lvl16 max, two Greentusks, swap at 41.
+- 2026-12-21 Oil Grenade Gemling: VietRPG Dec 20 (ladder Dec 19, 5,792 Gemlings lvl85+ Oil Grenade = 82%), josiahyeet Incendiary Gemling Mobalytics Dec 16, Metaroad Dec 15. Pre-66 stages VietRPG plan, labelled.

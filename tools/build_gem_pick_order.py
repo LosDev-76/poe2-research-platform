@@ -544,6 +544,29 @@ ORDERS = {
   J("Area 65+", "Perfect Jeweller's Orb → 5th slot", "Finish main link.", "Eviscerate"),
  ]),
 
+"oil-grenade-gemling": ("derived", "medium",
+ ["Order derived from VietRPG stages + josiahyeet/Metaroad links; no single published pick order. Pre-31 leveling is VietRPG plan.",
+  "Elemental Focus on Oil Grenade is a ladder variant (66%), not in VietRPG setup."],
+ [
+  S("Level 1 \u00b7 tier I", "Permafrost Bolts", "Leveling main: freeze packs until Oil Grenade at 31."),
+  S("Level 1 \u00b7 tier I", "Explosive Grenade", "Finisher; later Detonator that lights oil."),
+  SUP("First uncut supports", "Elemental Armament I, then Ice Bite I", "Permafrost link.", "Permafrost Bolts"),
+  S("Level 6 \u00b7 tier III", "Incendiary Shot", "The match. Set 1 only; never Elemental Focus on it."),
+  S("Char 14 \u00b7 tier V", "Rapid Shot", "Boss Heat builder; same set as Incendiary Shot."),
+  SUP("Next uncut supports", "Multishot I", "Explosive Grenade link.", "Explosive Grenade"),
+  S("Char 31 \u00b7 tier IX", "Oil Grenade", "Build starts. Set 2; lock same crossbow to both sets."),
+  SUP("At swap", "Nova Projectiles, then Short Fuse II", "Nova needs Cluster Bombs passive first.", "Oil Grenade"),
+  SUP("Next uncut supports", "Searing Flame, then Ignite, then Swift Affliction", "Incendiary link; upgrade tiers as uncut supports drop (III/III/II endgame).", "Incendiary Shot"),
+  S("Char 41 \u00b7 tier XI", "Tornado", "On burning ground; needs Intelligence."),
+  SUP("Area 33+ supports", "Encroaching Ground, then Magnified Area", "Oil Grenade link; Elemental Focus variant last.", "Oil Grenade"),
+  SP("Char 58 \u00b7 spirit tier XIV", "Eternal Rage", "100 Spirit, all campaign Spirit; pairs Ichlotl's Inferno."),
+  S("Every higher uncut skill gem", "Level Incendiary Shot first, then Oil Grenade", "Gems do not level from combat. 20% quality both mains."),
+  J("Area 25+", "Lesser Jeweller's Orb \u2192 3rd slot", "Permafrost now, Incendiary Shot after swap.", "Permafrost Bolts / Incendiary Shot"),
+  J("Area 45+", "Greater Jeweller's Orb \u2192 4th slot", "Incendiary Shot link first.", "Incendiary Shot"),
+  J("Next Lesser/Greater orb", "Extra slot", "Then Oil Grenade link.", "Oil Grenade"),
+  J("Area 65+", "Perfect Jeweller's Orb \u2192 5th slot", "Finish Incendiary link.", "Incendiary Shot"),
+ ]),
+
 }
 
 
