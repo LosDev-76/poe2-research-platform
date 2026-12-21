@@ -720,6 +720,16 @@ const views = {
      ${(String(g.budgetOption).split(/\s+/).length>13||String(g.endgameOption).split(/\s+/).length>13)
        ?more("Full gear detail",`<p class="small"><b>Budget:</b> ${esc(g.budgetOption)}</p><p class="small"><b>Endgame:</b> ${esc(g.endgameOption)}</p>`):""}
     </article>`).join("");
+  const gearProg = (()=>{ const gp=d.gearProgression; if(!gp||!(gp.stages||[]).length) return "";
+   const stageHtml=gp.stages.map(st=>`<h3>${esc(st.stage)} <span class="tag">${esc(st.levels)}</span></h3>
+    <p class="small muted">${esc(st.note)}</p>
+    <div class="table-wrap gear-prog-table"><table><thead><tr><th>Slot</th><th>Gear name</th><th>Req</th><th>Minimum stats</th></tr></thead>
+    <tbody>${st.rows.map(r=>`<tr><td>${esc(r.slot)}</td>
+     <td><span class="charm-cell">${entryIcon({name:r.name,iconUrl:r.iconUrl,iconSource:r.iconSource},"sm")}<b>${esc(r.name)}</b></span></td>
+     <td>${esc(r.req)}</td><td>${esc(r.minStats)}</td></tr>`).join("")}</tbody></table></div>`).join("");
+   return `<h2>Gear progression: level 31 → endgame</h2>
+    <p class="small muted">${esc(gp.basis)} — ${esc(gp.note)}</p>${stageHtml}
+    ${(gp.warnings||[]).length?`<article class="card"><h3>⚠ Don't buy wrong</h3>${checkList(gp.warnings,"✕")}</article>`:""}`; })();
   const tabs = ["Roadmap","Overview","Leveling","Gem Links","Gear","Passives","Playstyle","Upgrades","Tips","Progression"];
   const tiles = `<div class="build-tiles">
    <div class="tile main-tile">${gemIcon(mainLink.skill,"lg")}<div><small>Main skill</small><b>${esc(cleanGem(mainLink.skill))}</b></div></div>
@@ -778,6 +788,7 @@ const views = {
   <section class="tab-panel" data-panel="gear"${tabHidden("gear",tab)}>
    <h2>Gear by slot</h2>
    <p><a class="planner-btn" href="#/gear/${esc(b.class)}">${esc(b.class)} gear guide</a></p>
+   ${gearProg}
    <div class="doll-grid">${gearCards}</div>
    ${more("Key uniques",`<div class="unique-row">${(d.keyUniques||[]).map(u=>`<span class="unique-chip">${gemIcon(u.split(" — ")[0].split(" - ")[0],"sm")}<span>${esc(shortLine(u,12))}</span></span>`).join("")}</div>`)}
   </section>

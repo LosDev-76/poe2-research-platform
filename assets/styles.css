@@ -519,6 +519,9 @@ details.more .more-body{padding:2px 0 6px}
  font-weight:800;text-transform:uppercase;letter-spacing:.04em}
 .doll-label.budget{background:rgba(124,201,138,.16);color:var(--green);border:1px solid var(--green)}
 .doll-label.endgame{background:rgba(217,180,92,.14);color:var(--gold2);border:1px solid var(--gold)}
+.gear-prog-table table{min-width:640px}
+.gear-prog-table td{vertical-align:middle}
+@media(max-width:640px){.gear-prog-table table{min-width:0;font-size:.86rem}.gear-prog-table th,.gear-prog-table td{padding:8px 7px}}
 .unique-row{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
 .unique-chip{display:inline-flex;gap:10px;align-items:center;background:var(--panel);
  border:1px solid var(--line-soft);border-radius:12px;padding:8px 14px 8px 8px;max-width:100%}
