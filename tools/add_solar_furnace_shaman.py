@@ -23,7 +23,7 @@ def main():
       strengths=["Boss: Incinerate pre-fuelled before channel, no ramp downtime","Three layers on boss: Radiance + Incinerate ground ignite + Living Bomb explosion","Same cheap level-16 Radiance clear start"],
       weaknesses=["UNTESTED original mix — boss speed is theory from sourced mechanics, not a played result","Channel = stand still; mobile bosses/stuns break Incinerate (Flameblast fallback)","More buttons than Mathil one-button version"],
       skills=["Radiance","Incinerate","Living Bomb","Frost Bomb","Elemental Weakness","Blazing Glare","Contagion"],
-      supports="Radiance: Scouring Flame, Ignite III, Swift Affliction II, Fire Attunement, Fire Mastery. Incinerate: Burgeon, Searing Flame III, Ignite III, Fire Exposure. Living Bomb: Overabundance II, Rapid Casting II, Considered Casting. Never Elemental Focus on ignite links.",
+      supports="Radiance endgame: Scouring Flame (or Searing Flame III), Ignite III, Swift Affliction II, Fire Attunement, Fire Mastery. Candlemaker's Incinerate (16-30): Burgeon I, Ignite I, Searing Flame I, Considered Casting. Incinerate gem (31+): Burgeon II, Searing Flame III, Ignite III, Considered Casting, Fire Mastery. Never Elemental Focus on ignite links. (Early/late tiers: tools/fix_incinerate_supports.py)",
       passive="Same derived Druid spell-start tree as Radiance Shaman: core fire/ignite/Light Radius first (hide extra), full 123 unhide later. Intelligence main, 25 Dexterity helmet.",
       tags=["ignite","original","untested","bossing","light radius","incinerate"],
       verification="Original synthesis researched 2026-12-22 from Mathil Dec19 + poe.ninja snapshot, Ham_CoW poe.ninja lvl98 (Radiance 768k DoT endgame), ExFluent Dec20, KallTorak Dec21 (Incinerate fuel, Flameblast weaker boss). No author plays this exact mix; labelled untested.")
@@ -58,7 +58,8 @@ def main():
       "Prices volatile Dec 21-22 snapshot; check trade."]
     d["gemLinks"]=[
       {"skill":"Radiance","supports":["Scouring Flame","Ignite III","Swift Affliction II","Fire Attunement","Fire Mastery"],"notes":"Granted Radiant Grief. Ham/Mathil endgame supports. Never Elemental Focus."},
-      {"skill":"Incinerate","supports":["Burgeon","Searing Flame III","Ignite III","Fire Exposure"],"notes":"Real gem level 31/57 Int. Pre-fuel with Elemental Weakness casts. Candlemaker version Act 2 until 31."},
+      {"skill":"Candlemaker's Incinerate (16-30)","supports":["Burgeon I","Ignite I","Searing Flame I","Considered Casting"],"notes":"Early boss channel from gloves. No bare 'Burgeon' gem; III tiers come area 45/55."},
+      {"skill":"Incinerate (real gem 31+)","supports":["Burgeon II","Searing Flame III","Ignite III","Considered Casting","Fire Mastery"],"notes":"KallTorak link + Fire Mastery 5th. Real gem level 31/57 Int, pre-fuel Elemental Weakness. Fire Exposure belongs in Blazing Glare, not here."},
       {"skill":"Living Bomb","supports":["Overabundance II","Rapid Casting II","Considered Casting"],"notes":"Mathil layer: seed explodes, infusion remnant for Incinerate ground."},
       {"skill":"Frost Bomb","supports":["Potent Exposure","Rapid Casting II"],"notes":"Exposure under boss."},
       {"skill":"Elemental Weakness","supports":["Heightened Curse","Unleash"],"notes":"Self-cast: curse + mana spent fills Incinerate fuel (KallTorak)."},
