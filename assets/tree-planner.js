@@ -172,7 +172,9 @@
           ${Object.entries(recommended).map(([id, r]) =>
             `<option value="${id}">${esc(r.name)} (${r.points} pts)</option>`).join("")}
         </select></label>
+        <button type="button" id="tp-core-toggle" hidden>Hide extra — Core only</button>
         <label id="tp-stage-wrap" hidden>Stage <select id="tp-stage">
+          <option value="core" id="tp-stage-core" hidden>Core (hide extra)</option>
           <option value="leveling">Leveling (~40 pts)</option>
           <option value="earlyMaps">Early maps (~80 pts)</option>
           <option value="endgame">Endgame (full)</option>
@@ -496,6 +498,13 @@
       const stSel = el.querySelector("#tp-stage"); if (stSel) stSel.value = state.recStage;
       el.querySelector("#tp-stage-wrap").hidden = false;
       el.querySelector("#tp-reload-rec").hidden = false;
+      const coreOpt = el.querySelector("#tp-stage-core");
+      if (coreOpt) { coreOpt.hidden = !r.coreNodeIds;
+        coreOpt.textContent = r.coreNodeIds ? `Core (${r.corePoints} pts, hide extra)` : "Core (hide extra)"; }
+      const ct = el.querySelector("#tp-core-toggle");
+      if (ct) { ct.hidden = !r.coreNodeIds;
+        ct.textContent = state.recStage === "core"
+          ? `Show full (${r.points} pts)` : `Hide extra — Core only (${r.corePoints} pts)`; }
       const dimWrap = el.querySelector("#tp-dim-wrap"); if (dimWrap) dimWrap.hidden = false;
       syncAscOptions(); syncHash(); updateBanner(); draw();
     }
@@ -518,7 +527,8 @@
       const steps = (r.targets || []).map((tg, ix) =>
         `<span class="tp-step${have.has(tg.id) ? " done" : ""}">${have.has(tg.id) ? "✓" : ix + 1}. ${esc(tg.name)}${tg.role && tg.role !== "core" ? ` (${esc(tg.role)})` : ""}</span>`).join("");
       banner.innerHTML = `<b>${esc(r.name)}</b> — ${state.main.size}/${r.points} points shown. Derived from guide priorities (confidence: ${esc(r.confidence)}), not the author's exact tree. Change it freely.` +
-        `<br><b>Attribute:</b> take ${esc(ATTR[r.class] || "your main attribute")} on attribute nodes. Other attributes only when a gem or item requires them.` +
+        `<br><b>Attribute:</b> take ${esc(r.attributeNote || ATTR[r.class] || "your main attribute")} on attribute nodes.` +
+        (r.coreNodeIds ? `<br><b>Core/Full:</b> ${state.recStage === "core" ? `showing Core ${r.corePoints} pts — extra ${r.points - r.corePoints} hidden. Clear core first, then Show full.` : `showing Full ${r.points} pts (Core ${r.corePoints} + extra ${r.points - r.corePoints}). Hide extra to clear core first.`}` : "") +
         (steps ? `<br><b>Path order — take notables in this order:</b><span class="tp-steps">${steps}</span>` : "") +
         (next.length ? `<br><b>Next:</b> ${esc(next[0].name)}${next[1] ? ", then " + esc(next[1].name) : ""}. Use the Stage selector above to see Leveling → Early maps → Endgame.` : "") +
         (r.points < 123 ? `<br>${123 - r.points} points left — spend them on life, jewels or attributes.` : "");
@@ -654,11 +664,15 @@
       if (state.recBuild) applyRecommended("endgame");
       else { el.querySelector("#tp-stage-wrap").hidden = true;
              el.querySelector("#tp-reload-rec").hidden = true;
+             const ct2 = el.querySelector("#tp-core-toggle"); if (ct2) ct2.hidden = true;
              const dw = el.querySelector("#tp-dim-wrap"); if (dw) dw.hidden = true;
              updateBanner(); syncHash(); draw(); }
     });
     const stSel = el.querySelector("#tp-stage");
     if (stSel) stSel.addEventListener("change", e => applyRecommended(e.target.value));
+    const coreToggle = el.querySelector("#tp-core-toggle");
+    if (coreToggle) coreToggle.addEventListener("click", () =>
+      applyRecommended(state.recStage === "core" ? "endgame" : "core"));
     const dimBox = el.querySelector("#tp-dim");
     if (dimBox) dimBox.addEventListener("change", e => {
       state.dimOthers = e.target.checked;

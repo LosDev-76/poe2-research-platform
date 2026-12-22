@@ -387,12 +387,16 @@ class TestKnowledge(unittest.TestCase):
             ai = tree["ascIds"].index(ta["ascendancy"])
             self.assertTrue(all(nodes[by_id[i]][6] == ai
                                 for i in ta["ascendancyNodeIds"]), b["id"])
+            if ta.get("coreNodeIds"):
+                self.assertEqual(ta["nodeIds"][:len(ta["coreNodeIds"])], ta["coreNodeIds"], b["id"] + " core prefix")
+                self.assertEqual(ta["stages"]["core"], ta["coreNodeIds"], b["id"])
+                self.assertEqual(len(ta["nodeIds"]), 123, b["id"] + " full 123")
             st = ta["stages"]
             self.assertTrue(set(st["leveling"]) <= set(st["earlyMaps"])
                             <= set(st["endgame"]) == set(ta["nodeIds"]), b["id"])
             for tg in ta["targets"]:
                 self.assertIn(tg["id"], by_id, b["id"])
-                self.assertIn(tg.get("role"), ("core", "mixed", "travel", "optional", "leveling"),
+                self.assertIn(tg.get("role"), ("core", "mixed", "travel", "optional", "leveling", "extra"),
                               b["id"] + " target role " + tg["name"])
                 if tg["role"] != "core":
                     self.assertTrue(tg.get("note"), b["id"] + " non-core target needs note: " + tg["name"])

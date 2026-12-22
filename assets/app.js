@@ -803,12 +803,13 @@ const views = {
    ${d.treeAllocation?`<article class="card tree-cta"><h2>Recommended passive tree</h2>
    <div class="build-tiles">
     <div class="tile"><small>Passive</small><b>${d.treeAllocation.points}/123</b></div>
+    ${d.treeAllocation.corePoints?`<div class="tile"><small>Core</small><b>${d.treeAllocation.corePoints} pts</b></div>`:""}
     <div class="tile"><small>Ascendancy</small><b>${d.treeAllocation.ascendancyPoints}/8</b></div>
     <div class="tile"><small>Targets</small><b>${d.treeAllocation.targets.length}</b></div>
     <div class="tile"><small>Confidence</small><b>${esc(cap(d.treeAllocation.confidence))}</b></div>
    </div>
    <p class="muted">${esc(shortLine(d.treeAllocation.source,18))}</p>
-   <p><a class="btn" href="#/passive?b=${esc(b.id)}&s=endgame">Load recommended tree</a></p></article>`:""}
+   <p>${d.treeAllocation.corePoints?`<a class="btn" href="#/passive?b=${esc(b.id)}&s=core">Core ${d.treeAllocation.corePoints} (hide extra)</a> <a class="btn" href="#/passive?b=${esc(b.id)}&s=endgame">Full ${d.treeAllocation.points} (show extra)</a>`:`<a class="btn" href="#/passive?b=${esc(b.id)}&s=endgame">Load recommended tree</a>`}</p></article>`:""}
    ${d.treeAllocation?`<article class="card"><h2>${esc(d.treeAllocation.ascendancyName||b.ascendancy)} — Ascendancy Tree</h2>
    <div class="asc-tree-panel" data-build="${esc(b.id)}"><p class="muted">Loading ascendancy tree…</p></div>
    <p class="muted small">Gold path = recommended ${d.treeAllocation.ascendancyPoints}/8 allocation. Hover a node for its stats; open the planner to change it.</p></article>`:""}

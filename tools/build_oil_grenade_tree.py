@@ -63,6 +63,78 @@ def main():
         for x in p:
             if x not in allocated: allocated.add(x); order.append(x)
         taken.append({**t,"id":N[cand][0],"role":"core"})
+    # --- Full 123 expansion (Jack 2026-12-22): core stays first 69, extra
+    # nodes appended so UI can hide/unhide them. Researched 2026-12-22:
+    # poe.ninja Gemling Oil characters take Iron Reflexes; josiahyeet guide
+    # (updated Dec 20) = life every slot, armour/evasion hybrid, armour
+    # applies to elemental. Extra targets = that defence + grenade/fire
+    # notables nearest the core path + jewel sockets. Still derived.
+    core_ids=[N[i][0] for i in order]; core_targets=list(taken)
+    EXTRA=[("Iron Reflexes","Keystone: evasion converts to armour (poe.ninja Gemlings)"),
+      ("Incendiary","Flammability magnitude + damage vs burning"),
+      ("Demolitionist","Extra fire per different grenade fired"),
+      ("Volatile Grenades","Faster grenade detonation"),
+      ("Repeating Explosives","Grenades can activate twice"),
+      ("Stopping Power","Ignites deal damage faster"),
+      ("Hard to Kill","Life regen + flask recovery (Belly sustain)"),
+      ("Feel no Pain","Armour/evasion + stun threshold"),
+      ("Backup Plan","Armour/evasion"),
+      ("Relentless","Armour, life regen, Strength"),
+      ("Knight of Tarcus","Armour also applies to elemental damage"),
+      ("Heatproof","Armour also applies to fire damage"),
+      ("Redblade Discipline","Armour also applies to fire, fire resistance"),
+      ("Desperate Times","Life regen on low life + flask recovery"),
+      ("In the Thick of It","Life regen while surrounded"),
+      ("Exploit","Damage vs ailmented enemies"),
+      ("Momentum","Ignore armour movement penalties"),
+      ("Authority","Cooldown recovery + attack area"),
+      ("Tempered Defences","Armour also applies to elemental damage"),
+      ("Crystal Elixir","Elemental attack damage after flask")]
+    for _ in range(2):  # nearest jewel sockets first (1-4 pts from core)
+        best=None
+        for cand in [i for i,n in enumerate(N) if n[3]==3 and n[6]<0 and i not in allocated]:
+            p=path(allocated,root,cand,lambda j:N[j][6]<0 and N[j][3]!=6)
+            if p is not None and (best is None or len(p)<best[0]): best=(len(p),cand,p)
+        if best is None: break
+        for x in best[2]:
+            if x not in allocated: allocated.add(x); order.append(x)
+        taken.append({"name":"Jewel Socket","why":"Life/fire/ignite jewel","id":N[best[1]][0],"role":"extra","note":"Extra beyond core: life/fire/ignite jewel"})
+    for nm,why in EXTRA:
+        if len(allocated)>=123: break
+        best=None
+        for cand in by_name.get(nm,[]):
+            if cand in allocated: best=(0,cand,[]); break
+            p=path(allocated,root,cand,lambda j:N[j][6]<0 and N[j][3]!=6)
+            if p is not None and (best is None or len(p)<best[0]): best=(len(p),cand,p)
+        if best is None or len(allocated)+best[0]>123: continue
+        for x in best[2]:
+            if x not in allocated: allocated.add(x); order.append(x)
+        taken.append({"name":nm,"why":why,"id":N[best[1]][0],"role":"extra","note":why})
+    # jewel sockets nearest the tree (guide: 1 socket, seeking more)
+    while False:  # jewel sockets already taken above
+        js=[i for i,n in enumerate(N) if n[3]==3 and n[6]<0 and i not in allocated]
+        best=None
+        for cand in js:
+            p=path(allocated,root,cand,lambda j:N[j][6]<0 and N[j][3]!=6)
+            if p is not None and (best is None or len(p)<best[0]): best=(len(p),cand,p)
+        if best is None or len(allocated)+best[0]>123: break
+        for x in best[2]:
+            if x not in allocated: allocated.add(x); order.append(x)
+        taken.append({"name":"Jewel Socket","why":"Life/fire/ignite jewel","id":N[best[1]][0],"role":"extra","note":"Extra beyond core: life/fire/ignite jewel"})
+    # fill to exactly 123 with best adjacent smalls (life/armour/evasion/fire/attributes)
+    def fill_score(i):
+        s=(N[i][4]+" "+N[i][5]).lower(); v=0
+        for pat,w in [(r"maximum life|life regeneration",5),(r"armour|evasion",4),
+                      (r"fire|ignite|burning|elemental",4),(r"grenade|projectile|attack damage",3),
+                      (r"strength|dexterity|intelligence",2),(r"critical|cold|lightning|poison|minion|energy shield",-9)]:
+            if re.search(pat,s): v+=w
+        return v
+    while len(allocated)<123:
+        frontier={nb for i in list(allocated)+[root] for nb in adj[i]
+                  if nb not in allocated and nb!=root and N[nb][6]<0 and N[nb][3] not in (6,2)}
+        if not frontier: break
+        pick=max(frontier,key=lambda i:(fill_score(i),-i))
+        allocated.add(pick); order.append(pick)
     asc=next(a for a in cls_by_name[b["class"]]["ascendancies"] if a["name"]==b["ascendancy"])
     ai=tree["ascIds"].index(asc["id"])
     aroot=next(i for i,n in enumerate(N) if n[3]==5 and n[6]==ai)
@@ -91,9 +163,11 @@ def main():
     det["treeAllocation"]={"class":b["class"],"ascendancy":asc["id"],"ascendancyName":b["ascendancy"],
       "nodeIds":ids,"ascendancyNodeIds":[N[i][0] for i in a_order],"targets":taken,"ascendancyTargets":a_taken,
       "basis":"derived-from-priorities","confidence":"medium" if len(found)>=6 else "low",
-      "source":"Target notables named in Metaroad passive list; auto-pathed on GGG official tree 1.0.0. Not the guide author's exact tree.",
-      "points":len(ids),"ascendancyPoints":len(a_order),
-      "stages":{"leveling":ids[:40],"earlyMaps":ids[:80],"endgame":ids},"gaps":gaps}
+      "source":"Core 69: Metaroad passive list notables. Full 123: core + derived extra (Iron Reflexes, life/armour-evasion, grenade/fire notables, jewel sockets) from poe.ninja Gemling Oil + josiahyeet guide Dec 20 2026; auto-pathed on GGG official tree 1.0.0. Not any author's exact tree. Use Core/Full toggle: clear core first, then unhide extra.",
+      "points":len(ids),"corePoints":len(core_ids),"coreNodeIds":core_ids,
+      "attributeNote":"Strength and Dexterity equal (Oil/Incendiary need both); Intelligence only for Tornado/curse requirements",
+      "ascendancyPoints":len(a_order),
+      "stages":{"core":core_ids,"leveling":ids[:40],"earlyMaps":ids[:80],"endgame":ids},"gaps":gaps}
     (ROOT/"data/knowledge.json").write_text(json.dumps(knowledge,indent=1,ensure_ascii=False)+"\n",encoding="utf-8")
     print(f"oil-grenade: {len(ids)}/123 pts, {len(taken)} targets {[t['name'] for t in taken]}, asc {len(a_order)}/8 {[t['name'] for t in a_taken]}, gaps {gaps}")
 if __name__=="__main__": main()
