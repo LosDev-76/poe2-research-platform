@@ -70,7 +70,7 @@ class TestKnowledge(unittest.TestCase):
 
 
     def test_build_detail_schema_and_basis(self):
-        self.assertEqual(len(self.k["builds"]), 23)
+        self.assertEqual(len(self.k["builds"]), 24)
         basis = [b["detail"]["basis"] for b in self.k["builds"]]
         self.assertEqual(basis.count("sourced"), 17)
         self.assertEqual(basis.count("partial"), 6)
@@ -96,10 +96,10 @@ class TestKnowledge(unittest.TestCase):
                 self.assertIn(src["url"], b["sources"], b["id"])
 
     def test_gem_pick_order_all_builds(self):
-        self.assertEqual(len(self.k["builds"]), 23)
+        self.assertEqual(len(self.k["builds"]), 24)
         bases = [b["detail"]["gemPickOrderBasis"] for b in self.k["builds"]]
         self.assertEqual(bases.count("sourced"), 11)
-        self.assertEqual(bases.count("derived"), 12)
+        self.assertEqual(bases.count("derived"), 13)
         for b in self.k["builds"]:
             d = b["detail"]
             steps = d["gemPickOrder"]
@@ -397,7 +397,7 @@ class TestKnowledge(unittest.TestCase):
             self.assertEqual(seen - {root}, alloc, b["id"] + " connected")
             # Druid spell builds must start at Spell and Attack Damage
             # (50084), not the Armour/ES defence exit (13855) BFS prefers.
-            if b["id"] in ("radiance-shaman", "entangle-oracle"):
+            if b["id"] in ("radiance-shaman", "entangle-oracle", "solar-furnace-shaman"):
                 self.assertEqual(ta["nodeIds"][0], 50084, b["id"] + " spell start")
                 self.assertNotIn(13855, ta["nodeIds"], b["id"] + " no armour exit")
             ai = tree["ascIds"].index(ta["ascendancy"])
