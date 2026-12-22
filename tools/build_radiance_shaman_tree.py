@@ -47,12 +47,17 @@ def main():
             why=next((x for x in bullets if nm in x),"")
             found.append((m.start(),nm,why)); break
     targets=[{"name":nm,"why":why[:160]} for _,nm,why in sorted(found)]
-    root=start_for(b["class"]); allocated=set(); order=[]; taken=[]; remaining=list(targets); gaps=[]
+    root=start_for(b["class"])
+    # Force Druid spell exit first (Jack 2026-12-22: tree must start at
+    # Spell and Attack Damage, not Armour/ES defence exit BFS picks).
+    spell_start=next(i for i,n in enumerate(N) if n[0]==50084)
+    banned={next(i for i,n in enumerate(N) if n[0]==13855)}  # Armour/ES exit
+    allocated={spell_start}; order=[spell_start]; taken=[]; remaining=list(targets); gaps=[]
     while remaining:
         best=None
         for t in remaining:
             for cand in by_name.get(t["name"],[]):
-                p=[] if cand in allocated else path(allocated,root,cand,lambda j:N[j][6]<0 and N[j][3]!=6)
+                p=[] if cand in allocated else path(allocated,root,cand,lambda j:N[j][6]<0 and N[j][3]!=6 and j not in banned)
                 if p is None: continue
                 cost=len([x for x in p if x not in allocated])
                 if best is None or cost<best[0]: best=(cost,t,cand,p)
@@ -76,7 +81,7 @@ def main():
     for _ in range(2):  # nearest jewel sockets first (1-4 pts from core)
         best=None
         for cand in [i for i,n in enumerate(N) if n[3]==3 and n[6]<0 and i not in allocated]:
-            p=path(allocated,root,cand,lambda j:N[j][6]<0 and N[j][3]!=6)
+            p=path(allocated,root,cand,lambda j:N[j][6]<0 and N[j][3]!=6 and j not in banned)
             if p is not None and (best is None or len(p)<best[0]): best=(len(p),cand,p)
         if best is None or len(allocated)+best[0]>123: break
         for x in best[2]:
@@ -87,7 +92,7 @@ def main():
         best=None
         for cand in by_name.get(nm,[]):
             if cand in allocated: best=(0,cand,[]); break
-            p=path(allocated,root,cand,lambda j:N[j][6]<0 and N[j][3]!=6)
+            p=path(allocated,root,cand,lambda j:N[j][6]<0 and N[j][3]!=6 and j not in banned)
             if p is not None and (best is None or len(p)<best[0]): best=(len(p),cand,p)
         if best is None or len(allocated)+best[0]>123: continue
         for x in best[2]:
@@ -98,7 +103,7 @@ def main():
         js=[i for i,n in enumerate(N) if n[3]==3 and n[6]<0 and i not in allocated]
         best=None
         for cand in js:
-            p=path(allocated,root,cand,lambda j:N[j][6]<0 and N[j][3]!=6)
+            p=path(allocated,root,cand,lambda j:N[j][6]<0 and N[j][3]!=6 and j not in banned)
             if p is not None and (best is None or len(p)<best[0]): best=(len(p),cand,p)
         if best is None or len(allocated)+best[0]>123: break
         for x in best[2]:
@@ -114,7 +119,7 @@ def main():
         return v
     while len(allocated)<123:
         frontier={nb for i in list(allocated)+[root] for nb in adj[i]
-                  if nb not in allocated and nb!=root and N[nb][6]<0 and N[nb][3] not in (6,2)}
+                  if nb not in allocated and nb!=root and nb not in banned and N[nb][6]<0 and N[nb][3] not in (6,2)}
         if not frontier: break
         pick=max(frontier,key=lambda i:(fill_score(i),-i))
         allocated.add(pick); order.append(pick)

@@ -422,8 +422,25 @@ function mainLinkOf(b){
 }
 function gemIconEntry(name){
  const clean = cleanGem(name);
- const hit = (D.gemIcons||{})[clean] || (D.gemIcons||{})[supportBase(name)];
- if(hit) return {name:clean, iconUrl:hit.iconUrl, iconSource:hit.iconSource};
+ /* Display labels are not always gem names: "Level Charged Slash first",
+    "Candlemaker's Incinerate", "Companion: Zekoa…", "Greentusk x2…".
+    Try the label, then normalised variants, against the shared lookup. */
+ const head = clean.split("(")[0].split(" or ")[0].split(" → ")[0]
+  .split(",")[0].trim()
+  .replace(/^(Optional later|Cheap optional|Variant-locked|Unique \w+[^:]*):\s*/i,"")
+  .replace(/^\d+x\s+/i,"").trim();
+ const variants = [clean, supportBase(name), head,
+  head.replace(/^Level\s+/i,"").replace(/\s+and\s+.*$/i,"")
+   .replace(/\s+first$/i,"").trim(),
+  clean.replace(/^Candlemaker's\s+/i,""),
+  clean.replace(/^Companion:.*$/i,"Tame Beast"),
+  clean.replace(/\s+x\d+.*$/i,"").trim(),
+  head.split(":")[0].trim(),
+  clean.replace(/s$/,"")];
+ for(const v of variants){
+  const hit = (D.gemIcons||{})[v] || (D.gemIcons||{})[supportBase(v)];
+  if(hit) return {name:clean, iconUrl:hit.iconUrl, iconSource:hit.iconSource};
+ }
  const sk = skillByName(clean);
  if(sk && sk.iconUrl) return {name:clean, iconUrl:sk.iconUrl, iconSource:sk.iconSource};
  return {name:clean};

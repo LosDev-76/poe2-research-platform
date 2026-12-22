@@ -142,6 +142,14 @@ def main():
 
     gem_icons = {n: {"iconUrl": u, "iconSource": f"PoE2 Wiki file: {f}"}
                  for n, (u, f) in sorted(icons.items())}
+    # Preserve every previously verified icon this run did not re-resolve
+    # (ExileData icons, granted skills like Radiance, key uniques added by
+    # tools/fix_missing_gem_icons.py) instead of dropping them on rerun —
+    # dropping Radiance/Incinerate/Flameblast/Solar Orb is what Jack saw.
+    for n, old in (k.get("gemIcons") or {}).items():
+        if n not in gem_icons and old.get("iconUrl"):
+            gem_icons[n] = old
+    gem_icons = dict(sorted(gem_icons.items()))
     k["gemIcons"] = gem_icons
 
     gl_total = gl_icon = sup_total = sup_icon = 0
@@ -185,7 +193,9 @@ def main():
             if guide and best:
                 hit = next((x for x in guide["slots"]
                             if x["slot"].lower().startswith(best.lower())), None)
-            if hit:
+            # Never overwrite a build-specific gear icon (e.g. Radiant Grief
+            # helmet) with generic class-guide slot art.
+            if hit and not g.get("iconUrl"):
                 g["iconUrl"], g["iconSource"] = hit["iconUrl"], hit["iconSource"]
     for s in k["skills"]:
         if not s.get("iconUrl") and s["name"] in gem_icons:

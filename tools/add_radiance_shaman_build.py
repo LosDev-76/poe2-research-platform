@@ -102,7 +102,7 @@ BUILD={
    "Prices are Dec 21 2026 snapshot and moving fast (Radiant Grief +494% that week) — verify trade before buying.",
    "Perfect Flux level requirement reported 78 (KallTorak) vs 84 (ExilesBase) — verify in game before planning.",
    "ExFluent Magnum Opus empty-charm + Mind Over Matter variant is endgame-optional, not in core gear stages.",
-   "Entangle/Ember Fusillade/Frost Bomb icons use existing site lookup/fallback."],
+   "Gem/skill icons verified via PoE2 Wiki (tools/fix_missing_gem_icons.py); rerun it after re-adding this build."],
   "gemLinks":[
    {"skill":"Radiance","supports":["Ignite III","Searing Flame III","Swift Affliction II","Fire Attunement","Fire Mastery"],"iconUrl":"https://www.poe2wiki.net/images/c/cb/Radiance_skill_icon.png","iconSource":"PoE2 Wiki file: Radiance skill icon.png","notes":"Granted by Radiant Grief. Support order per RaidRelay Dec 21. Fire Mastery 5th socket = +1 Fire level. Never Elemental Focus."},
    {"skill":"Candlemaker's Incinerate","supports":[],"iconUrl":"https://www.poe2wiki.net/images/2/2c/Incinerate_skill_icon.png","iconSource":"PoE2 Wiki file: Incinerate skill icon.png","notes":"Granted by Candlemaker gloves. Boss channel until Flameblast 53. Flammability Magnitude doubled by gloves."},

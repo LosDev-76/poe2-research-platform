@@ -218,7 +218,18 @@ class TestKnowledge(unittest.TestCase):
     def test_build_detail_rework_icons_sockets_roadmap(self):
         # Real icons fetched + HEAD-verified by tools/fetch_build_icons.py
         gi = self.k.get("gemIcons") or {}
-        self.assertGreaterEqual(len(gi), 290)
+        self.assertGreaterEqual(len(gi), 370)
+        # Radiance Shaman regression (Jack 2026-12-22): granted skills must be
+        # in the shared gemIcons lookup app.js reads, not only on gemLinks.
+        for name in ("Radiance", "Candlemaker's Incinerate", "Flameblast",
+                     "Solar Orb", "Ember Fusillade", "Blazing Glare",
+                     "Searing Flame", "Radiant Grief", "Candlemaker",
+                     "Uncut Support Gem", "Eviscerate", "Bloodied Blade",
+                     "Incendiary Shot", "Rapid Shot", "Tornado"):
+            self.assertIn(name, gi, name)
+        rad = next(b for b in self.k["builds"] if b["id"] == "radiance-shaman")
+        for g in rad["detail"]["gemLinks"]:
+            self.assertTrue(g.get("iconUrl"), g["skill"])
         for name, e in gi.items():
             self.assertTrue(e["iconUrl"].startswith("https://"), name)
             self.assertIn(e["iconUrl"].split("/")[2],
@@ -384,6 +395,11 @@ class TestKnowledge(unittest.TestCase):
                     if nb in alloc and nb not in seen:
                         seen.add(nb); stack.append(nb)
             self.assertEqual(seen - {root}, alloc, b["id"] + " connected")
+            # Druid spell builds must start at Spell and Attack Damage
+            # (50084), not the Armour/ES defence exit (13855) BFS prefers.
+            if b["id"] in ("radiance-shaman", "entangle-oracle"):
+                self.assertEqual(ta["nodeIds"][0], 50084, b["id"] + " spell start")
+                self.assertNotIn(13855, ta["nodeIds"], b["id"] + " no armour exit")
             ai = tree["ascIds"].index(ta["ascendancy"])
             self.assertTrue(all(nodes[by_id[i]][6] == ai
                                 for i in ta["ascendancyNodeIds"]), b["id"])
