@@ -484,6 +484,87 @@ function roleTag(gl,b){
  if(/shroud|mark|bomb|offering|curse|despair|cull|intimidate|fortifying|infernal cry|escape/.test(n)) return "Utility";
  return "Damage";
 }
+/* ---- in-game Skills panel (G) style gem rows ----
+   Reference layout: one row per skill, big skill socket on the left,
+   smaller connected support sockets to its right, Spirit skills toggled
+   on, weapon-set assignment shown per skill. Metadata is parsed only
+   from the guide's own notes — nothing invented. */
+const SPIRIT_KNOWN = [["Mana Remnants",30],["Blasphemy",60],["Eternal Rage",100],
+ ["Herald of Ash",30],["Herald of Blood",30],["Herald of Ice",30],["Herald of Plague",30],
+ ["Trinity",100],["Arctic Armour",30],["Wind Dancer",30],["Ghost Dance",30],
+ ["Shard Scavenger",30],["Grim Bargain",30],["Withering Presence",30]];
+function gemMeta(gl,b){
+ const text=`${gl.skill} ${gl.notes||""} ${gl.note||""}`;
+ const role=roleTag(gl,b);
+ let spirit=null;
+ for(const [name,val] of SPIRIT_KNOWN) if(gl.skill.includes(name)){ spirit=val; break; }
+ if(spirit===null && role==="Spirit / buff"){
+  const m=text.match(/(?:^|[(,]\s*|—\s*|:\s*)(\d+)\s*Spirit\b/);
+  if(m) spirit=+m[1];
+ }
+ const ws=text.match(/weapon set\s*(\d)/i) || text.match(/\bset\s*(\d)\b/i);
+ const tier=text.match(/\btier\s*([0-9]+|[IVX]+)\b/i);
+ const lvl=gl.skill.match(/\((\d+)[^)]*\)/) || text.match(/\blevel\s*(\d+)\b/i);
+ const granted=/granted by|grants skill/i.test(text);
+ const socketed=/socket .*inside|inside Blasphemy/i.test(text);
+ return {role,spirit,weaponSet:ws?ws[1]:null,
+  tier:tier?tier[1]:null,level:lvl?lvl[1]:null,granted,socketed};
+}
+function gemPanelRow(gl,b){
+ const meta=gemMeta(gl,b);
+ const supports=gl.supports||[];
+ const total=Math.max(2,Math.min(5,supports.length+(supports.length<5?1:0)));
+ const chips=[`<span class="gem-chip role">${esc(meta.role)}</span>`];
+ if(meta.level) chips.push(`<span class="gem-chip">Level ${esc(meta.level)}</span>`);
+ if(meta.tier) chips.push(`<span class="gem-chip">Tier ${esc(meta.tier)}</span>`);
+ if(meta.granted) chips.push(`<span class="gem-chip granted">Granted skill</span>`);
+ if(meta.socketed) chips.push(`<span class="gem-chip granted">Socketed curse inside</span>`);
+ if(meta.weaponSet) chips.push(`<span class="gem-chip weapon">Weapon Set ${esc(meta.weaponSet)}</span>`);
+ else chips.push(`<span class="gem-chip weapon dim">Weapon Set: not specified</span>`);
+ const spiritHtml=meta.spirit!==null
+  ? `<span class="spirit-reserve" title="Spirit reserved while active"><i class="spirit-orb" aria-hidden="true"></i>${meta.spirit} Spirit</span>
+     <span class="gem-toggle on" title="Right-click in game to toggle">ON</span>`:"";
+ const note=[gl.notes,gl.note].filter(Boolean).join(" ");
+ return `<article class="gem-row${meta.spirit!==null?" is-spirit":""}">
+  <div class="gem-row-main">
+   <span class="skill-socket${meta.spirit!==null?" spirit":""}" title="${esc(gl.skill)}">${gemIcon(gl.skill,"lg")}</span>
+   <div class="gem-row-title"><h3>${esc(gl.skill)}</h3>
+    <div class="gem-chips">${chips.join("")}</div>
+    ${spiritHtml?`<div class="gem-spirit-line">${spiritHtml}</div>`:""}
+   </div>
+  </div>
+  <div class="gem-row-supports">
+   <div class="gem-supports-label">Support sockets <span>${supports.length}/${total}</span></div>
+   ${socketRow(supports,{total})}
+   ${note?`<p class="gem-note">${esc(shortLine(note,18))}</p>
+   ${note.split(/\s+/).length>18?more("Full note",`<p class="small">${esc(note)}</p>`):""}`:""}
+  </div>
+ </article>`;
+}
+function gemPanel(b){
+ const links=(b.detail&&b.detail.gemLinks)||[];
+ if(!links.length) return '<p class="muted">No gem links recorded yet.</p>';
+ const spiritTotal=links.reduce((sum,gl)=>sum+(gemMeta(gl,b).spirit||0),0);
+ const supportCount=links.reduce((sum,gl)=>sum+(gl.supports||[]).length,0);
+ return `<div class="gem-panel" aria-label="Skills panel">
+  <div class="gem-panel-head">
+   <div><span class="gem-panel-key" aria-hidden="true">G</span>
+    <div><h3>Skills</h3><small>Gem menu — same layout as in game</small></div></div>
+   <div class="gem-panel-stats">
+    <span><b>${links.length}</b> skills</span>
+    <span><b>${supportCount}</b> supports</span>
+    ${spiritTotal?`<span class="spirit-total"><i class="spirit-orb" aria-hidden="true"></i><b>${spiritTotal}</b> Spirit listed</span>`:""}
+   </div>
+  </div>
+  <div class="gem-panel-legend">
+   <span><i class="legend-skill"></i> Skill gem</span>
+   <span><i class="legend-support"></i> Support gem</span>
+   <span><i class="legend-empty"></i> Empty / next Jeweller's slot</span>
+   <span>Right-click a Spirit skill in game to turn it ON</span>
+  </div>
+  <div class="gem-rows">${links.map(gl=>gemPanelRow(gl,b)).join("")}</div>
+ </div>`;
+}
 const checkList = (arr,mark="✓") => `<ul class="check-list">${(arr||[]).map(x=>
  `<li><span class="check-mark" aria-hidden="true">${mark}</span><span>${esc(cap(shortLine(x,22)))}</span></li>`).join("")}</ul>`;
 function stepCards(arr,glyphName="steps"){
@@ -698,15 +779,7 @@ const views = {
    </div><p class="small muted">${esc(b.progression.kind)} — ${esc(shortLine(b.progression.note,18))}
    General journey: <a href="#/beginner">Beginner Path</a></p>`
    : '<p class="muted">No progression recorded yet.</p>';
-  const gemLinks = (d.gemLinks||[]).map(gl=>`
-    <article class="card gem-card">
-     <div class="gem-head">${gemIcon(gl.skill,"lg")}
-      <div><h3>${esc(gl.skill)}</h3><span class="tag role-tag">${roleTag(gl,b)}</span>
-      <span class="tag">${(gl.supports||[]).length} supports</span></div></div>
-     ${socketRow(gl.supports,{total:Math.max(2,Math.min(5,(gl.supports||[]).length+((gl.supports||[]).length<5?1:0)))})}
-     ${gl.notes?`<p class="gem-note">${esc(shortLine(gl.notes,16))}</p>
-     ${gl.notes.split(/\s+/).length>16?more("Full note",`<p class="small">${esc(gl.notes)}</p>`):""}`:""}
-    </article>`).join("");
+  const gemLinks = gemPanel(b);
   const gemPickOrder = (()=>{ const steps=d.gemPickOrder||[]; if(!steps.length) return "";
    const groups=[["skill","Skill gems"],["spirit","Spirit gems"],["support","Support gems"],["jeweller","Sockets (Jeweller's Orbs)"]];
    const basis=d.gemPickOrderBasis||"derived";
@@ -787,9 +860,7 @@ const views = {
    </div>
    <h2>Ascendancy order</h2>${ascendancyChips(d.ascendancyOrder)}
    <h2>Main link</h2>
-   <article class="card gem-card"><div class="gem-head">${gemIcon(mainLink.skill,"lg")}
-    <div><h3>${esc(mainLink.skill)}</h3><span class="tag role-tag">Main skill</span></div></div>
-    ${socketRow(mainLink.supports,{total:Math.max(2,Math.min(5,(mainLink.supports||[]).length+((mainLink.supports||[]).length<5?1:0)))})}</article>
+   <div class="gem-panel compact"><div class="gem-rows">${gemPanelRow(mainLink,b)}</div></div>
    ${more("Key uniques",`<div class="unique-row">${(d.keyUniques||[]).map(u=>`<span class="unique-chip">${gemIcon(u.split(" — ")[0].split(" - ")[0],"sm")}<span>${esc(shortLine(u,12))}</span></span>`).join("")}</div>`)}
    ${more("Sources &amp; confidence",`
    <p>Creator: ${esc(b.creator)} · ${esc(KIND_LABEL[b.kind]||b.kind)} · Confidence: ${esc(cap(b.confidence))} · ${esc(cap(b.verification))}<br>
@@ -816,8 +887,8 @@ const views = {
    </article>`).join("")}`:stepCards(d.leveling)}
   </section>
   <section class="tab-panel" data-panel="gem-links"${tabHidden("gem-links",tab)}>
-   <h2>Gem links</h2>
-   <div class="grid gem-grid">${gemLinks}</div>
+   <h2>Gem links — Skills panel (G)</h2>
+   ${gemLinks}
    ${gemPickOrder}
   </section>
   <section class="tab-panel" data-panel="gear"${tabHidden("gear",tab)}>

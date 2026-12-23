@@ -246,14 +246,16 @@ class TestKnowledge(unittest.TestCase):
                        "ROAD_STAGES", "roadmap(b)", '"Roadmap"',
                        "Start → Endgame", "Waystone T1–T5", "Pinnacle",
                        "Load recommended tree", "target-chips", "stepCards",
-                       "checkList"):
+                       "checkList", "gemPanel", "gemPanelRow", "Skills panel (G)",
+                       "Spirit listed", "Weapon Set", "gem-toggle on"):
             self.assertIn(needle, js)
         # Roadmap is the first/default tab
         self.assertIn('const tabs = ["Roadmap","Overview"', js)
         self.assertIn('const tab = openTab||"roadmap"', js)
         css = (ROOT / "assets/styles.css").read_text(encoding="utf-8")
         for needle in (".socket-row", ".roadmap", ".doll-grid", ".build-tiles",
-                       ".asc-steps", ".step-card"):
+                       ".asc-steps", ".step-card", ".gem-panel", ".gem-row",
+                       ".skill-socket", ".spirit-orb", ".gem-toggle.on"):
             self.assertIn(needle, css)
 
     def test_gear_guide_all_classes(self):
