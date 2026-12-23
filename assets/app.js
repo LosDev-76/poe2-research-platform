@@ -545,17 +545,39 @@ function gemPanelRow(gl,b){
 function skillBarPanel(b){
  const bar=b.detail&&b.detail.skillBar;
  if(!bar||!(bar.slots||[]).length) return "";
+ const byKey={}; bar.slots.forEach(s=>{byKey[s.key]=s;});
+ const cell=key=>{
+  const s=byKey[key];
+  if(!s) return `<div class="skill-slot empty" role="listitem" aria-label="${esc(key)} empty slot" title="${esc(key)} — empty">
+    <span class="skill-slot-icon empty-icon" aria-hidden="true"></span>
+    <span class="skill-slot-key">${esc(key)}</span></div>`;
+  return `<div class="skill-slot" role="listitem" title="${esc(key)} — ${esc(cleanGem(s.skill))} · ${esc(s.stage)} · ${esc(s.use)}">
+    <span class="skill-slot-icon">${gemIcon(s.skill,"")}</span>
+    <span class="skill-slot-key">${esc(key)}</span></div>`;
+ };
+ const extras=bar.slots.filter(s=>/^(Ctrl\+|Auto)/.test(s.key));
+ const spiral=`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 24c0-3 5-3 5 1 0 5-7 6-10 2-4-5 1-12 8-12 8 0 13 8 10 15-3 8-14 10-20 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="24" r="2.2" fill="currentColor"/></svg>`;
  return `<div class="skill-bar-wrap">
   <div class="skill-bar-head"><h4>Skill slots — which key to press</h4>
    <span class="gem-chip weapon">Suggested keybinds, not official</span></div>
-  <div class="skill-bar" role="list" aria-label="Suggested skill slot bar">
-   ${bar.slots.map(s=>`<div class="skill-slot${s.key==="Auto"?" auto":""}" role="listitem" title="${esc(s.use)}">
-     <span class="skill-slot-icon">${gemIcon(s.skill,"")}</span>
-     <span class="skill-slot-key">${esc(s.key)}</span>
-     <span class="skill-slot-name">${esc(cleanGem(s.skill))}</span>
-     <span class="skill-slot-stage">${esc(s.stage)}</span>
-    </div>`).join("")}
+  <div class="skill-bar hud-frame" role="list" aria-label="Suggested skill slot bar, in-game bottom bar layout">
+   <div class="hud-ornament" aria-hidden="true">${spiral}</div>
+   <div class="hud-rows">
+    <div class="hud-row hud-top">${["LMB","MMB","RMB"].map(cell).join("")}</div>
+    <div class="hud-row hud-bottom">${["Q","E","R","T","F"].map(cell).join("")}</div>
+   </div>
+   <div class="hud-orb" aria-hidden="true"></div>
   </div>
+  ${extras.length?`<div class="hud-extras" aria-label="Second skill set and automatic skills">
+   <span class="hud-extras-label">Ctrl set / auto</span>
+   ${extras.map(s=>`<span class="hud-extra${s.key==="Auto"?" auto":""}" title="${esc(s.use)}">
+     ${gemIcon(s.skill,"")}<span class="skill-slot-key">${esc(s.key)}</span>
+     <b>${esc(cleanGem(s.skill))}</b><small>${esc(s.stage)}</small></span>`).join("")}
+  </div>`:""}
+  <ul class="hud-legend">
+   ${bar.slots.map(s=>`<li title="${esc(s.use)}"><span class="skill-slot-key">${esc(s.key)}</span>
+    <b>${esc(cleanGem(s.skill))}</b><small>${esc(s.stage)}</small></li>`).join("")}
+  </ul>
   <p class="small muted">${esc(bar.note)}</p>
   ${(bar.rotation||[]).length?`<div class="skill-rotation"><b>Rotation</b>
    <ol>${bar.rotation.map(r=>`<li>${esc(r)}</li>`).join("")}</ol></div>`:""}
@@ -579,30 +601,45 @@ function gemLevelPanel(b){
   </table></div>
  </div>`;
 }
-function gemPanel(b){
+function gemPanel(b,pickOrderHtml=""){
  const links=(b.detail&&b.detail.gemLinks)||[];
  if(!links.length) return '<p class="muted">No gem links recorded yet.</p>';
  const spiritTotal=links.reduce((sum,gl)=>sum+(gemMeta(gl,b).spirit||0),0);
  const supportCount=links.reduce((sum,gl)=>sum+(gl.supports||[]).length,0);
+ const subtabs=[["skill-bar","Skill Bar"],["gem-menu","Gem Menu"],
+  ["level-up","Level Up"],["pick-order","Pick Order"]];
  return `<div class="gem-panel" aria-label="Skills panel">
   <div class="gem-panel-head">
    <div><span class="gem-panel-key" aria-hidden="true">G</span>
-    <div><h3>Skills</h3><small>Gem menu — same layout as in game</small></div></div>
+    <div><h3>Skills</h3><small>Skill bar + gem menu — same layout as in game</small></div></div>
    <div class="gem-panel-stats">
     <span><b>${links.length}</b> skills</span>
     <span><b>${supportCount}</b> supports</span>
     ${spiritTotal?`<span class="spirit-total"><i class="spirit-orb" aria-hidden="true"></i><b>${spiritTotal}</b> Spirit listed</span>`:""}
    </div>
   </div>
-  <div class="gem-panel-legend">
-   <span><i class="legend-skill"></i> Skill gem</span>
-   <span><i class="legend-support"></i> Support gem</span>
-   <span><i class="legend-empty"></i> Empty / next Jeweller's slot</span>
-   <span>Right-click a Spirit skill in game to turn it ON</span>
+  <div class="subtabs" role="tablist" aria-label="Gem Links sections">
+   ${subtabs.map(([key,label],i)=>`<button class="subtab${i===0?" active":""}" role="tab"
+     aria-selected="${i===0}" data-subtab="${key}">${label}</button>`).join("")}
   </div>
-  ${skillBarPanel(b)}
-  <div class="gem-rows">${links.map(gl=>gemPanelRow(gl,b)).join("")}</div>
-  ${gemLevelPanel(b)}
+  <section class="subtab-panel" data-subpanel="skill-bar">
+   ${skillBarPanel(b)}
+  </section>
+  <section class="subtab-panel" data-subpanel="gem-menu" hidden>
+   <div class="gem-panel-legend">
+    <span><i class="legend-skill"></i> Skill gem</span>
+    <span><i class="legend-support"></i> Support gem</span>
+    <span><i class="legend-empty"></i> Empty / next Jeweller's slot</span>
+    <span>Right-click a Spirit skill in game to turn it ON</span>
+   </div>
+   <div class="gem-rows">${links.map(gl=>gemPanelRow(gl,b)).join("")}</div>
+  </section>
+  <section class="subtab-panel" data-subpanel="level-up" hidden>
+   ${gemLevelPanel(b)}
+  </section>
+  <section class="subtab-panel" data-subpanel="pick-order" hidden>
+   ${pickOrderHtml||'<p class="muted">No gem pick order recorded yet.</p>'}
+  </section>
  </div>`;
 }
 const checkList = (arr,mark="✓") => `<ul class="check-list">${(arr||[]).map(x=>
@@ -819,7 +856,6 @@ const views = {
    </div><p class="small muted">${esc(b.progression.kind)} — ${esc(shortLine(b.progression.note,18))}
    General journey: <a href="#/beginner">Beginner Path</a></p>`
    : '<p class="muted">No progression recorded yet.</p>';
-  const gemLinks = gemPanel(b);
   const gemPickOrder = (()=>{ const steps=d.gemPickOrder||[]; if(!steps.length) return "";
    const groups=[["skill","Skill gems"],["spirit","Spirit gems"],["support","Support gems"],["jeweller","Sockets (Jeweller's Orbs)"]];
    const basis=d.gemPickOrderBasis||"derived";
@@ -928,8 +964,7 @@ const views = {
   </section>
   <section class="tab-panel" data-panel="gem-links"${tabHidden("gem-links",tab)}>
    <h2>Gem links — Skills panel (G)</h2>
-   ${gemLinks}
-   ${gemPickOrder}
+   ${gemPanel(b,gemPickOrder)}
   </section>
   <section class="tab-panel" data-panel="gear"${tabHidden("gear",tab)}>
    <h2>Gear by slot</h2>
@@ -1320,12 +1355,20 @@ function wireBuilds(){
  apply();
 }
 function wireTabs(){
- const tabs=document.querySelectorAll(".tab"); if(!tabs.length) return;
+ const tabs=document.querySelectorAll(".tab");
  tabs.forEach(tab=>tab.addEventListener("click",()=>{
    tabs.forEach(t=>{t.classList.toggle("active",t===tab);t.setAttribute("aria-selected",String(t===tab));});
    document.querySelectorAll(".tab-panel").forEach(p=>p.hidden = p.dataset.panel!==tab.dataset.tab);
    window.dispatchEvent(new Event("resize"));
  }));
+ document.querySelectorAll(".gem-panel").forEach(panel=>{
+  const subs=panel.querySelectorAll(".subtab");
+  subs.forEach(tab=>tab.addEventListener("click",()=>{
+   subs.forEach(t=>{t.classList.toggle("active",t===tab);t.setAttribute("aria-selected",String(t===tab));});
+   panel.querySelectorAll(".subtab-panel").forEach(p=>p.hidden = p.dataset.subpanel!==tab.dataset.subtab);
+   window.dispatchEvent(new Event("resize"));
+  }));
+ });
 }
 function wireCompare(){
  const out=$("#cmp-out"); if(!out) return;

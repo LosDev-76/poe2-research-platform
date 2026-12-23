@@ -897,10 +897,16 @@ class TestSkillBarGemLevels(unittest.TestCase):
         self.assertIn("30% more Ignite", lv["Living Bomb"]["quality"])
         js = (ROOT / "assets/app.js").read_text(encoding="utf-8")
         for needle in ("skillBarPanel", "gemLevelPanel", "Suggested keybinds, not official",
-                       "Gem level-up priority", "skill-slot-key"):
+                       "Gem level-up priority", "skill-slot-key",
+                       '["LMB","MMB","RMB"]', '["Q","E","R","T","F"]',
+                       "hud-frame", "hud-legend", "empty slot",
+                       "Skill Bar", "Gem Menu", "Level Up", "Pick Order",
+                       "data-subtab", "data-subpanel", "gemPanel(b,gemPickOrder)"):
             self.assertIn(needle, js)
         css = (ROOT / "assets/styles.css").read_text(encoding="utf-8")
-        for needle in (".skill-bar", ".skill-slot", ".gem-level-table", ".lvl-badge"):
+        for needle in (".skill-bar", ".skill-slot", ".gem-level-table", ".lvl-badge",
+                       ".hud-frame", ".hud-top", ".hud-orb",
+                       ".subtabs", ".subtab.active", ".subtab-panel[hidden]"):
             self.assertIn(needle, css)
 
 
