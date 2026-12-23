@@ -541,6 +541,44 @@ function gemPanelRow(gl,b){
   </div>
  </article>`;
 }
+/* ---- suggested in-game skill slot bar + gem level-up priority ---- */
+function skillBarPanel(b){
+ const bar=b.detail&&b.detail.skillBar;
+ if(!bar||!(bar.slots||[]).length) return "";
+ return `<div class="skill-bar-wrap">
+  <div class="skill-bar-head"><h4>Skill slots — which key to press</h4>
+   <span class="gem-chip weapon">Suggested keybinds, not official</span></div>
+  <div class="skill-bar" role="list" aria-label="Suggested skill slot bar">
+   ${bar.slots.map(s=>`<div class="skill-slot${s.key==="Auto"?" auto":""}" role="listitem" title="${esc(s.use)}">
+     <span class="skill-slot-icon">${gemIcon(s.skill,"")}</span>
+     <span class="skill-slot-key">${esc(s.key)}</span>
+     <span class="skill-slot-name">${esc(cleanGem(s.skill))}</span>
+     <span class="skill-slot-stage">${esc(s.stage)}</span>
+    </div>`).join("")}
+  </div>
+  <p class="small muted">${esc(bar.note)}</p>
+  ${(bar.rotation||[]).length?`<div class="skill-rotation"><b>Rotation</b>
+   <ol>${bar.rotation.map(r=>`<li>${esc(r)}</li>`).join("")}</ol></div>`:""}
+ </div>`;
+}
+function gemLevelPanel(b){
+ const rows=(b.detail&&b.detail.gemLevelGuide)||[];
+ if(!rows.length) return "";
+ const badge=p=>/highest/.test(p)?"lvl-high":/never|do not/i.test(p)?"lvl-never":/low|optional/i.test(p)?"lvl-low":"lvl-mid";
+ return `<div class="gem-level-wrap">
+  <div class="skill-bar-head"><h4>Gem level-up priority — level up / keep low / do not level</h4></div>
+  <p class="small muted">${esc(b.detail.gemLevelNote||"")}</p>
+  <div class="table-wrap"><table class="gem-level-table">
+   <thead><tr><th>Skill</th><th>Priority</th><th>Action</th><th>Target level</th><th>Requirement</th><th>Quality (Prism)</th><th>Why</th></tr></thead>
+   <tbody>${rows.map(r=>`<tr>
+    <td><span class="gem-level-skill">${gemIcon(r.skill,"")}<b>${esc(r.skill)}</b></span></td>
+    <td><span class="lvl-badge ${badge(r.priority+" "+r.action)}">${esc(r.priority)}</span></td>
+    <td>${esc(r.action)}</td><td>${esc(r.target)}</td>
+    <td>${esc(r.requirement)}</td><td>${esc(r.quality)}</td>
+    <td class="small">${esc(shortLine(r.why,24))}</td></tr>`).join("")}</tbody>
+  </table></div>
+ </div>`;
+}
 function gemPanel(b){
  const links=(b.detail&&b.detail.gemLinks)||[];
  if(!links.length) return '<p class="muted">No gem links recorded yet.</p>';
@@ -562,7 +600,9 @@ function gemPanel(b){
    <span><i class="legend-empty"></i> Empty / next Jeweller's slot</span>
    <span>Right-click a Spirit skill in game to turn it ON</span>
   </div>
+  ${skillBarPanel(b)}
   <div class="gem-rows">${links.map(gl=>gemPanelRow(gl,b)).join("")}</div>
+  ${gemLevelPanel(b)}
  </div>`;
 }
 const checkList = (arr,mark="✓") => `<ul class="check-list">${(arr||[]).map(x=>

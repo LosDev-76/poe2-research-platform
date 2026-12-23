@@ -864,6 +864,46 @@ class TestEngine(unittest.TestCase):
         self.assertEqual(p.links, ["/x"])
 
 
+class TestSkillBarGemLevels(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.k = json.loads((ROOT / "data/knowledge.json").read_text(encoding="utf-8"))
+
+    def test_all_builds_skill_bar_and_levels(self):
+        for b in self.k["builds"]:
+            d = b["detail"]
+            bar = d.get("skillBar") or {}
+            self.assertEqual(bar.get("basis"), "suggested", b["id"])
+            self.assertGreaterEqual(len(bar.get("slots") or []), 4, b["id"])
+            self.assertIn("not official", bar.get("note", ""), b["id"])
+            levels = d.get("gemLevelGuide") or []
+            self.assertEqual(len(levels), len(d["gemLinks"]), b["id"])
+            for lv in levels:
+                for f in ("skill", "priority", "action", "target",
+                          "requirement", "quality", "why"):
+                    self.assertTrue(lv.get(f), f"{b['id']}:{lv.get('skill')}:{f}")
+            self.assertIn("max 20", d.get("gemLevelNote", ""), b["id"])
+
+    def test_solar_furnace_detail(self):
+        b = next(x for x in self.k["builds"] if x["id"] == "solar-furnace-shaman")
+        slots = {s["key"]: s["skill"] for s in b["detail"]["skillBar"]["slots"]}
+        self.assertIn("Incinerate", slots["RMB"])
+        self.assertEqual(slots["Q"], "Frost Bomb")
+        self.assertEqual(slots["Ctrl+Q"], "Radiance")
+        lv = {x["skill"]: x for x in b["detail"]["gemLevelGuide"]}
+        self.assertIn("Never spend Uncut", lv["Volcano"]["action"])
+        self.assertIn("Keep low", lv["Contagion"]["action"])
+        self.assertIn("57 Int", lv["Incinerate (real gem 31+)"]["requirement"])
+        self.assertIn("30% more Ignite", lv["Living Bomb"]["quality"])
+        js = (ROOT / "assets/app.js").read_text(encoding="utf-8")
+        for needle in ("skillBarPanel", "gemLevelPanel", "Suggested keybinds, not official",
+                       "Gem level-up priority", "skill-slot-key"):
+            self.assertIn(needle, js)
+        css = (ROOT / "assets/styles.css").read_text(encoding="utf-8")
+        for needle in (".skill-bar", ".skill-slot", ".gem-level-table", ".lvl-badge"):
+            self.assertIn(needle, css)
+
+
 class TestServer(unittest.TestCase):
     def test_api_smoke(self):
         import server as srv
