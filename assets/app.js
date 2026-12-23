@@ -802,7 +802,18 @@ const views = {
   </section>
   <section class="tab-panel" data-panel="leveling"${tabHidden("leveling",tab)}>
    <h2>Leveling, step by step</h2>
-   ${stepCards(d.leveling)}
+   ${(d.stepByStepGuide||[]).length?`<p class="small muted">${esc(d.stepByStepNote||"")}</p>
+   ${d.stepByStepGuide.map(s=>`<article class="card">
+    <h3>${esc(s.stage)}</h3><p><b>Goal:</b> ${esc(s.goal)}</p>
+    <h4>Gear — name / req / minimum stats / downside</h4>${ulist(s.gear)}
+    <h4>Gems, skills, supports, Spirit</h4>${ulist(s.gems)}
+    <h4>Passive tree — keep / refund / order</h4>${ulist(s.tree)}
+    <p><b>Ascendancy / attributes:</b> ${esc(s.ascendancy)}</p>
+    <p><b>Campaign rewards:</b> ${esc(s.campaign)}</p>
+    <p><b>Rotation:</b> ${esc(s.rotation)}</p>
+    <p><b>Charm / jewel / rune / anoint:</b> ${esc(s.extras)}</p>
+    <p><b>Buy order:</b> ${esc(s.buyOrder)}</p>
+   </article>`).join("")}`:stepCards(d.leveling)}
   </section>
   <section class="tab-panel" data-panel="gem-links"${tabHidden("gem-links",tab)}>
    <h2>Gem links</h2>
