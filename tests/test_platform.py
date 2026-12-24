@@ -910,6 +910,26 @@ class TestSkillBarGemLevels(unittest.TestCase):
             self.assertIn(needle, css)
 
 
+class TestSolarEndgameGear(unittest.TestCase):
+    def test_level66_guide(self):
+        k = json.loads((ROOT / "data/knowledge.json").read_text(encoding="utf-8"))
+        b = next(x for x in k["builds"] if x["id"] == "solar-furnace-shaman")
+        eg = b["detail"]["endgameGearGuide"]
+        self.assertGreaterEqual(len(eg["rows"]), 12)
+        text = json.dumps(eg)
+        for needle in ("135 total", "chaos 30-40%", "Entropy Dash", "Guard 327",
+                       "sockets FILLED", "corrupted 4-socket", "Ashcaller",
+                       "Svalinn", "Magnum Opus", "SKIP 34 Divine"):
+            self.assertIn(needle, text)
+        for r in eg["rows"]:
+            for f in ("slot", "name", "req", "status", "minStats", "why",
+                      "downside", "price"):
+                self.assertTrue(r[f], f"{r['slot']}:{f}")
+        js = (ROOT / "assets/app.js").read_text(encoding="utf-8")
+        self.assertIn("endgameGearGuide", js)
+        self.assertIn("Why / downside / price skip", js)
+
+
 class TestServer(unittest.TestCase):
     def test_api_smoke(self):
         import server as srv

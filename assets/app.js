@@ -886,6 +886,15 @@ const views = {
      ${(String(g.budgetOption).split(/\s+/).length>13||String(g.endgameOption).split(/\s+/).length>13)
        ?more("Full gear detail",`<p class="small"><b>Budget:</b> ${esc(g.budgetOption)}</p><p class="small"><b>Endgame:</b> ${esc(g.endgameOption)}</p>`):""}
     </article>`).join("");
+  const endgameGear = (()=>{ const eg=d.endgameGearGuide; if(!eg||!(eg.rows||[]).length) return "";
+   return `<h2>${esc(eg.title)}</h2><p class="small muted">${esc(eg.note)}</p>
+   <article class="card"><h3>Current / targets</h3><p>${esc(eg.current)}</p>${checkList(eg.targets,"✓")}</article>
+   <div class="table-wrap gear-prog-table"><table><thead><tr><th># / Slot / status</th><th>Gear name</th><th>Req</th><th>Minimum stats</th><th>Why / downside / price skip</th></tr></thead>
+   <tbody>${eg.rows.map(r=>`<tr><td><b>${r.order}. ${esc(r.slot)}</b><br><span class="small muted">${esc(r.status)}</span></td>
+   <td><b>${esc(r.name)}</b></td><td>${esc(r.req)}</td><td>${esc(r.minStats)}</td>
+   <td><b>Why:</b> ${esc(r.why)}<br><b>Downside:</b> ${esc(r.downside)}<br><b>Price:</b> ${esc(r.price)}</td></tr>`).join("")}</tbody></table></div>
+   <div class="grid"><article class="card"><h3>Buy order</h3>${checkList(eg.buyOrder,"✓")}</article>
+   <article class="card"><h3>⚠ Skip / price tier</h3>${checkList(eg.skip,"✕")}</article></div>`; })();
   const gearProg = (()=>{ const gp=d.gearProgression; if(!gp||!(gp.stages||[]).length) return "";
    const stageHtml=gp.stages.map(st=>`<h3>${esc(st.stage)} <span class="tag">${esc(st.levels)}</span></h3>
     <p class="small muted">${esc(st.note)}</p>
@@ -969,6 +978,7 @@ const views = {
   <section class="tab-panel" data-panel="gear"${tabHidden("gear",tab)}>
    <h2>Gear by slot</h2>
    <p><a class="planner-btn" href="#/gear/${esc(b.class)}">${esc(b.class)} gear guide</a></p>
+   ${endgameGear}
    ${gearProg}
    <div class="doll-grid">${gearCards}</div>
    ${more("Key uniques",`<div class="unique-row">${(d.keyUniques||[]).map(u=>`<span class="unique-chip">${gemIcon(u.split(" — ")[0].split(" - ")[0],"sm")}<span>${esc(shortLine(u,12))}</span></span>`).join("")}</div>`)}
