@@ -352,7 +352,8 @@ function itemCard(i){
 function treeAtlas(){
  const a=D.passiveTreeAtlas; if(!a) return "";
  return `<h2>Passive Tree Planner</h2>
- <p class="muted">Exact 1.0 tree from GGG's official export, with real node icons. Click to allocate — paths fill in automatically. Share via the address-bar link.</p>
+ <p><span class="pill warn">Tree data <b>1.0.0</b> · game <b>${esc(D.meta.gameVersion)}</b></span> <span class="pill">Points <b>123 base / 125 Conquerors</b></span></p>
+ <p class="muted">Exact 1.0 tree from GGG's official export, with real node icons. Click to allocate — paths fill in automatically. Click an allocated attribute node to choose Strength / Dexterity / Intelligence (+5). Share via the address-bar link.</p>
  <p class="planner-links"><a class="planner-btn" href="${esc(a.plannerUrl)}" target="_blank" rel="noopener">Maxroll planner \u2197</a>
  <a class="planner-btn alt" href="${esc(a.officialUrl)}" target="_blank" rel="noopener">Official tree page \u2197</a></p>
  <div id="tree-planner"><p class="muted">Loading tree data…</p></div>
@@ -891,7 +892,7 @@ const views = {
    <article class="card"><h3>Current / targets</h3><p>${esc(eg.current)}</p>${checkList(eg.targets,"✓")}</article>
    <div class="table-wrap gear-prog-table"><table><thead><tr><th># / Slot / status</th><th>Gear name</th><th>Req</th><th>Minimum stats</th><th>Why / downside / price skip</th></tr></thead>
    <tbody>${eg.rows.map(r=>`<tr><td><b>${r.order}. ${esc(r.slot)}</b><br><span class="small muted">${esc(r.status)}</span></td>
-   <td><b>${esc(r.name)}</b></td><td>${esc(r.req)}</td><td>${esc(r.minStats)}</td>
+   <td><span class="charm-cell">${r.iconUrl?entryIcon({name:r.name,iconUrl:r.iconUrl,iconSource:r.iconSource},"sm"):""}<b>${esc(r.name)}</b></span></td><td>${esc(r.req)}</td><td>${esc(r.minStats)}</td>
    <td><b>Why:</b> ${esc(r.why)}<br><b>Downside:</b> ${esc(r.downside)}<br><b>Price:</b> ${esc(r.price)}</td></tr>`).join("")}</tbody></table></div>
    <div class="grid"><article class="card"><h3>Buy order</h3>${checkList(eg.buyOrder,"✓")}</article>
    <article class="card"><h3>⚠ Skip / price tier</h3>${checkList(eg.skip,"✕")}</article></div>`; })();
@@ -1286,6 +1287,7 @@ const views = {
    ${m.numbers?`<p class="small"><b>Numbers:</b> ${esc(shortLine(m.numbers,16))}</p>`:""}
    ${m.name==="Resistances"?`<p><a class="planner-btn" href="#/resistances">Full Resistance Guide</a></p>`:""}${m.name==="Charms"?`<p><a class="planner-btn" href="#/charms">Full Charms Guide</a></p>`:""}
    ${more("How it works · Tips",`${(m.howItWorks||[]).length?`<h4>How it works</h4>${ulist(m.howItWorks)}`:""}
+   ${m.table?`<h4>${esc(m.table.title)}</h4><div class="table-wrap resist-table"><table><thead><tr>${m.table.headers.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${m.table.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:""}
    ${(m.playerTips||[]).length?`<h4>Player tips</h4>${ulist(m.playerTips)}`:""}`)}
    </article>`;}).join("");
   return `

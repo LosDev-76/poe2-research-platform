@@ -19,7 +19,7 @@ class TestKnowledge(unittest.TestCase):
 
     def test_ten_classes_26_ascendancies(self):
         self.assertEqual(len(self.k["classes"]), 10)
-        self.assertEqual(sum(len(c["ascendancies"]) for c in self.k["classes"]), 26)
+        self.assertEqual(sum(len(c["ascendancies"]) for c in self.k["classes"]), 27)  # 26 + Abyssal Lich alternate
 
     def test_builds_reference_valid_class_and_ascendancy(self):
         valid = {c["name"]: set(c["ascendancies"]) for c in self.k["classes"]}
@@ -70,7 +70,7 @@ class TestKnowledge(unittest.TestCase):
 
 
     def test_build_detail_schema_and_basis(self):
-        self.assertEqual(len(self.k["builds"]), 24)
+        self.assertEqual(len(self.k["builds"]), 25)
         basis = [b["detail"]["basis"] for b in self.k["builds"]]
         self.assertEqual(basis.count("sourced"), 17)
         self.assertEqual(basis.count("partial"), 6)
@@ -96,10 +96,10 @@ class TestKnowledge(unittest.TestCase):
                 self.assertIn(src["url"], b["sources"], b["id"])
 
     def test_gem_pick_order_all_builds(self):
-        self.assertEqual(len(self.k["builds"]), 24)
+        self.assertEqual(len(self.k["builds"]), 25)
         bases = [b["detail"]["gemPickOrderBasis"] for b in self.k["builds"]]
         self.assertEqual(bases.count("sourced"), 11)
-        self.assertEqual(bases.count("derived"), 13)
+        self.assertEqual(bases.count("derived"), 14)
         for b in self.k["builds"]:
             d = b["detail"]
             steps = d["gemPickOrder"]
@@ -198,7 +198,7 @@ class TestKnowledge(unittest.TestCase):
 
     def test_hybrid_icons_coverage_and_hosts(self):
         allowed_hosts = {"www.poe2wiki.net", "assets.exiledata.com"}
-        expected = {"skills": (31, 31), "items": (13, 13), "crafting": (12, 15)}
+        expected = {"skills": (35, 35), "items": (18, 18), "crafting": (19, 23)}
         for sec, (with_icon, total) in expected.items():
             entries = self.k[sec]
             self.assertEqual(len(entries), total, sec)
@@ -839,7 +839,7 @@ class TestEngine(unittest.TestCase):
         self.assertGreater(result["sources"], 0)
         s = engine.stats(self.db)
         self.assertEqual(s["classes"], 10)
-        self.assertEqual(s["ascendancies"], 26)
+        self.assertEqual(s["ascendancies"], 27)
         out = engine.outdated(self.db)
         self.assertIn("issues", out)
         js_path = Path(self.tmp.name) / "data.js"
@@ -949,6 +949,40 @@ class TestSolarEndgameGear(unittest.TestCase):
         self.assertIn("${socketGear}", js)
 
 
+class TestSoulBankLich(unittest.TestCase):
+    def test_custom_gpu_light_build(self):
+        k = json.loads((ROOT / "data/knowledge.json").read_text(encoding="utf-8"))
+        b = next(x for x in k["builds"] if x["id"] == "soul-bank-lich")
+        self.assertEqual((b["class"], b["ascendancy"], b["version"]), ("Witch", "Lich", "1.0.1"))
+        self.assertEqual(b["kind"], "ai-analysis")
+        text = json.dumps(b)
+        for needle in ("UNTESTED", "GPU", "Rending Staff", "Soulrend", "Decay",
+                       "Prolonged Duration", "Dark Effigy boss-only",
+                       "Intelligence (Dexterity/Strength only"):
+            self.assertIn(needle, text)
+        self.assertNotIn('"Persistence"', text)  # does not exist in 1.0.1
+        d = b["detail"]
+        self.assertEqual([g["skill"] for g in d["gemLinks"]],
+                         ["Essence Drain", "Contagion", "Soulrend", "Dark Effigy",
+                          "Despair", "Blasphemy", "Soul Extraction"])
+        # every skill/support/gear row carries a real icon
+        gi = k["gemIcons"]
+        for g in d["gemLinks"]:
+            self.assertTrue(g["iconUrl"].startswith("https://"), g["skill"])
+            for s in g["supports"]:
+                self.assertIn(s, gi, f"support icon {s}")
+        for g in d["gearBySlot"]:
+            self.assertTrue(g["iconUrl"].startswith("https://"), g["slot"])
+        eg = d["endgameGearGuide"]
+        self.assertEqual(len(eg["rows"]), 7)
+        for r in eg["rows"]:
+            self.assertTrue(r["iconUrl"].startswith("https://"), r["name"])
+            for f in ("slot", "name", "req", "status", "minStats", "why", "downside", "price"):
+                self.assertTrue(r[f], f"{r['slot']}:{f}")
+        js = (ROOT / "assets/app.js").read_text(encoding="utf-8")
+        self.assertIn("r.iconUrl?entryIcon", js)
+
+
 class TestServer(unittest.TestCase):
     def test_api_smoke(self):
         import server as srv
@@ -967,6 +1001,69 @@ class TestServer(unittest.TestCase):
                 self.assertIn("issues", json.loads(r.read()))
         finally:
             httpd.shutdown()
+
+
+class TestBatchAB(unittest.TestCase):
+    """Batch A+B systems audit 2026-12-24 (poe2-systems-research-2026-12-24.md)."""
+    @classmethod
+    def setUpClass(cls):
+        cls.k = json.loads((ROOT / "data/knowledge.json").read_text(encoding="utf-8"))
+        cls.raw = json.dumps(cls.k)
+
+    def test_a1_sacred_flow(self):
+        self.assertNotIn("Sacred Flow 15-20", self.raw)
+        self.assertNotIn("NOT +40", self.raw)
+        self.assertIn("Sacred Flow +40", self.raw)
+        self.assertIn("Prospero's Coin", self.raw)
+
+    def test_a2_block_evasion(self):
+        mech = {m["name"]: m for m in self.k["mechanics"]}
+        self.assertIn("all directions", mech["Block"]["detail"])
+        self.assertIn("red-flash", mech["Evasion / Deflection"]["detail"])
+
+    def test_a3_a4_a5(self):
+        self.assertIn("Respecable in 1.0", json.dumps(self.k["beginnerPath"]))
+        self.assertNotIn("reported permanent", json.dumps(self.k["beginnerPath"]))
+        self.assertIn("spread Poison to 3-5", self.raw)
+        self.assertIn("1,667.6", self.raw)  # Soul Extraction combined
+        self.assertNotIn("Mektul unlocks", self.raw)
+        craft = {c["name"] for c in self.k["crafting"]}
+        self.assertTrue({"Orb of Alchemy", "Orb of Annulment", "Vaal Orb"} <= craft)
+
+    def test_a6_keystones_points(self):
+        names = [n["name"] for n in self.k["passiveTreeAtlas"]["nodes"]]
+        self.assertNotIn("Dance with Death", names)
+        for ks in ("Emergency Aid", "Trarthan Ingenuity", "Arcane Archery",
+                   "Withering Disintegration", "Indomitable Will", "Embrace the Night"):
+            self.assertIn(ks, names)
+        self.assertIn("123", self.raw)
+        self.assertIn("125", self.raw)
+        app = (ROOT / "assets/app.js").read_text(encoding="utf-8")
+        self.assertIn("Tree data", app)
+
+    def test_a7_a8(self):
+        bosses = {b["name"] for b in self.k["bosses"]}
+        for b in ("Kulemak", "Bodach", "Tangmazu", "Aberration", "Sevira"):
+            self.assertIn(b, bosses)
+        self.assertTrue(any("Atziri" in b for b in bosses))
+        self.assertIn("ilvl 55", self.raw)
+        self.assertIn("ilvl 78", self.raw)
+        self.assertIn("Runeforged: level 55, 97 Dex", self.raw)
+
+    def test_b_sections(self):
+        mech = {m["name"] for m in self.k["mechanics"]}
+        for m in ("Damage Math: Increased vs More", "Penetration, Exposure & Curses",
+                  "Accuracy", "Hit vs Damage over Time", "Decay", "Guard & Ward",
+                  "Life, Mana & Resources", "Gem System", "Weapon-Set Locking",
+                  "Trials & Ascendancy Points", "Respec & Refund Costs",
+                  "Item Levels & Affix Breakpoints"):
+            self.assertIn(m, mech)
+        skills = {s["name"] for s in self.k["skills"]}
+        self.assertTrue({"Soulrend", "Cobra Lash", "Herald of Plague", "Toxic Residue"} <= skills)
+        self.assertIn("23.1%", self.raw)  # poe.ninja snapshot dated
+        self.assertIn("Abyssal Lich", self.raw)
+        sb = next(b for b in self.k["builds"] if b["id"] == "soul-bank-lich")
+        self.assertIn("6.5x", json.dumps(sb["detail"]["gaps"]))
 
 
 if __name__ == "__main__":

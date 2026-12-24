@@ -62,18 +62,46 @@
     for (const i of added) next.add(i);
     return { allocated: next, added, removed: [] };
   }
-  function encodeState(cls, asc, mainIds, ascIds) {
+  /* Attribute travel nodes (type 7): every one is "+5 to any Attribute"
+     in the official tree data (305 nodes, verified 2026-12-24). Player
+     picks Strength/Dexterity/Intelligence per allocated node, like in
+     game. Choices: {nodeId: "s"|"d"|"i"}; unallocated choices are kept
+     but never counted. */
+  const ATTR_NAME = { s: "Strength", d: "Dexterity", i: "Intelligence" };
+  const ATTR_DEFAULT = { Warrior: "s", Duelist: "s", Ranger: "d", Huntress: "d",
+    Mercenary: "d", Shadow: "d", Monk: "d", Witch: "i", Sorceress: "i", Druid: "i" };
+  const attrDefault = cls => ATTR_DEFAULT[cls] || "i";
+  function attrTotals(nodes, allocatedIdx, choices, cls) {
+    const t = { s: 0, d: 0, i: 0 };
+    for (const i of allocatedIdx) {
+      const n = nodes[i];
+      if (!n || n[3] !== TYPE.attribute) continue;
+      const c = (choices && choices[n[0]]) || attrDefault(cls);
+      t[ATTR_NAME[c] ? c : attrDefault(cls)] += 5;
+    }
+    return t;
+  }
+  function encodeState(cls, asc, mainIds, ascIds, attrs) {
     const p = new URLSearchParams();
     p.set("c", cls); if (asc) p.set("a", asc);
     if (mainIds.length) p.set("n", mainIds.join("."));
     if (ascIds.length) p.set("m", ascIds.join("."));
+    const at = Object.entries(attrs || {})
+      .filter(([id, c]) => ATTR_NAME[c] && Number.isFinite(Number(id)))
+      .map(([id, c]) => id + c);
+    if (at.length) p.set("at", at.join("."));
     return p.toString();
   }
   function decodeState(str) {
     const p = new URLSearchParams(str || "");
     const ids = k => (p.get(k) || "").split(".").filter(Boolean).map(Number).filter(Number.isFinite);
+    const attrs = {};
+    for (const part of (p.get("at") || "").split(".").filter(Boolean)) {
+      const m = /^(\d+)([sdi])$/.exec(part);
+      if (m) attrs[Number(m[1])] = m[2];
+    }
     return { cls: p.get("c") || "", asc: p.get("a") || "", main: ids("n"), ascNodes: ids("m"),
-             build: p.get("b") || "", stage: p.get("s") || "endgame" };
+             build: p.get("b") || "", stage: p.get("s") || "endgame", attrs };
   }
   /* Grey-out decision: dim only when a recommended tree is loaded and the
      toggle is on; recommended / next-target / user-allocated / root /
@@ -110,7 +138,7 @@
     // Guard: never show another class's art for a shared start.
     return bg && bg.file === `background-${cls.toLowerCase()}.webp` ? bg : null;
   }
-  const logic = { TYPE, buildGraph, shortestPath, reachable, toggleNode, encodeState, decodeState, nodeDimmed, startLabel, classBackground, ascendancyArt };
+  const logic = { TYPE, buildGraph, shortestPath, reachable, toggleNode, encodeState, decodeState, nodeDimmed, startLabel, classBackground, ascendancyArt, ATTR_NAME, attrDefault, attrTotals };
   if (typeof module !== "undefined" && module.exports) { module.exports = logic; return; }
 
   /* ---------- browser UI ---------- */
@@ -125,7 +153,7 @@
       const c = data.classes.find(x => x.name === cls);
       return N.findIndex(n => n[3] === TYPE.start && n[7].includes(c.index));
     };
-    const state = { cls: "Witch", asc: "", main: new Set(), ascAlloc: new Set(),
+    const state = { cls: "Witch", asc: "", main: new Set(), ascAlloc: new Set(), attrs: {},
                     view: { x: 0, y: 0, k: 0.02 }, hover: -1, searchHits: new Set(),
                     recBuild: "", recStage: "endgame",
                     dimOthers: (() => { try { return localStorage.getItem("tp-dim-others") !== "0"; }
@@ -136,6 +164,7 @@
     state.asc = (clsObj().ascendancies.find(a => a.id === init.asc) || clsObj().ascendancies[0]).id;
     for (const id of init.main) { const i = graph.byId.get(id); if (i !== undefined && N[i][6] < 0) state.main.add(i); }
     for (const id of init.ascNodes) { const i = graph.byId.get(id); if (i !== undefined && data.ascIds[N[i][6]] === state.asc) state.ascAlloc.add(i); }
+    state.attrs = { ...(init.attrs || {}) };
     pruneMain(); pruneAsc();
     /* real GGG atlas art (hotlinked, optional — circles are the fallback) */
     const artImgs = {};
@@ -164,6 +193,7 @@
         <label>Class <select id="tp-class">${released.map(c => `<option ${c.name===state.cls?"selected":""}>${c.name}</option>`).join("")}</select></label>
         <label>Ascendancy <select id="tp-asc"></select></label>
         <span class="tp-points" id="tp-points" aria-live="polite"></span>
+        <span class="tp-attrs" id="tp-attrs" aria-live="polite" title="Totals from allocated attribute nodes (+5 each). Click an allocated attribute node to change it."></span>
       </div>
       ${recommended ? `<div class="tp-group" role="group" aria-label="Recommended build">
         <span class="tp-group-label" aria-hidden="true">Recommended build</span>
@@ -207,8 +237,9 @@
         <p class="tp-asc-hint">Ascendancy tree — click nodes to allocate (8 points). Gold = allocated.</p>
       </aside>
       <div class="tp-tip" id="tp-tip" hidden></div>
+      <div class="tp-attr-menu" id="tp-attr-menu" hidden role="menu" aria-label="Choose attribute"></div>
     </div>
-    <p class="small muted" id="tp-status">Drag to pan · scroll or pinch to zoom · click a node to allocate or remove it. Paths fill in automatically.</p>
+    <p class="small muted" id="tp-status">Drag to pan · scroll or pinch to zoom · click a node to allocate or remove it. Paths fill in automatically. Click an allocated attribute node to choose Strength / Dexterity / Intelligence (+5).</p>
     <textarea id="tp-io" rows="3" hidden aria-label="Import/export allocation JSON" placeholder='{"class":"Witch","ascendancy":"Witch1","nodes":[],"ascendancyNodes":[]}'></textarea>`;
     const canvas = el.querySelector("#tp-canvas"), ctx = canvas.getContext("2d");
     const ascCanvas = el.querySelector("#tp-asc-canvas"), actx = ascCanvas.getContext("2d");
@@ -239,13 +270,47 @@
     }
     function syncHash() {
       const q = encodeState(state.cls, state.asc,
-        [...state.main].map(i => N[i][0]), [...state.ascAlloc].map(i => N[i][0]));
+        [...state.main].map(i => N[i][0]), [...state.ascAlloc].map(i => N[i][0]), state.attrs);
       history.replaceState(null, "", "#/passive?" + q +
         (state.recBuild ? `&b=${state.recBuild}&s=${state.recStage}` : ""));
       el.querySelector("#tp-points").textContent =
         `Passive ${state.main.size}/123 · Ascendancy ${state.ascAlloc.size}/8`;
+      const t = attrTotals(N, state.main, state.attrs, state.cls);
+      el.querySelector("#tp-attrs").textContent =
+        `Attribute nodes: Str +${t.s} · Dex +${t.d} · Int +${t.i}`;
       syncAscOptions();
     }
+    /* Attribute choice menu: click/tap an allocated attribute node. */
+    const attrMenu = el.querySelector("#tp-attr-menu");
+    let attrMenuNode = -1;
+    function closeAttrMenu() { attrMenu.hidden = true; attrMenuNode = -1; }
+    function openAttrMenu(i, px, py) {
+      const n = N[i], cur = state.attrs[n[0]] || attrDefault(state.cls);
+      attrMenuNode = i;
+      attrMenu.innerHTML = `<div class="tp-attr-title">Attribute node · +5</div>` +
+        ["s", "d", "i"].map(c =>
+          `<button type="button" role="menuitemradio" aria-checked="${c === cur}" data-attr="${c}" class="tp-attr-opt attr-${c}${c === cur ? " current" : ""}">${c === cur ? "✓ " : ""}${ATTR_NAME[c]} <span>+5</span></button>`).join("") +
+        `<button type="button" data-attr="remove" class="tp-attr-opt tp-attr-remove">Remove node</button>`;
+      attrMenu.hidden = false;
+      const stage = el.querySelector(".tp-stage").getBoundingClientRect();
+      const mw = attrMenu.offsetWidth || 190, mh = attrMenu.offsetHeight || 190;
+      attrMenu.style.left = Math.max(4, Math.min(px + 14, stage.width - mw - 4)) + "px";
+      attrMenu.style.top = Math.max(4, Math.min(py + 14, stage.height - mh - 4)) + "px";
+      tip.hidden = true;
+    }
+    attrMenu.addEventListener("click", e => {
+      const btn = e.target.closest("[data-attr]"); if (!btn || attrMenuNode < 0) return;
+      const i = attrMenuNode, choice = btn.dataset.attr;
+      closeAttrMenu();
+      if (choice === "remove") { toggleMain(i); return; }
+      state.attrs[N[i][0]] = choice;
+      status.textContent = `Attribute node set to +5 ${ATTR_NAME[choice]}.`;
+      syncHash(); draw();
+    });
+    document.addEventListener("pointerdown", e => {
+      if (!attrMenu.hidden && !attrMenu.contains(e.target) && e.target !== canvas) closeAttrMenu();
+    });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeAttrMenu(); });
     function fit() {
       const r = canvas.getBoundingClientRect();
       const main = N.filter(n => n[6] < 0);
@@ -330,6 +395,18 @@
         c2.beginPath(); c2.arc(sx, sy, r + Math.max(5, 44 * k), 0, 7);
         c2.strokeStyle = "rgba(232,193,90,.35)";
         c2.lineWidth = Math.max(2.5, 34 * k); c2.stroke();
+      }
+      if (allocated && !dimmed && t === TYPE.attribute && i !== undefined) {
+        const c = state.attrs[n[0]] || attrDefault(state.cls);
+        const col = c === "s" ? "#e0653a" : c === "d" ? "#7fae4c" : "#6ab0e8";
+        c2.beginPath(); c2.arc(sx, sy, Math.max(7, r + 9 * k + 3), 0, 7);
+        c2.strokeStyle = col; c2.lineWidth = 2.2; c2.stroke();
+        if (k > 0.012) {
+          c2.fillStyle = col; c2.font = `bold ${Math.max(10, 170 * k)}px Georgia,serif`;
+          c2.textAlign = "center"; c2.textBaseline = "middle";
+          c2.fillText(c.toUpperCase(), sx, sy);
+          c2.textBaseline = "alphabetic";
+        }
       }
       if ((t === TYPE.start && k > 0.008) || (t === TYPE.keystone && k > 0.03)) {
         c2.fillStyle = dimmed ? "rgba(150,150,150,.55)" : "#e8dcc0"; c2.font = `${Math.max(10, 150 * k)}px Georgia,serif`;
@@ -457,6 +534,8 @@
       const rec = recData();
       const tg = rec && rec.targets.find(x => x.id === n[0]);
       tip.innerHTML = `<b>${esc(tipName || TYPE_NAME[n[3]])}</b> <span class="tp-type">${TYPE_NAME[n[3]]}${alloc ? " · allocated" : ""}${tg && tg.role && tg.role !== "core" ? " · " + esc(tg.role) : ""}</span>` +
+        (n[3] === TYPE.attribute
+          ? `<div>+5 ${ATTR_NAME[state.attrs[n[0]] || attrDefault(state.cls)]}${alloc ? " — click node to change" : ""}</div>` : "") +
         (n[5] ? `<div>${esc(cleanStats(n[5])).replace(/\n/g, "<br>")}</div>` : "") +
         (tg && tg.note ? `<div class="tp-note">${esc(tg.note)}</div>` : "");
       tip.hidden = false;
@@ -469,6 +548,9 @@
         j => N[j][6] < 0 && N[j][3] !== TYPE.mastery);
       if (!res) { status.textContent = "Cannot allocate — no path or over the 123-point budget."; return; }
       state.main = res.allocated;
+      for (const j of res.added)
+        if (N[j][3] === TYPE.attribute && !state.attrs[N[j][0]])
+          state.attrs[N[j][0]] = attrDefault(state.cls);
       status.textContent = res.added.length ? `Allocated ${res.added.length} node(s).` :
         `Deallocated ${res.removed.length} node(s).`;
       syncHash(); updateBanner(); draw();
@@ -483,16 +565,20 @@
       syncHash(); draw();
     }
     function recData() { return recommended && recommended[state.recBuild]; }
-    function applyRecommended(stage) {
+    function applyRecommended(stage, resetAttrs) {
       const r = recData(); if (!r) return;
       state.recStage = stage || state.recStage || "endgame";
       state.cls = r.class; state.asc = r.ascendancy;
+      if (resetAttrs) state.attrs = {};
       const stageIds = r.stages[state.recStage] || r.nodeIds;
       state.main = new Set(stageIds.map(id => graph.byId.get(id)).filter(i => i !== undefined));
       const ascCount = state.recStage === "leveling" ? 4 : state.recStage === "earlyMaps" ? 6 : 8;
       state.ascAlloc = new Set(r.ascendancyNodeIds.slice(0, ascCount)
         .map(id => graph.byId.get(id)).filter(i => i !== undefined));
       pruneMain(); pruneAsc(); ensureArt();
+      for (const j of state.main)
+        if (N[j][3] === TYPE.attribute && !state.attrs[N[j][0]])
+          state.attrs[N[j][0]] = attrDefault(state.cls);
       el.querySelector("#tp-class").value = state.cls;
       const recSel = el.querySelector("#tp-rec"); if (recSel) recSel.value = state.recBuild;
       const stSel = el.querySelector("#tp-stage"); if (stSel) stSel.value = state.recStage;
@@ -549,7 +635,12 @@
     });
     canvas.addEventListener("pointerup", e => {
       const r = canvas.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
-      if (!moved && !pinch) { const i = pickMain(px, py); if (i >= 0) { toggleMain(i); showTip(i, px, py, false); } }
+      if (!moved && !pinch) {
+        const i = pickMain(px, py);
+        if (i >= 0 && N[i][3] === TYPE.attribute && state.main.has(i)) openAttrMenu(i, px, py);
+        else if (i >= 0) { closeAttrMenu(); toggleMain(i); showTip(i, px, py, false); }
+        else closeAttrMenu();
+      }
       drag = null;
     });
     canvas.addEventListener("wheel", e => {
@@ -587,7 +678,8 @@
     });
     el.querySelector("#tp-class").addEventListener("change", e => {
       state.cls = e.target.value; state.asc = clsObj().ascendancies[0].id;
-      state.main.clear(); state.ascAlloc.clear(); ensureArt(); syncAscOptions(); syncHash(); draw();
+      state.main.clear(); state.ascAlloc.clear(); state.attrs = {}; closeAttrMenu();
+      ensureArt(); syncAscOptions(); syncHash(); draw();
     });
     el.querySelector("#tp-asc").addEventListener("change", e => {
       state.asc = e.target.value; state.ascAlloc.clear(); ensureArt(); syncAscOptions(); syncHash(); draw();
@@ -596,13 +688,15 @@
     el.querySelector("#tp-zoomout").addEventListener("click", () => { const r = canvas.getBoundingClientRect(); zoomAt(r.width/2, r.height/2, 1/1.35); });
     el.querySelector("#tp-fit").addEventListener("click", () => { fit(); draw(); });
     el.querySelector("#tp-reset").addEventListener("click", () => {
-      state.main.clear(); state.ascAlloc.clear(); syncHash(); updateBanner(); draw(); status.textContent = "Tree cleared. Reload tree restores the recommended build.";
+      state.main.clear(); state.ascAlloc.clear(); state.attrs = {}; closeAttrMenu();
+      syncHash(); updateBanner(); draw(); status.textContent = "Tree cleared. Reload tree restores the recommended build.";
     });
     const io = el.querySelector("#tp-io");
     el.querySelector("#tp-export").addEventListener("click", () => {
       io.hidden = false;
       io.value = JSON.stringify({ class: state.cls, ascendancy: state.asc,
-        nodes: [...state.main].map(i => N[i][0]), ascendancyNodes: [...state.ascAlloc].map(i => N[i][0]) });
+        nodes: [...state.main].map(i => N[i][0]), ascendancyNodes: [...state.ascAlloc].map(i => N[i][0]),
+        attributes: state.attrs });
       io.select(); status.textContent = "Copied-ready JSON below. The address-bar link also shares this tree.";
     });
     el.querySelector("#tp-import").addEventListener("click", () => {
@@ -614,26 +708,10 @@
         state.main = new Set((j.nodes || []).map(id => graph.byId.get(id)).filter(i => i !== undefined && N[i][6] < 0));
         state.ascAlloc = new Set((j.ascendancyNodes || []).map(id => graph.byId.get(id))
           .filter(i => i !== undefined && data.ascIds[N[i][6]] === state.asc));
-        pruneMain(); pruneAsc();
-    /* real GGG atlas art (hotlinked, optional — circles are the fallback) */
-    const artImgs = {};
-    function loadArtImg(key, file) {
-      if (!art || artImgs[key]) return;
-      const img = new Image();
-      img.referrerPolicy = "no-referrer";
-      img.onload = () => { artImgs[key] = img; draw(); };
-      img.onerror = () => { artImgs[key] = null; };
-      artImgs[key] = "loading";
-      img.src = art.meta.cdn + file;
-    }
-    function ensureArt() {
-      if (!art) return;
-      loadArtImg("skills", "skills.webp");
-      loadArtImg("disabled", "skills-disabled.webp");
-      loadArtImg("frame", "frame.webp");
-      const bg = classBackground(art, state.cls);
-      if (bg) loadArtImg("bg:" + state.cls, bg.file);
-    }
+        state.attrs = {};
+        for (const [id, c] of Object.entries(j.attributes || {}))
+          if (ATTR_NAME[c] && Number.isFinite(Number(id))) state.attrs[Number(id)] = c;
+        pruneMain(); pruneAsc(); ensureArt();
         el.querySelector("#tp-class").value = state.cls;
         syncAscOptions(); syncHash(); draw(); status.textContent = "Imported allocation.";
       } catch (err) { status.textContent = "Import failed: invalid JSON."; }
@@ -661,7 +739,7 @@
     const recSel = el.querySelector("#tp-rec");
     if (recSel) recSel.addEventListener("change", e => {
       state.recBuild = e.target.value;
-      if (state.recBuild) applyRecommended("endgame");
+      if (state.recBuild) applyRecommended("endgame", true);
       else { el.querySelector("#tp-stage-wrap").hidden = true;
              el.querySelector("#tp-reload-rec").hidden = true;
              const ct2 = el.querySelector("#tp-core-toggle"); if (ct2) ct2.hidden = true;

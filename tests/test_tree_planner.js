@@ -35,7 +35,7 @@ res = L.toggleNode(data, g, new Set(), aRoot, aTarget, 8, j => data.nodes[j][6] 
 assert(res && res.allocated.has(aTarget) && res.allocated.size <= 8, "ascendancy path");
 // hash roundtrip
 const enc = L.encodeState("Witch", "Witch1", [123, 456], [789]);
-assert.deepStrictEqual(L.decodeState(enc), { cls: "Witch", asc: "Witch1", main: [123, 456], ascNodes: [789], build: "", stage: "endgame" });
+assert.deepStrictEqual(L.decodeState(enc), { cls: "Witch", asc: "Witch1", main: [123, 456], ascNodes: [789], build: "", stage: "endgame", attrs: {} });
 console.log("tree planner logic OK:", data.nodes.length, "nodes,", data.edges.length, "edges");
 
 const dec2 = L.decodeState("b=ed-contagion-lich&s=leveling");
@@ -115,3 +115,31 @@ assert.strictEqual(L.ascendancyArt(null, "Duelist", "Duelist1"), null, "offline 
 assert.strictEqual(L.ascendancyArt({ backgrounds: { duelist: { file: "background-mercenary.webp", rects: [[0,0,1,1]] } } }, "Duelist", "Duelist1"), null,
   "mismatched class art rejected");
 console.log(`ascendancy art OK: ${ascCovered}/${ascTotal} ascendancies`);
+
+// attribute travel nodes: +5 to any Attribute, player picks Str/Dex/Int
+const attrNodes = data.nodes.filter(n => n[3] === L.TYPE.attribute);
+assert.strictEqual(attrNodes.length, 305);
+assert(attrNodes.every(n => n[5] === "+5 to any [Attributes|Attribute]"), "all attribute nodes +5 any");
+assert.strictEqual(L.attrDefault("Witch"), "i");
+assert.strictEqual(L.attrDefault("Sorceress"), "i");
+assert.strictEqual(L.attrDefault("Warrior"), "s");
+assert.strictEqual(L.attrDefault("Duelist"), "s");
+assert.strictEqual(L.attrDefault("Ranger"), "d");
+assert.strictEqual(L.attrDefault("Huntress"), "d");
+// totals: defaults by class, explicit choice wins, unallocated never counts
+const aIdx = data.nodes.map((n, i) => n[3] === L.TYPE.attribute ? i : -1).filter(i => i >= 0);
+const three = new Set(aIdx.slice(0, 3));
+assert.deepStrictEqual(L.attrTotals(data.nodes, three, {}, "Witch"), { s: 0, d: 0, i: 15 });
+const firstId = data.nodes[aIdx[0]][0];
+assert.deepStrictEqual(L.attrTotals(data.nodes, three, { [firstId]: "d" }, "Witch"), { s: 0, d: 5, i: 10 });
+assert.deepStrictEqual(L.attrTotals(data.nodes, new Set(), { [firstId]: "d" }, "Witch"), { s: 0, d: 0, i: 0 },
+  "kept choice on unallocated node does not count");
+assert.deepStrictEqual(L.attrTotals(data.nodes, three, { [firstId]: "x" }, "Warrior"), { s: 15, d: 0, i: 0 },
+  "invalid choice falls back to class default");
+// hash roundtrip with attributes; old links without at= still decode
+const encAt = L.encodeState("Witch", "Witch3", [1, 2], [], { 20874: "d", 1200: "i", 999: "x" });
+const decAt = L.decodeState(encAt);
+assert.deepStrictEqual(decAt.attrs, { 20874: "d", 1200: "i" });
+assert.deepStrictEqual(decAt.main, [1, 2]);
+assert.deepStrictEqual(L.decodeState("c=Witch&n=1.2").attrs, {});
+console.log("attribute node logic OK: 305 nodes, defaults/totals/hash");
