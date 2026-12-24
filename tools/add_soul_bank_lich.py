@@ -46,12 +46,17 @@ tree['source'] = ('Derived tree reused from ED Contagion Lich allocation (same W
                   'tree untested — attribute nodes default Intelligence.')
 tree['attributeNote'] = 'Intelligence (Dexterity/Strength only for support/gear requirements)'
 tree['gaps'] = ['Exact Soul Bank tree untested; reused ED Lich derived allocation',
-                'Ascendancy defence-first order (Crystalline 3rd) differs from damage guides']
+                'Ascendancy order matches checked ED Lich guides (Eldritch 3rd, Crystalline 4th); swap 3/4 if ES pool/recharge not ready at trial 3']
 for t in tree['ascendancyTargets']:
     if t['name'] == 'Crystalline Phylactery':
-        t['why'] = '3. Crystalline Phylactery (defence first — relax version)'
+        t['why'] = ('Crystalline Phylactery (trial 4: socket a basic jewel with 100% increased '
+                    'effect; best jewel Energy Shield + chaos damage + cast speed; 50% more mana '
+                    'cost if you have no Energy Shield; Rupture the Soul temporary alternative if '
+                    'no good jewel)')
     if t['name'] == 'Eldritch Empowerment':
-        t['why'] = '4. Eldritch Empowerment (damage last; only once ES sustain its ES sacrifice)'
+        t['why'] = ('Eldritch Empowerment (trial 3: sacrifice 5% of max Energy Shield per spell '
+                    'for 30% more damage, does not interrupt recharge; take only when ES pool/recharge '
+                    'ready, otherwise swap 3/4 with Crystalline Phylactery)')
 
 def gl(skill, supports, notes):
     return {'skill': skill, 'supports': supports, 'notes': notes, **icon(skill)}
@@ -103,7 +108,7 @@ gear_by_slot = [
       'High ES/life rare, resistances, charm slots if useful', 'Double Belt'),
  gear('Jewels', 'ES, chaos damage, Decay inflicted, curse magnitude, resistances',
       'Cheap ES/chaos-damage jewel',
-      'ES + spell/chaos damage jewel (feeds Crystalline Phylactery)', 'Sapphire'),
+      'ES + chaos damage + cast speed jewel (feeds Crystalline Phylactery at 100% increased effect)', 'Sapphire'),
 ]
 
 def row(order, slot, name, req, status, min_stats, why, downside, price, icon_name):
@@ -205,7 +210,7 @@ step_guide = [
        "Atziri's Disdain req 40/58 Int: good ES-from-life roll only, screenshot price."],
       ['Soulrend supports: Deliberation -> Swift Affliction II -> Acrimony -> Chaos Mastery -> Derange (Derange last, ES cost).'],
       ['ES/recharge + Decay notables: Apostle of Decay, Necrolyte; Wither Away, Pure Chaos.'],
-      '3rd: Crystalline Phylactery (defence first). Eldritch Empowerment last for damage.',
+      '3rd trial: Eldritch Empowerment (sacrifice 5% max ES per spell for 30% more damage, does not interrupt recharge) if ES pool/recharge ready; otherwise Crystalline Phylactery 3rd and Eldritch 4th.',
       'Finish campaign resistances; start chaos resistance.',
       'Boss: Despair -> Contagion -> ED -> Dark Effigy x2 -> wait 2-3s Decay -> Soulrend cash-out -> refresh ED.',
       'Test checkpoint L33 + L50: map time, boss time, GPU temp 10 min, FPS dense pack.',
@@ -214,7 +219,7 @@ step_guide = [
       ['Body high ES+life+res; boots 25-30% MS; rings fix resistances/mana.'],
       ['Drop Bonestorm/Unearth completely (GPU). Soul Extraction only as fallback test.'],
       ['ES stack: Melding, Dampening Shield, Patient/Enhanced Barrier, Preservation.'],
-      '4th ascendancy when ready: Eldritch Empowerment.',
+      '4th ascendancy when ready: Crystalline Phylactery (basic jewel 100% increased effect; best jewel ES + chaos damage + cast speed; 50% more mana cost if no ES; Rupture the Soul temporary if no good jewel).',
       'Maps penalty: elemental resistances 75/75/75 shown in maps; chaos rising.',
       'Packs 2 casts; rares + Soulrend; bosses full Decay bank rotation.',
       'If GPU hot: one Dark Effigy instead of two. FPS cap 60 test, Dynamic Culling on.',
@@ -223,7 +228,7 @@ step_guide = [
       ['Staff +4/+5 chaos, amulet +2 chaos, ES jewels, Decay/curse magnitude.'],
       ['Quality/support tiers per tooltip; Derange only with safe ES pool.'],
       ['Finish chaos/ES/recharge targets; jewel sockets for ES+damage.'],
-      'Eldritch Empowerment online once ES sustain its sacrifice.',
+      'Eldritch Empowerment + Crystalline Phylactery online once ES pool/recharge and jewel are ready.',
       'Chaos resistance toward cap for red maps/pinnacle.',
       'Same rotation; boss speed from Decay timing + gear levels.',
       'Untested exact DPS/temp — measure boss time + GPU temp before calling it best.',
@@ -304,7 +309,11 @@ build = {
  'passive': ('Witch chaos-DoT/ES core (Raw Power, Potent Incantation, Lingering Horror, Void, Dark Entries, '
              'Whispers of Doom, Decay notables Apostle of Decay/Necrolyte, ES/recharge stack). '
              'Attribute nodes: Intelligence default, Dex/Str only for requirements. '
-             'Ascendancy Soulless Form -> Eternal Life -> Crystalline Phylactery -> Eldritch Empowerment.'),
+             'Ascendancy Soulless Form -> Eternal Life -> Eldritch Empowerment -> Crystalline Phylactery '
+             '(Eldritch: 5% max ES sacrifice per spell for 30% more damage, recharge uninterrupted, '
+             'trial 3 only when ES pool/recharge ready else swap 3/4; Crystalline: basic jewel 100% '
+             'increased effect, best ES+chaos+cast speed, 50% more mana cost if no ES, Rupture the Soul '
+             'temporary if no good jewel).'),
  'tags': ['chaos', 'original', 'untested', 'gpu-light', 'relax', 'decay', 'soulrend'],
  'verification': ('Custom synthesis researched 2026-12-24 (patch 1.0.1): poe2db.tw name/req checks '
                   '(Persistence does not exist — Prolonged Duration correction), Mobalytics ED Lich guide '
@@ -338,10 +347,10 @@ build = {
                'L31 Dark Effigy + Despair boss kit; Whispers of Doom for two curses.',
                'L33 Rending Staff (req 33/60 Int) unlocks Soulrend; ~L40 Atziri\'s Disdain (req 40/58 Int).',
                'Maps: drop Bonestorm/Unearth completely for GPU safety.'],
-  'ascendancyOrder': ['1. Soulless Form (mana regen + defence)',
-                      "2. Eternal Life (core Lich defence; stronger with Atziri's Disdain + Heavy Buffer)",
-                      '3. Crystalline Phylactery (defence first — relax version; some guides take Eldritch Empowerment 3rd for damage)',
-                      '4. Eldritch Empowerment (damage last; only once ES sustain its ES sacrifice)'],
+  'ascendancyOrder': ['Soulless Form (mana regen + defence)',
+                      "Eternal Life (core Lich defence; stronger with Atziri's Disdain + Heavy Buffer)",
+                      'Eldritch Empowerment (trial 3: sacrifice 5% of max Energy Shield per spell for 30% more damage, does not interrupt recharge; take only when ES pool/recharge ready, otherwise swap 3/4 with Crystalline Phylactery)',
+                      'Crystalline Phylactery (trial 4: socket a basic jewel with 100% increased effect; best jewel Energy Shield + chaos damage + cast speed; 50% more mana cost if you have no Energy Shield; Rupture the Soul temporary alternative if no good jewel)'],
   'passivePriorities': ['Chaos core: Raw Power, Potent Incantation, Lingering Horror, Void, Dark Entries',
                         'Whispers of Doom for Despair + Temporal Chains together (by Act 3)',
                         'Decay notables Apostle of Decay + Necrolyte; Wither Away + Pure Chaos',

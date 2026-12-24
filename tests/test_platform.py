@@ -962,6 +962,16 @@ class TestSoulBankLich(unittest.TestCase):
             self.assertIn(needle, text)
         self.assertNotIn('"Persistence"', text)  # does not exist in 1.0.1
         d = b["detail"]
+        # ascendancy order matches checked ED Lich guides (Jack approved fix)
+        order = d["ascendancyOrder"]
+        self.assertTrue(order[2].startswith("Eldritch Empowerment"), order)
+        self.assertTrue(order[3].startswith("Crystalline Phylactery"), order)
+        self.assertIn("Eldritch Empowerment -> Crystalline Phylactery", b["passive"])
+        self.assertNotIn("Crystalline Phylactery -> Eldritch Empowerment", text)
+        for needle in ("5% of max Energy Shield", "30% more damage",
+                       "does not interrupt recharge", "swap 3/4",
+                       "100% increased effect", "Rupture the Soul"):
+            self.assertIn(needle, text)
         self.assertEqual([g["skill"] for g in d["gemLinks"]],
                          ["Essence Drain", "Contagion", "Soulrend", "Dark Effigy",
                           "Despair", "Blasphemy", "Soul Extraction"])
