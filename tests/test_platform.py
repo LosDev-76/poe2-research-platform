@@ -1024,6 +1024,46 @@ class TestSoulBankLich(unittest.TestCase):
         self.assertFalse(any("gameplaySteps" in x.get("detail", {}) for x in others))
 
 
+
+class TestIconTooltips(unittest.TestCase):
+    """Jack 2026-12-25: hover/tap/focus tooltip (name + detail) on all icons."""
+
+    def test_tooltip_system_and_surfaces(self):
+        js = (ROOT / "assets/app.js").read_text(encoding="utf-8")
+        css = (ROOT / "assets/styles.css").read_text(encoding="utf-8")
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        # one reusable system: data-tip stamps + single element + delegation
+        for needle in ("function makeTip", "function tipLookup", "function tipAttrs",
+                       "function wireIconTooltips", "icon-tooltip",
+                       'closest("[data-tip]")', "wireIconTooltips(); iconTipHide();"):
+            self.assertIn(needle, js)
+        # interaction modes: hover delay, touch tap toggle, focus, Esc, close
+        for needle in ('"mouseover"', '"mouseout"', '"focusin"', '"focusout"',
+                       '"click"', '"Escape"', "iconTipPinned", "hover: none",
+                       "aria-describedby", 'data-tip-mode="hover"'):
+            self.assertIn(needle, js)
+        # viewport clamp/flip + pointer-events none + theme
+        for needle in ("window.innerWidth-w-pad", "window.innerHeight-h-pad",
+                       "below", ".icon-tooltip{position:fixed",
+                       "pointer-events:none", "[data-tip]:focus-visible"):
+            self.assertIn(needle, js + css)
+        # every icon renderer stamps a tooltip; no native title= left in app
+        self.assertIn("const attrs = tipAttrs(e.name", js)          # entryIcon
+        self.assertIn("const gemIcon = (name,cls=", js)
+        self.assertIn('kind:"Skill slot · "+key', js)              # skill bar HUD
+        self.assertIn('kind:"Support gem"', js)                    # sockets
+        self.assertIn("Empty support socket", js)
+        self.assertIn("const attrs=tipAttrs(i.name,{entry:i})", js)  # item art
+        self.assertIn("{name:b.name,entry:b}", js)                  # bosses
+        self.assertIn("{name:m.name,entry:m}", js)                  # mechanics
+        self.assertNotIn(' title="', js)
+        self.assertIn("data-tip=", html)                           # brand mark
+        # content resolved from existing data sections, not invented
+        for needle in ("D.skills", "D.items", "D.crafting", "D.bosses",
+                       "D.mechanics", "supportUse", "skillUse"):
+            self.assertIn(needle, js)
+
+
 class TestServer(unittest.TestCase):
     def test_api_smoke(self):
         import server as srv

@@ -11,6 +11,232 @@ const D = window.POE2_DATA;
 const $ = (s, el=document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
+/* ================= icon tooltips (Jack 2026-12-25) =================
+   One reusable system for every icon surface: hover (desktop), tap
+   (touch), keyboard focus. Content comes only from existing site data
+   plus the context each renderer passes in — nothing invented.
+   Renderers stamp data-tip JSON via tipAttrs(); a single fixed tooltip
+   element + event delegation serves dynamically rendered content. */
+const tipClean = name => String(name||"").replace(/\s*\(.*\)\s*$/,"").trim()
+  .split(" / ")[0].split(" + ")[0].split(" -> ")[0].split(" — ")[0].trim()
+  .replace(/\s*\(.*\)\s*$/,"").trim();
+const tipBase = name => tipClean(name).replace(/\s+(I|II|III|IV|V)$/,"").trim();
+const tipShort = (t,n=26) => { const w=String(t||"").split(/\s+/).filter(Boolean);
+  return w.length>n ? w.slice(0,n).join(" ")+"…" : w.join(" "); };
+let TIP_INDEX = null;
+function tipIndex(){
+ if(TIP_INDEX) return TIP_INDEX;
+ const byName = list => { const m=new Map();
+  (list||[]).forEach(e=>{ if(e&&e.name&&!m.has(e.name)) m.set(e.name,e); }); return m; };
+ const supportUse = new Map(), skillUse = new Map();
+ (D.builds||[]).forEach(b=>((b.detail||{}).gemLinks||[]).forEach(gl=>{
+  const sk=tipClean(gl.skill);
+  if(!skillUse.has(sk)) skillUse.set(sk,[]);
+  skillUse.get(sk).push({build:b.name,note:gl.notes||gl.note||"",
+    supports:(gl.supports||[]).join(", ")});
+  (gl.supports||[]).forEach(s=>{ const key=tipBase(s);
+   if(!supportUse.has(key)) supportUse.set(key,new Set());
+   supportUse.get(key).add(sk); });
+ }));
+ const gdItems=(D.guideDetail||{}).items||{};
+ const gdRes=(D.guideDetail||{}).resistances||{};
+ const gdCharms=(D.guideDetail||{}).charms||{};
+ TIP_INDEX = {
+  skills: byName(D.skills), items: byName([...(D.items||[]),...(gdItems.extraEntries||[])]),
+  crafting: byName(D.crafting), bosses: byName(D.bosses),
+  mechanics: byName(D.mechanics), farming: byName(D.farming),
+  passive: byName(D.passiveTree),
+  resist: byName([...(gdRes.essences||[]),...(gdRes.runes||[]),...(gdRes.maxResist||[])]),
+  charms: byName([...(gdCharms.bases||[]),...(gdCharms.alternatives||[])]),
+  builds: byName(D.builds), supportUse, skillUse,
+ };
+ return TIP_INDEX;
+}
+function tipLookup(name){
+ const idx=tipIndex(), clean=tipClean(name), base=tipBase(name);
+ const find=map=>map.get(clean)||map.get(base)||
+  [...map.values()].find(e=>e.name&&e.name.length>3&&
+   (clean.startsWith(e.name)||tipClean(e.name)===clean||tipClean(e.name)===base));
+ const sk=find(idx.skills);
+ if(sk) return {kind:`${sk.type||"Active"} skill gem`,
+   lines:[sk.role||sk.note, sk.weapon||sk.tags?`${sk.weapon||""}${sk.weapon&&sk.tags?" · ":""}${sk.tags||""}`:"",
+     sk.scaling?`Scaling: ${sk.scaling}`:"",
+     (sk.synergies||[])[0]?`Synergy: ${sk.synergies[0]}`:""]};
+ const it=find(idx.items);
+ if(it){ const d=it.detail||{};
+  return {kind:`Item${it.slot?` · ${it.slot}`:""}${d.baseType?` · ${d.baseType}`:""}`,
+   lines:[d.requirements?`Requires ${d.requirements}`:"",
+     d.grantedSkill?`Grants skill: ${d.grantedSkill}`:"",
+     d.implicit||"", ...(d.mods||[]).slice(0,3),
+     it.whyItMatters||it.note||"", it.whoUses?`Who uses it: ${it.whoUses}`:""]}; }
+ const cr=find(idx.crafting);
+ if(cr) return {kind:"Crafting currency", lines:[cr.effect]};
+ const ch=find(idx.charms);
+ if(ch) return {kind:"Charm", lines:[
+   ch.level?`Level ${ch.level}${ch.stage?` · ${ch.stage}`:""}`:"",
+   ch.trigger?`Trigger: ${ch.trigger}`:"", ch.effect||ch.gives||"",
+   ch.charges?`Charges ${ch.charges} · ${ch.uses} use(s)`:""]};
+ const rs=find(idx.resist);
+ if(rs) return {kind:"Resistance source", lines:[rs.gives]};
+ const bo=find(idx.bosses);
+ if(bo) return {kind:"Boss", lines:[bo.where, bo.test?`Tests: ${bo.test}`:"",
+   bo.rewards?`Rewards: ${bo.rewards}`:"", (bo.tips||[])[0]||""]};
+ const me=find(idx.mechanics);
+ if(me) return {kind:"Mechanic", lines:[me.detail,
+   me.numbers?`Numbers: ${me.numbers}`:"", (me.playerTips||[])[0]||""]};
+ const fa=find(idx.farming);
+ if(fa) return {kind:"Farming", lines:[fa.detail]};
+ const pa=find(idx.passive);
+ if(pa) return {kind:"Passive tree", lines:[pa.detail]};
+ const bu=find(idx.builds);
+ if(bu) return {kind:`${bu.tier} tier build · ${bu.class} · ${bu.ascendancy}`,
+   lines:[`Main skill: ${bu.mainSkill}`,
+     `Budget ${bu.budget} · Difficulty ${bu.difficulty} · Mapping ${bu.mapping}/5 · Bossing ${bu.bossing}/5`,
+     bu.summary]};
+ if(idx.supportUse.has(clean)||idx.supportUse.has(base)){
+  const used=[...(idx.supportUse.get(clean)||idx.supportUse.get(base)||[])].slice(0,4);
+  return {kind:"Support gem",
+   lines:[used.length?`Supports: ${used.join(", ")}`:""]}; }
+ if(idx.skillUse.has(clean)){
+  const use=idx.skillUse.get(clean)[0];
+  return {kind:"Skill gem", lines:[use.note,
+    use.supports?`Supports: ${use.supports}`:"",
+    `Used in: ${use.build}`]}; }
+ if((D.gemIcons||{})[clean]||(D.gemIcons||{})[base])
+  return {kind:"Gem / item icon", lines:[]};
+ return {kind:"", lines:[]};
+}
+/* opts: {name, kind, lines[], source, hoverOnly, entry} — explicit
+   context lines come first, data lookup fills the rest. */
+function makeTip(name, opts={}){
+ const display=String(opts.name||name||"Icon").trim();
+ const e=opts.entry||{};
+ const entryLines=[
+  e.role||e.effect||e.gives||e.targetMods||"",
+  e.req?`Requires ${e.req}`:"",
+  e.minStats?`Minimum stats: ${e.minStats}`:"",
+  e.why?`Why: ${e.why}`:"", e.downside?`Downside: ${e.downside}`:"",
+  e.price?`Price: ${e.price}`:"",
+  e.slot&&e.name&&e.slot!==e.name?`Slot: ${e.slot}`:"",
+  e.status?`Status: ${e.status}`:"",
+  e.detail&&typeof e.detail==="string"?e.detail:"",
+  e.note||"", e.where||"", e.test?`Tests: ${e.test}`:"",
+  e.rewards?`Rewards: ${e.rewards}`:"",
+  e.numbers?`Numbers: ${e.numbers}`:"",
+  e.bases?`Bases: ${e.bases}`:"",
+  (e.mustHave||[]).length?`Must have: ${e.mustHave.join(" · ")}`:"",
+  e.budget?`Budget: ${e.budget}`:"", e.endgame?`Endgame: ${e.endgame}`:"",
+  (e.lines||[]).length?e.lines.join(" · "):"", e.tip||"",
+  e.trigger?`Trigger: ${e.trigger}`:"",
+  e.charges?`Charges ${e.charges} · ${e.uses} use(s)`:"",
+  e.level&&e.trigger?`Level ${e.level}${e.stage?` · ${e.stage}`:""}`:"",
+  e.priorities?`Priorities: ${e.priorities}`:"",
+  e.budgetOption?`Budget: ${e.budgetOption}`:"",
+  e.endgameOption?`Endgame: ${e.endgameOption}`:"",
+ ];
+ const look=tipLookup(display);
+ const seen=new Set(), lines=[];
+ [...(opts.lines||[]),...entryLines,...(look.lines||[])].forEach(l=>{
+  const text=tipShort(String(l||"").trim());
+  if(!text) return;
+  const key=text.toLowerCase().slice(0,60);
+  if(seen.has(key)) return; seen.add(key); lines.push(text);
+ });
+ return {name:display, kind:opts.kind||look.kind||"Icon",
+   lines:lines.slice(0,5), source:opts.source||e.iconSource||""};
+}
+function tipAttrs(name, opts={}){
+ const tip=makeTip(name,opts);
+ const aria=[tip.name,tip.kind,...tip.lines].filter(Boolean).join(". ");
+ return ` data-tip="${esc(JSON.stringify(tip))}"${opts.hoverOnly?' data-tip-mode="hover"':""}`+
+  `${opts.noTab?"":' tabindex="0"'} aria-label="${esc(aria)}"`;
+}
+const tipHost = (inner,name,opts={},cls="") =>
+ `<span class="tip-host${cls?" "+cls:""}"${tipAttrs(name,opts)}>${inner}</span>`;
+let iconTipEl=null, iconTipHost=null, iconTipTimer=null, iconTipPinned=false;
+function iconTipShow(host){
+ const raw=host&&host.dataset&&host.dataset.tip; if(!raw) return;
+ let tip; try{ tip=JSON.parse(raw); }catch(e){ return; }
+ if(!iconTipEl){
+  iconTipEl=document.createElement("div");
+  iconTipEl.id="icon-tooltip"; iconTipEl.className="icon-tooltip";
+  iconTipEl.setAttribute("role","tooltip"); iconTipEl.hidden=true;
+  document.body.appendChild(iconTipEl);
+ }
+ iconTipHost=host;
+ iconTipEl.innerHTML=`<div class="icon-tip-name">${esc(tip.name)}</div>`+
+  (tip.kind?`<div class="icon-tip-kind">${esc(tip.kind)}</div>`:"")+
+  (tip.lines&&tip.lines.length
+    ?`<ul class="icon-tip-lines">${tip.lines.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:"")+
+  (tip.source?`<div class="icon-tip-source">Icon: ${esc(tip.source)}</div>`:"");
+ iconTipEl.hidden=false;
+ host.setAttribute("aria-describedby","icon-tooltip");
+ const r=host.getBoundingClientRect(), gap=10, pad=8;
+ const w=Math.min(330,window.innerWidth-pad*2);
+ iconTipEl.style.width=w+"px";
+ const h=iconTipEl.offsetHeight;
+ let x=r.left+r.width/2-w/2;
+ x=Math.max(pad,Math.min(x,window.innerWidth-w-pad));
+ let y=r.top-h-gap, below=false;
+ if(y<pad){ y=r.bottom+gap; below=true; }
+ y=Math.max(pad,Math.min(y,window.innerHeight-h-pad));
+ iconTipEl.style.left=x+"px"; iconTipEl.style.top=y+"px";
+ iconTipEl.classList.toggle("below",below);
+}
+function iconTipHide(){
+ clearTimeout(iconTipTimer); iconTipTimer=null; iconTipPinned=false;
+ if(iconTipHost) iconTipHost.removeAttribute("aria-describedby");
+ iconTipHost=null;
+ if(iconTipEl) iconTipEl.hidden=true;
+}
+function iconTipQueue(host,delay=180){
+ clearTimeout(iconTipTimer);
+ iconTipTimer=setTimeout(()=>iconTipShow(host),delay);
+}
+function wireIconTooltips(){
+ if(wireIconTooltips.done) return; wireIconTooltips.done=true;
+ let lastPointer="mouse";
+ document.addEventListener("pointerdown",e=>{ lastPointer=e.pointerType||"mouse"; },true);
+ document.addEventListener("mouseover",e=>{
+  const host=e.target.closest&&e.target.closest("[data-tip]");
+  if(!host||host===iconTipHost) return;
+  if(window.matchMedia("(hover: none)").matches) return;
+  iconTipQueue(host);
+ });
+ document.addEventListener("mouseout",e=>{
+  const host=e.target.closest&&e.target.closest("[data-tip]");
+  if(!host||iconTipPinned) return;
+  if(host.contains(e.relatedTarget)) return;
+  clearTimeout(iconTipTimer);
+  if(host===iconTipHost) iconTipHide();
+ });
+ document.addEventListener("focusin",e=>{
+  const host=e.target.closest&&e.target.closest("[data-tip]");
+  if(host) iconTipQueue(host,60);
+ });
+ document.addEventListener("focusout",e=>{
+  const host=e.target.closest&&e.target.closest("[data-tip]");
+  if(host&&host===iconTipHost&&!iconTipPinned) iconTipHide();
+ });
+ document.addEventListener("click",e=>{
+  const host=e.target.closest&&e.target.closest("[data-tip]");
+  const touch=lastPointer==="touch"||lastPointer==="pen"||
+    window.matchMedia("(hover: none)").matches;
+  if(!touch){ if(!host) iconTipHide(); return; }
+  if(!host||host.dataset.tipMode==="hover"){ iconTipHide(); return; }
+  e.preventDefault(); e.stopPropagation();
+  if(host===iconTipHost&&iconTipPinned) iconTipHide();
+  else { iconTipShow(host); iconTipPinned=true; }
+ },true);
+ document.addEventListener("keydown",e=>{
+  if(e.key==="Escape") iconTipHide();
+ });
+ window.addEventListener("scroll",()=>{ if(!iconTipPinned) iconTipHide(); },
+   {passive:true,capture:true});
+ window.addEventListener("resize",iconTipHide);
+}
+
+
 /* ================= original glyph set (64x64, stroke icons) ================= */
 const G = {
  crossbow:'<path d="M10 22 Q32 8 54 22"/><path d="M10 22 L54 22"/><path d="M32 14 L32 50"/><path d="M24 50 L40 50"/><path d="M32 22 L32 38"/><path d="M26 34 L32 40 L38 34"/>',
@@ -165,29 +391,32 @@ function banner(glyphName, deep, bright, accent, cls="art-banner", label=""){
   <g transform="translate(92,34) scale(.78)" opacity=".5">${glyph(glyphName,accent||bright,2.6)}</g>
  </svg>`;
 }
-function medallion(glyphName, deep, bright, cls="medallion"){
+function medallion(glyphName, deep, bright, cls="medallion", tipOpts=null){
  const id = "m"+(++uid);
- return `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true">
+ const svg = `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true">
   <defs><radialGradient id="${id}" cx=".38" cy=".32" r=".95">
    <stop offset="0" stop-color="${deep}"/><stop offset="1" stop-color="#10131b"/></radialGradient></defs>
   <circle cx="32" cy="32" r="30" fill="url(#${id})" stroke="${bright}" stroke-width="2"/>
   <circle cx="32" cy="32" r="25.5" fill="none" stroke="${bright}" stroke-width="1" opacity=".45"/>
   <g transform="translate(13,13) scale(.6)">${glyph(glyphName,bright,3.6)}</g></svg>`;
+ return tipOpts ? tipHost(svg, tipOpts.name||"Icon", tipOpts) : svg;
 }
 const buildArt = b => { const [deep,bright,accent] = artForClass(b.class);
   return banner(keyArt(b.mainSkill+" "+b.name)[0], deep, bright, accent, "art-banner", b.name+" artwork"); };
-const buildMedallion = b => { const [deep,bright] = artForClass(b.class);
-  return medallion(keyArt(b.mainSkill+" "+b.name)[0], deep, bright, "medallion sm"); };
+const buildMedallion = (b,hoverOnly=false) => { const [deep,bright] = artForClass(b.class);
+  return medallion(keyArt(b.mainSkill+" "+b.name)[0], deep, bright, "medallion sm",
+   {name:b.name, hoverOnly}); };
 /* ================= hybrid art: real game icons + SVG fallback =================
    Jack's decision 2026-12-15 (informed of the GGG Terms grey area): real icons
    ONLY for skill gems, items/uniques, currency/crafting orbs, hotlinked from
    PoE2 Wiki / ExileData (per-entry iconSource in data). Banners/emblems stay
    original SVG. Offline or dead link: img removes itself, medallion remains. */
-function entryIcon(e, cls=""){
+function entryIcon(e, cls="", tipOpts={}){
  const [g,deep,bright] = keyArt(e.name);
  const med = medallion(g,deep,bright,"medallion"+(cls?" "+cls:""));
- if(!e.iconUrl) return med;
- return `<span class="icon-wrap${cls?" "+cls:""}" title="${esc(e.iconSource||"Game icon")}">${med}<img class="game-icon" src="${esc(e.iconUrl)}" alt="${esc(e.name)} game icon" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>`;
+ const attrs = tipAttrs(e.name, {...tipOpts, entry:{...e, ...(tipOpts.entry||{})}});
+ if(!e.iconUrl) return `<span class="icon-wrap${cls?" "+cls:""}"${attrs}>${med}</span>`;
+ return `<span class="icon-wrap${cls?" "+cls:""}"${attrs}>${med}<img class="game-icon" src="${esc(e.iconUrl)}" alt="${esc(e.name)} game icon" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>`;
 }
 const skillByName = name => {
  const clean = String(name||"").replace(/\s*\(.*\)\s*$/,"").trim();
@@ -236,9 +465,11 @@ const gd = sec => (D.guideDetail||{})[sec]||{};
 
 
 /* ================= shared bits ================= */
-const tierBadge = t => `<span class="tier tier-${esc(t)}" title="${esc(t)} tier">${esc(t)}</span>`;
+const tierBadge = t => `<span class="tier tier-${esc(t)}"${tipAttrs(t+" tier",{kind:"Build tier",
+ lines:[{S:"Top tier — strongest starters in current research.",A:"Strong tier — proven, slightly below top.",
+  B:"Solid tier — viable, more investment or narrower use.",C:"Weak tier — niche or underperforming in current research."}[t]||"Tier from current research; hotfixes move tiers."]})}>${esc(t)}</span>`;
 const kindTag = e => `<span class="tag">${esc(KIND_LABEL[e.kind]||e.kind||"")}</span><span class="tag">Confidence: ${esc(cap(e.confidence||"?"))}</span>`;
-const score = n => `<span class="score" title="${n}/5" aria-label="${n} of 5">${"●".repeat(n)}<span class="off">${"●".repeat(5-n)}</span></span>`;
+const score = n => `<span class="score"${tipAttrs(n+" of 5",{kind:"Build score",lines:["5 is strongest in current research."]})}>${"●".repeat(n)}<span class="off">${"●".repeat(5-n)}</span></span>`;
 const bar = (label,n) => `<div class="bar-row"><span class="bar-label">${label}</span>
   <span class="bar" role="img" aria-label="${label} ${n} of 5"><i style="width:${n*20}%"></i></span><span class="bar-val">${n}/5</span></div>`;
 const pills = b => `<span class="pill ${b.budget==="Low"?"good":""}">Budget <b>${esc(b.budget)}</b></span>
@@ -260,7 +491,7 @@ const SECTIONS = [
  ["control","Research Control Panel","eye","Control","System"]
 ];
 $("#nav").innerHTML = SECTIONS.map(([id,label,g,short,group],i)=>
- `${i===0||SECTIONS[i-1][4]!==group?`<div class="nav-group" aria-hidden="true">${group}</div>`:""}<a href="#/${id}" data-nav="${id}" aria-label="${label}"><svg viewBox="0 0 64 64" aria-hidden="true">${glyph(g,"currentColor",4)}</svg><span>${short}</span></a>`).join("");
+ `${i===0||SECTIONS[i-1][4]!==group?`<div class="nav-group" aria-hidden="true">${group}</div>`:""}<a href="#/${id}" data-nav="${id}"${tipAttrs(label,{kind:"Section",hoverOnly:true,noTab:true,lines:["Open the "+label+" section."]})}><svg viewBox="0 0 64 64" aria-hidden="true">${glyph(g,"currentColor",4)}</svg><span>${short}</span></a>`).join("");
 $("#version-badge").textContent = `PoE 2 ${D.meta.gameVersion} · ${D.meta.league}`;
 $("#brand-sub").textContent = `${D.meta.gameVersion} · ${D.meta.league}`;
 $("#researched-at").textContent = D.meta.researchedAt;
@@ -317,8 +548,9 @@ function bigItemArt(i){
  const [g,deep,bright]=keyArt(i.name);
  const med=medallion(g,deep,bright,"medallion item-med");
  const url=i.bigIconUrl||i.iconUrl;
- if(!url) return `<div class="item-art">${med}</div>`;
- return `<div class="item-art" title="${esc(i.iconSource||"Game icon")}">${med}<img class="item-img" src="${esc(url)}" alt="${esc(i.name)} game item image" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>`;
+ const attrs=tipAttrs(i.name,{entry:i});
+ if(!url) return `<div class="item-art"${attrs}>${med}</div>`;
+ return `<div class="item-art"${attrs}>${med}<img class="item-img" src="${esc(url)}" alt="${esc(i.name)} game item image" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>`;
 }
 function itemTooltip(i){
  const d=i.detail||{};
@@ -446,7 +678,7 @@ function gemIconEntry(name){
  if(sk && sk.iconUrl) return {name:clean, iconUrl:sk.iconUrl, iconSource:sk.iconSource};
  return {name:clean};
 }
-const gemIcon = (name,cls="") => entryIcon(gemIconEntry(name),cls);
+const gemIcon = (name,cls="",tipOpts={}) => entryIcon(gemIconEntry(name),cls,tipOpts);
 const SUPPORT_COLORS = [
  [/fire|ignite|rage|brutal|melee|close combat|heft|overpower|armour|stun|slam|ancestral|war|blood|life|strength/i,"#e06a5e"],
  [/cold|ice|frost|freeze|lightning|chaos|spell|cast|curse|arcane|mana|clarity|elemental|penetration|exposure|efficiency|duration|area|concentrated|magnified|intelligence/i,"#84b3e8"],
@@ -465,15 +697,21 @@ function socketRow(supports, opts={}){
  let html = `<div class="socket-row${opts.mini?" mini":""}" role="list" aria-label="Support sockets">`;
  shown.forEach((s,i)=>{
   const e = gemIconEntry(s);
+  const pickWhy=opts.build?((opts.build.detail||{}).gemPickOrder||[])
+   .find(p=>p.gemType==="support"&&tipBase(p.pick.split(",")[0])===tipBase(s)&&
+     cleanGem(p.forSkill||"")===cleanGem(opts.skill||"")):null;
+  const attrs=tipAttrs(s,{kind:"Support gem",
+   lines:[opts.skill?`Socketed in ${cleanGem(opts.skill)}`:"",`Socket ${i+1} of ${total}`,
+     pickWhy?pickWhy.why:""]});
   const inner = e.iconUrl
-   ? `<span class="socket filled" title="${esc(s)}"><img src="${esc(e.iconUrl)}" alt="${esc(s)} support icon" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"><i class="socket-init" style="color:${supportColor(s)}">${esc(s.trim()[0]||"?")}</i></span>`
-   : `<span class="socket filled noimg" title="${esc(s)}"><i class="socket-init" style="color:${supportColor(s)}">${esc(s.trim()[0]||"?")}</i></span>`;
+   ? `<span class="socket filled"${attrs}><img src="${esc(e.iconUrl)}" alt="${esc(s)} support icon" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"><i class="socket-init" style="color:${supportColor(s)}">${esc(s.trim()[0]||"?")}</i></span>`
+   : `<span class="socket filled noimg"${attrs}><i class="socket-init" style="color:${supportColor(s)}">${esc(s.trim()[0]||"?")}</i></span>`;
   html += `${i?'<span class="socket-link" aria-hidden="true"></span>':""}<span class="socket-cell" role="listitem">${inner}<span class="socket-name">${esc(s)}</span></span>`;
  });
  for(let n=shown.length+1;n<=total;n++){
   const ord=n===1?"1st":n===2?"2nd":n===3?"3rd":n+"th";
   const hint=n<=2?"empty socket":`${ord} slot · ${orbFor(n).split(" ")[0]} orb`;
-  html += `${n>1?'<span class="socket-link dim" aria-hidden="true"></span>':""}<span class="socket-cell empty"><span class="socket empty-ring" title="${n<=2?"Empty support socket":ord+" slot: "+orbFor(n)}"></span><span class="socket-name faint">${hint}</span></span>`;
+  html += `${n>1?'<span class="socket-link dim" aria-hidden="true"></span>':""}<span class="socket-cell empty"><span class="socket empty-ring"${tipAttrs("Empty support socket",{kind:"Support socket",lines:[n<=2?"Free socket — add a support gem.":ord+" socket needs a "+orbFor(n)+".",opts.skill?`For ${cleanGem(opts.skill)}`:""]})}></span><span class="socket-name faint">${hint}</span></span>`;
  }
  return html + "</div>";
 }
@@ -523,12 +761,16 @@ function gemPanelRow(gl,b){
  if(meta.weaponSet) chips.push(`<span class="gem-chip weapon">Weapon Set ${esc(meta.weaponSet)}</span>`);
  else chips.push(`<span class="gem-chip weapon dim">Weapon Set: not specified</span>`);
  const spiritHtml=meta.spirit!==null
-  ? `<span class="spirit-reserve" title="Spirit reserved while active"><i class="spirit-orb" aria-hidden="true"></i>${meta.spirit} Spirit</span>
-     <span class="gem-toggle on" title="Right-click in game to toggle">ON</span>`:"";
+  ? `<span class="spirit-reserve"${tipAttrs("Spirit",{kind:"Reserved resource",lines:[meta.spirit+" Spirit reserved while this skill is active.","Right-click the skill in game to toggle it ON/OFF."]})}><i class="spirit-orb" aria-hidden="true"></i>${meta.spirit} Spirit</span>
+     <span class="gem-toggle on">ON</span>`:"";
  const note=[gl.notes,gl.note].filter(Boolean).join(" ");
  return `<article class="gem-row${meta.spirit!==null?" is-spirit":""}">
   <div class="gem-row-main">
-   <span class="skill-socket${meta.spirit!==null?" spirit":""}" title="${esc(gl.skill)}">${gemIcon(gl.skill,"lg")}</span>
+   <span class="skill-socket${meta.spirit!==null?" spirit":""}">${gemIcon(gl.skill,"lg",
+     {kind:meta.role+" skill gem",lines:[note,
+       supports.length?`Supports: ${supports.join(", ")}`:"",
+       meta.spirit!==null?meta.spirit+" Spirit reserved while ON":"",
+       meta.level?`Level ${meta.level}`:"",meta.tier?`Tier ${meta.tier}`:""]})}</span>
    <div class="gem-row-title"><h3>${esc(gl.skill)}</h3>
     <div class="gem-chips">${chips.join("")}</div>
     ${spiritHtml?`<div class="gem-spirit-line">${spiritHtml}</div>`:""}
@@ -536,7 +778,7 @@ function gemPanelRow(gl,b){
   </div>
   <div class="gem-row-supports">
    <div class="gem-supports-label">Support sockets <span>${supports.length}/${total}</span></div>
-   ${socketRow(supports,{total})}
+   ${socketRow(supports,{total,skill:gl.skill,build:b})}
    ${note?`<p class="gem-note">${esc(shortLine(note,18))}</p>
    ${note.split(/\s+/).length>18?more("Full note",`<p class="small">${esc(note)}</p>`):""}`:""}
   </div>
@@ -549,11 +791,12 @@ function skillBarPanel(b){
  const byKey={}; bar.slots.forEach(s=>{byKey[s.key]=s;});
  const cell=key=>{
   const s=byKey[key];
-  if(!s) return `<div class="skill-slot empty" role="listitem" aria-label="${esc(key)} empty slot" title="${esc(key)} — empty">
+  if(!s) return `<div class="skill-slot empty" role="listitem"${tipAttrs(key+" — empty slot",{kind:"Skill slot",lines:["No skill assigned to this key in the suggested layout."]})}>
     <span class="skill-slot-icon empty-icon" aria-hidden="true"></span>
     <span class="skill-slot-key">${esc(key)}</span></div>`;
-  return `<div class="skill-slot" role="listitem" title="${esc(key)} — ${esc(cleanGem(s.skill))} · ${esc(s.stage)} · ${esc(s.use)}">
-    <span class="skill-slot-icon">${gemIcon(s.skill,"")}</span>
+  return `<div class="skill-slot" role="listitem">
+    <span class="skill-slot-icon">${gemIcon(s.skill,"",{kind:"Skill slot · "+key,
+      lines:[s.use,s.stage?`Stage: ${s.stage}`:"",`Press ${key}`]})}</span>
     <span class="skill-slot-key">${esc(key)}</span></div>`;
  };
  const extras=bar.slots.filter(s=>/^(Ctrl\+|Auto)/.test(s.key));
@@ -571,12 +814,12 @@ function skillBarPanel(b){
   </div>
   ${extras.length?`<div class="hud-extras" aria-label="Second skill set and automatic skills">
    <span class="hud-extras-label">Ctrl set / auto</span>
-   ${extras.map(s=>`<span class="hud-extra${s.key==="Auto"?" auto":""}" title="${esc(s.use)}">
-     ${gemIcon(s.skill,"")}<span class="skill-slot-key">${esc(s.key)}</span>
+   ${extras.map(s=>`<span class="hud-extra${s.key==="Auto"?" auto":""}">
+     ${gemIcon(s.skill,"",{kind:"Skill slot · "+s.key,lines:[s.use,s.stage?`Stage: ${s.stage}`:""]})}<span class="skill-slot-key">${esc(s.key)}</span>
      <b>${esc(cleanGem(s.skill))}</b><small>${esc(s.stage)}</small></span>`).join("")}
   </div>`:""}
   <ul class="hud-legend">
-   ${bar.slots.map(s=>`<li title="${esc(s.use)}"><span class="skill-slot-key">${esc(s.key)}</span>
+   ${bar.slots.map(s=>`<li><span class="skill-slot-key">${esc(s.key)}</span>
     <b>${esc(cleanGem(s.skill))}</b><small>${esc(s.stage)}</small></li>`).join("")}
   </ul>
   <p class="small muted">${esc(bar.note)}</p>
@@ -594,7 +837,9 @@ function gemLevelPanel(b){
   <div class="table-wrap"><table class="gem-level-table">
    <thead><tr><th>Skill</th><th>Priority</th><th>Action</th><th>Target level</th><th>Requirement</th><th>Quality (Prism)</th><th>Why</th></tr></thead>
    <tbody>${rows.map(r=>`<tr>
-    <td><span class="gem-level-skill">${gemIcon(r.skill,"")}<b>${esc(r.skill)}</b></span></td>
+    <td><span class="gem-level-skill">${gemIcon(r.skill,"",{kind:"Gem level-up",lines:[
+      `Priority: ${r.priority}`,`Action: ${r.action}`,`Target level: ${r.target}`,
+      `Requirement: ${r.requirement}`,`Quality: ${r.quality}`,r.why]})}<b>${esc(r.skill)}</b></span></td>
     <td><span class="lvl-badge ${badge(r.priority+" "+r.action)}">${esc(r.priority)}</span></td>
     <td>${esc(r.action)}</td><td>${esc(r.target)}</td>
     <td>${esc(r.requirement)}</td><td>${esc(r.quality)}</td>
@@ -661,7 +906,7 @@ function ascendancyChips(order){
   const name=a.split(" (")[0].split(" — ")[0];
   const note=(a.match(/\(([^)]*)\)/)||[])[1]||a.split(" — ")[1]||"";
   return `${i?'<span class="asc-arrow" aria-hidden="true">→</span>':""}
-  <span class="asc-step"><span class="asc-num">${i+1}</span><span><b>${esc(name)}</b>
+  <span class="asc-step"${tipAttrs(name,{kind:"Ascendancy node · pick "+(i+1),lines:[note,a!==name?a:""]})}><span class="asc-num">${i+1}</span><span><b>${esc(name)}</b>
   ${note?`<small>${esc(shortLine(note,9))}</small>`:""}</span></span>`;}).join("")}</div>`;
 }
 /* ---- Gameplay Steps tab (detail.gameplaySteps, Soul Bank Lich) ----
@@ -672,21 +917,21 @@ function ascendancyChips(order){
 function gameplayPanel(b){
  const g=b.detail&&b.detail.gameplaySteps;
  if(!g) return "";
- const skillRow=skills=>`<div class="game-skills">${(skills||[]).map((s,i)=>
+ const skillRow=(skills,ctx="")=>`<div class="game-skills">${(skills||[]).map((s,i)=>
   `${i?'<span class="asc-arrow" aria-hidden="true">→</span>':""}
-   <span class="game-skill">${gemIcon(s,"sm")}<b>${esc(s)}</b></span>`).join("")}</div>`;
+   <span class="game-skill">${gemIcon(s,"sm",{lines:[ctx?`Gameplay: ${ctx}`:""]})}<b>${esc(s)}</b></span>`).join("")}</div>`;
  const steps=arr=>`<ol class="game-steps">${(arr||[]).map((s,i)=>
   `<li><span class="step-num">${i+1}</span><span>${esc(s)}</span></li>`).join("")}</ol>`;
  const play=(g.play||[]).map(p=>`<article class="card game-card">
    <div class="game-head"><h3>${esc(p.title)}</h3><span class="tag">${esc(p.tag||"")}</span></div>
-   ${skillRow(p.skills)}${steps(p.steps)}
+   ${skillRow(p.skills,p.title)}${steps(p.steps)}
    ${p.rule?`<p class="game-rule"><b>Rule:</b> ${esc(p.rule)}</p>`:""}</article>`).join("");
  const rules=(g.rules||[]).map(r=>`<article class="card">
    <h3>${esc(r.mark||"✓")} ${esc(r.title)}</h3>${checkList(r.items,r.mark||"✓")}</article>`).join("");
  const early=(g.early||[]).map(e=>`<article class="card game-card">
    <div class="game-head"><h3><span class="tag game-band">${esc(e.band)}</span> ${esc(e.title)}</h3>
    <span class="tag">${esc(e.tag||"")}</span></div>
-   ${skillRow(e.skills)}
+   ${skillRow(e.skills,e.band+" "+e.title)}
    <h4>Press this</h4>${steps(e.press)}
    ${(e.check||[]).length?`<h4>Checklist</h4>${checkList(e.check)}</article>`:"</article>"}`).join("");
  return `<h2>Gameplay steps — exact buttons</h2>
@@ -760,17 +1005,23 @@ function roadmap(b){
   const picks=picksByStage[i].filter(p=>p.gemType!=="jeweller").slice(0,3);
   const pts=totalPts?Math.round(totalPts*frac[i]):0;
   return `<article class="card road-card">
-   <div class="road-head"><span class="road-node">${medallion(g,"#22283a","#d9b45c","medallion sm")}</span>
+   <div class="road-head"><span class="road-node">${medallion(g,"#22283a","#d9b45c","medallion sm",
+     {name:title,kind:"Roadmap stage "+(i+1),lines:[range]})}</span>
     <div><h3>${i+1}. ${title}</h3><div class="sub">${range}</div></div>
     ${pts?`<span class="pill road-pts">~${pts} passive pts</span>`:""}</div>
-   <div class="road-skill">${gemIcon(main.skill,"lg")}
+   <div class="road-skill">${gemIcon(main.skill,"lg",{kind:"Main skill",lines:[
+      `Stage: ${title} (${range})`,
+      (main.supports||[]).length?`Supports: ${(main.supports||[]).join(", ")}`:""]})}
     <div class="road-skill-body"><b>${esc(cleanGem(main.skill))}</b>
-    ${socketRow((main.supports||[]).slice(0,socketsAt[i]),{total:socketsAt[i],mini:true})}</div>
-    ${secondary.length?`<div class="road-secondary" title="Also running">${secondary.map(gl=>gemIcon(gl.skill,"sm")).join("")}</div>`:""}
+    ${socketRow((main.supports||[]).slice(0,socketsAt[i]),{total:socketsAt[i],mini:true,skill:main.skill})}</div>
+    ${secondary.length?`<div class="road-secondary">${secondary.map(gl=>gemIcon(gl.skill,"sm",
+      {kind:"Also running",lines:[gl.notes||gl.note||"",(gl.supports||[]).length?`Supports: ${gl.supports.join(", ")}`:""]})).join("")}</div>`:""}
    </div>
-   ${picks.length?`<div class="road-picks">${picks.map(p=>`${gemIcon(p.pick.split(",")[0].split(" then ")[0],"sm")}<span><b>${esc(shortLine(p.pick,7))}</b> <span class="faint">${esc(p.when)}</span></span>`).join("")}</div>`:""}
+   ${picks.length?`<div class="road-picks">${picks.map(p=>`${gemIcon(p.pick.split(",")[0].split(" then ")[0],"sm",
+     {kind:"Gem pick · "+p.when,lines:[p.pick,p.forSkill?`For ${p.forSkill}`:"",p.why]})}<span><b>${esc(shortLine(p.pick,7))}</b> <span class="faint">${esc(p.when)}</span></span>`).join("")}</div>`:""}
    ${asc?`<p class="road-asc"><span class="tag">Ascendancy</span> <b>${esc(asc.split(" (")[0].split(" — ")[0])}</b></p>`:""}
-   <div class="road-gear">${gearForStage(i).map(g=>`<span class="road-gear-slot">${entryIcon(g.icon,"sm")}<span><b>${esc(shortLine(g.slot,5))}</b>${g.chips.length?`<small>${esc(g.chips.join(" · "))}</small>`:""}</span></span>`).join("")}</div>
+   <div class="road-gear">${gearForStage(i).map(g=>`<span class="road-gear-slot">${entryIcon(g.icon,"sm",
+     {kind:"Gear · "+title,lines:g.chips})}<span><b>${esc(shortLine(g.slot,5))}</b>${g.chips.length?`<small>${esc(g.chips.join(" · "))}</small>`:""}</span></span>`).join("")}</div>
    ${checkList(checks)}
    ${!levelingByStage[i].length&&i<4?'<p class="small faint">Stage detail thin in guide — milestones above are general.</p>':""}
   </article>`;}).join("");
@@ -829,7 +1080,7 @@ const views = {
  },
  tiers(){
   const rows = ["S","A","B"].map(t=>`<div class="tier-row"><div class="tier-label tier-${t}">${t}</div><div class="tier-items">${
-    D.builds.filter(b=>b.tier===t).map(b=>`<a href="#/build/${esc(b.id)}">${buildMedallion(b)}<span>${esc(b.name)}<small>${esc(b.class)} · ${esc(b.ascendancy)}</small></span></a>`).join("")||'<span class="muted">—</span>'}</div></div>`).join("");
+    D.builds.filter(b=>b.tier===t).map(b=>`<a href="#/build/${esc(b.id)}">${buildMedallion(b,true)}<span>${esc(b.name)}<small>${esc(b.class)} · ${esc(b.ascendancy)}</small></span></a>`).join("")||'<span class="muted">—</span>'}</div></div>`).join("");
   const classes = D.classes.map(c=>{
    const [deep,bright,accent,g] = artForClass(c.name);
    return `<article class="card">${banner(g,deep,bright,accent,"art-banner",c.name+" heraldry")}
@@ -838,7 +1089,8 @@ const views = {
    <p class="card-line">${esc(shortLine(c.playstyle,14))}</p>
    <p><a class="planner-btn alt" href="#/gear/${esc(c.name)}">Gear: ${esc(c.name)}</a></p>
    <div class="bars">${bar("Beginner",c.beginner)}</div>
-   <div class="asc-chips">${c.ascendancies.map(a=>`<span class="asc-chip">${medallion(g,deep,bright,"medallion sm")}${esc(a)}</span>`).join("")}</div>
+   <div class="asc-chips">${c.ascendancies.map(a=>`<span class="asc-chip"${tipAttrs(a,{kind:c.name+" ascendancy",
+     lines:[c.playstyle,"Unlocked with Ascension Trial points (2 per trial, 8 total)."]})}>${medallion(g,deep,bright,"medallion sm")}${esc(a)}</span>`).join("")}</div>
    </article>`;}).join("");
   return `<div class="notice"><b>S</b> top · <b>A</b> strong · <b>B</b> solid — launch-week opinion, hotfixes move tiers. <a href="#/sources">Sources</a></div>
   ${rows}
@@ -883,7 +1135,8 @@ const views = {
       ["Stage 2 · Early maps",b.progression.earlyMaps,"map"],
       ["Stage 3 · Endgame",b.progression.endgame,"crown"]].map(([t,arr,g],i)=>`
     <article class="card stage">
-     <div class="stage-top"><span class="stage-num">${i+1}</span>${medallion(g,deep,bright,"medallion sm")}<h3>${t}</h3></div>
+     <div class="stage-top"><span class="stage-num">${i+1}</span>${medallion(g,deep,bright,"medallion sm",
+       {name:t,kind:"Progression stage",lines:(arr||[]).slice(0,3)})}<h3>${t}</h3></div>
      ${checkList(arr)}</article>`).join("")}
    </div><p class="small muted">${esc(b.progression.kind)} — ${esc(shortLine(b.progression.note,18))}
    General journey: <a href="#/beginner">Beginner Path</a></p>`
@@ -895,7 +1148,8 @@ const views = {
     const rows=steps.filter(s=>s.gemType===type); if(!rows.length) return "";
     return `<h3>${label}</h3><ol class="pick-list">${rows.map(s=>{
      const pickName=s.pick.split(",")[0].split(" then ")[0];
-     return `<li><span class="pick-num">${s.order}</span>${gemIcon(type==="jeweller"?"Uncut Support Gem":pickName,"sm")}
+     return `<li><span class="pick-num">${s.order}</span>${gemIcon(type==="jeweller"?"Uncut Support Gem":pickName,"sm",
+      {kind:"Gem pick "+s.order+" · "+s.when,lines:[s.pick,s.forSkill?`For ${s.forSkill}`:"",s.why]})}
       <div><b>${esc(s.pick)}</b>${s.forSkill?` <span class="muted">→ ${esc(s.forSkill)}</span>`:""}
       <span class="tag">${esc(s.when)}</span><div class="small muted">${esc(shortLine(s.why,16))}</div></div></li>`;}).join("")}</ol>`;}).join("");
    return `<article class="card pick-order"><h2>Gem pick order</h2>
@@ -908,7 +1162,7 @@ const views = {
   const slotRank=s=>{const low=s.toLowerCase();const i=SLOT_ORDER.findIndex(k=>low.includes(k));return i<0?99:i;};
   const gearCards = [...(d.gearBySlot||[])].sort((a,c)=>slotRank(a.slot)-slotRank(c.slot)).map(g=>`
     <article class="card gear-slot doll-slot">
-     <div class="doll-head">${entryIcon({name:g.slot,iconUrl:g.iconUrl,iconSource:g.iconSource},"lg")}
+     <div class="doll-head">${entryIcon({name:g.slot,iconUrl:g.iconUrl,iconSource:g.iconSource},"lg",{entry:g,kind:"Gear slot"})}
       <h3>${esc(g.slot)}</h3></div>
      ${statChips(String(g.priorities||"").split(/[,;]/).map(x=>x.trim()).filter(Boolean),4)}
      <div class="doll-rows">
@@ -923,7 +1177,7 @@ const views = {
    <article class="card"><h3>Current / targets</h3><p>${esc(eg.current)}</p>${checkList(eg.targets,"✓")}</article>
    <div class="table-wrap gear-prog-table"><table><thead><tr><th># / Slot / status</th><th>Gear name</th><th>Req</th><th>Minimum stats</th><th>Why / downside / price skip</th></tr></thead>
    <tbody>${eg.rows.map(r=>`<tr><td><b>${r.order}. ${esc(r.slot)}</b><br><span class="small muted">${esc(r.status)}</span></td>
-   <td><span class="charm-cell">${r.iconUrl?entryIcon({name:r.name,iconUrl:r.iconUrl,iconSource:r.iconSource},"sm"):""}<b>${esc(r.name)}</b></span></td><td>${esc(r.req)}</td><td>${esc(r.minStats)}</td>
+   <td><span class="charm-cell">${r.iconUrl?entryIcon({name:r.name,iconUrl:r.iconUrl,iconSource:r.iconSource},"sm",{entry:r,kind:"Gear · "+r.slot}):""}<b>${esc(r.name)}</b></span></td><td>${esc(r.req)}</td><td>${esc(r.minStats)}</td>
    <td><b>Why:</b> ${esc(r.why)}<br><b>Downside:</b> ${esc(r.downside)}<br><b>Price:</b> ${esc(r.price)}</td></tr>`).join("")}</tbody></table></div>
    <div class="grid"><article class="card"><h3>Buy order</h3>${checkList(eg.buyOrder,"✓")}</article>
    <article class="card"><h3>⚠ Skip / price tier</h3>${checkList(eg.skip,"✕")}</article></div>`; })();
@@ -941,13 +1195,13 @@ const views = {
     <p class="small muted">${esc(st.note)}</p>
     <div class="table-wrap gear-prog-table"><table><thead><tr><th>Slot</th><th>Gear name</th><th>Req</th><th>Minimum stats</th></tr></thead>
     <tbody>${st.rows.map(r=>`<tr><td>${esc(r.slot)}</td>
-     <td><span class="charm-cell">${entryIcon({name:r.name,iconUrl:r.iconUrl,iconSource:r.iconSource},"sm")}<b>${esc(r.name)}</b></span></td>
+     <td><span class="charm-cell">${entryIcon({name:r.name,iconUrl:r.iconUrl,iconSource:r.iconSource},"sm",{entry:r,kind:"Gear · "+r.slot})}<b>${esc(r.name)}</b></span></td>
      <td>${esc(r.req)}</td><td>${esc(r.minStats)}</td></tr>`).join("")}</tbody></table></div>`).join("");
    const rm=gp.resMax; const resMaxHtml=(!rm||!(rm.rows||[]).length)?"":`<h3>${esc(rm.title)}</h3>
     <p class="small muted">${esc(rm.note)}</p>
     <div class="table-wrap gear-prog-table"><table><thead><tr><th>Priority / slot</th><th>Best gear name</th><th>Req</th><th>Minimum stats (wear 10–20 levels)</th></tr></thead>
     <tbody>${rm.rows.map(r=>`<tr><td>${esc(r.slot)}</td>
-     <td><span class="charm-cell">${entryIcon({name:r.name,iconUrl:r.iconUrl,iconSource:r.iconSource},"sm")}<b>${esc(r.name)}</b></span></td>
+     <td><span class="charm-cell">${entryIcon({name:r.name,iconUrl:r.iconUrl,iconSource:r.iconSource},"sm",{entry:r,kind:"Gear · "+r.slot})}<b>${esc(r.name)}</b></span></td>
      <td>${esc(r.req)}</td><td>${esc(r.minStats)}</td></tr>`).join("")}</tbody></table></div>
     ${(rm.priorities||[]).length?`<article class="card"><h3>✓ Spend order when capped</h3>${checkList(rm.priorities,"✓")}</article>`:""}`;
    return `<h2>Gear progression: level 31 → endgame</h2>
@@ -956,7 +1210,9 @@ const views = {
   const tabs = ["Roadmap","Overview","Leveling",...(d.gameplaySteps?["Gameplay"]:[]),
    "Gem Links","Gear","Passives","Playstyle","Upgrades","Tips","Progression"];
   const tiles = `<div class="build-tiles">
-   <div class="tile main-tile">${gemIcon(mainLink.skill,"lg")}<div><small>Main skill</small><b>${esc(cleanGem(mainLink.skill))}</b></div></div>
+   <div class="tile main-tile">${gemIcon(mainLink.skill,"lg",{kind:"Main skill",lines:[
+     mainLink.notes||mainLink.note||"",
+     (mainLink.supports||[]).length?`Supports: ${mainLink.supports.join(", ")}`:""]})}<div><small>Main skill</small><b>${esc(cleanGem(mainLink.skill))}</b></div></div>
    <div class="tile"><small>Tier</small><b>${tierBadge(b.tier)}</b></div>
    <div class="tile"><small>Budget</small><b>${esc(b.budget)}</b></div>
    <div class="tile"><small>Difficulty</small><b>${esc(b.difficulty)}</b></div>
@@ -988,7 +1244,7 @@ const views = {
    <h2>Ascendancy order</h2>${ascendancyChips(d.ascendancyOrder)}
    <h2>Main link</h2>
    <div class="gem-panel compact"><div class="gem-rows">${gemPanelRow(mainLink,b)}</div></div>
-   ${more("Key uniques",`<div class="unique-row">${(d.keyUniques||[]).map(u=>`<span class="unique-chip">${gemIcon(u.split(" — ")[0].split(" - ")[0],"sm")}<span>${esc(shortLine(u,12))}</span></span>`).join("")}</div>`)}
+   ${more("Key uniques",`<div class="unique-row">${(d.keyUniques||[]).map(u=>`<span class="unique-chip">${gemIcon(u.split(" — ")[0].split(" - ")[0],"sm",{kind:"Key unique",lines:[u]})}<span>${esc(shortLine(u,12))}</span></span>`).join("")}</div>`)}
    ${more("Sources &amp; confidence",`
    <p>Creator: ${esc(b.creator)} · ${esc(KIND_LABEL[b.kind]||b.kind)} · Confidence: ${esc(cap(b.confidence))} · ${esc(cap(b.verification))}<br>
    Guide: <b>${d.basis==="partial"?"Partial":"Full"}</b> · Confidence: ${esc(cap(d.confidence||"—"))} · ${esc(cap(d.verification||"—"))}</p>
@@ -1027,7 +1283,7 @@ const views = {
    ${socketGear}
    ${gearProg}
    <div class="doll-grid">${gearCards}</div>
-   ${more("Key uniques",`<div class="unique-row">${(d.keyUniques||[]).map(u=>`<span class="unique-chip">${gemIcon(u.split(" — ")[0].split(" - ")[0],"sm")}<span>${esc(shortLine(u,12))}</span></span>`).join("")}</div>`)}
+   ${more("Key uniques",`<div class="unique-row">${(d.keyUniques||[]).map(u=>`<span class="unique-chip">${gemIcon(u.split(" — ")[0].split(" - ")[0],"sm",{kind:"Key unique",lines:[u]})}<span>${esc(shortLine(u,12))}</span></span>`).join("")}</div>`)}
   </section>
   <section class="tab-panel" data-panel="passives"${tabHidden("passives",tab)}>
    ${d.treeAllocation?`<article class="card tree-cta"><h2>Recommended passive tree</h2>
@@ -1045,7 +1301,7 @@ const views = {
    <p class="muted small">Gold path = recommended ${d.treeAllocation.ascendancyPoints}/8 allocation. Hover a node for its stats; open the planner to change it.</p></article>`:""}
    <h2>Ascendancy order</h2>${ascendancyChips(d.ascendancyOrder)}
    <h2>Target notables</h2>
-   <div class="target-chips">${((d.treeAllocation||{}).targets||[]).map(t=>`<span class="tag target-chip" title="${esc(t.note||t.why||"")}">${esc(t.name)}${t.role&&t.role!=="core"?` <small class="target-role">${esc(t.role)}</small>`:""}</span>`).join("")||'<span class="muted">No targets recorded.</span>'}</div>
+   <div class="target-chips">${((d.treeAllocation||{}).targets||[]).map(t=>`<span class="tag target-chip"${tipAttrs(t.name,{kind:"Passive notable"+(t.role?` · ${t.role}`:""),lines:[t.note||"",t.why||""]})}>${esc(t.name)}${t.role&&t.role!=="core"?` <small class="target-role">${esc(t.role)}</small>`:""}</span>`).join("")||'<span class="muted">No targets recorded.</span>'}</div>
    ${((d.treeAllocation||{}).targets||[]).filter(t=>t.note).map(t=>`<p class="small muted target-note"><b>${esc(t.name)}</b> (${esc(t.role)}): ${esc(t.note)}</p>`).join("")}
    <h2>Passive priorities</h2>${stepCards(d.passivePriorities)}
    <p class="muted">${esc(shortLine(b.passive,18))}</p>
@@ -1077,7 +1333,7 @@ const views = {
   const picker = D.classes.map(x=>`<a class="class-chip${x.name===c.name?" active":""}"
    href="#/gear/${esc(x.name)}" aria-current="${x.name===c.name}">${esc(x.name)}</a>`).join("");
   const slots = g.slots.map(s=>`<article class="card gear-slot">
-   <div class="card-head">${entryIcon({name:s.slot,iconUrl:s.iconUrl,iconSource:s.iconSource})}
+   <div class="card-head">${entryIcon({name:s.slot,iconUrl:s.iconUrl,iconSource:s.iconSource},"",{entry:s,kind:c.name+" gear slot"})}
    <div><h3>${esc(s.slot)}</h3><div class="sub">${esc(shortLine(s.bases,9))}</div></div></div>
    ${statChips(s.mustHave,4)}
    ${more("Budget · Endgame · Avoid",`
@@ -1112,7 +1368,8 @@ const views = {
  },
  skills(){
   const extra=(gd("skills").extraEntries||[]).map(e=>`<article class="card">
-   <div class="card-head">${medallion(keyArt(e.name)[0],keyArt(e.name)[1],keyArt(e.name)[2])}<div><h3>${esc(e.name)}</h3>
+   <div class="card-head">${medallion(keyArt(e.name)[0],keyArt(e.name)[1],keyArt(e.name)[2],"medallion",
+     {name:e.name,kind:"Skill gem",lines:[e.role||"",e.scaling?`Scaling: ${e.scaling}`:"",(e.synergies||[])[0]?`Synergy: ${e.synergies[0]}`:""]})}<div><h3>${esc(e.name)}</h3>
    <div class="sub">Skill gem</div></div></div>
    <p>${esc(e.role||"")}</p>
    ${e.scaling?`<p class="small"><b>Scaling:</b> ${esc(e.scaling)}</p>`:""}
@@ -1138,7 +1395,7 @@ const views = {
   const cards=D.items.map(itemCard).join("");
   const extra=(gd("items").extraEntries||[]).map(itemCard).join("");
   const slots=(gd("items").slotGuide||[]).map(s=>`<article class="card slot-card">
-   <div class="card-head">${entryIcon({name:s.slot,iconUrl:s.iconUrl,iconSource:s.iconSource})}<div><h3>${esc(s.slot)}</h3>
+   <div class="card-head">${entryIcon({name:s.slot,iconUrl:s.iconUrl,iconSource:s.iconSource},"",{entry:s,kind:"Gear slot"})}<div><h3>${esc(s.slot)}</h3>
    <div class="sub">${esc(s.iconSource)}</div></div></div><p>${esc(s.targetMods)}</p></article>`).join("");
   return `<p><span class="pill">Upgrade <b>weapon → life/resists → movement speed → uniques</b></span></p>
   <div class="grid item-grid">${cards}</div>
@@ -1163,7 +1420,7 @@ const views = {
  bosses(){
   const cards=D.bosses.map(b=>{const [g,deep,bright]=keyArt(b.name);
    return `<article class="card">
-   <div class="card-head">${medallion(g,deep,bright)}<div><h3>${esc(b.name)}</h3>
+   <div class="card-head">${medallion(g,deep,bright,"medallion",{name:b.name,entry:b})}<div><h3>${esc(b.name)}</h3>
    <div class="sub">${esc(b.where||"")}</div></div></div>
    ${b.test?`<p><b>What it tests:</b> ${esc(b.test)}</p>`:""}
    ${more("Unlock · Mechanics · Tips",`${b.howToUnlock?`<h4>How to unlock</h4><p>${esc(b.howToUnlock)}</p>`:""}
@@ -1196,7 +1453,8 @@ const views = {
    <td><span class="tag">${esc(p.status)}</span></td></tr>`).join("");
   const dmg=r.damageTable.map(d=>`<tr><td><b>${esc(d.resistance)}</b></td><td>${d.taken}</td><td>${esc(d.note)}</td></tr>`).join("");
   const checks=r.checkpoints.map((c,i)=>`<article class="card road-card">
-   <div class="road-head"><span class="road-node">${medallion(["sword","wings","shield","portal","castle","map","atlas","crown"][i]||"gem","#22283a","#d9b45c","medallion sm")}</span>
+   <div class="road-head"><span class="road-node">${medallion(["sword","wings","shield","portal","castle","map","atlas","crown"][i]||"gem","#22283a","#d9b45c","medallion sm",
+     {name:c.stage,kind:"Resistance checkpoint",lines:[c.boss,`Target: ${c.target}`,c.action]})}</span>
     <div><h3>${esc(c.stage)}</h3><div class="sub">${esc(c.boss)}</div></div>
     <span class="pill road-pts">${esc(c.target)}</span></div>
    <p class="small"><b>Floor:</b> ${esc(c.floor)}</p>
@@ -1257,7 +1515,8 @@ const views = {
   if(!c.caps) return `<div class="notice error"><b>Charms guide data missing.</b></div>`;
   const tiles=c.caps.map(x=>`<div class="stat resist-tile"><b>${esc(x.value)}</b>${esc(x.label)}<small>${esc(x.note)}</small></div>`).join("");
   const prog=c.progression.map((x,i)=>`<article class="card road-card">
-   <div class="road-head"><span class="road-node">${medallion(["sword","wings","shield","portal","crown"][i]||"flask","#22283a","#d9b45c","medallion sm")}</span>
+   <div class="road-head"><span class="road-node">${medallion(["sword","wings","shield","portal","crown"][i]||"flask","#22283a","#d9b45c","medallion sm",
+     {name:x.stage,kind:"Charm slots · "+x.slots,lines:[x.how,`Run: ${x.pick}`]})}</span>
     <div><h3>${esc(x.stage)}</h3><div class="sub">${esc(x.how)}</div></div>
     <span class="pill road-pts">${esc(x.slots)} slots</span></div>
    <p class="card-line"><b>Run:</b> ${esc(x.pick)}</p></article>`).join("");
@@ -1269,14 +1528,14 @@ const views = {
   const choices=av.choices.map((x,i)=>`<article class="card${i===0?" charm-pick":""}">
    <h3>${esc(x.clan)} ${i===0?'<span class="pill good"><b>Take first</b></span>':""}</h3>
    <p class="card-line">${esc(x.bonus)}</p><p class="small muted">${esc(x.verdict)}</p></article>`).join("");
-  const bases=c.bases.map(b=>`<tr><td><span class="charm-cell">${entryIcon(b,"sm")}<b>${esc(b.name)}</b></span></td>
+  const bases=c.bases.map(b=>`<tr><td><span class="charm-cell">${entryIcon(b,"sm",{entry:b})}<b>${esc(b.name)}</b></span></td>
    <td>${b.level}</td><td>${esc(b.trigger)}</td><td>${esc(b.effect)}</td>
    <td><b>${esc(b.charges)}</b></td><td>${b.uses}</td>
    <td><span class="tag">${esc(b.stage)}</span></td></tr>`).join("");
   const byName=n=>c.bases.find(b=>b.name===n)||{name:n};
   const stages=c.stages.map(x=>`<article class="card">
    <h3>${esc(x.stage)}</h3>
-   <div class="charm-chips">${x.picks.map(n=>`<span class="charm-chip">${entryIcon(byName(n),"sm")}${esc(n.replace(" Charm",""))}</span>`).join("")}</div>
+   <div class="charm-chips">${x.picks.map(n=>`<span class="charm-chip">${entryIcon(byName(n),"sm",{entry:byName(n),lines:[x.stage]})}${esc(n.replace(" Charm",""))}</span>`).join("")}</div>
    <p class="card-line">${esc(x.note)}</p></article>`).join("");
   const alts=c.alternatives.map(x=>`<article class="card">
    <div class="card-head">${entryIcon(x)}<div><h3>${esc(x.name)}</h3>
@@ -1317,7 +1576,7 @@ const views = {
  mechanics(){
   const cards=D.mechanics.map(m=>{const [g,deep,bright]=keyArt(m.name);
    return `<article class="card">
-   <div class="card-head">${medallion(g,deep,bright)}<div><h3>${esc(m.name)}</h3></div></div>
+   <div class="card-head">${medallion(g,deep,bright,"medallion",{name:m.name,entry:m})}<div><h3>${esc(m.name)}</h3></div></div>
    <p class="card-line">${esc(shortLine(m.detail||"",20))}</p>
    ${m.numbers?`<p class="small"><b>Numbers:</b> ${esc(shortLine(m.numbers,16))}</p>`:""}
    ${m.name==="Resistances"?`<p><a class="planner-btn" href="#/resistances">Full Resistance Guide</a></p>`:""}${m.name==="Charms"?`<p><a class="planner-btn" href="#/charms">Full Charms Guide</a></p>`:""}
@@ -1332,14 +1591,17 @@ const views = {
  patches(){
   return D.patches.map(p=>{const [g,deep,bright]=keyArt("scroll patch");
    return `<article class="card" style="margin-bottom:18px">
-   <div class="card-head">${medallion(g,deep,bright)}<div><h3>${esc(p.version)} — ${esc(p.title)}</h3>
+   <div class="card-head">${medallion(g,deep,bright,"medallion",
+     {name:p.version+" — "+p.title,kind:"Patch · "+p.date,lines:[p.detail]})}<div><h3>${esc(p.version)} — ${esc(p.title)}</h3>
    <div class="sub">${esc(p.date)}</div></div></div>
    <p>${esc(p.detail)}</p><p>${kindTag(p)} <a href="${esc(p.source)}" target="_blank" rel="noopener">source</a></p></article>`;}).join("");
  },
  sources(){
   return `<p class="muted">${esc(D.meta.factPolicy)}</p><div class="notice">${esc(D.meta.attribution||"")}<p class="small">${esc(D.meta.iconPolicy||"")}</p><p class="small">${esc(D.meta.detailResearch||"")}</p></div>
   <div class="grid">${D.sources.map(s=>{const [g,deep,bright]=keyArt("book source");
-   return `<article class="card"><div class="card-head">${medallion(g,deep,bright)}
+   return `<article class="card"><div class="card-head">${medallion(g,deep,bright,"medallion",
+     {name:s.name||s.title||"Source",kind:"Source · "+(s.type||s.kind||"guide"),
+      lines:[s.use||s.useFor||"",s.creator?`Creator: ${s.creator}`:"",s.url]})}
    <div><h3><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></h3>
    <div class="sub">${esc(s.type)}</div></div></div>
    <p class="card-line">${esc(shortLine(s.use,14))}</p></article>`;}).join("")}</div>`;
@@ -1500,6 +1762,7 @@ function render(){
  $("#app").innerHTML = page==="build" ? views.build(arg,sub)
   : page==="gear" ? views.gear(decodeURIComponent(arg||""))
   : (views[page]||views.dashboard)();
+ wireIconTooltips(); iconTipHide();
  wireBuilds(); wireTabs(); wireCompare(); wireSkills(); wireControl(); loadTreePlanner();
  window.scrollTo(0,0);
 }
