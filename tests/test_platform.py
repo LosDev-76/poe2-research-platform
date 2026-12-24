@@ -991,6 +991,37 @@ class TestSoulBankLich(unittest.TestCase):
                 self.assertTrue(r[f], f"{r['slot']}:{f}")
         js = (ROOT / "assets/app.js").read_text(encoding="utf-8")
         self.assertIn("r.iconUrl?entryIcon", js)
+        # Gameplay Steps tab + early-level gameplay (Jack approved 2026-12-25)
+        g = d["gameplaySteps"]
+        self.assertEqual([p["id"] for p in g["play"]], ["pack", "rare", "boss"])
+        self.assertEqual(len(g["play"][0]["steps"]), 6)
+        self.assertEqual(len(g["play"][2]["steps"]), 8)
+        gtext = json.dumps(g)
+        for needle in ("SAME enemy", "Walk away immediately", "empty bank",
+                       "6.5x faster", "under 30%", "Practice order",
+                       "Chaos Bolt", "Unearth", "Mud Burrow", "Unleash",
+                       "Swift Affliction I", "Chain I", "Chain II",
+                       "Withering Presence", "Bonestorm", "Burgeon I",
+                       "Raw Destruction", "Geonor", "Temporal Chains",
+                       "Trial 1", "Soulless Form", "Jamanra", "Asala",
+                       "item level 36+", "Atziri", "Lesser Jeweller",
+                       "No Herald", "mana flask"):
+            self.assertIn(needle, gtext)
+        self.assertEqual([e["band"] for e in g["early"]],
+                         ["Levels 1-2", "Levels 3-5", "Levels 6-15",
+                          "Levels 16-21", "Levels 22-30", "Levels 31-33",
+                          "Levels 34-40", "Maps"])
+        for e in g["early"]:
+            self.assertTrue(e["press"], e["band"])
+            self.assertTrue(e["skills"], e["band"])
+        # leveling summary no longer contradicts Act 1-2 research
+        self.assertNotIn("L1 Contagion;", json.dumps(d["leveling"]))
+        self.assertIn("Act 3 at 60 Spirit", json.dumps(d["leveling"]))
+        self.assertIn("gameplayPanel", js)
+        self.assertIn('d.gameplaySteps?["Gameplay"]', js)
+        # other builds do not carry the tab data
+        others = [x for x in k["builds"] if x["id"] != "soul-bank-lich"]
+        self.assertFalse(any("gameplaySteps" in x.get("detail", {}) for x in others))
 
 
 class TestServer(unittest.TestCase):

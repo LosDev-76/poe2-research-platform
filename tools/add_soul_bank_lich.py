@@ -413,6 +413,12 @@ build = {
  },
 }
 
+# Gameplay Steps + early-level gameplay (Jack approved 2026-12-25) live in
+# add_soul_bank_gameplay.py so re-running this tool never reverts them.
+from add_soul_bank_gameplay import GAMEPLAY, LEVELING
+build['detail']['gameplaySteps'] = GAMEPLAY
+build['detail']['leveling'] = LEVELING
+
 k['builds'] = [b for b in k['builds'] if b['id'] != 'soul-bank-lich'] + [build]
 k['meta']['detailResearch'] = ('25 builds with detailed guides (17 sourced, 6 partial, 2 original-derived), '
   'per-class gear guides for all 10 classes (slot stat priorities + real base icons), plus detailed beginner, '

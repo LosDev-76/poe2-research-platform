@@ -664,6 +664,37 @@ function ascendancyChips(order){
   <span class="asc-step"><span class="asc-num">${i+1}</span><span><b>${esc(name)}</b>
   ${note?`<small>${esc(shortLine(note,9))}</small>`:""}</span></span>`;}).join("")}</div>`;
 }
+/* ---- Gameplay Steps tab (detail.gameplaySteps, Soul Bank Lich) ----
+   Exact buttons in order: pack/rare/boss cards with skill icons and full
+   numbered steps (never truncated), timing/defence/practice rules, then
+   early-level gameplay per band — what to press first, checklist second.
+   Only builds carrying gameplaySteps data get the tab. */
+function gameplayPanel(b){
+ const g=b.detail&&b.detail.gameplaySteps;
+ if(!g) return "";
+ const skillRow=skills=>`<div class="game-skills">${(skills||[]).map((s,i)=>
+  `${i?'<span class="asc-arrow" aria-hidden="true">→</span>':""}
+   <span class="game-skill">${gemIcon(s,"sm")}<b>${esc(s)}</b></span>`).join("")}</div>`;
+ const steps=arr=>`<ol class="game-steps">${(arr||[]).map((s,i)=>
+  `<li><span class="step-num">${i+1}</span><span>${esc(s)}</span></li>`).join("")}</ol>`;
+ const play=(g.play||[]).map(p=>`<article class="card game-card">
+   <div class="game-head"><h3>${esc(p.title)}</h3><span class="tag">${esc(p.tag||"")}</span></div>
+   ${skillRow(p.skills)}${steps(p.steps)}
+   ${p.rule?`<p class="game-rule"><b>Rule:</b> ${esc(p.rule)}</p>`:""}</article>`).join("");
+ const rules=(g.rules||[]).map(r=>`<article class="card">
+   <h3>${esc(r.mark||"✓")} ${esc(r.title)}</h3>${checkList(r.items,r.mark||"✓")}</article>`).join("");
+ const early=(g.early||[]).map(e=>`<article class="card game-card">
+   <div class="game-head"><h3><span class="tag game-band">${esc(e.band)}</span> ${esc(e.title)}</h3>
+   <span class="tag">${esc(e.tag||"")}</span></div>
+   ${skillRow(e.skills)}
+   <h4>Press this</h4>${steps(e.press)}
+   ${(e.check||[]).length?`<h4>Checklist</h4>${checkList(e.check)}</article>`:"</article>"}`).join("");
+ return `<h2>Gameplay steps — exact buttons</h2>
+  <p class="small muted">${esc(g.note||"")}</p>${play}
+  <div class="grid">${rules}</div>
+  <h2>Early levels — gameplay step by step</h2>
+  <p class="small muted">${esc(g.earlyNote||"")}</p>${early}`;
+}
 /* ---- Start -> Endgame roadmap, derived from existing detail only ---- */
 const ROAD_STAGES = [
  ["Act 1","Levels ~1–15","sword"],["Act 2","Levels ~16–27 · 1st ascendancy","wings"],
@@ -922,7 +953,8 @@ const views = {
    return `<h2>Gear progression: level 31 → endgame</h2>
     <p class="small muted">${esc(gp.basis)} — ${esc(gp.note)}</p>${stageHtml}${resMaxHtml}
     ${(gp.warnings||[]).length?`<article class="card"><h3>⚠ Don't buy wrong</h3>${checkList(gp.warnings,"✕")}</article>`:""}`; })();
-  const tabs = ["Roadmap","Overview","Leveling","Gem Links","Gear","Passives","Playstyle","Upgrades","Tips","Progression"];
+  const tabs = ["Roadmap","Overview","Leveling",...(d.gameplaySteps?["Gameplay"]:[]),
+   "Gem Links","Gear","Passives","Playstyle","Upgrades","Tips","Progression"];
   const tiles = `<div class="build-tiles">
    <div class="tile main-tile">${gemIcon(mainLink.skill,"lg")}<div><small>Main skill</small><b>${esc(cleanGem(mainLink.skill))}</b></div></div>
    <div class="tile"><small>Tier</small><b>${tierBadge(b.tier)}</b></div>
@@ -981,6 +1013,9 @@ const views = {
     <p><b>Buy order:</b> ${esc(s.buyOrder)}</p>
    </article>`).join("")}`:stepCards(d.leveling)}
   </section>
+  ${d.gameplaySteps?`<section class="tab-panel" data-panel="gameplay"${tabHidden("gameplay",tab)}>
+   ${gameplayPanel(b)}
+  </section>`:""}
   <section class="tab-panel" data-panel="gem-links"${tabHidden("gem-links",tab)}>
    <h2>Gem links — Skills panel (G)</h2>
    ${gemPanel(b,gemPickOrder)}
