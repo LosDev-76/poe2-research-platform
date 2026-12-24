@@ -895,6 +895,15 @@ const views = {
    <td><b>Why:</b> ${esc(r.why)}<br><b>Downside:</b> ${esc(r.downside)}<br><b>Price:</b> ${esc(r.price)}</td></tr>`).join("")}</tbody></table></div>
    <div class="grid"><article class="card"><h3>Buy order</h3>${checkList(eg.buyOrder,"✓")}</article>
    <article class="card"><h3>⚠ Skip / price tier</h3>${checkList(eg.skip,"✕")}</article></div>`; })();
+  const socketGear = (()=>{ const sg=d.socketGearGuide; if(!sg||!(sg.rows||[]).length) return "";
+   return `<h2>${esc(sg.title)}</h2><p class="small muted">${esc(sg.note)}</p>
+   <article class="card"><h3>Verdict for Jack / socket rules</h3><p>${esc(sg.current)}</p>${checkList(sg.targets,"✓")}</article>
+   <div class="table-wrap gear-prog-table"><table><thead><tr><th># / Slot / status</th><th>Gear name</th><th>Req / sockets</th><th>Stats to look for</th><th>Why / downside / price skip</th></tr></thead>
+   <tbody>${sg.rows.map(r=>`<tr><td><b>${r.order}. ${esc(r.slot)}</b><br><span class="small muted">${esc(r.status)}</span></td>
+   <td><b>${esc(r.name)}</b></td><td>${esc(r.req)}<br><b>${esc(r.sockets)}</b></td><td>${esc(r.minStats)}</td>
+   <td><b>Why:</b> ${esc(r.why)}<br><b>Downside:</b> ${esc(r.downside)}<br><b>Price:</b> ${esc(r.price)}</td></tr>`).join("")}</tbody></table></div>
+   <div class="grid"><article class="card"><h3>Buy order</h3>${checkList(sg.buyOrder,"✓")}</article>
+   <article class="card"><h3>⚠ Skip / price tier</h3>${checkList(sg.skip,"✕")}</article></div>`; })();
   const gearProg = (()=>{ const gp=d.gearProgression; if(!gp||!(gp.stages||[]).length) return "";
    const stageHtml=gp.stages.map(st=>`<h3>${esc(st.stage)} <span class="tag">${esc(st.levels)}</span></h3>
     <p class="small muted">${esc(st.note)}</p>
@@ -979,6 +988,7 @@ const views = {
    <h2>Gear by slot</h2>
    <p><a class="planner-btn" href="#/gear/${esc(b.class)}">${esc(b.class)} gear guide</a></p>
    ${endgameGear}
+   ${socketGear}
    ${gearProg}
    <div class="doll-grid">${gearCards}</div>
    ${more("Key uniques",`<div class="unique-row">${(d.keyUniques||[]).map(u=>`<span class="unique-chip">${gemIcon(u.split(" — ")[0].split(" - ")[0],"sm")}<span>${esc(shortLine(u,12))}</span></span>`).join("")}</div>`)}

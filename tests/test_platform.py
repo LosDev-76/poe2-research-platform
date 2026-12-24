@@ -929,6 +929,25 @@ class TestSolarEndgameGear(unittest.TestCase):
         self.assertIn("endgameGearGuide", js)
         self.assertIn("Why / downside / price skip", js)
 
+    def test_socket_gear_guide(self):
+        k = json.loads((ROOT / "data/knowledge.json").read_text(encoding="utf-8"))
+        b = next(x for x in k["builds"] if x["id"] == "solar-furnace-shaman")
+        sg = b["detail"]["socketGearGuide"]
+        self.assertGreaterEqual(len(sg["rows"]), 12)
+        text = json.dumps(sg)
+        for needle in ("Runeseeker", "Atziri", "Morior Invictus", "Grasping Ring",
+                       "Corona Amulet", "Exceptional", "Corruption +1",
+                       "Soul Cores ONLY", "100% increased effect",
+                       "replaces Radiant Grief", "Never overwrite"):
+            self.assertIn(needle, text)
+        for r in sg["rows"]:
+            for f in ("slot", "name", "req", "sockets", "status", "minStats",
+                      "why", "downside", "price"):
+                self.assertTrue(r[f], f"{r['slot']}:{f}")
+        js = (ROOT / "assets/app.js").read_text(encoding="utf-8")
+        self.assertIn("socketGearGuide", js)
+        self.assertIn("${socketGear}", js)
+
 
 class TestServer(unittest.TestCase):
     def test_api_smoke(self):
