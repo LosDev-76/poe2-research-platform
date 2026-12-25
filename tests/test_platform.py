@@ -1016,13 +1016,20 @@ class TestSoulBankLich(unittest.TestCase):
         self.assertEqual([g["skill"] for g in d["gemLinks"]],
                          ["Essence Drain", "Contagion", "Soulrend", "Dark Effigy",
                           "Despair", "Blasphemy", "Withering Presence",
-                          "Soul Extraction", "Convalescence"])
-        # ED supports audit (Jack 2026-12-25): Mobalytics Dec21 Act3
+                          "Soul Extraction", "Convalescence", "Sigil of Power"])
+        # Gem-links audit (Jack L52 Spirit101, 2026-12-26): Mobalytics
+        # Dec21 Act4 ED 4 sockets, 5th Deliberation; Acrimony Infernalist
         ed=next(g for g in d["gemLinks"] if g["skill"]=="Essence Drain")
-        self.assertEqual(ed["supports"],["Swift Affliction II","Zenith II","Chain II","Considered Casting","Acrimony"])
-        self.assertIn("level 39 (3 sockets)",ed["notes"])
+        self.assertEqual(ed["supports"],["Swift Affliction II","Zenith II","Chain II","Considered Casting","Deliberation"])
+        self.assertIn("Level 52 (4 sockets",ed["notes"])
+        self.assertIn("Tier 5 (ilvl55+)",ed["notes"])
         cont=next(g for g in d["gemLinks"] if g["skill"]=="Contagion")
-        self.assertEqual(cont["supports"][:3],["Unleash","Magnified Area II","Chaotic Freeze"])
+        self.assertEqual(cont["supports"],["Unleash","Magnified Area II","Chaotic Freeze","Rapid Casting II","Arcane Surge"])
+        dark=next(g for g in d["gemLinks"] if g["skill"]=="Dark Effigy")
+        self.assertIn("Overabundance II",dark["supports"])
+        self.assertIn("Spirit 101",json.dumps(d["gemLinks"]))
+        self.assertNotIn("5th Chaos Mastery",b["supports"])
+        self.assertNotIn("Prolonged Duration I, Clarity I",b["supports"])
         self.assertNotIn("Intense Agony",ed["supports"])
         # Withering Presence present everywhere (Jack gap 2026-12-25)
         self.assertIn("Withering Presence", b["skills"])
