@@ -984,7 +984,18 @@ class TestSoulBankLich(unittest.TestCase):
         self.assertIn(23352, ta["ascendancyNodeIds"])  # Rupture the Soul
         self.assertNotIn(58932, ta["ascendancyNodeIds"])  # Eldritch bugged
         target_ids = {t["id"] for t in ta["targets"]}
-        self.assertTrue({47055, 50864, 116, 17973, 16499, 7706, 1823} <= target_ids)
+        self.assertTrue({47055, 50864, 116, 16499, 1823, 64046} <= target_ids)
+        # Witch class variants (Jack tooltip 2026-12-25): Rapid Recharge
+        # 17973 is Living Death (minion) for Witch — never allocate;
+        # Principal Infusion 64046 is Entropy, core chaos notable
+        self.assertNotIn(17973, ta["nodeIds"])
+        self.assertNotIn(22691, ta["nodeIds"])
+        self.assertNotIn(7706, ta["nodeIds"])  # Crypt Acolyte corpse dmg
+        self.assertTrue({22314, 45522, 64046} <= set(ta["nodeIds"]))
+        self.assertIn(64046, ta["stages"]["leveling"])
+        self.assertIn("Living Death", text)
+        self.assertIn("Entropy", text)
+        self.assertNotIn("Rapid Recharge, Lingering", text)
         jg = d["jewelGuide"]
         self.assertIn("3 total at T15", jg["title"])
         self.assertIn("ZERO jewel sockets", jg["summary"])
