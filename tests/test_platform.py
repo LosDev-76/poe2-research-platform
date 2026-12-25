@@ -1016,10 +1016,10 @@ class TestSoulBankLich(unittest.TestCase):
         self.assertEqual([g["skill"] for g in d["gemLinks"]],
                          ["Essence Drain", "Contagion", "Soulrend", "Dark Effigy",
                           "Despair", "Blasphemy", "Withering Presence",
-                          "Soul Extraction"])
+                          "Soul Extraction", "Convalescence"])
         # ED supports audit (Jack 2026-12-25): Mobalytics Dec21 Act3
         ed=next(g for g in d["gemLinks"] if g["skill"]=="Essence Drain")
-        self.assertEqual(ed["supports"],["Swift Affliction II","Zenith II","Chain II","Considered Casting","Chaos Mastery"])
+        self.assertEqual(ed["supports"],["Swift Affliction II","Zenith II","Chain II","Considered Casting","Acrimony"])
         self.assertIn("level 39 (3 sockets)",ed["notes"])
         cont=next(g for g in d["gemLinks"] if g["skill"]=="Contagion")
         self.assertEqual(cont["supports"][:3],["Unleash","Magnified Area II","Chaotic Freeze"])
@@ -1028,13 +1028,13 @@ class TestSoulBankLich(unittest.TestCase):
         self.assertIn("Withering Presence", b["skills"])
         wp = next(g for g in d["gemLinks"] if g["skill"] == "Withering Presence")
         self.assertEqual(wp["supports"][:2],
-                         ["Prolonged Duration I", "Clarity I"])
-        self.assertIn("Mysticism I", wp["supports"])
+                         ["Prolonged Duration II", "Clarity I"])
+        self.assertNotIn("Mysticism I", wp["supports"])
         self.assertIn("Chaos Mastery", wp["supports"])
         self.assertIn("Withering Presence",
                       [s["skill"] for s in d["skillBar"]["slots"]])
-        for needle in ("90+ Spirit", "100 with Clarity I", "Convalescence",
-                       "OFF only temporary", "Magnified Area CANNOT"):
+        for needle in ("Act 5", "100 with Clarity I", "Convalescence",
+                       "Withering Presence OFF", "Magnified Area CANNOT"):
             self.assertIn(needle, text)
         self.assertNotIn("Withering Presence OFF, Blasphemy", text)
         # Rending Staff affix gates (Jack gap 2026-12-25): no Withered
@@ -1299,7 +1299,7 @@ class TestBatchAB(unittest.TestCase):
         self.assertIn("23.1%", self.raw)  # poe.ninja snapshot dated
         self.assertIn("Abyssal Lich", self.raw)
         sb = next(b for b in self.k["builds"] if b["id"] == "soul-bank-lich")
-        self.assertIn("6.5x", json.dumps(sb["detail"]["gaps"]))
+        self.assertIn("473/s", json.dumps(sb["detail"]["gaps"]))
 
 
 class TestClassVariantPassives(unittest.TestCase):
