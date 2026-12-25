@@ -70,9 +70,9 @@ class TestKnowledge(unittest.TestCase):
 
 
     def test_build_detail_schema_and_basis(self):
-        self.assertEqual(len(self.k["builds"]), 25)
+        self.assertEqual(len(self.k["builds"]), 26)
         basis = [b["detail"]["basis"] for b in self.k["builds"]]
-        self.assertEqual(basis.count("sourced"), 17)
+        self.assertEqual(basis.count("sourced"), 18)
         self.assertEqual(basis.count("partial"), 6)
         for b in self.k["builds"]:
             d = b["detail"]
@@ -96,10 +96,10 @@ class TestKnowledge(unittest.TestCase):
                 self.assertIn(src["url"], b["sources"], b["id"])
 
     def test_gem_pick_order_all_builds(self):
-        self.assertEqual(len(self.k["builds"]), 25)
+        self.assertEqual(len(self.k["builds"]), 26)
         bases = [b["detail"]["gemPickOrderBasis"] for b in self.k["builds"]]
         self.assertEqual(bases.count("sourced"), 11)
-        self.assertEqual(bases.count("derived"), 14)
+        self.assertEqual(bases.count("derived"), 15)
         for b in self.k["builds"]:
             d = b["detail"]
             steps = d["gemPickOrder"]
@@ -1019,10 +1019,95 @@ class TestSoulBankLich(unittest.TestCase):
         self.assertIn("Act 3 at 60 Spirit", json.dumps(d["leveling"]))
         self.assertIn("gameplayPanel", js)
         self.assertIn('d.gameplaySteps?["Gameplay"]', js)
-        # other builds do not carry the tab data
-        others = [x for x in k["builds"] if x["id"] != "soul-bank-lich"]
-        self.assertFalse(any("gameplaySteps" in x.get("detail", {}) for x in others))
+        # only Soul Bank + Oro (Jack approved Oro tab 2026-12-25) carry tab data
+        with_gameplay = {x["id"] for x in k["builds"]
+                         if "gameplaySteps" in x.get("detail", {})}
+        self.assertEqual(with_gameplay, {"soul-bank-lich", "oro-fire-eviscerate"})
 
+
+
+class TestOroFireEviscerate(unittest.TestCase):
+    """Build #26 Oro fire Eviscerate (Jack approved 2026-12-25); #21 kept."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.k = json.loads((ROOT / "data/knowledge.json").read_text(encoding="utf-8"))
+        cls.builds = {b["id"]: b for b in cls.k["builds"]}
+
+    def test_oro_build_26_and_physical_21_kept(self):
+        self.assertEqual(len(self.k["builds"]), 26)
+        self.assertEqual(self.k["builds"][-1]["id"], "oro-fire-eviscerate")
+        self.assertIn("eviscerate-master-at-arms", self.builds)
+        oro = self.builds["oro-fire-eviscerate"]
+        self.assertEqual((oro["class"], oro["ascendancy"]), ("Duelist", "Master at Arms"))
+        text = json.dumps(oro)
+        for needle in ("62 Str / 44 Dex", "1,200", "80% fire", "NOT GPU-light",
+                       "GTX 1660 SUPER", "1.4 Divine", "0.07 Divine",
+                       "Sand of the Dunes", "Abundance", "Manifold Master",
+                       "Vaal Artefacts", "130 Str / 92 Dex", "level 50",
+                       "2026-12-21", "build #21", "dodge-roll"):
+            self.assertIn(needle, text)
+        # sibling cross-reference + stale icon gap fixed
+        phys = json.dumps(self.builds["eviscerate-master-at-arms"])
+        self.assertIn("build #26 Oro Fire Eviscerate", phys)
+        self.assertNotIn("Eviscerate icon not yet", phys)
+
+    def test_oro_supports_gear_tree_icons(self):
+        oro = self.builds["oro-fire-eviscerate"]; d = oro["detail"]
+        links = {g["skill"]: g for g in d["gemLinks"]}
+        self.assertEqual(links["Eviscerate"]["supports"],
+                         ["Elemental Armament II", "Fire Attunement", "Close Combat II",
+                          "Heightened Charges", "Rageforged II"])
+        all_supports = [s for g in d["gemLinks"] for s in g["supports"]]
+        for banned in ("Brutality", "Brutality II", "Heft", "Elemental Focus"):
+            self.assertNotIn(banned, all_supports)
+        self.assertIn("Elemental Focus", json.dumps(d["gaps"] + d["gearProgression"]["warnings"])
+                      + d["endgameGearGuide"]["skip"][1])
+        gi = self.k["gemIcons"]
+        for g in d["gemLinks"]:
+            self.assertTrue(g["iconUrl"].startswith("https://"), g["skill"])
+            for s in g["supports"]:
+                self.assertIn(s, gi, f"support icon {s}")
+        slots = [g["slot"] for g in d["gearBySlot"]]
+        self.assertTrue(any(s.startswith("Boots") for s in slots))
+        self.assertTrue(any(s.startswith("Ring 1") for s in slots))
+        self.assertTrue(any(s.startswith("Ring 2") for s in slots))
+        for g in d["gearBySlot"]:
+            self.assertTrue(g["iconUrl"].startswith("https://"), g["slot"])
+        ta = d["treeAllocation"]
+        self.assertEqual((ta["points"], len(ta["nodeIds"])), (123, 123))
+        self.assertEqual(ta["corePoints"], len(ta["coreNodeIds"]))
+        self.assertEqual(ta["ascendancyPoints"], 8)
+        # Gameplay steps tab like Soul Bank (Jack approved 2026-12-25)
+        g = d["gameplaySteps"]
+        self.assertEqual([p["id"] for p in g["play"]], ["pack", "rare", "boss"])
+        self.assertEqual([e["band"] for e in g["early"]],
+                         ["Levels 1-22", "Levels 22-41", "Levels 41-54",
+                          "Levels 50-54", "Level 54", "Levels 54-65", "Levels 65+"])
+        gtext = json.dumps(g)
+        for needle in ("3 Sacrificial Flames", "12-second", "1 Frenzy Charge every second",
+                       "dodge-roll to END", "Sandblast (E) FIRST", "before the cries",
+                       "Ancestral Cry", "49% of damage as extra fire", "Echoing Strikes",
+                       "400 fire damage per Flame", "1,200/press", "240/press",
+                       "120 life/second", "80% cap is a gate", "BEFORE any Infernal Step",
+                       "Blood of the Arena -> Sand of the Dunes", "Skip Brutality",
+                       "Skip Elemental Focus", "GTX 1660 SUPER", "Dynamic Culling",
+                       "current level/gear/ascendancy unconfirmed", "62 Str / 44 Dex",
+                       "130 Str / 92 Dex", "NOT GPU-light"):
+            self.assertIn(needle, gtext)
+        # every gameplay skill exists in gem links + icon set, no new skills
+        link_skills = {x["skill"] for x in d["gemLinks"]}
+        named = {s for p in g["play"] for s in p["skills"]} | \
+                {s for e in g["early"] for s in e["skills"]}
+        self.assertTrue(named <= link_skills, named - link_skills)
+        for name in named:
+            self.assertIn(name, gi, f"gameplay icon {name}")
+        for e in g["early"]:
+            self.assertTrue(e["press"], e["band"])
+            self.assertTrue(e["skills"], e["band"])
+        order = " ".join(d["ascendancyOrder"])
+        for needle in ("Sand of the Dunes", "Abundance", "Manifold Master", "Vaal Artefacts"):
+            self.assertIn(needle, order)
 
 
 class TestIconTooltips(unittest.TestCase):

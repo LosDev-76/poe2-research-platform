@@ -420,7 +420,7 @@ build['detail']['gameplaySteps'] = GAMEPLAY
 build['detail']['leveling'] = LEVELING
 
 k['builds'] = [b for b in k['builds'] if b['id'] != 'soul-bank-lich'] + [build]
-k['meta']['detailResearch'] = ('25 builds with detailed guides (17 sourced, 6 partial, 2 original-derived), '
+k['meta']['detailResearch'] = ('26 builds with detailed guides (18 sourced, 6 partial, 2 original-derived), '
   'per-class gear guides for all 10 classes (slot stat priorities + real base icons), plus detailed beginner, '
   'crafting, boss, farming, mechanics, item and skill guides. Gaps are shown per section.')
 k['meta']['researchedAt'] = '2026-12-24'

@@ -729,7 +729,7 @@ function roleTag(gl,b){
    on, weapon-set assignment shown per skill. Metadata is parsed only
    from the guide's own notes — nothing invented. */
 const SPIRIT_KNOWN = [["Mana Remnants",30],["Blasphemy",60],["Eternal Rage",100],
- ["Herald of Ash",30],["Herald of Blood",30],["Herald of Ice",30],["Herald of Plague",30],
+ ["Herald of Ash",30],["War Banner",30],["Herald of Blood",30],["Herald of Ice",30],["Herald of Plague",30],
  ["Trinity",100],["Arctic Armour",30],["Wind Dancer",30],["Ghost Dance",30],
  ["Shard Scavenger",30],["Grim Bargain",30],["Withering Presence",30]];
 function gemMeta(gl,b){
@@ -909,7 +909,7 @@ function ascendancyChips(order){
   <span class="asc-step"${tipAttrs(name,{kind:"Ascendancy node · pick "+(i+1),lines:[note,a!==name?a:""]})}><span class="asc-num">${i+1}</span><span><b>${esc(name)}</b>
   ${note?`<small>${esc(shortLine(note,9))}</small>`:""}</span></span>`;}).join("")}</div>`;
 }
-/* ---- Gameplay Steps tab (detail.gameplaySteps, Soul Bank Lich) ----
+/* ---- Gameplay Steps tab (detail.gameplaySteps; Soul Bank Lich, Oro Fire Eviscerate) ----
    Exact buttons in order: pack/rare/boss cards with skill icons and full
    numbered steps (never truncated), timing/defence/practice rules, then
    early-level gameplay per band — what to press first, checklist second.
@@ -980,7 +980,7 @@ function roadmap(b){
   ["Cut main skill first","Movement-speed boots","Spirit skull: Act 1 (+30)"],
   ["1st Ascension Trial","Upgrade weapon base","Keep resistances climbing"],
   ["Spirit skull: Act 3 (+30)","3rd socket: Lesser Jeweller's Orb (area 25+)","Life + resistances on rares"],
-  ["Spirit skull: Act 5 (+30)","4th socket: Greater Jeweller's Orb (area 45+)","Cap resistances before maps"],
+  ["Spirit skull: Act 5 (+40)","4th socket: Greater Jeweller's Orb (area 45+)","Cap resistances before maps"],
   ["Cap elemental resistances 75%","Run Waystones boss-first","Reforge 3 same-tier Waystones up"],
   ["Atlas points + one mechanic deep","5th socket: Perfect Jeweller's Orb (area 65+)","Upgrade weakest slot first"],
   ["Chase endgame weapon / uniques","Jewels + quality upgrades","Deathless sustain check"],
