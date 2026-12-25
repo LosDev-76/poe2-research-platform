@@ -998,7 +998,21 @@ class TestSoulBankLich(unittest.TestCase):
         self.assertNotIn("Dark Effigy x2", text)
         self.assertEqual([g["skill"] for g in d["gemLinks"]],
                          ["Essence Drain", "Contagion", "Soulrend", "Dark Effigy",
-                          "Despair", "Blasphemy", "Soul Extraction"])
+                          "Despair", "Blasphemy", "Withering Presence",
+                          "Soul Extraction"])
+        # Withering Presence present everywhere (Jack gap 2026-12-25)
+        self.assertIn("Withering Presence", b["skills"])
+        wp = next(g for g in d["gemLinks"] if g["skill"] == "Withering Presence")
+        self.assertEqual(wp["supports"][:2],
+                         ["Prolonged Duration I", "Clarity I"])
+        self.assertIn("Mysticism I", wp["supports"])
+        self.assertIn("Chaos Mastery", wp["supports"])
+        self.assertIn("Withering Presence",
+                      [s["skill"] for s in d["skillBar"]["slots"]])
+        for needle in ("90+ Spirit", "100 with Clarity I", "Convalescence",
+                       "OFF only temporary", "Magnified Area CANNOT"):
+            self.assertIn(needle, text)
+        self.assertNotIn("Withering Presence OFF, Blasphemy", text)
         # every skill/support/gear row carries a real icon
         gi = k["gemIcons"]
         for g in d["gemLinks"]:
