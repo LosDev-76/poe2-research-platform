@@ -1304,6 +1304,10 @@ const views = {
    <div class="target-chips">${((d.treeAllocation||{}).targets||[]).map(t=>`<span class="tag target-chip"${tipAttrs(t.name,{kind:"Passive notable"+(t.role?` · ${t.role}`:""),lines:[t.note||"",t.why||""]})}>${esc(t.name)}${t.role&&t.role!=="core"?` <small class="target-role">${esc(t.role)}</small>`:""}</span>`).join("")||'<span class="muted">No targets recorded.</span>'}</div>
    ${((d.treeAllocation||{}).targets||[]).filter(t=>t.note).map(t=>`<p class="small muted target-note"><b>${esc(t.name)}</b> (${esc(t.role)}): ${esc(t.note)}</p>`).join("")}
    <h2>Passive priorities</h2>${stepCards(d.passivePriorities)}
+   ${d.jewelGuide?`<article class="card jewel-guide"><h2>${entryIcon({name:"Sapphire",iconUrl:d.jewelGuide.iconUrl,iconSource:d.jewelGuide.iconSource},"sm",{kind:"Jewel",lines:[d.jewelGuide.summary]})} ${esc(d.jewelGuide.title)}</h2>
+   <p>${esc(d.jewelGuide.summary)}</p>
+   <h3>Stat priority (rare Sapphire)</h3>${ulist(d.jewelGuide.stats)}
+   <h3>Timing / buy order</h3>${ulist(d.jewelGuide.timing)}</article>`:""}
    <p class="muted">${esc(shortLine(b.passive,18))}</p>
   </section>
   <section class="tab-panel" data-panel="playstyle"${tabHidden("playstyle",tab)}>

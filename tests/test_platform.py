@@ -962,16 +962,40 @@ class TestSoulBankLich(unittest.TestCase):
             self.assertIn(needle, text)
         self.assertNotIn('"Persistence"', text)  # does not exist in 1.0.1
         d = b["detail"]
-        # ascendancy order matches checked ED Lich guides (Jack approved fix)
+        # ascendancy: Eldritch bugged in 1.0.1 (Mobalytics Dec 21 2026),
+        # default Rupture 3rd + Crystalline 4th (2026-12-25 best pass)
         order = d["ascendancyOrder"]
-        self.assertTrue(order[2].startswith("Eldritch Empowerment"), order)
+        self.assertTrue(order[2].startswith("Rupture the Soul"), order)
         self.assertTrue(order[3].startswith("Crystalline Phylactery"), order)
-        self.assertIn("Eldritch Empowerment -> Crystalline Phylactery", b["passive"])
-        self.assertNotIn("Crystalline Phylactery -> Eldritch Empowerment", text)
-        for needle in ("5% of max Energy Shield", "30% more damage",
-                       "does not interrupt recharge", "swap 3/4",
-                       "100% increased effect", "Rupture the Soul"):
+        self.assertIn("Rupture the Soul -> Crystalline Phylactery", b["passive"])
+        for needle in ("Eldritch Empowerment is bugged", "100% increased effect",
+                       "50% more mana cost", "non-Unique Basic Jewel"):
             self.assertIn(needle, text)
+        # tree completed 107 -> 123 with exactly 2 tree jewel sockets
+        ta = d["treeAllocation"]
+        self.assertEqual(ta["points"], 123)
+        self.assertEqual(len(ta["nodeIds"]), 123)
+        self.assertEqual(len(set(ta["nodeIds"])), 123)
+        self.assertEqual(len(ta["stages"]["endgame"]), 123)
+        self.assertTrue({47055, 50864} <= set(ta["nodeIds"]))
+        self.assertEqual(ta["ascendancyPoints"], 8)
+        self.assertEqual(len(ta["ascendancyNodeIds"]), 8)
+        self.assertIn(28431, ta["ascendancyNodeIds"])  # Eternal Life
+        self.assertIn(23352, ta["ascendancyNodeIds"])  # Rupture the Soul
+        self.assertNotIn(58932, ta["ascendancyNodeIds"])  # Eldritch bugged
+        target_ids = {t["id"] for t in ta["targets"]}
+        self.assertTrue({47055, 50864, 116, 17973, 16499, 7706, 1823} <= target_ids)
+        jg = d["jewelGuide"]
+        self.assertIn("3 total at T15", jg["title"])
+        self.assertIn("ZERO jewel sockets", jg["summary"])
+        self.assertTrue(jg["iconUrl"].startswith("https://"))
+        jtext = json.dumps(jg)
+        for needle in ("12-18", "24-36", "Chaos Damage", "Cast Speed",
+                       "Mana Regeneration", "Prism of Belief", "Crystalline Phylactery"):
+            self.assertIn(needle, jtext)
+        self.assertIn("jewelGuide", (ROOT / "assets/app.js").read_text(encoding="utf-8"))
+        # Dark Effigy 1 totem GPU/mana default, no x2 default anywhere
+        self.assertNotIn("Dark Effigy x2", text)
         self.assertEqual([g["skill"] for g in d["gemLinks"]],
                          ["Essence Drain", "Contagion", "Soulrend", "Dark Effigy",
                           "Despair", "Blasphemy", "Soul Extraction"])
