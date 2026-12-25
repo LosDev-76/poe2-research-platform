@@ -1013,6 +1013,14 @@ class TestSoulBankLich(unittest.TestCase):
                        "OFF only temporary", "Magnified Area CANNOT"):
             self.assertIn(needle, text)
         self.assertNotIn("Withering Presence OFF, Blasphemy", text)
+        # Rending Staff affix gates (Jack gap 2026-12-25): no Withered
+        # Magnitude on level-33 staff, suffix needs ilvl50+
+        for needle in ("NO Withered Magnitude at 33", "ilvl50+",
+                       "Decay inflicted ilvl45+", "Curse Magnitudes ilvl45+",
+                       "ilvl36+ for +3"):
+            self.assertIn(needle, text)
+        self.assertNotIn("best +4/+5 + Wither magnitude", text)
+        self.assertNotIn("cast speed > Wither magnitude", text)
         # every skill/support/gear row carries a real icon
         gi = k["gemIcons"]
         for g in d["gemLinks"]:
