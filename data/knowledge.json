@@ -6342,7 +6342,7 @@
     ],
     "passivePriorities": [
      "Damage first: Potent Incantation (Act 1), Lingering Horror and Void (Act 2), Dark Entries (Act 3)",
-     "Witch-start spell damage: Raw Power, Potent Incantation, Practiced Signs; ES: Pure Energy, Heavy Buffer; Whispers of Doom for second curse (by Act 3)",
+     "Witch-start spell damage: Raw Destruction, Potent Incantation, Practiced Signs; ES: Pure Energy, Heavy Buffer; Whispers of Doom for second curse (by Act 3)",
      "Act 4+: Patient Barrier, Enhanced Barrier, Spiral into Insanity; Wither Away and Pure Chaos on weapon set I",
      "Endgame: move chaos notables to main tree; ES/recharge stack Melding, Dampening Shield, Convalescence, Preservation, Turn the Clock Forward; Decay notables Apostle of Decay and Necrolyte for Soul Extraction",
      "Recharge target reported: start ~1s, rate 1,000+; Essence Infusion next if short"
@@ -6486,7 +6486,10 @@
       53756,
       21377,
       45922,
-      2226
+      2226,
+      22314,
+      45522,
+      64046
      ],
      "ascendancyNodeIds": [
       33141,
@@ -6499,22 +6502,28 @@
      ],
      "targets": [
       {
-       "name": "Raw Power",
-       "why": "Witch-start spell damage: Raw Power, Potent Incantation, Practiced Signs; ES: Pure Energy, Heavy Buffer; Whispers of Doom for second curse (by Act 3)",
+       "name": "Raw Destruction",
+       "why": "Witch-start spell damage: Raw Destruction, Potent Incantation, Practiced Signs; ES: Pure Energy, Heavy Buffer; Whispers of Doom for second curse (by Act 3)",
        "id": 51184,
        "role": "core",
        "note": ""
       },
       {
+       "id": 64046,
+       "name": "Entropy",
+       "role": "core",
+       "why": "Witch variant: 20% increased Chaos Damage, 18% increased Skill Effect Duration. Act 1 core (Mobalytics ED Lich); was missing from this allocation — fixed 2026-12-25."
+      },
+      {
        "name": "Practiced Signs",
-       "why": "Witch-start spell damage: Raw Power, Potent Incantation, Practiced Signs; ES: Pure Energy, Heavy Buffer; Whispers of Doom for second curse (by Act 3)",
+       "why": "Witch-start spell damage: Raw Destruction, Potent Incantation, Practiced Signs; ES: Pure Energy, Heavy Buffer; Whispers of Doom for second curse (by Act 3)",
        "id": 36302,
        "role": "core",
        "note": ""
       },
       {
        "name": "Pure Energy",
-       "why": "Witch-start spell damage: Raw Power, Potent Incantation, Practiced Signs; ES: Pure Energy, Heavy Buffer; Whispers of Doom for second curse (by Act 3)",
+       "why": "Witch-start spell damage: Raw Destruction, Potent Incantation, Practiced Signs; ES: Pure Energy, Heavy Buffer; Whispers of Doom for second curse (by Act 3)",
        "id": 2254,
        "role": "core",
        "note": ""
@@ -6563,7 +6572,7 @@
       },
       {
        "name": "Heavy Buffer",
-       "why": "Witch-start spell damage: Raw Power, Potent Incantation, Practiced Signs; ES: Pure Energy, Heavy Buffer; Whispers of Doom for second curse (by Act 3)",
+       "why": "Witch-start spell damage: Raw Destruction, Potent Incantation, Practiced Signs; ES: Pure Energy, Heavy Buffer; Whispers of Doom for second curse (by Act 3)",
        "id": 27491,
        "role": "core",
        "note": ""
@@ -6584,7 +6593,7 @@
       },
       {
        "name": "Whispers of Doom",
-       "why": "Witch-start spell damage: Raw Power, Potent Incantation, Practiced Signs; ES: Pure Energy, Heavy Buffer; Whispers of Doom for second curse (by Act 3)",
+       "why": "Witch-start spell damage: Raw Destruction, Potent Incantation, Practiced Signs; ES: Pure Energy, Heavy Buffer; Whispers of Doom for second curse (by Act 3)",
        "id": 47759,
        "role": "core",
        "note": ""
@@ -6678,10 +6687,13 @@
      "basis": "derived-from-priorities",
      "confidence": "medium",
      "source": "Target notables/keystones named in this build's researched passive priorities; auto-pathed on GGG official tree 1.0.0. Not the guide author's exact tree.",
-     "points": 107,
+     "points": 110,
      "ascendancyPoints": 7,
      "stages": {
       "leveling": [
+       22314,
+       45522,
+       64046,
        4739,
        22419,
        18407,
@@ -6718,12 +6730,12 @@
        31644,
        8349,
        56564,
-       42077,
-       59376,
-       46358,
-       30979
+       42077
       ],
       "earlyMaps": [
+       22314,
+       45522,
+       64046,
        4739,
        22419,
        18407,
@@ -6800,12 +6812,12 @@
        32951,
        3251,
        45319,
-       26135,
-       2335,
-       3628,
-       64474
+       26135
       ],
       "endgame": [
+       22314,
+       45522,
+       64046,
        4739,
        22419,
        18407,
@@ -7515,8 +7527,8 @@
      "Cyclone feels weak until Greentusk (set 3 off-hand) + Wake of Destruction + Ancestral Call I - stay Charged Slash until then"
     ],
     "passivePriorities": [
-     "1-23: Battle-hardened, Feel no Pain, Devastation, Finality, Overwhelm, Colossal Weapon, Curved Weapon (left/melee path first)",
-     "Skip Remorseless + Ricochet: guide lists them, but both are projectile notables — projectile damage/chain is wasted on Cyclone; the west path reaches the same melee notables without them",
+     "1-23: Untouchable, Effortless Grace, Devastation, Finality, Overwhelm, Colossal Weapon, Curved Weapon (left/melee path first)",
+     "Guts and Glory taken (guide's Remorseless — Duelist variant is 15% attack damage, not projectile). Skip Armed to the Teeth (guide's Ricochet): melee variant, but 4 points and the tree is full",
      "23-46: Perpetual Motion (by Act 3, cheaper channel), Battle Dance, Ripping Blade, Spirit of Daresso, Blazing Arms, Battle Trance, Heavy Drinker",
      "46-65: Heavy Blade, Mass Hysteria, For Battle, Crushing Judgement, Tempered Defences",
      "Early maps: Authority, Smash, Singular Purpose",
@@ -7675,7 +7687,9 @@
       45090,
       18505,
       20749,
-      55131
+      55131,
+      38779,
+      44605
      ],
      "ascendancyNodeIds": [
       34463,
@@ -7689,50 +7703,56 @@
      ],
      "targets": [
       {
-       "name": "Battle-hardened",
-       "why": "1-23: Battle-hardened, Feel no Pain, Devastation, Finality, Overwhelm, Colossal Weapon, Curved Weapon (left/melee path first)",
+       "name": "Untouchable",
+       "why": "1-23: Untouchable, Effortless Grace, Devastation, Finality, Overwhelm, Colossal Weapon, Curved Weapon (left/melee path first)",
        "id": 56910,
        "role": "core",
        "note": ""
       },
       {
-       "name": "Feel no Pain",
-       "why": "1-23: Battle-hardened, Feel no Pain, Devastation, Finality, Overwhelm, Colossal Weapon, Curved Weapon (left/melee path first)",
+       "name": "Effortless Grace",
+       "why": "1-23: Untouchable, Effortless Grace, Devastation, Finality, Overwhelm, Colossal Weapon, Curved Weapon (left/melee path first)",
        "id": 44836,
        "role": "core",
        "note": ""
       },
       {
+       "id": 44605,
+       "name": "Guts and Glory",
+       "role": "core",
+       "why": "Duelist variant: 15% increased Attack Damage, 10% increased Damage if you've Killed Recently, +5 Strength and Dexterity. Guide-listed; was wrongly skipped as projectile — fixed 2026-12-25."
+      },
+      {
        "name": "Devastation",
-       "why": "1-23: Battle-hardened, Feel no Pain, Devastation, Finality, Overwhelm, Colossal Weapon, Curved Weapon (left/melee path first)",
+       "why": "1-23: Untouchable, Effortless Grace, Devastation, Finality, Overwhelm, Colossal Weapon, Curved Weapon (left/melee path first)",
        "id": 48006,
        "role": "core",
        "note": ""
       },
       {
        "name": "Finality",
-       "why": "1-23: Battle-hardened, Feel no Pain, Devastation, Finality, Overwhelm, Colossal Weapon, Curved Weapon (left/melee path first)",
+       "why": "1-23: Untouchable, Effortless Grace, Devastation, Finality, Overwhelm, Colossal Weapon, Curved Weapon (left/melee path first)",
        "id": 51867,
        "role": "core",
        "note": ""
       },
       {
        "name": "Overwhelm",
-       "why": "1-23: Battle-hardened, Feel no Pain, Devastation, Finality, Overwhelm, Colossal Weapon, Curved Weapon (left/melee path first)",
+       "why": "1-23: Untouchable, Effortless Grace, Devastation, Finality, Overwhelm, Colossal Weapon, Curved Weapon (left/melee path first)",
        "id": 25513,
        "role": "core",
        "note": ""
       },
       {
        "name": "Colossal Weapon",
-       "why": "1-23: Battle-hardened, Feel no Pain, Devastation, Finality, Overwhelm, Colossal Weapon, Curved Weapon (left/melee path first)",
+       "why": "1-23: Untouchable, Effortless Grace, Devastation, Finality, Overwhelm, Colossal Weapon, Curved Weapon (left/melee path first)",
        "id": 47363,
        "role": "core",
        "note": ""
       },
       {
        "name": "Curved Weapon",
-       "why": "1-23: Battle-hardened, Feel no Pain, Devastation, Finality, Overwhelm, Colossal Weapon, Curved Weapon (left/melee path first)",
+       "why": "1-23: Untouchable, Effortless Grace, Devastation, Finality, Overwhelm, Colossal Weapon, Curved Weapon (left/melee path first)",
        "id": 13708,
        "role": "core",
        "note": ""
@@ -7924,7 +7944,7 @@
      "basis": "derived-from-priorities",
      "confidence": "medium",
      "source": "Target notables/keystones named in this build's researched passive priorities; auto-pathed on GGG official tree 1.0.0. Not the guide author's exact tree.",
-     "points": 121,
+     "points": 123,
      "ascendancyPoints": 8,
      "stages": {
       "leveling": [
@@ -8052,6 +8072,8 @@
        29447
       ],
       "endgame": [
+       38779,
+       44605,
        59779,
        42350,
        61438,
@@ -8177,7 +8199,7 @@
      },
      "gaps": [
       "Target 'Blood Magic' skipped: path would exceed 123 points.",
-      "Tree audit 2026-12-19: guide lists Remorseless/Ricochet at 1-23, but both are projectile notables (official stats) and neither is needed for travel — removed from recommended tree, west melee path used instead. Deviation from guide, labelled derived."
+      "Tree audit 2026-12-19: guide lists Remorseless/Ricochet at 1-23; Duelist variants are Guts and Glory / Armed to the Teeth (melee). Guts and Glory added 2026-12-25 (121->123); Armed to the Teeth skipped, tree full. Deviation from guide, labelled derived."
      ]
     },
     "verification": "Detailed 1.0 guides exist but primary Mobalytics guide is explicitly WIP and flipped elemental->physical for T15+ on Dec 14; new Duelist class, launch-week tuning risk high. 1.0.0c Hotfix 4: Cyclone no longer ignores chilled ground and missing/party-desync visuals fixed; no damage change. 1.0.1 shipped the Cyclone buff: ~28% more base Damage at all levels, significantly shorter minimum channel time and faster recovery after the skill ends. 1.0.1 BUFFED: Cyclone ~28% more base Damage at all levels + shorter minimum channel/recovery (tap-channel and stance refresh feel better); Worldcutter +15% damage, Blood pools +40%; Intimidate shockwaves 100% more Stun Buildup, 7 at lvl20; Greentusk gains Verisium upgrade. Re-check DPS/mana after patch before buying weapon upgrades.",
@@ -9673,7 +9695,7 @@
      "Turn minions off when hunting Haste-aura rare to tame/reroll"
     ],
     "passivePriorities": [
-     "Crossbow phase (leveling only, respec out at 22): Honed Instincts, Careful Aim, Heavy Ammunition — projectile notables, NOT in the recommended endgame tree",
+     "Crossbow phase (leveling only, respec out at 22): Primal Instinct (Huntress variant of Honed Instincts), Careful Aim, Heavy Ammunition — projectile notables, NOT in the recommended endgame tree",
      "After 22 respec: Bond of the Ape, Bond of the Mamba, Inspiring Ally, Unspoken Bond, Sturdy Ally, Captivating Companionship",
      "Easy Going + Trusted Kinship keystone (needed to tame Mighty Silverfist)",
      "Early maps ES/Evasion: Enhanced Reflexes, Beastial Skin, Spectral Ward, Shimmering, Immaterial"
@@ -10110,7 +10132,7 @@
       ]
      },
      "gaps": [
-      "Tree audit 2026-12-19: crossbow-phase projectile notables (Honed Instincts, Careful Aim, Heavy Ammunition) removed from endgame allocation; they are leveling-only before the level-22 respec."
+      "Tree audit 2026-12-19: crossbow-phase projectile notables (Primal Instinct (Huntress variant of Honed Instincts), Careful Aim, Heavy Ammunition) removed from endgame allocation; they are leveling-only before the level-22 respec."
      ]
     },
     "verification": "Detailed 1.0 write-up exists but explicitly says passive tree not final / guide writers still updating; navi page self-flags unconfirmed details. No Maxroll/Mobalytics primary guide read. 1.0.1: no direct minion/companion change listed.",
@@ -14923,7 +14945,7 @@
      "Gemcutter's Prisms on Ravenous Swarm and spectre first; level Demon Magus spells manually"
     ],
     "passivePriorities": [
-     "Campaign: spell damage near Witch start (Raw Power, Elemental Force — leveling only, respec out), then minion damage/revive: Emboldening Lead, Gravedigger, Necrotised Flesh, Relentless Fallen, Armed Force",
+     "Campaign: spell damage near Witch start (Raw Destruction, Power of the Dead — Witch variants, minion damage, keep), then minion damage/revive: Emboldening Lead, Gravedigger, Necrotised Flesh, Relentless Fallen, Armed Force",
      "Act 3: Entropic Incarnation, Vile Mending, Lord of Horrors (reservation efficiency)",
      "Acts 5-6: Restless Dead, Growing Swarm, Crystalline Flesh, Right Hand of Darkness, Expendable Army (+2 Raging Spirits), Bringer of Order, Silent Guardian",
      "Endgame: drop spell nodes for ES - Heavy Buffer, Illuminated Crown, Profane Commander, Insightfulness, Melding, Dampening Shield, Pure Energy, Warding Fetish, Hallowed, Eldritch Will"
@@ -15066,7 +15088,8 @@
       50483,
       45343,
       57021,
-      8957
+      8957,
+      51184
      ],
      "ascendancyNodeIds": [
       23880,
@@ -15080,11 +15103,17 @@
      ],
      "targets": [
       {
-       "name": "Elemental Force",
-       "why": "Campaign: spell damage near Witch start (Elemental Force), then minion damage/revive: Emboldening Lead, Gravedigger, Necrotised F",
+       "name": "Power of the Dead",
+       "why": "Campaign: Witch-start minion damage (Power of the Dead, Raw Destruction), then minion damage/revive: Emboldening Lead, Gravedigger, Necrotised F",
        "id": 3823,
        "role": "core",
        "note": ""
+      },
+      {
+       "id": 51184,
+       "name": "Raw Destruction",
+       "role": "core",
+       "why": "Witch variant: minions deal 16% increased Damage, 16% increased Spell Damage, +10 Intelligence. Adjacent to the Witch start — was wrongly treated as generic spell-only and left out; fixed 2026-12-25."
       },
       {
        "name": "Pure Energy",
@@ -15102,35 +15131,35 @@
       },
       {
        "name": "Emboldening Lead",
-       "why": "Campaign: spell damage near Witch start (Elemental Force), then minion damage/revive: Emboldening Lead, Gravedigger, Necrotised F",
+       "why": "Campaign: Witch-start minion damage (Power of the Dead, Raw Destruction), then minion damage/revive: Emboldening Lead, Gravedigger, Necrotised F",
        "id": 34553,
        "role": "core",
        "note": ""
       },
       {
        "name": "Gravedigger",
-       "why": "Campaign: spell damage near Witch start (Elemental Force), then minion damage/revive: Emboldening Lead, Gravedigger, Necrotised F",
+       "why": "Campaign: Witch-start minion damage (Power of the Dead, Raw Destruction), then minion damage/revive: Emboldening Lead, Gravedigger, Necrotised F",
        "id": 41905,
        "role": "core",
        "note": ""
       },
       {
        "name": "Necrotised Flesh",
-       "why": "Campaign: spell damage near Witch start (Elemental Force), then minion damage/revive: Emboldening Lead, Gravedigger, Necrotised F",
+       "why": "Campaign: Witch-start minion damage (Power of the Dead, Raw Destruction), then minion damage/revive: Emboldening Lead, Gravedigger, Necrotised F",
        "id": 59541,
        "role": "core",
        "note": ""
       },
       {
        "name": "Relentless Fallen",
-       "why": "Campaign: spell damage near Witch start (Elemental Force), then minion damage/revive: Emboldening Lead, Gravedigger, Necrotised F",
+       "why": "Campaign: Witch-start minion damage (Power of the Dead, Raw Destruction), then minion damage/revive: Emboldening Lead, Gravedigger, Necrotised F",
        "id": 55180,
        "role": "core",
        "note": ""
       },
       {
        "name": "Armed Force",
-       "why": "Campaign: spell damage near Witch start (Elemental Force), then minion damage/revive: Emboldening Lead, Gravedigger, Necrotised F",
+       "why": "Campaign: Witch-start minion damage (Power of the Dead, Raw Destruction), then minion damage/revive: Emboldening Lead, Gravedigger, Necrotised F",
        "id": 49088,
        "role": "core",
        "note": ""
@@ -15287,10 +15316,11 @@
      "basis": "derived-from-priorities",
      "confidence": "medium",
      "source": "Target notables/keystones named in this build's researched passive priorities; auto-pathed on GGG official tree 1.0.0. Not the guide author's exact tree.",
-     "points": 108,
+     "points": 109,
      "ascendancyPoints": 8,
      "stages": {
       "leveling": [
+       51184,
        4739,
        22419,
        18407,
@@ -15329,10 +15359,10 @@
        3215,
        41372,
        6715,
-       116,
-       59376
+       116
       ],
       "earlyMaps": [
+       51184,
        4739,
        22419,
        18407,
@@ -15411,10 +15441,10 @@
        44344,
        26614,
        46275,
-       3894,
-       31238
+       3894
       ],
       "endgame": [
+       51184,
        4739,
        22419,
        18407,
@@ -15526,7 +15556,7 @@
       ]
      },
      "gaps": [
-      "Tree audit 2026-12-19: campaign spell notables (Raw Power, Empowering Remains) removed from endgame allocation per guide's own 'drop spell nodes' instruction."
+      "Tree audit 2026-12-19: campaign spell notables (Empowering Remains) removed from endgame allocation per guide's own 'drop spell nodes' instruction."
      ]
     },
     "verification": "Detailed 1.0 guide read in full (ConquestCapped 14 Dec, cites poe.ninja Dec 14 counts) plus Mobalytics 1.0 variant and ladder-sample summary for spectre links. Note variant split: Skeletal Sniper/Flame Wall leveling vs spectre endgame - primary guide route used. 1.0.1: Demon Magus AI improved (casts while moving, follows player); Contagion/Living Bomb mentions are not core — Living Bomb quality now ignite magnitude, ignore for minions.",
@@ -17169,7 +17199,7 @@
      ],
      "targets": [
       {
-       "name": "Devoted Protector",
+       "name": "Bastion of the Forest",
        "why": "stat-keyword match (physical, totem, spell, armour) — no named notable in source priorities",
        "id": 28950,
        "role": "core",
@@ -20110,7 +20140,7 @@
      "Shade/Darkness: A Debt to Darkness, Deceptive Coin, Teachings of the Brotherhood — shade limit/duration and ES recharge on entering Stealth.",
      "Crit damage: Finish the Job, Throatseeker — snapshot tree totals 300% critical damage bonus; crit chance comes from gear.",
      "Evasion/ES/deflection: Mindful Awareness, Immaterial, Enhanced Reflexes, The Soul Meridian, First Teachings of the Keeper — snapshot totals 189% evasion, 108% Energy Shield, deflection gained from evasion.",
-     "Fill remaining points with crit/evasion/ES notables on the same routes: Moment of Truth, The Power Within, Crashing Wave, Inner Faith, Spectral Ward, Subterfuge Mask, Shadow Dancing, Chakra of Breathing — derived fill toward the snapshot's 123 allocated points."
+     "Fill remaining points with crit/evasion/ES notables on the same routes: Moment of Truth, The Power Within, Assassinate, Inner Faith, Spectral Ward, Subterfuge Mask, Shadow Dancing, Chakra of Breathing — derived fill toward the snapshot's 123 allocated points."
     ],
     "keyUniques": [
      "Sacred Flame Shrine Sceptre (offhand unique: grants Purity of Fire, gain 70% of damage as extra Fire Damage) — exact on snapshot",
@@ -20540,29 +20570,29 @@
        "note": ""
       },
       {
-       "name": "Crashing Wave",
-       "why": "Fill remaining points with crit/evasion/ES notables on the same routes: Moment of Truth, The Power Within, Crashing Wave, Inner Faith, Spectral Ward, Subterfuge",
+       "name": "Assassinate",
+       "why": "Fill remaining points with crit/evasion/ES notables on the same routes: Moment of Truth, The Power Within, Assassinate, Inner Faith, Spectral Ward, Subterfuge",
        "id": 34168,
        "role": "core",
        "note": ""
       },
       {
        "name": "Moment of Truth",
-       "why": "Fill remaining points with crit/evasion/ES notables on the same routes: Moment of Truth, The Power Within, Crashing Wave, Inner Faith, Spectral Ward, Subterfuge",
+       "why": "Fill remaining points with crit/evasion/ES notables on the same routes: Moment of Truth, The Power Within, Assassinate, Inner Faith, Spectral Ward, Subterfuge",
        "id": 17548,
        "role": "core",
        "note": ""
       },
       {
        "name": "The Power Within",
-       "why": "Fill remaining points with crit/evasion/ES notables on the same routes: Moment of Truth, The Power Within, Crashing Wave, Inner Faith, Spectral Ward, Subterfuge",
+       "why": "Fill remaining points with crit/evasion/ES notables on the same routes: Moment of Truth, The Power Within, Assassinate, Inner Faith, Spectral Ward, Subterfuge",
        "id": 27176,
        "role": "core",
        "note": ""
       },
       {
        "name": "Chakra of Breathing",
-       "why": "Fill remaining points with crit/evasion/ES notables on the same routes: Moment of Truth, The Power Within, Crashing Wave, Inner Faith, Spectral Ward, Subterfuge",
+       "why": "Fill remaining points with crit/evasion/ES notables on the same routes: Moment of Truth, The Power Within, Assassinate, Inner Faith, Spectral Ward, Subterfuge",
        "id": 32664,
        "role": "core",
        "note": ""
@@ -20611,14 +20641,14 @@
       },
       {
        "name": "Spectral Ward",
-       "why": "Fill remaining points with crit/evasion/ES notables on the same routes: Moment of Truth, The Power Within, Crashing Wave, Inner Faith, Spectral Ward, Subterfuge",
+       "why": "Fill remaining points with crit/evasion/ES notables on the same routes: Moment of Truth, The Power Within, Assassinate, Inner Faith, Spectral Ward, Subterfuge",
        "id": 34324,
        "role": "core",
        "note": ""
       },
       {
        "name": "Shadow Dancing",
-       "why": "Fill remaining points with crit/evasion/ES notables on the same routes: Moment of Truth, The Power Within, Crashing Wave, Inner Faith, Spectral Ward, Subterfuge",
+       "why": "Fill remaining points with crit/evasion/ES notables on the same routes: Moment of Truth, The Power Within, Assassinate, Inner Faith, Spectral Ward, Subterfuge",
        "id": 13457,
        "role": "core",
        "note": ""
@@ -20674,7 +20704,7 @@
       },
       {
        "name": "Inner Faith",
-       "why": "Fill remaining points with crit/evasion/ES notables on the same routes: Moment of Truth, The Power Within, Crashing Wave, Inner Faith, Spectral Ward, Subterfuge",
+       "why": "Fill remaining points with crit/evasion/ES notables on the same routes: Moment of Truth, The Power Within, Assassinate, Inner Faith, Spectral Ward, Subterfuge",
        "id": 30562,
        "role": "core",
        "note": ""
@@ -20688,7 +20718,7 @@
       },
       {
        "name": "Subterfuge Mask",
-       "why": "Fill remaining points with crit/evasion/ES notables on the same routes: Moment of Truth, The Power Within, Crashing Wave, Inner Faith, Spectral Ward, Subterfuge",
+       "why": "Fill remaining points with crit/evasion/ES notables on the same routes: Moment of Truth, The Power Within, Assassinate, Inner Faith, Spectral Ward, Subterfuge",
        "id": 55193,
        "role": "core",
        "note": ""
@@ -28208,15 +28238,16 @@
     "Dark Effigy",
     "Despair",
     "Blasphemy",
+    "Withering Presence",
     "Temporal Chains"
    ],
-   "supports": "ED: Swift Affliction, Chaos Mastery, Intense Agony, Controlled Destruction, Prolonged Duration I. Contagion: Magnified Area, Prolonged Duration I, Hinder. Soulrend: Deliberation, Swift Affliction II, Acrimony, Chaos Mastery, Derange. Dark Effigy: Overabundance II, Withering Touch. Despair: Decaying Hex, Heightened Curse. Blasphemy: Temporal Chains, Slow Potency.",
+   "supports": "ED: Swift Affliction, Chaos Mastery, Intense Agony, Controlled Destruction, Prolonged Duration I. Contagion: Magnified Area, Prolonged Duration I, Hinder. Soulrend: Deliberation, Swift Affliction II, Acrimony, Chaos Mastery, Derange. Dark Effigy: Overabundance II, Withering Touch. Despair: Decaying Hex, Heightened Curse. Blasphemy: Temporal Chains, Slow Potency. Withering Presence: Prolonged Duration I, Clarity I (later Mysticism I, Chaos Mastery).",
    "gear": [
     "Rending Staff req 33/60 Int (+3 chaos levels min, grants Soulrend)",
     "Atziri's Disdain req 40/58 Int (core Lich defence)",
     "Amulet +2 chaos levels, ES, Spirit/res; high-ES body; 25-30% MS boots"
    ],
-   "passive": "Witch chaos-DoT/ES core (Raw Power, Potent Incantation, Lingering Horror, Void, Dark Entries, Whispers of Doom, Decay notables Apostle of Decay/Necrolyte, ES/recharge stack). Attribute nodes: Intelligence default, Dex/Str only for requirements. Ascendancy Soulless Form -> Eternal Life -> Eldritch Empowerment -> Crystalline Phylactery (Eldritch: 5% max ES sacrifice per spell for 30% more damage, recharge uninterrupted, trial 3 only when ES pool/recharge ready else swap 3/4; Crystalline: basic jewel 100% increased effect, best ES+chaos+cast speed, 50% more mana cost if no ES, Rupture the Soul temporary if no good jewel).",
+   "passive": "Witch chaos-DoT/ES core (Raw Destruction, Entropy, Potent Incantation, Lingering Horror, Void, Dark Entries, Whispers of Doom, Decay notables Apostle of Decay/Necrolyte, ES/recharge stack) completed to 123/123 with 2 tree jewel sockets + Insightfulness, Lingering Whispers, Illuminated Crown. Attribute nodes: Intelligence default, Dex/Str only for requirements. Ascendancy Soulless Form -> Eternal Life -> Rupture the Soul -> Crystalline Phylactery (Eldritch Empowerment bugged in 1.0.1 per Mobalytics Dec 21 2026, not default until fixed; Crystalline: non-Unique Basic Jewel 100% increased effect, best ES+chaos+cast speed+mana regen, 50% more mana cost if no ES). Jewels: 0 in campaign, 3 total at T15.",
    "tags": [
     "chaos",
     "original",
@@ -28232,7 +28263,9 @@
     "https://poe2db.tw/us/Decay",
     "https://poe2db.tw/us/Rending_Staff",
     "https://arpgdb.com/path-of-exile-2/guides/essence-drain-contagion-lich-build/",
-    "https://pathofexile2.com/community/post/24252"
+    "https://pathofexile2.com/community/post/24252",
+    "https://poe2db.tw/us/Crystalline_Phylactery",
+    "https://poe.ninja/poe2/builds/conquerorsofwraeclast/character/AcrePOE-2403/AcreCoW"
    ],
    "progression": {
     "kind": "ai-analysis",
@@ -28282,12 +28315,22 @@
       "creator": "Grinding Gear Games",
       "title": "GGG 1.0.1 patch notes",
       "url": "https://pathofexile2.com/community/post/24252"
+     },
+     {
+      "creator": "PoE2DB",
+      "title": "Crystalline Phylactery — PoE2DB",
+      "url": "https://poe2db.tw/us/Crystalline_Phylactery"
+     },
+     {
+      "creator": "poe.ninja",
+      "title": "ED Lich endgame jewel shape (3 Base Jewels, Conquerors of Wraeclast)",
+      "url": "https://poe.ninja/poe2/builds/conquerorsofwraeclast/character/AcrePOE-2403/AcreCoW"
      }
     ],
     "leveling": [
      "L1 Chaos Bolt + Unearth; Contagion at Mud Burrow/Renly (~L3-4); L6 Essence Drain main — packs: Contagion -> ED same enemy -> walk.",
      "Act 1 Withering Presence aura (30 Spirit, King in the Mists); Bonestorm boss-only, drop at L31. No Herald/minions (GPU).",
-     "L22 Temporal Chains self-cast; Trial 1 L25-28 Soulless Form; Blasphemy + Temporal Chains starts Act 3 at 60 Spirit (Withering Presence off).",
+     "L22 Temporal Chains self-cast; Trial 1 L25-28 Soulless Form; Blasphemy + Temporal Chains starts Act 3 at 60 Spirit; Withering Presence off only while total Spirit <90, both ON at 90+ (100 with Clarity I).",
      "L31 Dark Effigy + Despair boss kit; Whispers of Doom for two curses.",
      "L33 Rending Staff (req 33/60 Int, +3 chaos needs ilvl 36+) unlocks Soulrend; ~L40 Atziri's Disdain (req 40/58 Int).",
      "Maps: drop Bonestorm/Unearth completely for GPU safety. Full buttons per level: Gameplay tab."
@@ -28295,15 +28338,18 @@
     "ascendancyOrder": [
      "Soulless Form (mana regen + defence)",
      "Eternal Life (core Lich defence; stronger with Atziri's Disdain + Heavy Buffer)",
-     "Eldritch Empowerment (trial 3: sacrifice 5% of max Energy Shield per spell for 30% more damage, does not interrupt recharge; take only when ES pool/recharge ready, otherwise swap 3/4 with Crystalline Phylactery)",
-     "Crystalline Phylactery (trial 4: socket a basic jewel with 100% increased effect; best jewel Energy Shield + chaos damage + cast speed; 50% more mana cost if you have no Energy Shield; Rupture the Soul temporary alternative if no good jewel)"
+     "Rupture the Soul (trial 3 default in 1.0.1: cursed enemies 33% chance to explode for 25% max Life as chaos; Eldritch Empowerment is bugged per Mobalytics Dec 21 2026 — drains ES with random skills, do not take until fixed; test GPU temp, explosions add effects)",
+     "Crystalline Phylactery (trial 4, or trial 3 if a good jewel is ready: socket a non-Unique Basic Jewel with 100% increased effect; best jewel ES + chaos damage + cast speed + mana regen; 50% more mana cost if you have no Energy Shield)"
     ],
     "passivePriorities": [
-     "Chaos core: Raw Power, Potent Incantation, Lingering Horror, Void, Dark Entries",
-     "Whispers of Doom for Despair + Temporal Chains together (by Act 3)",
+     "Chaos core: Raw Destruction, Entropy, Potent Incantation, Lingering Horror, Void, Dark Entries",
+     "NEVER take Living Death — Witch variant is minion-only, dead points for Soul Bank. Level 31 order: Entropy + Lingering Horror done, then Void -> Whispers of Doom -> Dark Entries.",
+     "Whispers of Doom for Despair + Temporal Chains together (by Act 3; Despair activation delay doubles to ~3s — cast it early on bosses)",
      "Decay notables Apostle of Decay + Necrolyte; Wither Away + Pure Chaos",
      "ES/recharge: Pure Energy, Heavy Buffer, Melding, Dampening Shield, Patient/Enhanced Barrier, Preservation",
-     "Attribute nodes: Intelligence default; Dexterity/Strength only for support/gear requirements"
+     "Endgame completion to 123: Insightfulness, Lingering Whispers, Illuminated Crown + 2 jewel sockets — jewels are an endgame layer, zero sockets in campaign",
+     "Attribute nodes: Intelligence default; Dexterity/Strength only for support/gear requirements",
+     "Spirit plan: Act 1-2 Withering Presence ON (30). Act 3 Blasphemy Temporal Chains ON (60); if total Spirit <90, Withering OFF temporary only. At 90+ Spirit both auras ON (100 with Clarity I socketed, +10 reservation). Endgame optional Convalescence +30 = 120 base / 130 with Clarity (Spirit on amulet/body)."
     ],
     "keyUniques": [
      "Rending Staff — grants Soulrend (req 33/60 Int)",
@@ -28312,7 +28358,7 @@
     "rotation": [
      "Packs (2 buttons): Contagion -> Essence Drain -> walk to next pack.",
      "Rare: Contagion -> Essence Drain -> one Soulrend if still alive -> keep walking.",
-     "Boss: Despair -> Contagion -> Essence Drain -> Dark Effigy x2 -> wait 2-3s Decay build -> Soulrend cash-out -> refresh ED, repeat.",
+     "Boss: Despair early (Whispers delay ~3s) -> Contagion -> Essence Drain -> Dark Effigy x1 (x2 only if mana + GPU test pass; totems drain mana per shot in 1.0) -> wait 2-3s Decay build -> Soulrend cash-out -> refresh ED, repeat.",
      "GPU rules: no Herald, no minions, no Bonestorm after 31, Dark Effigy boss-only, Soulrend rare/boss only, FPS cap 60 test, Dynamic Culling on."
     ],
     "defenses": [
@@ -28322,16 +28368,18 @@
      "Elemental resistances 75/75/75 in maps; chaos resistance rising to cap late"
     ],
     "budgetUpgrades": [
-     "1. Rending Staff +3 chaos levels at 33",
-     "2. Atziri's Disdain good roll ~40",
-     "3. Amulet +2 chaos levels",
-     "4. High-ES body + 25-30% MS boots",
-     "5. Rings fix resistances/mana, then gloves/belt/jewels"
+     "1. Rending Staff at 33: ilvl36+ for +3 chaos levels, more spell damage, cast speed (Withered Magnitude ilvl50+ later; +4 ilvl55+, +5 ilvl78+)",
+     "2. Atziri's Disdain 13-15% Life-as-ES roll ~40 (req 40/58 Int)",
+     "3. Amulet +2 spell/chaos levels (T15: +3 all Spell Skills ilvl 75+, Solar Amulet if Spirit short)",
+     "4. High-ES body + 25-30% MS boots; elemental 75/75/75 in maps, chaos 40%+ then toward 75%",
+     "5. Rings fix resistances/mana, then gloves/belt; first Sapphire jewel early maps",
+     "6. Best Sapphire into Crystalline Phylactery, then second tree jewel (3 jewels total at T15)"
     ],
     "endgameScaling": [
-     "Chaos spell levels (staff + amulet) main axis",
-     "Spell damage > Withered magnitude > Decay inflicted > curse magnitude > cast speed",
-     "ES pool enables Derange + Eldritch Empowerment safely",
+     "Chaos spell levels (staff + amulet) main axis; staff +4 ilvl55+, +5 ilvl78+, Withered Magnitude suffix ilvl50+ (of Entropy ilvl78+)",
+     "Chaos damage > Withered Magnitude (staff ilvl50+) > Decay inflicted (ilvl45+) > Curse Magnitudes (ilvl45+) > cast speed (chaos scales Decay, spell damage does not)",
+     "ES pool + recharge enables Derange safely; Eldritch Empowerment only after bug fix verified",
+     "Jewels: 2 tree sockets + Crystalline Phylactery doubled Sapphire = 3 total; Prism of Belief late luxury",
      "Dense maps best content; boss speed from Decay timing (untested exact DPS)"
     ],
     "mappingTips": [
@@ -28340,18 +28388,21 @@
      "Dark Effigy/Soulrend off normal packs = GPU stays cool"
     ],
     "bossingTips": [
-     "Pre-place Dark Effigy x2, Despair first, bank Decay 2-3s, Soulrend cash-out",
+     "Despair first (3s activation with Whispers), Dark Effigy x1 default boss-only, bank Decay 2-3s, Soulrend cash-out; x2 totems = optional boss damage if mana/GPU allow",
      "Refresh ED before cash-out so Decay keeps generating",
      "Fallback if boss slow in test: Soul Extraction channel cash-out"
     ],
     "gaps": [
      "UNTESTED custom build: exact DPS, boss time, GPU temperature unmeasured — test L33/50/early maps",
-     "Tree reused from ED Lich derived allocation; Soul Bank exact tree untested",
      "Persistence support does not exist in 1.0.1 (poe2db 404) — Prolonged Duration used instead",
      "Prices/trade availability volatile — screenshot before paying",
      "Decay burst caveat: Soulrend drains Decay ~6.5x faster than ED+Contagion generate it (1,778.8/s out vs ~274/s in at gem 20) — cash-out is a short burst window, not sustained DPS.",
      "Whispers of Doom is a keystone and doubles curse activation delay; Lich alternative Incessant Cacophony if Despair feels slow.",
-     "Essence Drain above gem 20 needs +gem levels/corruption (454.8 DPS at 20, 2,368.1 at 30 reported)."
+     "Essence Drain above gem 20 needs +gem levels/corruption (454.8 DPS at 20, 2,368.1 at 30 reported).",
+     "Tree completed 107 -> 123 with 2 jewel sockets (derived pathing on GGG 1.0.0 export); exact Soul Bank tree still untested",
+     "Eldritch Empowerment bug fix not confirmed in 1.0.1 — Rupture the Soul default until GGG note or in-game ES test",
+     "Dark Effigy exact mana drain per shot unverified — 1 totem default, add second only after mana/GPU test",
+     "Jewel prices volatile (Prism of Belief ED copy especially) — screenshot listing before paying"
     ],
     "gemLinks": [
      {
@@ -28397,7 +28448,7 @@
        "Overabundance II",
        "Withering Touch"
       ],
-      "notes": "BOSS ONLY (GPU rule — never on normal packs). Level 31. Two totems bombard enemies under your chaos DoTs while you dodge.",
+      "notes": "BOSS ONLY (GPU rule — never on normal packs). Level 31. Start with ONE totem: in 1.0 totem shots drain your mana per use and double totems double effects. Overabundance II second totem only after mana + GPU temperature test pass.",
       "iconUrl": "https://www.poe2wiki.net/images/d/d6/Dark_Effigy_inventory_icon.png",
       "iconSource": "PoE2 Wiki file: Dark Effigy inventory icon.png"
      },
@@ -28417,9 +28468,22 @@
        "Temporal Chains",
        "Slow Potency"
       ],
-      "notes": "Toggle ON once (60 Spirit, ~level 26). Temporal Chains aura slows nearby enemies and extends your DoTs. Whispers of Doom notable lets Despair run at the same time.",
+      "notes": "Toggle ON once Act 3 (60 Spirit, Ignagduk). Temporal Chains aura slows nearby enemies and extends DoTs. Whispers of Doom lets Despair run too. Withering Presence returns when total Spirit reaches 90+ (100 with Clarity I).",
       "iconUrl": "https://www.poe2wiki.net/images/a/af/Blasphemy_inventory_icon.png",
       "iconSource": "PoE2 Wiki file: Blasphemy inventory icon.png"
+     },
+     {
+      "skill": "Withering Presence",
+      "supports": [
+       "Prolonged Duration I",
+       "Clarity I",
+       "Mysticism I",
+       "Prolonged Duration II",
+       "Chaos Mastery"
+      ],
+      "notes": "AURA toggle ON once, never press in combat. Act 1 King in the Mists, 30 Spirit: Withers nearby enemies (more chaos DoT taken). Act 3: Blasphemy (60) joins; total Spirit <90 = Withering OFF temporary, 90+ = both ON (100 with Clarity I, +10 reservation). Endgame Convalescence optional +30. Supports poe2db-verified; Magnified Area CANNOT support it.",
+      "iconUrl": "https://www.poe2wiki.net/images/f/f3/Withering_Presence_inventory_icon.png",
+      "iconSource": "PoE2 Wiki file: Withering Presence inventory icon.png"
      },
      {
       "skill": "Soul Extraction",
@@ -28438,9 +28502,9 @@
     "gearBySlot": [
      {
       "slot": "Weapon — Rending Staff",
-      "priorities": "Req 33/60 Int, grants Soulrend; +Level of Chaos Spell Skills > spell damage > cast speed > Wither magnitude",
-      "budgetOption": "Any Rending Staff at 33 (Soulrend unlock); min target +3 chaos levels, spell damage, cast speed",
-      "endgameOption": "+4/+5 chaos levels, spell damage, cast speed, Wither magnitude. Downside: two-handed, no focus ES",
+      "priorities": "Req 33/60 Int, grants Soulrend. Level-33 buy: +Level of Chaos Spell Skills (ilvl36+ for +3) > more spell damage > cast speed. NO Withered Magnitude at 33 — that suffix needs ilvl50+.",
+      "budgetOption": "Level 33: Rending Staff ilvl36+ with +3 chaos levels, more spell damage, cast speed. Do not search Withered Magnitude / Decay / curse mods yet (ilvl45-50+).",
+      "endgameOption": "Later upgrade ilvl50+: +4 chaos (ilvl55+) / +5 (ilvl78+), more spell damage, cast speed, Withered Magnitude (ilvl50+), Decay inflicted or Curse Magnitudes (ilvl45+). Downside: two-handed, no focus ES.",
       "iconUrl": "https://www.poe2wiki.net/images/b/b8/Rending_Staff_inventory_icon.png",
       "iconSource": "PoE2 Wiki file: Rending Staff inventory icon.png"
      },
@@ -28502,9 +28566,9 @@
      },
      {
       "slot": "Jewels",
-      "priorities": "ES, chaos damage, Decay inflicted, curse magnitude, resistances",
-      "budgetOption": "Cheap ES/chaos-damage jewel",
-      "endgameOption": "ES + chaos damage + cast speed jewel (feeds Crystalline Phylactery at 100% increased effect)",
+      "priorities": "Rare Sapphire: % increased maximum ES, chaos damage, cast speed, mana regeneration (2 prefixes + 2 suffixes); Withered magnitude boss-swap only",
+      "budgetOption": "Cheap 3-mod Sapphire ES + chaos damage for first tree socket (early maps, not campaign)",
+      "endgameOption": "Best Sapphire ES + chaos + cast speed + mana regen in Crystalline Phylactery (100% increased effect); 2 tree jewels + Phylactery = 3 total at T15",
       "iconUrl": "https://www.poe2wiki.net/images/3/3d/Sapphire_inventory_icon.png",
       "iconSource": "PoE2 Wiki file: Sapphire inventory icon.png"
      }
@@ -28550,21 +28614,61 @@
      },
      {
       "order": 6,
+      "when": "Act 1 · King in the Mists",
+      "gemType": "spirit",
+      "pick": "Withering Presence",
+      "why": "Wither aura 30 Spirit, ON Act 1-2; both auras at 90+ Spirit.",
+      "forSkill": "Withering Presence"
+     },
+     {
+      "order": 7,
+      "when": "Support",
+      "gemType": "support",
+      "pick": "Prolonged Duration I",
+      "why": "Withering Presence support 1 (poe2db). Clarity I next (+10 Spirit).",
+      "forSkill": "Withering Presence"
+     },
+     {
+      "order": 8,
+      "when": "Support",
+      "gemType": "support",
+      "pick": "Prolonged Duration I",
+      "why": "Withering Presence support 1 (poe2db). Clarity I next (+10 Spirit).",
+      "forSkill": "Withering Presence"
+     },
+     {
+      "order": 9,
+      "when": "Support",
+      "gemType": "support",
+      "pick": "Prolonged Duration I",
+      "why": "Withering Presence support 1 (poe2db). Clarity I next (+10 Spirit).",
+      "forSkill": "Withering Presence"
+     },
+     {
+      "order": 10,
+      "when": "Support",
+      "gemType": "support",
+      "pick": "Prolonged Duration I",
+      "why": "Withering Presence support 1 (poe2db). Clarity I next (+10 Spirit).",
+      "forSkill": "Withering Presence"
+     },
+     {
+      "order": 11,
       "when": "Level 22",
       "gemType": "skill",
       "pick": "Temporal Chains",
       "why": "Slow + DoT duration; later inside Blasphemy."
      },
      {
-      "order": 7,
-      "when": "Level ~26 · 60 Spirit",
+      "order": 12,
+      "when": "Act 3 · Ignagduk · 60 Spirit",
       "gemType": "spirit",
       "pick": "Blasphemy",
-      "why": "Temporal Chains aura, toggle ON once.",
+      "why": "Temporal Chains aura, toggle ON once. Withering Presence returns at 90+ total Spirit.",
       "forSkill": "Blasphemy"
      },
      {
-      "order": 8,
+      "order": 13,
       "when": "Support",
       "gemType": "support",
       "pick": "Slow Potency",
@@ -28572,21 +28676,21 @@
       "forSkill": "Blasphemy"
      },
      {
-      "order": 9,
+      "order": 14,
       "when": "Level 31",
       "gemType": "skill",
       "pick": "Dark Effigy",
       "why": "Boss-only totems (GPU rule)."
      },
      {
-      "order": 10,
+      "order": 15,
       "when": "Level 31",
       "gemType": "skill",
       "pick": "Despair",
       "why": "Boss curse; Decaying Hex adds Decay."
      },
      {
-      "order": 11,
+      "order": 16,
       "when": "Support",
       "gemType": "support",
       "pick": "Decaying Hex",
@@ -28594,22 +28698,22 @@
       "forSkill": "Despair"
      },
      {
-      "order": 12,
+      "order": 17,
       "when": "Support",
       "gemType": "support",
       "pick": "Overabundance II",
-      "why": "Two Dark Effigy totems.",
+      "why": "Optional second Dark Effigy totem (mana/GPU test first).",
       "forSkill": "Dark Effigy"
      },
      {
-      "order": 13,
+      "order": 18,
       "when": "Level 33 · Rending Staff",
       "gemType": "skill",
       "pick": "Soulrend",
       "why": "Granted by staff; Decay cash-out on rares/bosses."
      },
      {
-      "order": 14,
+      "order": 19,
       "when": "Support order",
       "gemType": "support",
       "pick": "Deliberation",
@@ -28617,7 +28721,7 @@
       "forSkill": "Soulrend"
      },
      {
-      "order": 15,
+      "order": 20,
       "when": "Support order",
       "gemType": "support",
       "pick": "Swift Affliction II",
@@ -28625,7 +28729,7 @@
       "forSkill": "Soulrend"
      },
      {
-      "order": 16,
+      "order": 21,
       "when": "Support order",
       "gemType": "support",
       "pick": "Acrimony",
@@ -28633,7 +28737,7 @@
       "forSkill": "Soulrend"
      },
      {
-      "order": 17,
+      "order": 22,
       "when": "Jeweller priority",
       "gemType": "jeweller",
       "pick": "Essence Drain sockets first",
@@ -28641,7 +28745,7 @@
       "forSkill": "Essence Drain"
      },
      {
-      "order": 18,
+      "order": 23,
       "when": "Late support",
       "gemType": "support",
       "pick": "Derange",
@@ -28869,35 +28973,59 @@
       53756,
       21377,
       45922,
-      2226
+      2226,
+      47055,
+      41372,
+      6715,
+      116,
+      36639,
+      32009,
+      36814,
+      16499,
+      50864,
+      8480,
+      3437,
+      46643,
+      1823,
+      22314,
+      45522,
+      64046
      ],
      "ascendancyNodeIds": [
       33141,
       33570,
       36696,
-      39241,
-      58932,
+      28431,
+      62797,
+      23352,
       58751,
       17788
      ],
      "targets": [
       {
-       "name": "Raw Power",
-       "why": "Witch-start spell damage: Raw Power, Potent Incantation, Practiced Signs; ES: Pure Energy, Heavy Buffer; Whispers of Doom for second curse (by Act 3)",
+       "name": "Raw Destruction",
+       "why": "Raw Destruction: 16% increased Spell Damage, +10 Intelligence (minion part unused). Entropy, Potent Incantation, Lingering Horror, Void, Dark Entries are the damage rush.",
        "id": 51184,
        "role": "core",
        "note": ""
       },
       {
        "name": "Practiced Signs",
-       "why": "Witch-start spell damage: Raw Power, Potent Incantation, Practiced Signs; ES: Pure Energy, Heavy Buffer; Whispers of Doom for second curse (by Act 3)",
+       "why": "Witch-start spell damage: Raw Destruction, Potent Incantation, Practiced Signs; ES: Pure Energy, Heavy Buffer; Whispers of Doom for second curse (by Act 3)",
        "id": 36302,
        "role": "core",
        "note": ""
       },
       {
+       "name": "Entropy",
+       "id": 64046,
+       "role": "core",
+       "why": "Entropy: 20% increased Chaos Damage, 18% increased Skill Effect Duration. Act 2 core — NOT Living Death, which is minion-only for Witch and must never be taken.",
+       "note": ""
+      },
+      {
        "name": "Pure Energy",
-       "why": "Witch-start spell damage: Raw Power, Potent Incantation, Practiced Signs; ES: Pure Energy, Heavy Buffer; Whispers of Doom for second curse (by Act 3)",
+       "why": "Witch-start spell damage: Raw Destruction, Potent Incantation, Practiced Signs; ES: Pure Energy, Heavy Buffer; Whispers of Doom for second curse (by Act 3)",
        "id": 2254,
        "role": "core",
        "note": ""
@@ -28946,7 +29074,7 @@
       },
       {
        "name": "Heavy Buffer",
-       "why": "Witch-start spell damage: Raw Power, Potent Incantation, Practiced Signs; ES: Pure Energy, Heavy Buffer; Whispers of Doom for second curse (by Act 3)",
+       "why": "Witch-start spell damage: Raw Destruction, Potent Incantation, Practiced Signs; ES: Pure Energy, Heavy Buffer; Whispers of Doom for second curse (by Act 3)",
        "id": 27491,
        "role": "core",
        "note": ""
@@ -28967,7 +29095,7 @@
       },
       {
        "name": "Whispers of Doom",
-       "why": "Witch-start spell damage: Raw Power, Potent Incantation, Practiced Signs; ES: Pure Energy, Heavy Buffer; Whispers of Doom for second curse (by Act 3)",
+       "why": "Witch-start spell damage: Raw Destruction, Potent Incantation, Practiced Signs; ES: Pure Energy, Heavy Buffer; Whispers of Doom for second curse (by Act 3)",
        "id": 47759,
        "role": "core",
        "note": ""
@@ -29034,35 +29162,70 @@
        "id": 2226,
        "role": "core",
        "note": ""
+      },
+      {
+       "name": "Jewel Socket (chaos cluster)",
+       "id": 47055,
+       "role": "extra",
+       "note": "1 point from the chaos cluster. First tree jewel: rare Sapphire ES + chaos damage. Take in early maps only when a good jewel exists — empty socket = wasted point.",
+       "why": "Jewel socket 1 of 2 on tree; campaign: skip, core chaos/ES/Whispers first."
+      },
+      {
+       "name": "Insightfulness",
+       "id": 116,
+       "role": "extra",
+       "note": "18% increased maximum ES, 12% mana regeneration, 6% increased Intelligence (path: 2x 10% ES + 6% mana regen).",
+       "why": "ES pool + mana sustain for Soulrend cash-out."
+      },
+      {
+       "name": "Lingering Whispers",
+       "id": 16499,
+       "role": "extra",
+       "note": "40% curse duration + 10% curse magnitude (path: 3x 20% curse duration), then the second jewel socket.",
+       "why": "Despair + Temporal Chains uptime/magnitude; path ends in jewel socket 2."
+      },
+      {
+       "name": "Jewel Socket (curse cluster)",
+       "id": 50864,
+       "role": "extra",
+       "note": "Second tree jewel, endgame: rare Sapphire, or Prism of Belief (+1-3 Essence Drain levels, luxury, price-check live) once core gear is capped.",
+       "why": "Jewel socket 2 of 2 on tree; T15 target = 2 tree jewels + Crystalline Phylactery jewel = 3 jewels total."
+      },
+      {
+       "name": "Illuminated Crown",
+       "id": 1823,
+       "role": "extra",
+       "note": "70% increased ES from equipped helmet. Strong with Atziri's Disdain ES-from-life helmet (derived, untested exact value).",
+       "why": "1-point ES boost from the helmet slot."
       }
      ],
      "ascendancyTargets": [
       {
        "name": "Soulless Form",
        "id": 33570,
-       "why": "1. Soulless Form (first trial, Act 2)"
+       "why": "Soulless Form (mana regen + defence)"
       },
       {
-       "name": "Life",
-       "id": 36696,
-       "why": "2. Eternal Life (second trial, Act 3; stronger with Atziri's Disdain + Heavy Buffer)"
+       "name": "Eternal Life",
+       "id": 28431,
+       "why": "Eternal Life (core Lich defence; stronger with Atziri's Disdain + Heavy Buffer)"
       },
       {
-       "name": "Eldritch Empowerment",
-       "id": 58932,
-       "why": "3. Eldritch Empowerment (trial 3: sacrifice 5% of max Energy Shield per spell for 30% more damage, does not interrupt recharge; take only when ES pool/recharge ready, otherwise swap 3/4 with Crystalline Phylactery)"
+       "name": "Rupture the Soul",
+       "id": 23352,
+       "why": "Rupture the Soul (trial 3 default in 1.0.1: cursed enemies 33% chance to explode for 25% max Life as chaos; Eldritch Empowerment is bugged per Mobalytics Dec 21 2026 — drains ES with random skills, do not take until fixed; test GPU temp, explosions add effects)"
       },
       {
        "name": "Crystalline Phylactery",
        "id": 17788,
-       "why": "4. Crystalline Phylactery (trial 4: socket a basic jewel with 100% increased effect; best jewel Energy Shield + chaos damage + cast speed; 50% more mana cost if you have no Energy Shield; Rupture the Soul temporary alternative if no good jewel)"
+       "why": "Crystalline Phylactery (trial 4, or trial 3 if a good jewel is ready: socket a non-Unique Basic Jewel with 100% increased effect; best jewel ES + chaos damage + cast speed + mana regen; 50% more mana cost if you have no Energy Shield)"
       }
      ],
      "basis": "derived-from-priorities",
      "confidence": "medium",
-     "source": "Derived tree reused from ED Contagion Lich allocation (same Witch/Lich chaos-DoT priorities, auto-pathed on GGG tree 1.0.0). Soul Bank exact tree untested — attribute nodes default Intelligence.",
-     "points": 107,
-     "ascendancyPoints": 7,
+     "source": "Derived from ED Contagion Lich allocation, completed to 123/123 with 2 tree jewel sockets (47055 chaos cluster, 50864 curse cluster) on GGG tree export 1.0.0; Witch class-variant nodes corrected 2026-12-25 (Entropy in, Living Death out — planner shows generic names, in-game Witch names differ). Single always-on allocation; no weapon-set split modelled (guides use set 1/set 2 curse points).",
+     "points": 123,
+     "ascendancyPoints": 8,
      "stages": {
       "leveling": [
        4739,
@@ -29076,7 +29239,6 @@
        2254,
        14666,
        9642,
-       517,
        39037,
        11672,
        48030,
@@ -29095,16 +29257,17 @@
        42064,
        56176,
        33104,
-       14799,
        4456,
        34058,
-       31644,
        8349,
        56564,
-       42077,
        59376,
        46358,
-       30979
+       22314,
+       45522,
+       64046,
+       517,
+       31644
       ],
       "earlyMaps": [
        4739,
@@ -29186,7 +29349,10 @@
        26135,
        2335,
        3628,
-       64474
+       64474,
+       22314,
+       45522,
+       64046
       ],
       "endgame": [
        4739,
@@ -29295,12 +29461,30 @@
        53756,
        21377,
        45922,
-       2226
+       2226,
+       47055,
+       41372,
+       6715,
+       116,
+       36639,
+       32009,
+       36814,
+       16499,
+       50864,
+       8480,
+       3437,
+       46643,
+       1823,
+       22314,
+       45522,
+       64046
       ]
      },
      "gaps": [
-      "Exact Soul Bank tree untested; reused ED Lich derived allocation",
-      "Ascendancy order matches checked ED Lich guides (Eldritch 3rd, Crystalline 4th); swap 3/4 if ES pool/recharge not ready at trial 3"
+      "Exact Soul Bank tree untested; completed allocation is derived, test at L33/50/maps",
+      "Tree data is GGG export 1.0.0 while game is 1.0.1 — recheck socket paths if GGG ships a 1.0.1 tree export",
+      "Eldritch Empowerment bugged in 1.0.1 (Mobalytics Dec 21 2026): default is Rupture the Soul + Crystalline Phylactery; retest Eldritch only after a GGG fix note",
+      "Witch variant nodes shown with in-game names (Entropy, Raw Destruction); Living Death is minion-only, NEVER take. Weapon-set passive split not modelled; allocation is always-on main tree."
      ],
      "attributeNote": "Intelligence (Dexterity/Strength only for support/gear requirements)"
     },
@@ -29317,7 +29501,7 @@
        "Supports in order: Swift Affliction, Magnified Area, Controlled Destruction as they drop."
       ],
       "tree": [
-       "Witch chaos/ES core: Raw Power, Potent Incantation, Pure Energy, Heavy Buffer. Attribute nodes: Intelligence."
+       "Witch chaos/ES core: Raw Destruction, Entropy, Potent Incantation, Pure Energy, Heavy Buffer. Attribute nodes: Intelligence."
       ],
       "ascendancy": "None yet. Intelligence main; Dex/Str only for support requirements.",
       "campaign": "Campaign resistance rewards as they come; keep elemental resistances climbing.",
@@ -29333,7 +29517,7 @@
        "ES/resistance rares; prepare 60 Int for Rending Staff at 33."
       ],
       "gems": [
-       "Level 22 Temporal Chains; ~26 Blasphemy + Temporal Chains if 60 Spirit (Slow Potency).",
+       "Act 1 Withering Presence ON (30 Spirit, Prolonged Duration I + Clarity I). Level 22 Temporal Chains; Act 3 Blasphemy + Temporal Chains (60 Spirit, Slow Potency); Withering back ON at 90+ total Spirit.",
        "Level 31 Dark Effigy (Overabundance II, Withering Touch) + Despair (Decaying Hex, Heightened Curse). Whispers of Doom for two curses."
       ],
       "tree": [
@@ -29341,7 +29525,7 @@
       ],
       "ascendancy": "1st trial: Soulless Form. 2nd trial: Eternal Life.",
       "campaign": "Keep resistances capped for the act; chaos resistance starts mattering.",
-      "rotation": "Packs unchanged 2 casts. Boss: Despair -> Contagion -> ED -> Dark Effigy x2.",
+      "rotation": "Packs unchanged 2 casts. Boss: Despair -> Contagion -> ED -> Dark Effigy x1 (x2 optional).",
       "extras": "Dark Effigy boss-only (GPU).",
       "buyOrder": "Save currency; Rending Staff next stage."
      },
@@ -29359,9 +29543,9 @@
       "tree": [
        "ES/recharge + Decay notables: Apostle of Decay, Necrolyte; Wither Away, Pure Chaos."
       ],
-      "ascendancy": "3rd trial: Eldritch Empowerment (sacrifice 5% max ES per spell for 30% more damage, does not interrupt recharge) if ES pool/recharge ready; otherwise Crystalline Phylactery 3rd and Eldritch 4th.",
+      "ascendancy": "3rd trial: Rupture the Soul (Eldritch Empowerment bugged in 1.0.1, not default); Crystalline Phylactery 3rd instead if a good jewel is ready.",
       "campaign": "Finish campaign resistances; start chaos resistance.",
-      "rotation": "Boss: Despair -> Contagion -> ED -> Dark Effigy x2 -> wait 2-3s Decay -> Soulrend cash-out -> refresh ED.",
+      "rotation": "Boss: Despair -> Contagion -> ED -> Dark Effigy x1 (x2 optional) -> wait 2-3s Decay -> Soulrend cash-out -> refresh ED.",
       "extras": "Test checkpoint L33 + L50: map time, boss time, GPU temp 10 min, FPS dense pack.",
       "buyOrder": "Staff -> helmet -> amulet +chaos."
      },
@@ -29378,7 +29562,7 @@
       "tree": [
        "ES stack: Melding, Dampening Shield, Patient/Enhanced Barrier, Preservation."
       ],
-      "ascendancy": "4th ascendancy when ready: Crystalline Phylactery (basic jewel 100% increased effect; best jewel ES + chaos damage + cast speed; 50% more mana cost if no ES; Rupture the Soul temporary if no good jewel).",
+      "ascendancy": "4th ascendancy: Crystalline Phylactery (non-Unique Basic Jewel 100% increased effect; best jewel ES + chaos + cast speed + mana regen; 50% more mana cost if no ES) — or Rupture the Soul if Crystalline was taken 3rd.",
       "campaign": "Maps penalty: elemental resistances 75/75/75 shown in maps; chaos rising.",
       "rotation": "Packs 2 casts; rares + Soulrend; bosses full Decay bank rotation.",
       "extras": "If GPU hot: one Dark Effigy instead of two. FPS cap 60 test, Dynamic Culling on.",
@@ -29392,12 +29576,13 @@
        "Staff +4/+5 chaos, amulet +2 chaos, ES jewels, Decay/curse magnitude."
       ],
       "gems": [
-       "Quality/support tiers per tooltip; Derange only with safe ES pool."
+       "Quality/support tiers per tooltip; Derange only with safe ES pool.",
+       "Auras: Blasphemy 60 + Withering Presence 30 = 90 Spirit (100 with Clarity I); Convalescence optional +30."
       ],
       "tree": [
        "Finish chaos/ES/recharge targets; jewel sockets for ES+damage."
       ],
-      "ascendancy": "Eldritch Empowerment + Crystalline Phylactery online once ES pool/recharge and jewel are ready.",
+      "ascendancy": "Rupture the Soul + Crystalline Phylactery online; Eldritch Empowerment only if a GGG fix is verified and ES sustains the 5% sacrifice.",
       "campaign": "Chaos resistance toward cap for red maps/pinnacle.",
       "rotation": "Same rotation; boss speed from Decay timing + gear levels.",
       "extras": "Untested exact DPS/temp — measure boss time + GPU temp before calling it best.",
@@ -29436,7 +29621,7 @@
       {
        "key": "R",
        "skill": "Dark Effigy",
-       "use": "Boss-only totems x2 (GPU rule).",
+       "use": "Boss-only totem x1 (GPU/mana rule; x2 optional test).",
        "stage": "Boss"
       },
       {
@@ -29448,7 +29633,13 @@
       {
        "key": "F",
        "skill": "Blasphemy",
-       "use": "Temporal Chains aura — toggle ON once.",
+       "use": "Temporal Chains aura 60 Spirit — toggle ON once Act 3.",
+       "stage": "Buff ON"
+      },
+      {
+       "key": "Ctrl+F",
+       "skill": "Withering Presence",
+       "use": "Wither aura 30 Spirit — ON Act 1-2, both auras at 90+ Spirit.",
        "stage": "Buff ON"
       },
       {
@@ -29459,9 +29650,10 @@
       }
      ],
      "rotation": [
+      "Auras ON before fighting: Withering Presence (Act 1-2; returns at 90+ Spirit) + Blasphemy Temporal Chains (Act 3). Never press in combat.",
       "Packs: Contagion (Q) -> Essence Drain (RMB) -> walk.",
       "Rare: + Soulrend (E) once if alive.",
-      "Boss: Despair (T) -> Contagion -> ED -> Dark Effigy x2 (R) -> wait 2-3s -> Soulrend (E) -> refresh ED."
+      "Boss: Despair (T) early -> Contagion -> ED -> Dark Effigy x1 (R) -> wait 2-3s -> Soulrend (E) -> refresh ED."
      ]
     },
     "gemLevelGuide": [
@@ -29520,6 +29712,15 @@
       "why": "Aura carrier; Temporal Chains level matters more."
      },
      {
+      "skill": "Withering Presence",
+      "priority": "3",
+      "action": "Level after ED/Contagion",
+      "target": "20 late",
+      "requirement": "30 Spirit (+10 Clarity I); both auras at 90+ Spirit",
+      "quality": "Low",
+      "why": "Wither aura: enemies take more chaos DoT. Toggle ON, never press."
+     },
+     {
       "skill": "Soul Extraction",
       "priority": "Fallback",
       "action": "Only if boss test too slow",
@@ -29532,7 +29733,7 @@
     "gemLevelNote": "Gem levels max 20 from uncut gems; +chaos levels on staff/amulet push past that. Level ED first, Contagion second; Soulrend level comes from Rending Staff roll.",
     "endgameGearGuide": {
      "title": "Soul Bank gear — buy order (custom build, untested)",
-     "note": "Checked 2026-12-24 vs poe2db.tw (reqs/names) + Mobalytics ED Contagion Lich guide (updated Dec 20 2026). Minimums are derived shopping floors; prices volatile — screenshot before paying. Damage scaling: chaos levels > spell damage > Withered magnitude > Decay inflicted > curse magnitude > cast speed.",
+     "note": "Checked 2026-12-24 vs poe2db.tw + Mobalytics ED Lich (Dec 20 2026); affix gates rechecked 2026-12-25. Minimums are shopping floors; prices volatile — screenshot before paying. Scaling: chaos levels > chaos damage > Withered Magnitude (ilvl50+ staff) > Decay inflicted (ilvl45+) > Curse Magnitudes (ilvl45+) > cast speed. Affix gates (poe2db): Withered Magnitude ilvl50+ (of Turmoil 19-29%, of Entropy 31-37% ilvl78), Decay inflicted ilvl45+, Curse Magnitudes ilvl45+ — none roll on a level-33 staff.",
      "current": "New character plan: Rending Staff at 33 unlocks Soulrend cash-out; Atziri's Disdain ~40. Scores are analysis for Jack's GTX 1660 SUPER (relax 9, map 8, boss 8, DPS 8, GPU safety 9), not measured temps/DPS.",
      "targets": [
       "Chaos spell levels on staff + amulet first",
@@ -29547,9 +29748,9 @@
        "name": "Rending Staff",
        "req": "33 · 60 Int",
        "status": "CORE — grants Soulrend",
-       "minStats": "Min +3 to Level of Chaos Spell Skills, spell damage, cast speed; best +4/+5 + Wither magnitude",
-       "why": "Chaos levels scale ED, Contagion, Dark Effigy and Soulrend together; Soulrend is the Decay cash-out",
-       "downside": "Two-handed: no focus, less ES than wand+focus",
+       "minStats": "LEVEL 33 BUY: ilvl36+ staff, +3 to Level of Chaos Spell Skills, more spell damage, cast speed. Withered Magnitude impossible here (ilvl50+). Later: +4 ilvl55+ / +5 ilvl78+, Withered Magnitude, Decay inflicted / Curse Magnitudes ilvl45+.",
+       "why": "Chaos levels scale ED, Contagion, Dark Effigy and Soulrend together; Soulrend is the Decay cash-out. Level-33 value is +levels + more spell damage only.",
+       "downside": "Two-handed: no focus, less ES than wand+focus. Withered/Decay/curse suffixes are later ilvl45-50+ upgrades, not level-33 shopping filters.",
        "price": "Screenshot price; skip Divine premium for +5 before resistances capped",
        "iconUrl": "https://www.poe2wiki.net/images/b/b8/Rending_Staff_inventory_icon.png",
        "iconSource": "PoE2 Wiki file: Rending Staff inventory icon.png"
@@ -29634,7 +29835,7 @@
       }
      ],
      "buyOrder": [
-      "1 Rending Staff at 33 (+3 chaos levels min)",
+      "1 Rending Staff at 33 (ilvl36+, +3 chaos, more spell damage, cast speed; NO Withered Magnitude)",
       "2 Atziri's Disdain ~40 (good roll only)",
       "3 Amulet +2 chaos levels",
       "4 Body armour ES+life+res",
@@ -29646,7 +29847,8 @@
       "Herald/minion/Bonestorm clear add-ons — breaks GPU-light design",
       "Derange socket before ES pool feels safe (ES cost)",
       "Divine premium for +5 staff / perfect rings before resistances capped",
-      "Wand+focus swap that loses Soulrend (build engine)"
+      "Wand+focus swap that loses Soulrend (build engine)",
+      "Paying extra / searching Withered Magnitude on a level-33 staff — suffix needs ilvl50+"
      ]
     },
     "gameplaySteps": {
@@ -29702,14 +29904,14 @@
        "steps": [
         "Despair curse on the boss first.",
         "Contagion, then Essence Drain on the boss.",
-        "Place Dark Effigy totems near the boss, not under your feet.",
+        "Place ONE Dark Effigy near the boss, not under your feet (second totem only if mana + GPU test pass).",
         "Wait 2-3 seconds. Dodge boss attacks, stay at medium distance — the Decay bank is filling.",
         "Fire Soulrend: withdraw burst.",
         "Refresh Essence Drain before it expires.",
         "Repeat deposit, wait, withdraw until the boss dies.",
-        "Blasphemy + Temporal Chains stays on automatically. Never press it."
+        "Auras stay on automatically: Blasphemy + Temporal Chains, plus Withering Presence when Spirit 90+. Never press them."
        ],
-       "rule": "Dark Effigy is boss-only (GPU rule). Dodge while the DoT ticks — never stand still to cast extra skills."
+       "rule": "Dark Effigy is boss-only (GPU rule), 1 totem default — totem shots drain mana in 1.0. Dodge while the DoT ticks — never stand still to cast extra skills."
       }
      ],
      "rules": [
@@ -29859,12 +30061,13 @@
         "Dark Effigy",
         "Blasphemy",
         "Temporal Chains",
-        "Soulrend"
+        "Soulrend",
+        "Withering Presence"
        ],
        "press": [
         "Jamanra (level 31-32): lightning resistance up, stand in the Asala safe zone during the sandstorm, keep both DoTs refreshed.",
         "Level 31 (Act 3): Dark Effigy + Despair join the boss loop — Despair, Contagion, Essence Drain, Dark Effigy totems, dodge.",
-        "After Ignagduk (+30 Spirit, 60 total): Withering Presence OFF, Blasphemy + Temporal Chains ON. Whispers of Doom lets Despair run at the same time.",
+        "After Ignagduk (+30 Spirit, 60 total): Blasphemy + Temporal Chains ON. Withering Presence OFF only temporary while total Spirit <90; both auras ON at 90+ Spirit (100 with Clarity I). Whispers of Doom lets Despair run at the same time.",
         "Drop Bonestorm and Unearth completely now — GPU rule, boss kit replaces them."
        ],
        "check": [
@@ -29888,7 +30091,7 @@
        ],
        "check": [
         "About level 40: Atziri's Disdain (req 40 / 58 Int, about 1 Exalted) — core Lich defence with Eternal Life. Verify the exact copy tooltip before buying.",
-        "Trial 2 (Act 3 Chaos): Eternal Life second. Eldritch Empowerment third if ES/recharge ready, Crystalline Phylactery fourth."
+        "Trial 2 (Act 3 Chaos): Eternal Life second. Rupture the Soul third (Eldritch bugged in 1.0.1), Crystalline Phylactery fourth with a good jewel."
        ]
       },
       {
@@ -29898,7 +30101,9 @@
        "skills": [
         "Contagion",
         "Essence Drain",
-        "Soulrend"
+        "Soulrend",
+        "Withering Presence",
+        "Blasphemy"
        ],
        "press": [
         "Mapping stays 2 casts per pack; Soulrend rares, full loop bosses.",
@@ -29906,9 +30111,30 @@
        ],
        "check": [
         "Cap elemental resistances 75/75/75, chaos resistance rising to cap — never leave chaos at 0%.",
-        "About 100 Exalted total into maps. Test checkpoints L33/50/early maps: clear time, boss time, GPU temp, FPS, deaths/mana."
+        "About 100 Exalted total into maps. Test checkpoints L33/50/early maps: clear time, boss time, GPU temp, FPS, deaths/mana.",
+        "Spirit: Blasphemy 60 + Withering Presence 30 = 90 (100 with Clarity I); optional Convalescence +30 endgame = 120/130, Spirit on amulet/body."
        ]
       }
+     ]
+    },
+    "jewelGuide": {
+     "title": "Jewels — 3 total at T15 (2 tree + Crystalline Phylactery)",
+     "iconUrl": "https://www.poe2wiki.net/images/3/3d/Sapphire_inventory_icon.png",
+     "iconSource": "PoE2 Wiki file: Sapphire inventory icon.png",
+     "summary": "Campaign (Jack level 26): ZERO jewel sockets — core chaos/ES/Whispers first, an empty socket is a wasted point. Early maps: first tree socket (1 point off the chaos cluster) when a 3-4 mod Sapphire exists. T15 target: 2 tree sockets + Crystalline Phylactery doubled jewel = 3 jewels, matching poe.ninja ED Lich endgame shape. Third tree socket / Pale Sovereign's Demand / Heart of the Well = post-T15 luxury, skip.",
+     "stats": [
+      "1. Prefix: (12-18)% increased maximum Energy Shield — doubled in Phylactery: 24-36%",
+      "2. Prefix: (8-12)% increased Chaos Damage (scales ED + Contagion + Soulrend + Decay; spell damage does not help Decay) — doubled: 16-24%",
+      "3. Suffix: (2-4)% increased Cast Speed — doubled: 4-8%",
+      "4. Suffix: (8-12)% increased Mana Regeneration Rate (Soulrend is the mana sink) — doubled: 16-24%; stun threshold suffix only if stuns actually kill",
+      "Boss-swap only: (6-9)% increased Withered Magnitude prefix — costs the ES or chaos prefix, never on the Phylactery jewel, only if boss time is the real T15 problem",
+      "Skip: ES recharge RATE does not roll on 1.0.1 Sapphires (only faster recharge start 10-15%); ES-from-focus prefix is dead on a staff build"
+     ],
+     "timing": [
+      "Best jewel goes in Crystalline Phylactery first (100% increased effect) — spend there before a second tree socket",
+      "Phylactery downside: 50% more mana cost at zero ES — exactly when Eternal Life stops protecting Life; take it only with a jewel worth doubling",
+      "Prism of Belief (+1-3 Essence Drain levels, Diamond, tree socket only): late luxury after staff/amulet/resistances; ED-specific price must be checked live, generic copies were ~8.9 Divine pooled 24 Dec 2026",
+      "Buy order: staff +3 chaos (33) -> Atziri's Disdain (~40) -> amulet/body/resistances -> first Sapphire -> Phylactery Sapphire -> second tree jewel"
      ]
     }
    }
@@ -37509,8 +37735,12 @@
     "grantedSkill": "Soulrend",
     "mods": [
      "Grants Soulrend",
-     "Minimum buy: +3 chaos spell levels, spell damage, cast speed; best +4/+5 with Wither magnitude",
-     "Full mod list: see poe2db source link"
+     "Full mod list: see poe2db source link",
+     "Level-33 buy: ilvl36+ for +3 chaos spell levels, more spell damage, cast speed",
+     "Later upgrade: +4 chaos ilvl55+, +5 ilvl78+, Withered Magnitude / Decay / curse suffixes",
+     "Level-33 buy: ilvl36+ for +3 chaos spell levels, more spell damage, cast speed",
+     "Affix gates (poe2db): Withered Magnitude ilvl50+ (of Turmoil 19-29%, of Entropy 31-37% ilvl78), Decay inflicted ilvl45+, Curse Magnitudes ilvl45+ — none roll on a level-33 staff.",
+     "Later upgrade: +4 chaos ilvl55+, +5 ilvl78+, Withered Magnitude / Decay / curse suffixes"
     ],
     "detailConfidence": "high (poe2db, 2026-12-24)",
     "detailSource": "https://poe2db.tw/us/Rending_Staff",
@@ -42085,6 +42315,10 @@
   "Bulwark Greaves": {
    "iconUrl": "https://www.poe2wiki.net/images/0/0c/Bronze_Greaves_inventory_icon.png",
    "iconSource": "PoE2 Wiki file: Bronze Greaves inventory icon.png (representative base; Bulwark Greaves icon not on wiki yet)"
+  },
+  "Mysticism I": {
+   "iconUrl": "https://www.poe2wiki.net/images/f/f1/Mysticism_I_inventory_icon.png",
+   "iconSource": "PoE2 Wiki file: Mysticism I inventory icon.png"
   }
  }
 }
