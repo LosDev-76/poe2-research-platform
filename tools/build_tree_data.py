@@ -56,6 +56,30 @@ def convert(d, tag, commit):
     for ci, c in enumerate(d["classes"]):
         ascs = [{"id": a["id"], "name": a["name"]} for a in c.get("ascendancies", []) if a.get("name")]
         classes.append({"name": c["name"], "index": ci, "ascendancies": ascs})
+    # Class/ascendancy variant passives: same graph node, different in-game
+    # name/effects per class (e.g. Witch 64046 Entropy, not Principal
+    # Infusion). overridePairs: graphNodeId -> skillOverrides id. Pairs whose
+    # graph node is absent from the export (2 stale Druid pairs in 1.0.0) are
+    # skipped and counted, never invented.
+    def variant_map(pairs):
+        out, skipped = {}, 0
+        for gid, oid in (pairs or {}).items():
+            ov = d.get("skillOverrides", {}).get(str(oid))
+            if gid not in nodes or not ov:
+                skipped += 1
+                continue
+            out[gid] = [ov.get("name") or "", "\n".join(ov.get("stats") or []),
+                        T["notable"] if ov.get("isNotable") else T["small"]]
+        return out, skipped
+    variants, asc_variants, skipped_pairs = {}, {}, 0
+    for c in d["classes"]:
+        vm, sk = variant_map(c.get("overridePairs"))
+        skipped_pairs += sk
+        if vm: variants[c["name"]] = vm
+        for a in c.get("ascendancies", []):
+            vm, sk = variant_map(a.get("overridePairs"))
+            skipped_pairs += sk
+            if vm: asc_variants[a["id"]] = vm
     counts = {
         "nodes": len(rows), "edges": len(edges),
         "keystones": sum(1 for r in rows if r[3] == T["keystone"]),
@@ -63,6 +87,9 @@ def convert(d, tag, commit):
         "jewelSockets": sum(1 for r in rows if r[3] == T["jewel"]),
         "mastery": sum(1 for r in rows if r[3] == T["mastery"]),
         "ascendancyNodes": sum(1 for r in rows if r[6] >= 0),
+        "classVariantNodes": sum(len(v) for v in variants.values()),
+        "ascVariantNodes": sum(len(v) for v in asc_variants.values()),
+        "skippedVariantPairs": skipped_pairs,
         "classStarts": sum(1 for r in rows if r[3] == T["start"]),
     }
     return {
@@ -70,6 +97,7 @@ def convert(d, tag, commit):
                  "tag": tag, "commit": commit, "fetched": date.today().isoformat(),
                  "counts": counts, "bounds": [d["min_x"], d["min_y"], d["max_x"], d["max_y"]]},
         "classes": classes, "ascIds": asc_ids, "nodes": rows,
+        "variants": variants, "ascVariants": asc_variants,
         "edges": [list(e) for e in sorted(edges)],
     }
 
@@ -112,12 +140,27 @@ def build_art(d, tag, assets_dir=None):
         rects = [bj[k]["frame"] for k in sorted(bj, key=lambda k: int(k.rsplit("Class",1)[1]))]
         backgrounds[cls] = {"file": f"background-{cls}.webp",
                             "rects": [[r["x"], r["y"], r["w"], r["h"]] for r in rects]}
+    def variant_icons(pairs_by_key):
+        out = {}
+        for key, pairs in pairs_by_key.items():
+            m = {}
+            for gid, oid in (pairs or {}).items():
+                if gid not in nodes: continue
+                ov = d.get("skillOverrides", {}).get(str(oid)) or {}
+                idx = icon_rect.get(ov.get("icon") or "", -1)
+                if idx >= 0: m[gid] = idx
+            if m: out[key] = m
+        return out
+    var_icons = variant_icons({c["name"]: c.get("overridePairs") for c in d["classes"]})
+    asc_var_icons = variant_icons({a["id"]: a.get("overridePairs")
+                                   for c in d["classes"] for a in c.get("ascendancies", [])})
     mapped = sum(1 for i in node_icon if i >= 0)
     return {"meta": {"source": "GGG official poe2-skilltree-export atlas coordinates",
                      "tag": tag, "cdn": CDN.format(tag=tag),
                      "coverage": {"mapped": mapped, "total": len(node_icon),
                                   "byType": {k: list(v) for k, v in sorted(by_type.items())}}},
             "icons": icons, "nodeIcon": node_icon, "frames": frames,
+            "variantIcons": var_icons, "ascVariantIcons": asc_var_icons,
             "backgrounds": backgrounds}
 
 
@@ -126,6 +169,8 @@ def main():
     ap.add_argument("data_json")
     ap.add_argument("--tag", default="1.0.0")
     ap.add_argument("--commit", default="73854d1d3484e99dac5a4f82f3b6e0ab9ee45c18")
+    ap.add_argument("--skip-art", action="store_true",
+                    help="only regenerate tree parts; keep existing tree-art parts")
     ap.add_argument("--assets-dir", default=None,
                     help="dir with atlas JSONs; default: fetch from jsDelivr mirror of the tag")
     a = ap.parse_args()
@@ -141,6 +186,10 @@ def main():
             f"window.__TREE_PARTS.push({json.dumps(chunk, ensure_ascii=False)});\n", encoding="utf-8")
     (assets / "tree-parts.json").write_text(json.dumps({"parts": len(chunks)}), encoding="utf-8")
     print(f"wrote {len(chunks)} parts, {len(payload)} chars payload")
+    if a.skip_art:
+        print("skipped art (existing tree-art parts kept)")
+        print(json.dumps(json.loads(payload)["meta"], indent=1))
+        return
     art = build_art(d, a.tag, a.assets_dir)
     apayload = json.dumps(art, ensure_ascii=False, separators=(",", ":"))
     achunks = [apayload[i:i + CHUNK] for i in range(0, len(apayload), CHUNK)]

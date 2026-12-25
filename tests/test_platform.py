@@ -426,22 +426,26 @@ class TestKnowledge(unittest.TestCase):
                             key=lambda x: int(x.stem.split("-")[1]))
         tpayload = "".join(json.loads(x.read_text(encoding="utf-8")
                            .split(".push(", 1)[1].rstrip(");\n")) for x in tree_parts)
-        nodes = json.loads(tpayload)["nodes"]
+        tree = json.loads(tpayload)
+        nodes = tree["nodes"]
         by_id = {n[0]: n for n in nodes}
+        variants = tree.get("variants", {})
         forbid = {
             "cyclone-master-at-arms": ["projectile", "spell damage", "minion", "bow", "crossbow", "dagger"],
             "minion-spirit-walker": ["projectile damage", "spell damage", "melee damage"],
-            "minion-infernalist": ["spell damage", "projectile", "melee damage"],
+            "minion-infernalist": ["projectile", "melee damage"],  # Raw Destruction spell part unused, minion part core
             "entangle-oracle": ["companion", "slam", "melee", "projectile", "minion"],
             "ci-dagger-assassin-topzkung": ["projectile", "spell damage", "bow", "sword"],
             "crossbow-tactician": ["melee damage", "spell damage", "minion", "sword", "dagger"],
             "permafrost-witchhunter": ["melee damage", "spell damage", "minion", "sword"],
-            "ed-contagion-lich": ["melee", "projectile damage", "minion", "bow", "sword"],
+            "ed-contagion-lich": ["melee", "projectile damage", "bow", "sword"],  # Raw Destruction minion part unused, spell part core
             "ice-nova-stormweaver": ["melee", "projectile damage", "minion"],
             "slam-titan": ["projectile", "spell damage", "minion", "bow", "sword"],
             "shield-wall-warbringer": ["projectile", "spell damage", "minion", "bow"],
             "whirling-martial-artist": ["projectile", "spell damage", "minion", "sword", "dagger", "bow"],
         }
+        # 2026-12-25 variant audit: Guts and Glory / Raw Destruction are the
+        # in-game Duelist/Witch variants and are legitimately back.
         removed = {"cyclone-master-at-arms": {"Remorseless", "Ricochet"},
                    "minion-spirit-walker": {"Honed Instincts", "Heavy Ammunition", "Careful Aim"},
                    "minion-infernalist": {"Raw Power", "Empowering Remains"},
@@ -453,7 +457,9 @@ class TestKnowledge(unittest.TestCase):
             self.assertFalse(names & removed.get(b["id"], set()),
                              b["id"] + " removed mismatched target back")
             for tg in ta["targets"]:
-                stats = by_id[tg["id"]][5].lower()
+                # class-variant stats (in-game), not generic
+                v = variants.get(ta["class"], {}).get(str(tg["id"]))
+                stats = (v[1] if v else by_id[tg["id"]][5]).lower()
                 hits = [f for f in forbid.get(b["id"], []) if f in stats]
                 if hits:
                     self.assertNotEqual(tg.get("role"), "core",
@@ -1287,6 +1293,59 @@ class TestBatchAB(unittest.TestCase):
         self.assertIn("Abyssal Lich", self.raw)
         sb = next(b for b in self.k["builds"] if b["id"] == "soul-bank-lich")
         self.assertIn("6.5x", json.dumps(sb["detail"]["gaps"]))
+
+
+class TestClassVariantPassives(unittest.TestCase):
+    """2026-12-25 audit: targets/text use in-game variant names per class."""
+    @classmethod
+    def setUpClass(cls):
+        cls.k = engine.load_knowledge()
+        cls.builds = {b["id"]: b for b in cls.k["builds"]}
+
+    def targets(self, bid):
+        return {t["id"]: t["name"]
+                for t in self.builds[bid]["detail"]["treeAllocation"]["targets"]}
+
+    def test_variant_target_names(self):
+        self.assertEqual(self.targets("ed-contagion-lich")[51184], "Raw Destruction")
+        self.assertEqual(self.targets("ed-contagion-lich")[64046], "Entropy")
+        self.assertEqual(self.targets("minion-infernalist")[3823], "Power of the Dead")
+        self.assertEqual(self.targets("minion-infernalist")[51184], "Raw Destruction")
+        self.assertEqual(self.targets("cyclone-master-at-arms")[56910], "Untouchable")
+        self.assertEqual(self.targets("cyclone-master-at-arms")[44836], "Effortless Grace")
+        self.assertEqual(self.targets("cyclone-master-at-arms")[44605], "Guts and Glory")
+        self.assertEqual(self.targets("ci-dagger-assassin-topzkung")[34168], "Assassinate")
+        self.assertEqual(self.targets("totem-shaman")[28950], "Bastion of the Forest")
+        self.assertEqual(self.targets("soul-bank-lich")[64046], "Entropy")
+        self.assertEqual(self.targets("soul-bank-lich")[51184], "Raw Destruction")
+        # generic names stay correct for Mercenary/Sorceress
+        self.assertEqual(self.targets("crossbow-tactician")[56910], "Battle-hardened")
+        self.assertEqual(self.targets("ice-nova-stormweaver")[51184], "Raw Power")
+
+    def test_variant_allocations(self):
+        ed = self.builds["ed-contagion-lich"]["detail"]["treeAllocation"]
+        self.assertIn(64046, ed["nodeIds"])
+        self.assertIn(64046, ed["stages"]["leveling"])
+        self.assertEqual(ed["points"], 110)
+        mi = self.builds["minion-infernalist"]["detail"]["treeAllocation"]
+        self.assertIn(51184, mi["nodeIds"])
+        self.assertEqual(mi["points"], 109)
+        cy = self.builds["cyclone-master-at-arms"]["detail"]["treeAllocation"]
+        self.assertIn(44605, cy["nodeIds"])
+        self.assertEqual(cy["points"], 123)
+        sb = self.builds["soul-bank-lich"]["detail"]["treeAllocation"]
+        self.assertIn(64046, sb["nodeIds"])
+        self.assertNotIn(17973, sb["nodeIds"])  # Living Death, minion-only
+
+    def test_no_stale_generic_text(self):
+        for bid, bad in [("ed-contagion-lich", "Raw Power"),
+                         ("minion-infernalist", "Elemental Force"),
+                         ("cyclone-master-at-arms", "Battle-hardened"),
+                         ("ci-dagger-assassin-topzkung", "Crashing Wave"),
+                         ("totem-shaman", "Devoted Protector"),
+                         ("soul-bank-lich", "Principal Infusion"),
+                         ("soul-bank-lich", "planner name Rapid Recharge")]:
+            self.assertNotIn(bad, json.dumps(self.builds[bid]["detail"]), bid)
 
 
 if __name__ == "__main__":

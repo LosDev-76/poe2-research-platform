@@ -143,3 +143,34 @@ assert.deepStrictEqual(decAt.attrs, { 20874: "d", 1200: "i" });
 assert.deepStrictEqual(decAt.main, [1, 2]);
 assert.deepStrictEqual(L.decodeState("c=Witch&n=1.2").attrs, {});
 console.log("attribute node logic OK: 305 nodes, defaults/totals/hash");
+
+// class-variant passives (GGG overridePairs): Witch Entropy, not Principal Infusion
+const byId = id => data.nodes[g.byId.get(id)];
+assert.strictEqual(data.meta.counts.classVariantNodes, 221, "221 class variants (223 pairs - 2 stale Druid)");
+assert.strictEqual(data.meta.counts.ascVariantNodes, 13, "Abyssal Lich 13");
+assert.strictEqual(data.meta.counts.skippedVariantPairs, 2, "stale Druid pairs skipped");
+assert.strictEqual(Object.keys(data.variants.Witch).length, 23, "Witch 23 variants");
+const ent = L.displayNode(data, byId(64046), "Witch", "");
+assert.strictEqual(ent.name, "Entropy");
+assert(ent.stats.includes("20% increased [Chaos] Damage") && ent.stats.includes("18% increased Skill Effect Duration"), ent.stats);
+assert.strictEqual(ent.type, L.TYPE.notable);
+assert.strictEqual(L.displayNode(data, byId(64046), "Sorceress", "").name, "Principal Infusion",
+  "Sorceress keeps generic");
+assert.strictEqual(L.displayNode(data, byId(51184), "Witch", "").name, "Raw Destruction");
+assert.strictEqual(L.displayNode(data, byId(51184), "Witch", "").type, L.TYPE.small,
+  "Raw Destruction is a small passive for Witch");
+assert.strictEqual(L.displayNode(data, byId(17973), "Witch", "").name, "Living Death");
+assert.strictEqual(L.displayNode(data, byId(56910), "Duelist", "").name, "Untouchable");
+assert.strictEqual(L.displayNode(data, byId(34168), "Shadow", "").name, "Assassinate");
+assert.strictEqual(L.displayNode(data, byId(28950), "Druid", "").name, "Bastion of the Forest");
+assert.strictEqual(L.displayNode(data, byId(56651), "Huntress", "").name, "Attack Damage");
+// search is class-aware: Entropy finds 64046 for Witch; Principal Infusion does not
+assert(L.searchNodes(data, "Witch", "entropy").includes(g.byId.get(64046)), "search Entropy Witch");
+assert(!L.searchNodes(data, "Witch", "principal infusion").includes(g.byId.get(64046)),
+  "no Principal Infusion for Witch");
+assert(L.searchNodes(data, "Sorceress", "principal infusion").includes(g.byId.get(64046)),
+  "Sorceress search Principal Infusion");
+// Abyssal Lich ascendancy variant sample
+const aby = Object.entries(data.ascVariants.Witch3b)[0];
+assert.strictEqual(L.displayNode(data, byId(Number(aby[0])), "Witch", "Witch3b").name, aby[1][0]);
+console.log("class-variant passives OK: Witch 23, total 221 + 13 ascendancy");
