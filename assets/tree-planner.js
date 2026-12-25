@@ -138,7 +138,31 @@
     // Guard: never show another class's art for a shared start.
     return bg && bg.file === `background-${cls.toLowerCase()}.webp` ? bg : null;
   }
-  const logic = { TYPE, buildGraph, shortestPath, reachable, toggleNode, encodeState, decodeState, nodeDimmed, startLabel, classBackground, ascendancyArt, ATTR_NAME, attrDefault, attrTotals };
+  /* Class-variant passives: same graph node, different in-game name/effects
+     per class (Witch 64046 = Entropy, Sorceress = Principal Infusion).
+     data.variants[class][nodeId] = [name, stats, typeCode] from GGG export
+     overridePairs; data.ascVariants[ascId] likewise (Abyssal Lich). */
+  function displayNode(data, node, cls, ascId) {
+    if (!node) return null;
+    const byClass = data && data.variants && cls && data.variants[cls];
+    const byAsc = data && data.ascVariants && ascId && data.ascVariants[ascId];
+    const v = (byAsc && byAsc[node[0]]) || (byClass && byClass[node[0]]);
+    if (!v) return { id: node[0], name: node[4], stats: node[5], type: node[3], variant: false };
+    return { id: node[0], name: v[0], stats: v[1], type: v[2], variant: true };
+  }
+  function searchNodes(data, cls, q) {
+    q = String(q || "").trim().toLowerCase();
+    if (q.length < 2) return [];
+    const hits = [];
+    for (let i = 0; i < data.nodes.length; i++) {
+      const n = data.nodes[i];
+      if (n[6] >= 0) continue;
+      const d = displayNode(data, n, cls, "");
+      if (d.name.toLowerCase().includes(q) || d.stats.toLowerCase().includes(q)) hits.push(i);
+    }
+    return hits;
+  }
+  const logic = { TYPE, displayNode, searchNodes, buildGraph, shortestPath, reachable, toggleNode, encodeState, decodeState, nodeDimmed, startLabel, classBackground, ascendancyArt, ATTR_NAME, attrDefault, attrTotals };
   if (typeof module !== "undefined" && module.exports) { module.exports = logic; return; }
 
   /* ---------- browser UI ---------- */
@@ -340,7 +364,8 @@
     /* Draw real atlas icon+frame if loaded and big enough on screen; else circle. */
     function drawArtNode(c2, i, n, sx, sy, k, allocated, canAlloc, inAsc, dimmed) {
       if (!art || !artImgs.frame || artImgs.frame === "loading") return false;
-      const idx = art.nodeIcon[i];
+      const vIcons = inAsc ? (art.ascVariantIcons || {})[state.asc] : (art.variantIcons || {})[state.cls];
+      const idx = (vIcons && vIcons[n[0]] !== undefined) ? vIcons[n[0]] : art.nodeIcon[i];
       const img = allocated && !dimmed ? artImgs.skills : artImgs.disabled;
       if (idx < 0 || !img || img === "loading") return false;
       const rect = art.icons[idx];
@@ -413,7 +438,7 @@
         c2.textAlign = "center";
         const label = t === TYPE.start
           ? startLabel(state.cls, n[7].map(ci => (data.classes[ci] || {}).name))
-          : n[4];
+          : displayNode(data, n, state.cls, "").name;
         if (label) c2.fillText(label, sx, sy - r - 6);
       }
     }
@@ -528,15 +553,16 @@
     function showTip(i, px, py, inAsc) {
       if (i < 0) { tip.hidden = true; return; }
       const n = N[i], alloc = inAsc ? state.ascAlloc.has(i) : state.main.has(i);
+      const dn = displayNode(data, n, state.cls, inAsc ? state.asc : "");
       const tipName = n[3] === TYPE.start
         ? startLabel(state.cls, n[7].map(ci => (data.classes[ci] || {}).name))
-        : n[4];
+        : dn.name;
       const rec = recData();
       const tg = rec && rec.targets.find(x => x.id === n[0]);
-      tip.innerHTML = `<b>${esc(tipName || TYPE_NAME[n[3]])}</b> <span class="tp-type">${TYPE_NAME[n[3]]}${alloc ? " · allocated" : ""}${tg && tg.role && tg.role !== "core" ? " · " + esc(tg.role) : ""}</span>` +
+      tip.innerHTML = `<b>${esc(tipName || TYPE_NAME[dn.type])}</b> <span class="tp-type">${TYPE_NAME[dn.type]}${alloc ? " · allocated" : ""}${tg && tg.role && tg.role !== "core" ? " · " + esc(tg.role) : ""}</span>` +
         (n[3] === TYPE.attribute
           ? `<div>+5 ${ATTR_NAME[state.attrs[n[0]] || attrDefault(state.cls)]}${alloc ? " — click node to change" : ""}</div>` : "") +
-        (n[5] ? `<div>${esc(cleanStats(n[5])).replace(/\n/g, "<br>")}</div>` : "") +
+        (dn.stats ? `<div>${esc(cleanStats(dn.stats)).replace(/\n/g, "<br>")}</div>` : "") +
         (tg && tg.note ? `<div class="tp-note">${esc(tg.note)}</div>` : "");
       tip.hidden = false;
       const stage = el.querySelector(".tp-stage").getBoundingClientRect();
@@ -679,6 +705,11 @@
     el.querySelector("#tp-class").addEventListener("change", e => {
       state.cls = e.target.value; state.asc = clsObj().ascendancies[0].id;
       state.main.clear(); state.ascAlloc.clear(); state.attrs = {}; closeAttrMenu();
+      const q = el.querySelector("#tp-q").value;
+      state.searchHits.clear();
+      for (const i of searchNodes(data, state.cls, q)) state.searchHits.add(i);
+      el.querySelector("#tp-hits").textContent = q.trim().length >= 2 ? `${state.searchHits.size} match(es) — click search again to jump` : "";
+      tip.hidden = true;
       ensureArt(); syncAscOptions(); syncHash(); draw();
     });
     el.querySelector("#tp-asc").addEventListener("change", e => {
@@ -719,11 +750,7 @@
     el.querySelector("#tp-q").addEventListener("input", e => {
       const q = e.target.value.trim().toLowerCase();
       state.searchHits.clear();
-      if (q.length >= 2) {
-        for (let i = 0; i < N.length; i++)
-          if (N[i][6] < 0 && (N[i][4].toLowerCase().includes(q) || N[i][5].toLowerCase().includes(q)))
-            state.searchHits.add(i);
-      }
+      for (const i of searchNodes(data, state.cls, q)) state.searchHits.add(i);
       el.querySelector("#tp-hits").textContent = q.length >= 2 ? `${state.searchHits.size} match(es) — click search again to jump` : "";
       draw();
     });
@@ -916,8 +943,9 @@
       }
       if (best < 0 || bd > 26 * 26) { tip.hidden = true; return; }
       const n = N[best];
-      tip.innerHTML = `<b>${esc(n[4] || TYPE_NAME[n[3]])}</b> <span class="tp-type">${TYPE_NAME[n[3]]}${alloc.has(best) ? " · recommended" : ""}</span>` +
-        (n[5] ? `<div>${esc(cleanStats(n[5])).replace(/\n/g, "<br>")}</div>` : "");
+      const dn = displayNode(data, n, opts.cls, opts.ascId);
+      tip.innerHTML = `<b>${esc(dn.name || TYPE_NAME[dn.type])}</b> <span class="tp-type">${TYPE_NAME[dn.type]}${alloc.has(best) ? " · recommended" : ""}</span>` +
+        (dn.stats ? `<div>${esc(cleanStats(dn.stats)).replace(/\n/g, "<br>")}</div>` : "");
       tip.hidden = false;
       tip.style.left = Math.min(px + 14, r.width - 270) + "px";
       tip.style.top = Math.max(4, py + 14) + "px";
