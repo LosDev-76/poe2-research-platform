@@ -1017,6 +1017,13 @@ class TestSoulBankLich(unittest.TestCase):
                          ["Essence Drain", "Contagion", "Soulrend", "Dark Effigy",
                           "Despair", "Blasphemy", "Withering Presence",
                           "Soul Extraction"])
+        # ED supports audit (Jack 2026-12-25): Mobalytics Dec21 Act3
+        ed=next(g for g in d["gemLinks"] if g["skill"]=="Essence Drain")
+        self.assertEqual(ed["supports"],["Swift Affliction II","Zenith II","Chain II","Considered Casting","Chaos Mastery"])
+        self.assertIn("level 39 (3 sockets)",ed["notes"])
+        cont=next(g for g in d["gemLinks"] if g["skill"]=="Contagion")
+        self.assertEqual(cont["supports"][:3],["Unleash","Magnified Area II","Chaotic Freeze"])
+        self.assertNotIn("Intense Agony",ed["supports"])
         # Withering Presence present everywhere (Jack gap 2026-12-25)
         self.assertIn("Withering Presence", b["skills"])
         wp = next(g for g in d["gemLinks"] if g["skill"] == "Withering Presence")

@@ -28241,7 +28241,7 @@
     "Withering Presence",
     "Temporal Chains"
    ],
-   "supports": "ED: Swift Affliction, Chaos Mastery, Intense Agony, Controlled Destruction, Prolonged Duration I. Contagion: Magnified Area, Prolonged Duration I, Hinder. Soulrend: Deliberation, Swift Affliction II, Acrimony, Chaos Mastery, Derange. Dark Effigy: Overabundance II, Withering Touch. Despair: Decaying Hex, Heightened Curse. Blasphemy: Temporal Chains, Slow Potency. Withering Presence: Prolonged Duration I, Clarity I (later Mysticism I, Chaos Mastery).",
+   "supports": "ED Act3: Swift Affliction II, Zenith II, Chain II (4th Considered Casting, 5th Chaos Mastery). Contagion: Unleash, Magnified Area II, Chaotic Freeze. Soulrend: Deliberation, Swift Affliction II, Acrimony, Chaos Mastery, Derange last. Dark Effigy x1: Withering Touch, Urgent Totems II, Controlled Destruction. Despair: Heightened Curse, Decaying Hex. Blasphemy: Temporal Chains, Magnified Area II, Ritualistic Curse, Slow Potency. Withering Presence: Prolonged Duration I, Clarity I.",
    "gear": [
     "Rending Staff req 33/60 Int (+3 chaos levels min, grants Soulrend)",
     "Atziri's Disdain req 40/58 Int (core Lich defence)",
@@ -28408,24 +28408,26 @@
      {
       "skill": "Essence Drain",
       "supports": [
-       "Swift Affliction",
-       "Chaos Mastery",
-       "Intense Agony",
-       "Controlled Destruction",
-       "Prolonged Duration I"
+       "Swift Affliction II",
+       "Zenith II",
+       "Chain II",
+       "Considered Casting",
+       "Chaos Mastery"
       ],
-      "notes": "MAIN SKILL from level 6. Chaos DoT + Decay generator. Cast on the Contagion target, then walk. NOTE: Persistence does not exist in 1.0.1 — Prolonged Duration is the duration support (poe2db checked).",
+      "notes": "MAIN SKILL level 6. Act 3 / level 39 (3 sockets): Swift Affliction II + Zenith II + Chain II (Mobalytics DEADRABB1T Dec 21). 4th socket Act 4: Considered Casting. 5th endgame: Chaos Mastery; upgrade Chain II to Chain III late. Zenith needs mana above 90% — if mana often empty, Chaos Mastery temporary instead. Boss swap option: Deliberation replaces Chain (nothing to chain). NOT Intense Agony/Controlled Destruction/Prolonged Duration default.",
       "iconUrl": "https://www.poe2wiki.net/images/9/9e/Essence_Drain_inventory_icon.png",
       "iconSource": "PoE2 Wiki file: Essence Drain inventory icon.png"
      },
      {
       "skill": "Contagion",
       "supports": [
-       "Magnified Area",
-       "Prolonged Duration I",
-       "Hinder"
+       "Unleash",
+       "Magnified Area II",
+       "Chaotic Freeze",
+       "Decay",
+       "Rapid Casting II"
       ],
-      "notes": "Level 1. Cast FIRST on pack, Essence Drain second; on death it spreads ED/curses/chaos DoTs. 1.0.1: also spreads Poison to 3-5 enemies.",
+      "notes": "Cast FIRST pack, ED same enemy; death spreads ED/curses. Act 3: Unleash + Magnified Area II + Chaotic Freeze (guide Dec 21). Endgame Decay + Rapid Casting II. Magnified Area I early.",
       "iconUrl": "https://www.poe2wiki.net/images/5/5b/Contagion_inventory_icon.png",
       "iconSource": "PoE2 Wiki file: Contagion inventory icon.png"
      },
@@ -28445,20 +28447,23 @@
      {
       "skill": "Dark Effigy",
       "supports": [
-       "Overabundance II",
-       "Withering Touch"
+       "Withering Touch",
+       "Urgent Totems II",
+       "Controlled Destruction",
+       "Concentrated Area"
       ],
-      "notes": "BOSS ONLY (GPU rule — never on normal packs). Level 31. Start with ONE totem: in 1.0 totem shots drain your mana per use and double totems double effects. Overabundance II second totem only after mana + GPU temperature test pass.",
+      "notes": "BOSS ONLY GPU rule, level 31. ONE totem default (mana/GPU). Guide Act3: Overabundance I + Urgent Totems I + Controlled Destruction; Soul Bank keeps x1, Withering Touch first. Overabundance optional second totem only after mana/GPU test.",
       "iconUrl": "https://www.poe2wiki.net/images/d/d6/Dark_Effigy_inventory_icon.png",
       "iconSource": "PoE2 Wiki file: Dark Effigy inventory icon.png"
      },
      {
       "skill": "Despair",
       "supports": [
+       "Heightened Curse",
        "Decaying Hex",
-       "Heightened Curse"
+       "Efficiency II"
       ],
-      "notes": "Boss/tanky rares, level 31. Lowers chaos resistance; Decaying Hex makes it inflict Decay too.",
+      "notes": "Boss/tanky rares level 31. Heightened Curse + Decaying Hex guide order; Efficiency II endgame mana. Whispers delay warning.",
       "iconUrl": "https://www.poe2wiki.net/images/4/48/Despair_inventory_icon.png",
       "iconSource": "PoE2 Wiki file: Despair inventory icon.png"
      },
@@ -28466,9 +28471,11 @@
       "skill": "Blasphemy",
       "supports": [
        "Temporal Chains",
+       "Magnified Area II",
+       "Ritualistic Curse",
        "Slow Potency"
       ],
-      "notes": "Toggle ON once Act 3 (60 Spirit, Ignagduk). Temporal Chains aura slows nearby enemies and extends DoTs. Whispers of Doom lets Despair run too. Withering Presence returns when total Spirit reaches 90+ (100 with Clarity I).",
+      "notes": "Act 3 60 Spirit aura. Temporal Chains inside; Magnified Area II + Ritualistic Curse guide, Slow Potency endgame extra socket. Withering returns 90+ Spirit.",
       "iconUrl": "https://www.poe2wiki.net/images/a/af/Blasphemy_inventory_icon.png",
       "iconSource": "PoE2 Wiki file: Blasphemy inventory icon.png"
      },
@@ -28489,12 +28496,11 @@
       "skill": "Soul Extraction",
       "supports": [
        "Swift Affliction II",
-       "Considered Casting",
        "Acrimony",
-       "Derange",
-       "Deliberation"
+       "Considered Casting",
+       "Burgeon II"
       ],
-      "notes": "FALLBACK boss button only if Soulrend boss speed tests too slow. Higher Decay cash-out but close-range channel — less relax, more danger.",
+      "notes": "Fallback boss channel only. Guide Act4 supports; Soulrend preferred relax/GPU.",
       "iconUrl": "https://www.poe2wiki.net/images/9/9e/Soul_Extraction_inventory_icon.png",
       "iconSource": "PoE2 Wiki file: Soul Extraction inventory icon.png"
      }
@@ -28576,56 +28582,56 @@
     "gemPickOrder": [
      {
       "order": 1,
-      "when": "Level 1 · first gem",
+      "when": "Level 1-4",
       "gemType": "skill",
       "pick": "Contagion",
-      "why": "Cast first on every pack; spreads ED on death."
+      "why": "Cast first pack; spreads ED death."
      },
      {
       "order": 2,
       "when": "Level 6",
       "gemType": "skill",
       "pick": "Essence Drain",
-      "why": "Main skill: chaos DoT + Decay generator."
+      "why": "Main DoT + Decay generator."
      },
      {
       "order": 3,
       "when": "First supports",
       "gemType": "support",
-      "pick": "Swift Affliction",
-      "why": "First ED support in our order.",
+      "pick": "Swift Affliction I",
+      "why": "ED support 1; upgrade II Act 3.",
       "forSkill": "Essence Drain"
      },
      {
       "order": 4,
-      "when": "Early support",
+      "when": "First supports",
       "gemType": "support",
-      "pick": "Magnified Area",
-      "why": "Contagion spread radius.",
-      "forSkill": "Contagion"
+      "pick": "Chain I",
+      "why": "ED chains pack; upgrade II Act 2-3.",
+      "forSkill": "Essence Drain"
      },
      {
       "order": 5,
       "when": "Early support",
       "gemType": "support",
-      "pick": "Controlled Destruction",
-      "why": "ED damage; no crit reliance.",
-      "forSkill": "Essence Drain"
+      "pick": "Unleash",
+      "why": "Contagion repeats.",
+      "forSkill": "Contagion"
      },
      {
       "order": 6,
-      "when": "Act 1 · King in the Mists",
-      "gemType": "spirit",
-      "pick": "Withering Presence",
-      "why": "Wither aura 30 Spirit, ON Act 1-2; both auras at 90+ Spirit.",
-      "forSkill": "Withering Presence"
+      "when": "Early support",
+      "gemType": "support",
+      "pick": "Magnified Area I",
+      "why": "Contagion spread; upgrade II.",
+      "forSkill": "Contagion"
      },
      {
       "order": 7,
-      "when": "Support",
-      "gemType": "support",
-      "pick": "Prolonged Duration I",
-      "why": "Withering Presence support 1 (poe2db). Clarity I next (+10 Spirit).",
+      "when": "Act 1 King in the Mists",
+      "gemType": "spirit",
+      "pick": "Withering Presence",
+      "why": "30 Spirit aura ON.",
       "forSkill": "Withering Presence"
      },
      {
@@ -28633,61 +28639,61 @@
       "when": "Support",
       "gemType": "support",
       "pick": "Prolonged Duration I",
-      "why": "Withering Presence support 1 (poe2db). Clarity I next (+10 Spirit).",
+      "why": "Withering support; Clarity I next.",
       "forSkill": "Withering Presence"
      },
      {
       "order": 9,
-      "when": "Support",
+      "when": "Act 2-3 tier 2/3",
       "gemType": "support",
-      "pick": "Prolonged Duration I",
-      "why": "Withering Presence support 1 (poe2db). Clarity I next (+10 Spirit).",
-      "forSkill": "Withering Presence"
+      "pick": "Zenith II",
+      "why": "ED 3rd socket Act3; mana above 90%.",
+      "forSkill": "Essence Drain"
      },
      {
       "order": 10,
-      "when": "Support",
+      "when": "Act 2-3",
       "gemType": "support",
-      "pick": "Prolonged Duration I",
-      "why": "Withering Presence support 1 (poe2db). Clarity I next (+10 Spirit).",
-      "forSkill": "Withering Presence"
+      "pick": "Chain II",
+      "why": "Replace Chain I.",
+      "forSkill": "Essence Drain"
      },
      {
       "order": 11,
-      "when": "Level 22",
-      "gemType": "skill",
-      "pick": "Temporal Chains",
-      "why": "Slow + DoT duration; later inside Blasphemy."
+      "when": "Act 3",
+      "gemType": "support",
+      "pick": "Chaotic Freeze",
+      "why": "Contagion 3rd support guide.",
+      "forSkill": "Contagion"
      },
      {
       "order": 12,
-      "when": "Act 3 · Ignagduk · 60 Spirit",
-      "gemType": "spirit",
-      "pick": "Blasphemy",
-      "why": "Temporal Chains aura, toggle ON once. Withering Presence returns at 90+ total Spirit.",
-      "forSkill": "Blasphemy"
+      "when": "Level 22",
+      "gemType": "skill",
+      "pick": "Temporal Chains",
+      "why": "Self-cast, later Blasphemy."
      },
      {
       "order": 13,
-      "when": "Support",
-      "gemType": "support",
-      "pick": "Slow Potency",
-      "why": "Stronger Temporal Chains slow.",
-      "forSkill": "Blasphemy"
+      "when": "Level 31",
+      "gemType": "skill",
+      "pick": "Dark Effigy",
+      "why": "Boss totem x1."
      },
      {
       "order": 14,
       "when": "Level 31",
       "gemType": "skill",
-      "pick": "Dark Effigy",
-      "why": "Boss-only totems (GPU rule)."
+      "pick": "Despair",
+      "why": "Boss curse."
      },
      {
       "order": 15,
-      "when": "Level 31",
-      "gemType": "skill",
-      "pick": "Despair",
-      "why": "Boss curse; Decaying Hex adds Decay."
+      "when": "Support",
+      "gemType": "support",
+      "pick": "Heightened Curse",
+      "why": "Despair support 1.",
+      "forSkill": "Despair"
      },
      {
       "order": 16,
@@ -28699,57 +28705,81 @@
      },
      {
       "order": 17,
-      "when": "Support",
-      "gemType": "support",
-      "pick": "Overabundance II",
-      "why": "Optional second Dark Effigy totem (mana/GPU test first).",
-      "forSkill": "Dark Effigy"
+      "when": "Act 3 Ignagduk",
+      "gemType": "spirit",
+      "pick": "Blasphemy",
+      "why": "Temporal Chains aura 60 Spirit.",
+      "forSkill": "Blasphemy"
      },
      {
       "order": 18,
-      "when": "Level 33 · Rending Staff",
-      "gemType": "skill",
-      "pick": "Soulrend",
-      "why": "Granted by staff; Decay cash-out on rares/bosses."
+      "when": "Support",
+      "gemType": "support",
+      "pick": "Magnified Area II",
+      "why": "Blasphemy aura radius.",
+      "forSkill": "Blasphemy"
      },
      {
       "order": 19,
-      "when": "Support order",
+      "when": "Support",
       "gemType": "support",
-      "pick": "Deliberation",
-      "why": "Soulrend support 1 (Mobalytics order).",
-      "forSkill": "Soulrend"
+      "pick": "Ritualistic Curse",
+      "why": "Blasphemy curse area.",
+      "forSkill": "Blasphemy"
      },
      {
       "order": 20,
-      "when": "Support order",
-      "gemType": "support",
-      "pick": "Swift Affliction II",
-      "why": "Soulrend support 2.",
-      "forSkill": "Soulrend"
+      "when": "Level 33 staff",
+      "gemType": "skill",
+      "pick": "Soulrend",
+      "why": "Decay cash-out."
      },
      {
       "order": 21,
-      "when": "Support order",
+      "when": "Support",
       "gemType": "support",
-      "pick": "Acrimony",
-      "why": "Soulrend support 3; stops boss regen.",
+      "pick": "Deliberation",
+      "why": "Soulrend 1; also ED boss swap for Chain.",
       "forSkill": "Soulrend"
      },
      {
       "order": 22,
-      "when": "Jeweller priority",
-      "gemType": "jeweller",
-      "pick": "Essence Drain sockets first",
-      "why": "Main skill sockets before utility.",
-      "forSkill": "Essence Drain"
+      "when": "Support",
+      "gemType": "support",
+      "pick": "Acrimony",
+      "why": "Soulrend 3.",
+      "forSkill": "Soulrend"
      },
      {
       "order": 23,
-      "when": "Late support",
+      "when": "Jeweller priority",
+      "gemType": "jeweller",
+      "pick": "Essence Drain sockets first",
+      "why": "Lesser 3rd Zenith II, Greater 4th Considered, Perfect 5th Chaos Mastery.",
+      "forSkill": "Essence Drain"
+     },
+     {
+      "order": 24,
+      "when": "Act 4 4th socket",
+      "gemType": "support",
+      "pick": "Considered Casting",
+      "why": "ED 4th socket.",
+      "forSkill": "Essence Drain"
+     },
+     {
+      "order": 25,
+      "when": "Endgame 5th socket",
+      "gemType": "support",
+      "pick": "Chaos Mastery",
+      "why": "ED 5th + Soulrend 4th.",
+      "forSkill": "Essence Drain"
+     },
+     {
+      "order": 26,
+      "when": "Late",
       "gemType": "support",
       "pick": "Derange",
-      "why": "Soulrend last support; ES cost — only when ES safe.",
+      "why": "Soulrend last, ES cost safe only.",
       "forSkill": "Soulrend"
      }
     ],
@@ -30002,7 +30032,7 @@
         "Bosses: keep Contagion + Essence Drain up, Chaos Bolt between casts for Wither, dodge."
        ],
        "check": [
-        "Essence Drain supports: Swift Affliction I + Chain I. ED gem level is priority #1 forever.",
+        "Essence Drain supports: Swift Affliction I + Chain I early; Act 3 Swift Affliction II + Zenith II + Chain II. ED gem level priority #1.",
         "Withering Presence (30 Spirit) + Prolonged Duration I. Only persistent skill Act 1-2.",
         "Bonestorm supports: Burgeon I + Zenith I.",
         "No Herald, no minion army, no Ravenous Swarm — GPU rule from level 1.",
@@ -30048,7 +30078,7 @@
        "check": [
         "Temporal Chains + Slow Potency. Blasphemy is NOT yet: it needs 60 Spirit, campaign gives 30 until Act 3.",
         "Relics: Honour Resistance first, then maximum Honour.",
-        "First Lesser Jeweller's Orb goes to Essence Drain only (3rd socket).",
+        "First Lesser Jeweller's Orb Essence Drain 3rd socket = Zenith II (Swift Affliction II + Chain II already). Chaos Mastery is 5th endgame, not Act 3 default.",
         "Resistances all positive, 15-20% movement boots. Still save currency."
        ]
       },
@@ -30090,6 +30120,7 @@
         "Practice withdraw timing here — empty-bank Soulrend is the main mistake to unlearn."
        ],
        "check": [
+        "Level 39 ED (3 sockets): Swift Affliction II + Zenith II + Chain II. 4 sockets add Considered Casting; 5 endgame Chaos Mastery.",
         "About level 40: Atziri's Disdain (req 40 / 58 Int, about 1 Exalted) — core Lich defence with Eternal Life. Verify the exact copy tooltip before buying.",
         "Trial 2 (Act 3 Chaos): Eternal Life second. Rupture the Soul third (Eldritch bugged in 1.0.1), Crystalline Phylactery fourth with a good jewel."
        ]
@@ -42319,6 +42350,10 @@
   "Mysticism I": {
    "iconUrl": "https://www.poe2wiki.net/images/f/f1/Mysticism_I_inventory_icon.png",
    "iconSource": "PoE2 Wiki file: Mysticism I inventory icon.png"
+  },
+  "Chain II": {
+   "iconUrl": "https://www.poe2wiki.net/images/a/a5/Chain_I_inventory_icon.png",
+   "iconSource": "PoE2 Wiki file: Chain I inventory icon.png"
   }
  }
 }
