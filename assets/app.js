@@ -1251,7 +1251,7 @@ const views = {
      <td><span class="charm-cell">${entryIcon({name:r.name,iconUrl:r.iconUrl,iconSource:r.iconSource},"sm",{entry:r,kind:"Gear · "+r.slot})}<b>${esc(r.name)}</b></span></td>
      <td>${esc(r.req)}</td><td>${esc(r.minStats)}</td></tr>`).join("")}</tbody></table></div>
     ${(rm.priorities||[]).length?`<article class="card"><h3>✓ Spend order when capped</h3>${checkList(rm.priorities,"✓")}</article>`:""}`;
-   return `<h2>Gear progression: level 31 → endgame</h2>
+   return `<h2>Gear progression with exact market search numbers</h2>
     <p class="small muted">${esc(gp.basis)} — ${esc(gp.note)}</p>${stageHtml}${resMaxHtml}
     ${(gp.warnings||[]).length?`<article class="card"><h3>⚠ Don't buy wrong</h3>${checkList(gp.warnings,"✕")}</article>`:""}`; })();
   const tabs = ["Roadmap","Overview","Leveling",...(d.gameplaySteps?["Gameplay"]:[]),

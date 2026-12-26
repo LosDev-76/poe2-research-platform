@@ -1614,3 +1614,44 @@ class TestKnifeCycloneInfiltrator(unittest.TestCase):
         self.assertEqual({t["name"] for t in ta["ascendancyTargets"]},{"Target: Maligaro's Workshop","Expert Planning","Stolen Sight","Perfect Crime"})
         self.assertIn("gameplaySteps",d); self.assertIn("endgameGearGuide",d)
         self.assertEqual(len(d["gearBySlot"]),12); self.assertEqual(len(d["gemPickOrder"]),18)
+    def test_knife_gear_market_search_numbers_full_detail(self):
+        # Jack 2026-12-27: dagger ladder had no stat recommend, cannot search
+        # market; all gear slots need stats, more detail, do not abbreviate.
+        b=self.builds["knife-cyclone-infiltrator"]; d=b["detail"]
+        gear_text=json.dumps({"gear":b["gear"],"gearBySlot":d["gearBySlot"],
+            "gearProgression":d["gearProgression"],
+            "endgameGearGuide":d["endgameGearGuide"],
+            "keyUniques":d["keyUniques"],"budgetUpgrades":d["budgetUpgrades"]})
+        for base in ("Glass Shank","Crone Knife","Simple Dagger","Skinning Knife",
+                     "Engraved Knife","Obsidian Dagger","Mail Breaker","Phantom Kris",
+                     "Cinquedea","Belmund's Bane","Honed Dagger","Spectral Kris",
+                     "Ornate Knife","Grinning Mask","Assassin Garb","Secured Wraps",
+                     "Daggerfoot Shoes","Jade Amulet","Plate Belt","Emerald",
+                     "Ultimate Life Flask","Thawing Charm"):
+            self.assertIn(base,gear_text)
+        for needle in ("Market search wording","Minimum endgame","Good endgame",
+                       "Best endgame","300 Physical Damage per Second",
+                       "35% increased Movement Speed",
+                       "Leech at least 7% of Physical Attack Damage as Life",
+                       "Leech at least 6% of Physical Attack Damage as Mana",
+                       "+2 to Level of all Melee Skills",
+                       "+3 to Level of all Melee Skills",
+                       "135% total resistance","Skip Imperial Greathelm",
+                       "Skip Commander Gauntlets"):
+            self.assertIn(needle,gear_text)
+        ladder=d["gearProgression"]["stages"][0]["rows"]
+        self.assertEqual(len(ladder),13)
+        self.assertEqual(len(d["gearProgression"]["stages"]),5)
+        for stage in d["gearProgression"]["stages"][1:]:
+            self.assertEqual(len(stage["rows"]),11)
+        self.assertEqual(len(d["endgameGearGuide"]["rows"]),12)
+        def _vals(o):
+            if isinstance(o,str): yield o
+            elif isinstance(o,dict):
+                for v in o.values(): yield from _vals(v)
+            elif isinstance(o,list):
+                for v in o: yield from _vals(v)
+        gear_values=" ".join(_vals(json.loads(gear_text)))
+        for abbr in (r"\bphys\b",r"\bcrit\b",r"\bAS\b",r"\bMS\b",r"\bES\b",
+                     r"\bres\b",r"\bilvl\b",r"\bpDPS\b",r"\breq\b",r"\bmods\b"):
+            self.assertIsNone(re.search(abbr,gear_values))
