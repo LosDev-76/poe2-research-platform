@@ -804,6 +804,7 @@ details.more .more-body{padding:2px 0 6px}
 .req-curve .req-now{background:#54471f;color:#f6dd96;font-weight:800}
 .filters .subtabs{flex-wrap:wrap}
 .req-table{min-width:640px}.req-t5 td{background:rgba(91,46,46,.18)}
+.req-now-row td{background:rgba(84,71,31,.35);font-weight:700}
 @media(max-width:640px){.req-table{min-width:560px}.req-table th:nth-child(5),.req-table td:nth-child(5),.req-table th:nth-child(6),.req-table td:nth-child(6){display:table-cell}}
 .lvl-high{background:#2e5b34;color:#c9f2cf}.lvl-mid{background:#54471f;color:#f6dd96}
 .lvl-low{background:#26324a;color:#c7d7f5}.lvl-never{background:#5b2e2e;color:#f2c9c9}

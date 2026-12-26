@@ -847,54 +847,48 @@ function gemLevelPanel(b){
   </table></div>
  </div>`;
 }
-/* Gemstones wiki (top-level D.gemWiki; Jack 2026-12-26 own menu):
-   uncut gem level required to cut each skill / Spirit / support gem,
-   character level + attribute, reservation, stage-52 status. */
+/* Gemstones wiki (top-level D.gemWiki; Jack 2026-12-26 correction:
+   level requirement to USE the uncut gemstone item itself, NOT a
+   per-skill name list). Rows = Uncut Skill/Spirit/Support Gem item
+   levels with resulting gem level, character level, attribute,
+   tier unlocked and drop area gate. */
 function gemWikiPanel(){
  const r=D.gemWiki;
  if(!r) return '<div class="notice error"><b>Gemstone data missing.</b></div>';
- const nameCell=(name,kind,lines)=>`<span class="gem-level-skill">${gemIcon(name.replace(/ \(.*\)$/,""),"",{kind,lines})}<b>${esc(name)}</b></span>`;
- const curve=r.curve||{};
- const curveRows=[["Gem level",curve.gem],["Char level",curve.char],["Int",curve.int]]
-  .map(([label,vals])=>`<tr><th>${label}</th>${(vals||[]).map((v,i)=>
-   `<td class="${curve.gem&&curve.gem[i]===curve.highlight?"req-now":""}">${v}</td>`).join("")}</tr>`).join("");
- const skillRows=(r.skills||[]).map(s=>`<tr data-gem-type="skill" data-gem-search="${esc((s.name+" skill uncut "+s.tier+" "+s.first+" "+s.note).toLowerCase())}"><td>${nameCell(s.name,"Skill gem · uncut lvl "+s.tier+" to cut",
-   [`First usable: ${s.first}`,`At level 52: ${s.at52}`,`Max: ${s.max}`,s.note])}</td>
-   <td>${esc(s.tier)}</td><td>${esc(s.first)}</td><td><b>${esc(s.at52)}</b></td>
-   <td>${esc(s.max)}</td><td class="small">${esc(s.note)}</td></tr>`).join("");
- const spiritRows=(r.spirit||[]).map(s=>`<tr data-gem-type="spirit" data-gem-search="${esc((s.name+" spirit uncut "+s.tier+" "+s.reserve+" "+s.status).toLowerCase())}"><td>${nameCell(s.name,"Spirit gem · uncut lvl "+s.tier+" to cut",
-   [`First usable: ${s.first}`,`Reservation: ${s.reserve}`,`At level 52: ${s.at52}`,s.status])}</td>
-   <td>${esc(s.tier)}</td><td>${esc(s.first)}</td><td><b>${esc(s.reserve)}</b></td>
-   <td>${esc(s.at52)}</td><td class="small">${esc(s.status)}</td></tr>`).join("");
- const supportGroups=(r.supports||[]).map(g=>`<h4 class="req-group">${nameCell(g.skill,"Supports for "+g.skill,[g.note])}
-   ${g.note?`<small class="muted">${esc(g.note)}</small>`:""}</h4>
-   <div class="table-wrap"><table class="gem-level-table req-table">
-   <thead><tr><th>Support gem</th><th>Uncut support gem lvl to cut</th><th>Drop gate</th><th>Note</th></tr></thead>
-   <tbody>${g.rows.map(s=>`<tr class="${s.tier===5?"req-t5":""}" data-gem-type="support" data-gem-search="${esc((s.name+" support uncut "+s.tier+" "+g.skill+" "+s.gate+" "+s.note).toLowerCase())}">
-    <td>${nameCell(s.name,"Support gem · uncut lvl "+s.tier+" to cut",[`Gate: ${s.gate}`,s.note,`For: ${g.skill}`])}</td>
-    <td><span class="lvl-badge ${s.tier===5?"lvl-never":"lvl-mid"}">T${s.tier}</span></td>
-    <td>${esc(s.gate)}</td><td class="small">${esc(s.note)}</td></tr>`).join("")}
-   </tbody></table></div>`).join("");
+ const typeRows=(r.types||[]).map(t=>`<tr><td><b>${esc(t.name)}</b></td>
+   <td>${esc(t.levels)}</td><td class="small">${esc(t.makes)}</td></tr>`).join("");
+ const lvlRows=(rows,type)=>rows.map(s=>`<tr class="${s.uncutLevel===r.highlight?"req-now-row":""}"
+   data-gem-type="${type}" data-gem-search="${esc((s.item+" uncut level "+s.uncutLevel+" char "+s.charLevel+" drop "+s.dropArea+" "+s.firstArea+" "+(s.unlocks||"")).toLowerCase())}">
+   <td><b>${esc(s.item)}</b></td><td>Gem level ${s.resultLevel}</td>
+   <td><b>Char level ${s.charLevel}</b></td><td>${s.attr}</td>
+   <td class="small">${esc(s.unlocks)}</td><td>Area ${s.dropArea}+</td>
+   <td class="small">${esc(s.firstArea)}</td></tr>`).join("");
+ const supRows=(r.support||[]).map(s=>`<tr class="${s.uncutLevel===5?"req-t5":""}"
+   data-gem-type="support" data-gem-search="${esc((s.item+" uncut support level "+s.uncutLevel+" tier "+s.resultTier+" drop "+s.dropArea+" "+s.firstArea).toLowerCase())}">
+   <td><b>${esc(s.item)}</b></td><td>Support tier ≤ ${s.resultTier}</td>
+   <td class="small">${esc(s.charLevel)}</td><td>Area ${s.dropArea}+</td>
+   <td class="small">${esc(s.firstArea)}</td></tr>`).join("");
  return `<div class="gem-level-wrap">
   <div class="skill-bar-head"><h4>${esc(r.title)}</h4></div>
-  <p class="small muted">${esc(r.scope||"")}</p><p class="small muted">${esc(r.note)}</p>
-  <h4 class="req-group">Int gem level curve</h4>
-  <p class="small muted">${esc(curve.note||"")}</p>
-  <div class="table-wrap"><table class="gem-level-table req-curve"><tbody>${curveRows}</tbody></table></div>
-  <div data-gem-section="skill"><h4 class="req-group">Skill gems — uncut skill gem level to cut</h4>
+  <p class="small muted">${esc(r.note)}</p>
   <div class="table-wrap"><table class="gem-level-table req-table">
-   <thead><tr><th>Skill gem</th><th>Uncut skill gem lvl to cut</th><th>First usable (char lvl / Int)</th><th>At level 52</th><th>Max</th><th>Notes</th></tr></thead>
-   <tbody>${skillRows}</tbody></table></div>
-  </div><div data-gem-section="spirit"><h4 class="req-group">Spirit gems — uncut spirit gem level to cut · reserve, toggle ON, never press</h4>
+   <thead><tr><th>Uncut gemstone item</th><th>Item levels</th><th>What it makes</th></tr></thead>
+   <tbody>${typeRows}</tbody></table></div>
+  <div data-gem-section="skill"><h4 class="req-group">Uncut Skill Gem (Level 1–20) — level required to use</h4>
   <div class="table-wrap"><table class="gem-level-table req-table">
-   <thead><tr><th>Spirit gem</th><th>Uncut spirit gem lvl to cut</th><th>First usable (char lvl / Int)</th><th>Reservation</th><th>At level 52</th><th>Status Spirit 101</th></tr></thead>
-   <tbody>${spiritRows}</tbody></table></div>
-  <p class="small"><b>Spirit math:</b> ${esc(r.spiritNote||"")}</p>
-  </div><div data-gem-section="support"><h4 class="req-group">Support gems by skill — uncut support gem level to cut</h4>
-  ${supportGroups}
-  </div><h4 class="req-group">What to do at level 52</h4>
-  <ol class="game-steps">${(r.next||[]).map((s,i)=>
-   `<li><span class="step-num">${i+1}</span><span>${esc(s)}</span></li>`).join("")}</ol>
+   <thead><tr><th>Uncut item</th><th>Resulting gem</th><th>Character level required</th><th>Attribute required</th><th>New skills unlocked</th><th>Drops from</th><th>First area</th></tr></thead>
+   <tbody>${lvlRows(r.skill||[],"skill")}</tbody></table></div></div>
+  <div data-gem-section="spirit"><h4 class="req-group">Uncut Spirit Gem (Level 4–20) — level required to use</h4>
+  <div class="table-wrap"><table class="gem-level-table req-table">
+   <thead><tr><th>Uncut item</th><th>Resulting gem</th><th>Character level required</th><th>Attribute required</th><th>New Spirit gems unlocked</th><th>Drops from</th><th>First area</th></tr></thead>
+   <tbody>${lvlRows(r.spirit||[],"spirit")}</tbody></table></div></div>
+  <div data-gem-section="support"><h4 class="req-group">Uncut Support Gem (Level 1–5) — level required to use</h4>
+  <div class="table-wrap"><table class="gem-level-table req-table">
+   <thead><tr><th>Uncut item</th><th>Resulting support</th><th>Character level required</th><th>Drops from</th><th>First area</th></tr></thead>
+   <tbody>${supRows}</tbody></table></div></div>
+  <p class="small"><b>Attribute:</b> ${esc(r.attrNote)}</p>
+  <p class="small"><b>Drops:</b> ${esc(r.dropNote)}</p>
+  <p class="small muted">Sources: ${esc((r.sources||[]).join(" · "))}</p>
  </div>`;
 }
 function gemPanel(b,pickOrderHtml=""){
@@ -934,7 +928,7 @@ function gemPanel(b,pickOrderHtml=""){
   <section class="subtab-panel" data-subpanel="level-up" hidden>
    ${gemLevelPanel(b)}
   </section>
-  <p class="small"><a class="planner-btn alt" href="#/gems">Gemstones menu — uncut gem level requirements table</a></p>
+  <p class="small"><a class="planner-btn alt" href="#/gems">Gemstones menu — uncut gemstone item level requirements</a></p>
   <section class="subtab-panel" data-subpanel="pick-order" hidden>
    ${pickOrderHtml||'<p class="muted">No gem pick order recorded yet.</p>'}
   </section>
@@ -1437,9 +1431,9 @@ const views = {
   ${gapsBlock(gd("skills").gaps,gd("skills").sources)}`;
  },
  gems(){
-  return `<div class="filters"><label class="f-search">Search gemstones<input id="gem-q" type="search" placeholder="Gem name, uncut level, skill"></label>
+  return `<div class="filters"><label class="f-search">Search gemstones<input id="gem-q" type="search" placeholder="Uncut level, char level, area"></label>
    <div class="subtabs" role="tablist" aria-label="Gemstone type">
-    ${[["all","All"],["skill","Skill gems"],["spirit","Spirit gems"],["support","Support gems"]].map(([k,l],i)=>
+    ${[["all","All uncut"],["skill","Uncut Skill"],["spirit","Uncut Spirit"],["support","Uncut Support"]].map(([k,l],i)=>
      `<button class="subtab${i===0?" active":""}" data-gem-filter="${k}">${l}</button>`).join("")}
    </div></div>
   <p id="gem-count" class="result-count"></p>
