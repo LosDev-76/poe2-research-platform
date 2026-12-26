@@ -70,10 +70,11 @@ class TestKnowledge(unittest.TestCase):
 
 
     def test_build_detail_schema_and_basis(self):
-        self.assertEqual(len(self.k["builds"]), 28)
+        self.assertEqual(len(self.k["builds"]), 29)
         basis = [b["detail"]["basis"] for b in self.k["builds"]]
         self.assertEqual(basis.count("sourced"), 20)
         self.assertEqual(basis.count("partial"), 5)
+        self.assertEqual(basis.count("original-derived"), 4)
         for b in self.k["builds"]:
             d = b["detail"]
             for field in ("leveling", "ascendancyOrder", "passivePriorities", "keyUniques",
@@ -96,10 +97,10 @@ class TestKnowledge(unittest.TestCase):
                 self.assertIn(src["url"], b["sources"], b["id"])
 
     def test_gem_pick_order_all_builds(self):
-        self.assertEqual(len(self.k["builds"]), 28)
+        self.assertEqual(len(self.k["builds"]), 29)
         bases = [b["detail"]["gemPickOrderBasis"] for b in self.k["builds"]]
         self.assertEqual(bases.count("sourced"), 11)
-        self.assertEqual(bases.count("derived"), 17)
+        self.assertEqual(bases.count("derived"), 18)
         for b in self.k["builds"]:
             d = b["detail"]
             steps = d["gemPickOrder"]
@@ -1120,7 +1121,7 @@ class TestSoulBankLich(unittest.TestCase):
         # Soul Bank + Oro + Shadow Solo Leveling (Jack chose 2026-12-26) carry tab data
         with_gameplay = {x["id"] for x in k["builds"]
                          if "gameplaySteps" in x.get("detail", {})}
-        self.assertEqual(with_gameplay, {"soul-bank-lich", "oro-fire-eviscerate", "shadow-solo-leveling-assassin", "poisonburst-pathfinder", "plague-bank-pathfinder"})
+        self.assertEqual(with_gameplay, {"soul-bank-lich", "oro-fire-eviscerate", "shadow-solo-leveling-assassin", "poisonburst-pathfinder", "plague-bank-pathfinder", "knife-cyclone-infiltrator"})
 
 
 
@@ -1133,7 +1134,7 @@ class TestOroFireEviscerate(unittest.TestCase):
         cls.builds = {b["id"]: b for b in cls.k["builds"]}
 
     def test_oro_build_26_and_physical_21_kept(self):
-        self.assertEqual(len(self.k["builds"]), 28)
+        self.assertEqual(len(self.k["builds"]), 29)
         self.assertIn("oro-fire-eviscerate", self.builds)
         self.assertIn("eviscerate-master-at-arms", self.builds)
         oro = self.builds["oro-fire-eviscerate"]
@@ -1393,9 +1394,10 @@ class TestShadowSoloLeveling(unittest.TestCase):
         cls.builds = {b["id"]: b for b in cls.k["builds"]}
 
     def test_shadow_build_27_and_ci_snapshot_kept(self):
-        self.assertEqual(len(self.k["builds"]), 28)
-        self.assertEqual(self.k["builds"][-1]["id"], "plague-bank-pathfinder")
-        self.assertEqual(self.k["builds"][-2]["id"], "shadow-solo-leveling-assassin")
+        self.assertEqual(len(self.k["builds"]), 29)
+        self.assertEqual(self.k["builds"][-1]["id"], "knife-cyclone-infiltrator")
+        self.assertEqual(self.k["builds"][-2]["id"], "plague-bank-pathfinder")
+        self.assertEqual(self.k["builds"][-3]["id"], "shadow-solo-leveling-assassin")
         self.assertIn("ci-dagger-assassin-topzkung", self.builds)
         sh = self.builds["shadow-solo-leveling-assassin"]
         self.assertEqual((sh["class"], sh["ascendancy"]), ("Shadow", "Assassin"))
@@ -1455,7 +1457,7 @@ class TestPoisonburstPathfinder(unittest.TestCase):
         cls.builds = {b["id"]: b for b in cls.k["builds"]}
 
     def test_poisonburst_full_guide_and_shadow_kept(self):
-        self.assertEqual(len(self.k["builds"]), 28)
+        self.assertEqual(len(self.k["builds"]), 29)
         self.assertIn("shadow-solo-leveling-assassin", self.builds)
         pf = self.builds["poisonburst-pathfinder"]
         self.assertEqual((pf["class"], pf["ascendancy"]), ("Ranger", "Pathfinder"))
@@ -1514,7 +1516,7 @@ class TestPlagueBankPathfinder(unittest.TestCase):
         cls.builds = {b["id"]: b for b in cls.k["builds"]}
 
     def test_original_untested_and_meta_kept(self):
-        self.assertEqual(len(self.k["builds"]), 28)
+        self.assertEqual(len(self.k["builds"]), 29)
         pb = self.builds["plague-bank-pathfinder"]
         self.assertEqual((pb["class"], pb["ascendancy"]), ("Ranger", "Pathfinder"))
         self.assertEqual(pb["detail"]["basis"], "original-derived")
@@ -1563,3 +1565,52 @@ class TestPlagueBankPathfinder(unittest.TestCase):
         for key in ("gameplaySteps", "stepByStepGuide", "gearProgression",
                     "endgameGearGuide", "skillBar", "gemPickOrder"):
             self.assertIn(key, d)
+
+
+class TestThunderMeteorExcluded(unittest.TestCase):
+    """Thunder Meteor Gemling rejected by Jack ('jelek' 2026-12-27) and
+    excluded from site data/push; tool script + poster stay local only."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.k = json.loads((ROOT / "data/knowledge.json").read_text(encoding="utf-8"))
+        cls.builds = {b["id"]: b for b in cls.k["builds"]}
+
+    def test_thunder_absent_knife_is_29(self):
+        self.assertEqual(len(self.k["builds"]), 29)
+        self.assertNotIn("thunder-meteor-gemling", self.builds)
+        self.assertEqual(self.k["builds"][-1]["id"], "knife-cyclone-infiltrator")
+        self.assertNotIn("thunder-meteor-gemling",
+                         self.builds["oil-grenade-gemling"]["summary"])
+        self.assertNotIn("thunder-meteor-gemling",
+                         self.builds["slam-titan"]["summary"])
+        self.assertIn("29 builds", self.k["meta"]["detailResearch"])
+        self.assertIn("4 original-derived", self.k["meta"]["detailResearch"])
+        self.assertIn("Knife Cyclone Infiltrator #29",
+                      self.k["meta"]["detailResearch"])
+
+
+class TestKnifeCycloneInfiltrator(unittest.TestCase):
+    """Build #29 original Shadow (Jack 2026-12-27, Thunder Meteor jelek)."""
+    @classmethod
+    def setUpClass(cls):
+        cls.k=json.loads((ROOT/"data/knowledge.json").read_text(encoding="utf-8"))
+        cls.builds={b["id"]:b for b in cls.k["builds"]}
+    def test_knife_cyclone_29_simple_original(self):
+        self.assertEqual(len(self.k["builds"]),29)
+        self.assertEqual(self.k["builds"][-1]["id"],"knife-cyclone-infiltrator")
+        b=self.builds["knife-cyclone-infiltrator"]; d=b["detail"]
+        self.assertEqual((b["class"],b["ascendancy"],b["mainSkill"]),("Shadow","Infiltrator","Whirling Blades"))
+        text=json.dumps(b)
+        for needle in ("SPIN-STAB-SHROUD","fast map 9","fast boss 8","relax 9","GPU-safe 6","UNTESTED","NO Blade Vortex","NO Eclipse","Maligaro","90 Spirit","GTX 1660 SUPER"):
+            self.assertIn(needle,text)
+        links={g["skill"]:g for g in d["gemLinks"]}
+        self.assertEqual(links["Whirling Blades"]["supports"],["Ricochet II","Fork","Brutality II","Rapid Attacks II","Retreat II"])
+        self.assertIn("Excision",links["Viper Strike"]["supports"])
+        self.assertNotIn("Eclipse",links); self.assertNotIn("Blade Vortex",links)
+        ta=d["treeAllocation"]
+        self.assertEqual((ta["points"],len(ta["nodeIds"]),ta["ascendancyPoints"]),(123,123,8))
+        self.assertEqual(ta["corePoints"],len(ta["coreNodeIds"]))
+        self.assertEqual({t["name"] for t in ta["ascendancyTargets"]},{"Target: Maligaro's Workshop","Expert Planning","Stolen Sight","Perfect Crime"})
+        self.assertIn("gameplaySteps",d); self.assertIn("endgameGearGuide",d)
+        self.assertEqual(len(d["gearBySlot"]),12); self.assertEqual(len(d["gemPickOrder"]),18)
