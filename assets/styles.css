@@ -796,10 +796,13 @@ details.more .more-body{padding:2px 0 6px}
 .gem-level-table th{color:var(--gold2);white-space:nowrap}
 .gem-level-skill{display:inline-flex;gap:8px;align-items:center}
 .gem-level-skill .icon-wrap{width:34px;height:34px;flex:0 0 auto}
+.gem-level-skill .icon-wrap .medallion,.gem-level-skill .icon-wrap .game-icon{width:34px;height:34px}
+.req-table .gem-level-skill b{min-width:90px}
 .lvl-badge{display:inline-block;border-radius:99px;padding:2px 10px;font-weight:800;font-size:.8rem;white-space:nowrap}
 .req-group{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0 6px}
 .req-curve{min-width:720px}.req-curve td,.req-curve th{text-align:center;padding:6px 4px}
 .req-curve .req-now{background:#54471f;color:#f6dd96;font-weight:800}
+.filters .subtabs{flex-wrap:wrap}
 .req-table{min-width:640px}.req-t5 td{background:rgba(91,46,46,.18)}
 @media(max-width:640px){.req-table{min-width:560px}.req-table th:nth-child(5),.req-table td:nth-child(5),.req-table th:nth-child(6),.req-table td:nth-child(6){display:table-cell}}
 .lvl-high{background:#2e5b34;color:#c9f2cf}.lvl-mid{background:#54471f;color:#f6dd96}
