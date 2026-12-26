@@ -847,13 +847,65 @@ function gemLevelPanel(b){
   </table></div>
  </div>`;
 }
+/* Gem requirements wiki table (detail.gemRequirements; Soul Bank Lich):
+   skill / spirit / support tiers, level + Int requirements, reservation,
+   stage-52 status. Only builds carrying the data get the subtab. */
+function gemRequirementsPanel(b){
+ const r=b.detail&&b.detail.gemRequirements;
+ if(!r) return "";
+ const nameCell=(name,kind,lines)=>`<span class="gem-level-skill">${gemIcon(name.replace(/ \(.*\)$/,""),"",{kind,lines})}<b>${esc(name)}</b></span>`;
+ const curve=r.curve||{};
+ const curveRows=[["Gem level",curve.gem],["Char level",curve.char],["Int",curve.int]]
+  .map(([label,vals])=>`<tr><th>${label}</th>${(vals||[]).map((v,i)=>
+   `<td class="${curve.gem&&curve.gem[i]===curve.highlight?"req-now":""}">${v}</td>`).join("")}</tr>`).join("");
+ const skillRows=(r.skills||[]).map(s=>`<tr><td>${nameCell(s.name,"Skill gem · tier "+s.tier,
+   [`First usable: ${s.first}`,`At level 52: ${s.at52}`,`Max: ${s.max}`,s.note])}</td>
+   <td>${esc(s.tier)}</td><td>${esc(s.first)}</td><td><b>${esc(s.at52)}</b></td>
+   <td>${esc(s.max)}</td><td class="small">${esc(s.note)}</td></tr>`).join("");
+ const spiritRows=(r.spirit||[]).map(s=>`<tr><td>${nameCell(s.name,"Spirit gem · tier "+s.tier,
+   [`First usable: ${s.first}`,`Reservation: ${s.reserve}`,`At level 52: ${s.at52}`,s.status])}</td>
+   <td>${esc(s.tier)}</td><td>${esc(s.first)}</td><td><b>${esc(s.reserve)}</b></td>
+   <td>${esc(s.at52)}</td><td class="small">${esc(s.status)}</td></tr>`).join("");
+ const supportGroups=(r.supports||[]).map(g=>`<h4 class="req-group">${nameCell(g.skill,"Supports for "+g.skill,[g.note])}
+   ${g.note?`<small class="muted">${esc(g.note)}</small>`:""}</h4>
+   <div class="table-wrap"><table class="gem-level-table req-table">
+   <thead><tr><th>Support</th><th>Tier</th><th>Gate</th><th>Note</th></tr></thead>
+   <tbody>${g.rows.map(s=>`<tr class="${s.tier===5?"req-t5":""}">
+    <td>${nameCell(s.name,"Support · tier "+s.tier,[`Gate: ${s.gate}`,s.note,`For: ${g.skill}`])}</td>
+    <td><span class="lvl-badge ${s.tier===5?"lvl-never":"lvl-mid"}">T${s.tier}</span></td>
+    <td>${esc(s.gate)}</td><td class="small">${esc(s.note)}</td></tr>`).join("")}
+   </tbody></table></div>`).join("");
+ return `<div class="gem-level-wrap">
+  <div class="skill-bar-head"><h4>${esc(r.title)}</h4></div>
+  <p class="small muted">${esc(r.note)}</p>
+  <h4 class="req-group">Int gem level curve</h4>
+  <p class="small muted">${esc(curve.note||"")}</p>
+  <div class="table-wrap"><table class="gem-level-table req-curve"><tbody>${curveRows}</tbody></table></div>
+  <h4 class="req-group">Skill gems</h4>
+  <div class="table-wrap"><table class="gem-level-table req-table">
+   <thead><tr><th>Skill</th><th>Tier</th><th>First usable</th><th>At level 52</th><th>Max</th><th>Notes</th></tr></thead>
+   <tbody>${skillRows}</tbody></table></div>
+  <h4 class="req-group">Spirit gems — reserve, toggle ON, never press</h4>
+  <div class="table-wrap"><table class="gem-level-table req-table">
+   <thead><tr><th>Spirit gem</th><th>Tier</th><th>First usable</th><th>Reservation</th><th>At level 52</th><th>Status Spirit 101</th></tr></thead>
+   <tbody>${spiritRows}</tbody></table></div>
+  <p class="small"><b>Spirit math:</b> ${esc(r.spiritNote||"")}</p>
+  <h4 class="req-group">Support gems by skill</h4>
+  ${supportGroups}
+  <h4 class="req-group">What to do at level 52</h4>
+  <ol class="game-steps">${(r.next||[]).map((s,i)=>
+   `<li><span class="step-num">${i+1}</span><span>${esc(s)}</span></li>`).join("")}</ol>
+ </div>`;
+}
 function gemPanel(b,pickOrderHtml=""){
  const links=(b.detail&&b.detail.gemLinks)||[];
  if(!links.length) return '<p class="muted">No gem links recorded yet.</p>';
  const spiritTotal=links.reduce((sum,gl)=>sum+(gemMeta(gl,b).spirit||0),0);
  const supportCount=links.reduce((sum,gl)=>sum+(gl.supports||[]).length,0);
  const subtabs=[["skill-bar","Skill Bar"],["gem-menu","Gem Menu"],
-  ["level-up","Level Up"],["pick-order","Pick Order"]];
+  ["level-up","Level Up"],
+  ...((b.detail&&b.detail.gemRequirements)?[["requirements","Requirements"]]:[]),
+  ["pick-order","Pick Order"]];
  return `<div class="gem-panel" aria-label="Skills panel">
   <div class="gem-panel-head">
    <div><span class="gem-panel-key" aria-hidden="true">G</span>
@@ -883,6 +935,9 @@ function gemPanel(b,pickOrderHtml=""){
   <section class="subtab-panel" data-subpanel="level-up" hidden>
    ${gemLevelPanel(b)}
   </section>
+  ${(b.detail&&b.detail.gemRequirements)?`<section class="subtab-panel" data-subpanel="requirements" hidden>
+   ${gemRequirementsPanel(b)}
+  </section>`:""}
   <section class="subtab-panel" data-subpanel="pick-order" hidden>
    ${pickOrderHtml||'<p class="muted">No gem pick order recorded yet.</p>'}
   </section>

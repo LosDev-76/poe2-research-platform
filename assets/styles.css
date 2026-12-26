@@ -797,6 +797,11 @@ details.more .more-body{padding:2px 0 6px}
 .gem-level-skill{display:inline-flex;gap:8px;align-items:center}
 .gem-level-skill .icon-wrap{width:34px;height:34px;flex:0 0 auto}
 .lvl-badge{display:inline-block;border-radius:99px;padding:2px 10px;font-weight:800;font-size:.8rem;white-space:nowrap}
+.req-group{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0 6px}
+.req-curve{min-width:720px}.req-curve td,.req-curve th{text-align:center;padding:6px 4px}
+.req-curve .req-now{background:#54471f;color:#f6dd96;font-weight:800}
+.req-table{min-width:640px}.req-t5 td{background:rgba(91,46,46,.18)}
+@media(max-width:640px){.req-table{min-width:560px}.req-table th:nth-child(5),.req-table td:nth-child(5),.req-table th:nth-child(6),.req-table td:nth-child(6){display:table-cell}}
 .lvl-high{background:#2e5b34;color:#c9f2cf}.lvl-mid{background:#54471f;color:#f6dd96}
 .lvl-low{background:#26324a;color:#c7d7f5}.lvl-never{background:#5b2e2e;color:#f2c9c9}
 @media(max-width:640px){

@@ -1028,6 +1028,13 @@ class TestSoulBankLich(unittest.TestCase):
         dark=next(g for g in d["gemLinks"] if g["skill"]=="Dark Effigy")
         self.assertIn("Overabundance II",dark["supports"])
         self.assertIn("Spirit 101",json.dumps(d["gemLinks"]))
+        # Gem requirements wiki table (Jack L52, 2026-12-26)
+        req=d["gemRequirements"]
+        self.assertEqual(len(req["skills"]),8); self.assertEqual(len(req["spirit"]),3)
+        self.assertEqual(sum(len(g["rows"]) for g in req["supports"]),43)
+        self.assertEqual(req["curve"]["char"][12],52); self.assertEqual(req["curve"]["int"][12],92)
+        self.assertIn("100, fits Spirit 101",req["spiritNote"])
+        self.assertIn("gemRequirementsPanel",(ROOT/"assets/app.js").read_text(encoding="utf-8"))
         self.assertNotIn("5th Chaos Mastery",b["supports"])
         self.assertNotIn("Prolonged Duration I, Clarity I",b["supports"])
         self.assertNotIn("Intense Agony",ed["supports"])
