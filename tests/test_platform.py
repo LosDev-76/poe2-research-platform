@@ -70,10 +70,10 @@ class TestKnowledge(unittest.TestCase):
 
 
     def test_build_detail_schema_and_basis(self):
-        self.assertEqual(len(self.k["builds"]), 26)
+        self.assertEqual(len(self.k["builds"]), 28)
         basis = [b["detail"]["basis"] for b in self.k["builds"]]
-        self.assertEqual(basis.count("sourced"), 18)
-        self.assertEqual(basis.count("partial"), 6)
+        self.assertEqual(basis.count("sourced"), 20)
+        self.assertEqual(basis.count("partial"), 5)
         for b in self.k["builds"]:
             d = b["detail"]
             for field in ("leveling", "ascendancyOrder", "passivePriorities", "keyUniques",
@@ -96,10 +96,10 @@ class TestKnowledge(unittest.TestCase):
                 self.assertIn(src["url"], b["sources"], b["id"])
 
     def test_gem_pick_order_all_builds(self):
-        self.assertEqual(len(self.k["builds"]), 26)
+        self.assertEqual(len(self.k["builds"]), 28)
         bases = [b["detail"]["gemPickOrderBasis"] for b in self.k["builds"]]
         self.assertEqual(bases.count("sourced"), 11)
-        self.assertEqual(bases.count("derived"), 15)
+        self.assertEqual(bases.count("derived"), 17)
         for b in self.k["builds"]:
             d = b["detail"]
             steps = d["gemPickOrder"]
@@ -1117,10 +1117,10 @@ class TestSoulBankLich(unittest.TestCase):
         self.assertIn("Act 3 at 60 Spirit", json.dumps(d["leveling"]))
         self.assertIn("gameplayPanel", js)
         self.assertIn('d.gameplaySteps?["Gameplay"]', js)
-        # only Soul Bank + Oro (Jack approved Oro tab 2026-12-25) carry tab data
+        # Soul Bank + Oro + Shadow Solo Leveling (Jack chose 2026-12-26) carry tab data
         with_gameplay = {x["id"] for x in k["builds"]
                          if "gameplaySteps" in x.get("detail", {})}
-        self.assertEqual(with_gameplay, {"soul-bank-lich", "oro-fire-eviscerate"})
+        self.assertEqual(with_gameplay, {"soul-bank-lich", "oro-fire-eviscerate", "shadow-solo-leveling-assassin", "poisonburst-pathfinder", "plague-bank-pathfinder"})
 
 
 
@@ -1133,8 +1133,8 @@ class TestOroFireEviscerate(unittest.TestCase):
         cls.builds = {b["id"]: b for b in cls.k["builds"]}
 
     def test_oro_build_26_and_physical_21_kept(self):
-        self.assertEqual(len(self.k["builds"]), 26)
-        self.assertEqual(self.k["builds"][-1]["id"], "oro-fire-eviscerate")
+        self.assertEqual(len(self.k["builds"]), 28)
+        self.assertIn("oro-fire-eviscerate", self.builds)
         self.assertIn("eviscerate-master-at-arms", self.builds)
         oro = self.builds["oro-fire-eviscerate"]
         self.assertEqual((oro["class"], oro["ascendancy"]), ("Duelist", "Master at Arms"))
@@ -1383,5 +1383,183 @@ class TestClassVariantPassives(unittest.TestCase):
             self.assertNotIn(bad, json.dumps(self.builds[bid]["detail"]), bid)
 
 
+class TestShadowSoloLeveling(unittest.TestCase):
+    """Build #27 Shadow Solo Leveling Assassin (Jack chose 2026-12-26
+    instead of Poisonburst Pathfinder); CI snapshot kept separate."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.k = json.loads((ROOT / "data/knowledge.json").read_text(encoding="utf-8"))
+        cls.builds = {b["id"]: b for b in cls.k["builds"]}
+
+    def test_shadow_build_27_and_ci_snapshot_kept(self):
+        self.assertEqual(len(self.k["builds"]), 28)
+        self.assertEqual(self.k["builds"][-1]["id"], "plague-bank-pathfinder")
+        self.assertEqual(self.k["builds"][-2]["id"], "shadow-solo-leveling-assassin")
+        self.assertIn("ci-dagger-assassin-topzkung", self.builds)
+        sh = self.builds["shadow-solo-leveling-assassin"]
+        self.assertEqual((sh["class"], sh["ascendancy"]), ("Shadow", "Assassin"))
+        self.assertEqual(sh["mainSkill"], "Blade of Night")
+        text = json.dumps(sh)
+        for needle in ("Eclipse", "level 52", "100 Glory", "60% more",
+                       "Coward's Legacy", "req 40", "GTX 1660 SUPER",
+                       "Poisonburst", "Soul Bank Lich", "TopzKung_",
+                       "First Blood", "Dark Fortune", "Phantom Kris",
+                       "197", "374", "derived"):
+            self.assertIn(needle, text)
+        # CI snapshot cross-links the leveling guide, facts preserved
+        ci = self.builds["ci-dagger-assassin-topzkung"]
+        self.assertIn("Shadow Solo Leveling", ci["summary"])
+        self.assertIn("945k", ci["summary"])
+
+    def test_shadow_supports_gear_tree_icons(self):
+        sh = self.builds["shadow-solo-leveling-assassin"]; d = sh["detail"]
+        links = {g["skill"]: g for g in d["gemLinks"]}
+        self.assertEqual(links["Blade of Night"]["supports"],
+                         ["Rapid Attacks II", "Close Combat II", "Brutality II",
+                          "Inner Rage", "Momentum"])
+        self.assertIn("Conceal", links["Shroud"]["supports"])
+        self.assertIn("Bloodstalker", links)
+        self.assertIn("Eclipse", links)
+        gi = self.k["gemIcons"]
+        for g in d["gemLinks"]:
+            self.assertTrue(g["iconUrl"].startswith("https://"), g["skill"])
+            for s in g["supports"]:
+                self.assertIn(s, gi, f"support icon {s}")
+        # Shroud icon fixed (was Shrouded Vest art)
+        self.assertIn("Shroud_inventory_icon", gi["Shroud"]["iconUrl"])
+        for g in d["gearBySlot"]:
+            self.assertTrue(g["iconUrl"].startswith("https://"), g["slot"])
+        ta = d["treeAllocation"]
+        self.assertEqual((ta["points"], len(ta["nodeIds"])), (123, 123))
+        self.assertEqual(ta["corePoints"], len(ta["coreNodeIds"]))
+        self.assertEqual(ta["ascendancyPoints"], 8)
+        self.assertEqual({t["name"] for t in ta["ascendancyTargets"]},
+                         {"First Blood", "Prospero's Blade",
+                          "Dark Fortune", "Reaper's Touch"})
+        # hybrid tree: no CI keystone target
+        self.assertNotIn("Chaos Inoculation",
+                         [t["name"] for t in ta["targets"]])
+        self.assertIn("gameplaySteps", d)
+        self.assertIn("stepByStepGuide", d)
+        self.assertIn("endgameGearGuide", d)
+
+
+class TestPoisonburstPathfinder(unittest.TestCase):
+    """Poisonburst Pathfinder upgraded partial -> full guide 2026-12-26
+    (Jack: high research, make best); Shadow #27 preserved."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.k = json.loads((ROOT / "data/knowledge.json").read_text(encoding="utf-8"))
+        cls.builds = {b["id"]: b for b in cls.k["builds"]}
+
+    def test_poisonburst_full_guide_and_shadow_kept(self):
+        self.assertEqual(len(self.k["builds"]), 28)
+        self.assertIn("shadow-solo-leveling-assassin", self.builds)
+        pf = self.builds["poisonburst-pathfinder"]
+        self.assertEqual((pf["class"], pf["ascendancy"]), ("Ranger", "Pathfinder"))
+        self.assertEqual(pf["mainSkill"], "Poisonburst Arrow")
+        self.assertEqual(pf["detail"]["basis"], "sourced")
+        text = json.dumps(pf)
+        for needle in ("50% less poison duration", "40% less movement",
+                       "3-5 enemies", "Deadly Poison II", "area 45",
+                       "Slivertongue", "req 39", "GTX 1660 SUPER",
+                       "Path Seeker", "Acidic Concoction",
+                       "Sustainable Practices", "630k", "derived",
+                       "Toxic Residue", "mana"):
+            self.assertIn(needle, text)
+        # stale guide numbers must not return as fact
+        self.assertNotIn("35% less poison duration (", text)
+
+    def test_poisonburst_supports_gear_tree_icons(self):
+        pf = self.builds["poisonburst-pathfinder"]; d = pf["detail"]
+        links = {g["skill"]: g for g in d["gemLinks"]}
+        self.assertEqual(links["Poisonburst Arrow"]["supports"],
+                         ["Deadly Poison II", "Bursting Plague",
+                          "Escalating Poison", "Fork", "Heft"])
+        self.assertIn("Arakaali's Lust", links["Toxic Growth"]["supports"])
+        self.assertIn("Persistent Ground II", links["Gas Arrow"]["supports"])
+        gi = self.k["gemIcons"]
+        for g in d["gemLinks"]:
+            self.assertTrue(g["iconUrl"].startswith("https://"), g["skill"])
+            for s in g["supports"]:
+                self.assertIn(s, gi, f"support icon {s}")
+        for g in d["gearBySlot"]:
+            self.assertTrue(g["iconUrl"].startswith("https://"), g["slot"])
+        self.assertEqual(len(d["gearBySlot"]), 12)
+        ta = d["treeAllocation"]
+        self.assertEqual((ta["points"], len(ta["nodeIds"])), (123, 123))
+        self.assertEqual(ta["corePoints"], len(ta["coreNodeIds"]))
+        self.assertEqual(ta["ascendancyPoints"], 8)
+        self.assertEqual({t["name"] for t in ta["ascendancyTargets"]},
+                         {"Overwhelming Toxicity", "Relentless Pursuit",
+                          "Running Assault", "Path Seeker"})
+        for key in ("gameplaySteps", "stepByStepGuide", "gearProgression",
+                    "endgameGearGuide"):
+            self.assertIn(key, d)
+
+
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestPlagueBankPathfinder(unittest.TestCase):
+    """Build #28 Plague Bank Pathfinder — ORIGINAL twist (Jack tapped
+    'Make an original twist version too' 2026-12-26). Untested, labelled."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.k = json.loads((ROOT / "data/knowledge.json").read_text(encoding="utf-8"))
+        cls.builds = {b["id"]: b for b in cls.k["builds"]}
+
+    def test_original_untested_and_meta_kept(self):
+        self.assertEqual(len(self.k["builds"]), 28)
+        pb = self.builds["plague-bank-pathfinder"]
+        self.assertEqual((pb["class"], pb["ascendancy"]), ("Ranger", "Pathfinder"))
+        self.assertEqual(pb["detail"]["basis"], "original-derived")
+        self.assertEqual(pb["kind"], "ai-analysis")
+        text = json.dumps(pb)
+        for needle in ("ORIGINAL", "UNTESTED", "22,886", "Toxic Residue",
+                       "Acidic Concoction", "5 mana flask charges",
+                       "TEST PLAN", "FALLBACK", "GTX 1660 SUPER",
+                       "Herald of Plague", "Mobility", "Magnified Area II",
+                       "FAST-CLEAR", "derived"):
+            self.assertIn(needle, text)
+        # fast-clear revision: Herald toggle in, Bursting explosions still out
+        links = {g["skill"]: g for g in pb["detail"]["gemLinks"]}
+        self.assertIn("Herald of Plague", links)
+        self.assertNotIn("Bursting Plague",
+                         links["Poisonburst Arrow"]["supports"])
+        # cross-linked both ways with meta
+        meta = self.builds["poisonburst-pathfinder"]
+        self.assertIn("plague-bank-pathfinder", meta["summary"])
+        self.assertIn("poisonburst-pathfinder", text)
+
+    def test_supports_gear_tree_icons(self):
+        pb = self.builds["plague-bank-pathfinder"]; d = pb["detail"]
+        links = {g["skill"]: g for g in d["gemLinks"]}
+        self.assertEqual(links["Poisonburst Arrow"]["supports"],
+                         ["Deadly Poison II", "Escalating Poison",
+                          "Magnified Area II", "Fork", "Mobility"])
+        self.assertIn("Toxic Residue", links["Acidic Concoction"]["supports"])
+        gi = self.k["gemIcons"]
+        for g in d["gemLinks"]:
+            self.assertTrue(g["iconUrl"].startswith("https://"), g["skill"])
+            for s in g["supports"]:
+                self.assertIn(s, gi, f"support icon {s}")
+        self.assertEqual(len(d["gearBySlot"]), 12)
+        for g in d["gearBySlot"]:
+            self.assertTrue(g["iconUrl"].startswith("https://"), g["slot"])
+        ta = d["treeAllocation"]
+        self.assertEqual((ta["points"], len(ta["nodeIds"])), (123, 123))
+        self.assertEqual(ta["corePoints"], len(ta["coreNodeIds"]))
+        self.assertEqual(ta["ascendancyPoints"], 8)
+        self.assertEqual({t["name"] for t in ta["ascendancyTargets"]},
+                         {"Overwhelming Toxicity", "Relentless Pursuit",
+                          "Brew Concoction", "Running Assault"})
+        self.assertNotIn("Agonising Calamity",
+                         [t["name"] for t in ta["targets"]])
+        for key in ("gameplaySteps", "stepByStepGuide", "gearProgression",
+                    "endgameGearGuide", "skillBar", "gemPickOrder"):
+            self.assertIn(key, d)
