@@ -1089,7 +1089,9 @@ class TestSoulBankLich(unittest.TestCase):
             for f in ("slot", "name", "req", "status", "minStats", "why", "downside", "price"):
                 self.assertTrue(r[f], f"{r['slot']}:{f}")
         js = (ROOT / "assets/app.js").read_text(encoding="utf-8")
-        self.assertIn("r.iconUrl?entryIcon", js)
+        # gear tables always render an icon (medallion fallback), never bare text
+        self.assertIn('entryIcon({name:r.name,iconUrl:r.iconUrl', js)
+        self.assertNotIn("r.iconUrl?entryIcon", js)
         # Gameplay Steps tab + early-level gameplay (Jack approved 2026-12-25)
         g = d["gameplaySteps"]
         self.assertEqual([p["id"] for p in g["play"]], ["pack", "rare", "boss"])
@@ -1121,7 +1123,7 @@ class TestSoulBankLich(unittest.TestCase):
         # Soul Bank + Oro + Shadow Solo Leveling (Jack chose 2026-12-26) carry tab data
         with_gameplay = {x["id"] for x in k["builds"]
                          if "gameplaySteps" in x.get("detail", {})}
-        self.assertEqual(with_gameplay, {"soul-bank-lich", "oro-fire-eviscerate", "shadow-solo-leveling-assassin", "poisonburst-pathfinder", "plague-bank-pathfinder", "knife-cyclone-infiltrator"})
+        self.assertEqual(with_gameplay, {"soul-bank-lich", "oro-fire-eviscerate", "shadow-solo-leveling-assassin", "poisonburst-pathfinder", "plague-bank-pathfinder", "knife-cyclone-infiltrator", "eviscerate-master-at-arms"})
 
 
 
@@ -1445,6 +1447,13 @@ class TestShadowSoloLeveling(unittest.TestCase):
         self.assertIn("gameplaySteps", d)
         self.assertIn("stepByStepGuide", d)
         self.assertIn("endgameGearGuide", d)
+        # Top Shadow upgrade 2026-12-27: pivot today, Gas rejected GPU/bow
+        self.assertEqual(len(d["endgameGearGuide"]["rows"]), 12)
+        text = json.dumps(sh)
+        for needle in ("Jack pivot today", "Gas Arrow", "47.7", "60.8",
+                       "one to two Blade of Night", "Close Combat II",
+                       "area 55"):
+            self.assertIn(needle, text)
 
 
 class TestPoisonburstPathfinder(unittest.TestCase):
@@ -1655,3 +1664,35 @@ class TestKnifeCycloneInfiltrator(unittest.TestCase):
         for abbr in (r"\bphys\b",r"\bcrit\b",r"\bAS\b",r"\bMS\b",r"\bES\b",
                      r"\bres\b",r"\bilvl\b",r"\bpDPS\b",r"\breq\b",r"\bmods\b"):
             self.assertIsNone(re.search(abbr,gear_values))
+
+
+class TestGearIconsAllBuilds(unittest.TestCase):
+    """Jack 2026-12-27: Solar Furnace gear had no images; check others too."""
+    @classmethod
+    def setUpClass(cls):
+        cls.k = engine.load_knowledge()
+
+    def test_every_build_gear_row_has_icon(self):
+        total = 0
+        for b in self.k["builds"]:
+            d = b.get("detail") or {}
+            rows = list(d.get("gearBySlot") or [])
+            gp = d.get("gearProgression") or {}
+            for st in gp.get("stages") or []:
+                rows += st.get("rows") or []
+            rows += (gp.get("resMax") or {}).get("rows") or []
+            for key in ("endgameGearGuide", "socketGearGuide"):
+                rows += (d.get(key) or {}).get("rows") or []
+            self.assertTrue(rows, b["id"])
+            for r in rows:
+                total += 1
+                self.assertTrue(str(r.get("iconUrl") or "").startswith("https://"),
+                                f"{b['id']}:{r.get('slot')}:{r.get('name')}")
+                self.assertTrue(r.get("iconSource"), f"{b['id']}:{r.get('name')}")
+        self.assertGreaterEqual(total, 500)
+
+    def test_no_build_reuses_one_icon_for_all_gear_slots(self):
+        for b in self.k["builds"]:
+            icons = [g.get("iconUrl") for g in (b.get("detail") or {}).get("gearBySlot") or []]
+            if len(icons) > 3:
+                self.assertGreater(len(set(icons)), 1, b["id"])

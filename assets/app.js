@@ -1224,7 +1224,7 @@ const views = {
    <article class="card"><h3>Current / targets</h3><p>${esc(eg.current)}</p>${checkList(eg.targets,"✓")}</article>
    <div class="table-wrap gear-prog-table"><table><thead><tr><th># / Slot / status</th><th>Gear name</th><th>Req</th><th>Minimum stats</th><th>Why / downside / price skip</th></tr></thead>
    <tbody>${eg.rows.map(r=>`<tr><td><b>${r.order}. ${esc(r.slot)}</b><br><span class="small muted">${esc(r.status)}</span></td>
-   <td><span class="charm-cell">${r.iconUrl?entryIcon({name:r.name,iconUrl:r.iconUrl,iconSource:r.iconSource},"sm",{entry:r,kind:"Gear · "+r.slot}):""}<b>${esc(r.name)}</b></span></td><td>${esc(r.req)}</td><td>${esc(r.minStats)}</td>
+   <td><span class="charm-cell">${entryIcon({name:r.name,iconUrl:r.iconUrl,iconSource:r.iconSource},"sm",{entry:r,kind:"Gear · "+r.slot})}<b>${esc(r.name)}</b></span></td><td>${esc(r.req)}</td><td>${esc(r.minStats)}</td>
    <td><b>Why:</b> ${esc(r.why)}<br><b>Downside:</b> ${esc(r.downside)}<br><b>Price:</b> ${esc(r.price)}</td></tr>`).join("")}</tbody></table></div>
    <div class="grid"><article class="card"><h3>Buy order</h3>${checkList(eg.buyOrder,"✓")}</article>
    <article class="card"><h3>⚠ Skip / price tier</h3>${checkList(eg.skip,"✕")}</article></div>`; })();
@@ -1233,7 +1233,7 @@ const views = {
    <article class="card"><h3>Verdict for Jack / socket rules</h3><p>${esc(sg.current)}</p>${checkList(sg.targets,"✓")}</article>
    <div class="table-wrap gear-prog-table"><table><thead><tr><th># / Slot / status</th><th>Gear name</th><th>Req / sockets</th><th>Stats to look for</th><th>Why / downside / price skip</th></tr></thead>
    <tbody>${sg.rows.map(r=>`<tr><td><b>${r.order}. ${esc(r.slot)}</b><br><span class="small muted">${esc(r.status)}</span></td>
-   <td><b>${esc(r.name)}</b></td><td>${esc(r.req)}<br><b>${esc(r.sockets)}</b></td><td>${esc(r.minStats)}</td>
+   <td><span class="charm-cell">${entryIcon({name:r.name,iconUrl:r.iconUrl,iconSource:r.iconSource},"sm",{entry:r,kind:"Gear · "+r.slot})}<b>${esc(r.name)}</b></span></td><td>${esc(r.req)}<br><b>${esc(r.sockets)}</b></td><td>${esc(r.minStats)}</td>
    <td><b>Why:</b> ${esc(r.why)}<br><b>Downside:</b> ${esc(r.downside)}<br><b>Price:</b> ${esc(r.price)}</td></tr>`).join("")}</tbody></table></div>
    <div class="grid"><article class="card"><h3>Buy order</h3>${checkList(sg.buyOrder,"✓")}</article>
    <article class="card"><h3>⚠ Skip / price tier</h3>${checkList(sg.skip,"✕")}</article></div>`; })();
