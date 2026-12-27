@@ -463,6 +463,144 @@ function gapsBlock(gaps, sources, label="Gaps & sources"){
 }
 const gd = sec => (D.guideDetail||{})[sec]||{};
 
+/* ================= visual endgame trees (exact game shape) ================= */
+const ET_R = {root:74, choice:64, notable:54, free:46, small:36};
+function endgameTreeHtml(guideId){
+ const et = gd("endgameTrees"); const t = (et.trees||[]).find(x=>x.guideId===guideId);
+ if(guideId==="atlas-masters") return mastersBoardsHtml(et);
+ if(!t) return "";
+ const byHash = {}; t.nodes.forEach(n=>byHash[n.h]=n);
+ const routeByHash = {}; t.route.forEach((r,i)=>routeByHash[r.hash]={...r,step:i+1});
+ const pad = 190, [x0,y0,x1,y1] = t.bounds;
+ const vb = `${x0-pad} ${y0-pad} ${x1-x0+pad*2} ${y1-y0+pad*2}`;
+ const edges = t.edges.map(([u,w])=>{
+  const a=byHash[u], b=byHash[w]; if(!a||!b) return "";
+  const rec = a.rec && b.rec;
+  return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" class="et-edge${rec?" rec":""}"/>`;
+ }).join("");
+ const nodes = t.nodes.map(n=>{
+  const r = ET_R[n.t]||36, route = routeByHash[n.h];
+  const label = (n.t!=="small" || route)
+   ? `<text class="et-label${route?" route":n.t==="root"?"":" extra"}" x="${n.x}" y="${n.y+r+52}" text-anchor="middle">${esc(n.t==="root"?"Start":n.n)}</text>` : "";
+  const badge = route
+   ? `<g class="et-badge"><circle cx="${n.x+r*0.78}" cy="${n.y-r*0.78}" r="40"/><text x="${n.x+r*0.78}" y="${n.y-r*0.78+15}" text-anchor="middle">${route.points}</text></g>` : "";
+  return `<g class="et-node ${n.t}${n.rec?" rec":""}" data-hash="${n.h}" tabindex="0" role="button" aria-label="${esc(n.n)}">
+   <circle class="et-ring" cx="${n.x}" cy="${n.y}" r="${r}"/>
+   <text class="et-initial" x="${n.x}" y="${n.y+r*0.34}" text-anchor="middle" font-size="${Math.round(r*0.95)}">${esc(n.t==="root"?"◆":n.n.replace(/[^A-Za-z]/g,"").slice(0,1)||"•")}</text>
+   <image href="${esc(n.icon)}" x="${n.x-r}" y="${n.y-r}" width="${r*2}" height="${r*2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#et-clip-${esc(t.id)})" onerror="this.remove()"/>
+   <circle class="et-frame" cx="${n.x}" cy="${n.y}" r="${r}"/>${badge}${label}</g>`;
+ }).join("");
+ const chips = t.route.map((r,i)=>
+  `<button type="button" class="et-chip" data-hash="${r.hash}"><b>${r.points} pts</b> ${i+1}. ${esc(r.name)}</button>`).join("");
+ return `<h2>Visual tree — same shape as game</h2>
+ <article class="card et-card" data-tree="${esc(t.id)}">
+  <p class="small"><b>${t.points} points</b> · ${t.nodeCount} nodes · gold path = recommended order, badge = total points when reached. Drag to pan, scroll or pinch to zoom, tap a node for detail.</p>
+  <div class="et-controls">
+   <input type="search" class="et-search" placeholder="Search node name" aria-label="Search node name">
+   <button type="button" data-et="fit">Fit tree</button>
+   <button type="button" data-et="zoomin" aria-label="Zoom in">+</button>
+   <button type="button" data-et="zoomout" aria-label="Zoom out">−</button>
+   <button type="button" data-et="labels" aria-pressed="false">All labels</button>
+  </div>
+  <div class="et-stage" style="--et-colour:${esc(t.colour)}">
+   <svg class="et-svg" viewBox="${vb}" data-fit="${vb}" role="img" aria-label="${esc(t.title)} visual tree"><defs><clipPath id="et-clip-${esc(t.id)}" clipPathUnits="objectBoundingBox"><circle cx="0.5" cy="0.5" r="0.49"/></clipPath></defs>${edges}${nodes}</svg>
+  </div>
+  <div class="et-route">${chips}</div>
+  <div class="et-detail" aria-live="polite"><b>Recommended order:</b> ${t.route.map(r=>`${esc(r.name)} (${r.points} pts)`).join(" → ")}</div>
+  <p class="small faint">Exact node positions and connections from game data ${esc(et.version||"")} (ExileData/RePoE-fork client export; GGG publishes no PoE2 Atlas export). Icons hotlinked from poe2db, property of Grinding Gear Games. Connector curves are drawn straight.</p>
+ </article>`;
+}
+function mastersBoardsHtml(et){
+ if(!(et.masters||[]).length) return "";
+ const boards = et.masters.map(m=>`<article class="card et-master" style="--et-colour:${esc(m.colour)}">
+  <h3>${esc(m.name)} <span class="pill">4 points</span></h3>
+  ${m.rows.map((row,i)=>`<div class="et-master-row"><span class="et-master-rowlabel">Row ${i+1}</span>${row.map(name=>
+   `<span class="et-master-node${m.picks.includes(name)?" pick":""}">${m.picks.includes(name)?"★ ":""}${esc(name)}</span>`).join("")}</div>`).join("")}
+  <p class="small">${esc(m.note)}</p></article>`).join("");
+ return `<h2>Visual boards — Hilda, Doryani, Jado</h2>
+ <p class="muted">4 rows × 3 options, 4 points each. ★ = Jack pick. Rows unlock by quest step; points are not forced one per row. Left-to-right column order inside a row is not verified — sources disagree, check your in-game board.</p>
+ <div class="grid wide">${boards}</div>`;
+}
+function wireEndgameTrees(){
+ document.querySelectorAll(".et-card[data-tree]").forEach(card=>{
+  if(card.dataset.wired) return; card.dataset.wired = "1";
+  const et = gd("endgameTrees");
+  const t = (et.trees||[]).find(x=>x.id===card.dataset.tree); if(!t) return;
+  const byHash = {}; t.nodes.forEach(n=>byHash[n.h]=n);
+  const routeByHash = {}; t.route.forEach((r,i)=>routeByHash[r.hash]={...r,step:i+1});
+  const svg = card.querySelector(".et-svg"), detail = card.querySelector(".et-detail");
+  const fit = svg.dataset.fit.split(" ").map(Number);
+  let vb = [...fit];
+  const apply = ()=>svg.setAttribute("viewBox", vb.join(" "));
+  const zoom = (f,cx,cy)=>{
+   const w = Math.min(fit[2]*1.6, Math.max(fit[2]/14, vb[2]*f)), s = w/vb[2];
+   const px = cx==null ? vb[0]+vb[2]/2 : cx, py = cy==null ? vb[1]+vb[3]/2 : cy;
+   vb = [px-(px-vb[0])*s, py-(py-vb[1])*s, w, vb[3]*s]; apply();
+  };
+  const toData = e=>{
+   const r = svg.getBoundingClientRect();
+   return [vb[0]+(e.clientX-r.left)/r.width*vb[2], vb[1]+(e.clientY-r.top)/r.height*vb[3]];
+  };
+  const showNode = h=>{
+   const n = byHash[h]; if(!n) return;
+   card.querySelectorAll(".et-node.sel").forEach(x=>x.classList.remove("sel"));
+   const el = card.querySelector(`.et-node[data-hash="${h}"]`);
+   if(el) el.classList.add("sel");
+   const route = routeByHash[h];
+   const typeName = {root:"Start",choice:"Choice keystone",notable:"Notable",free:"Free node",small:"Small node"}[n.t]||n.t;
+   detail.innerHTML = `<b>${esc(n.t==="root"?"Start":n.n)}</b> <span class="tag">${typeName}</span>` +
+    (route?` <span class="tag">Step ${route.step} · ${route.points} total points</span>`:"") +
+    (n.stats.length?`<ul>${n.stats.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`:"") +
+    (route&&route.note?`<p class="small"><b>Pick:</b> ${esc(route.note)}</p>`:"");
+  };
+  card.querySelectorAll(".et-node").forEach(el=>{
+   el.addEventListener("click",()=>showNode(Number(el.dataset.hash)));
+   el.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); showNode(Number(el.dataset.hash)); }});
+  });
+  card.querySelectorAll(".et-chip").forEach(chip=>chip.addEventListener("click",()=>{
+   const h = Number(chip.dataset.hash), n = byHash[h]; showNode(h);
+   if(n){ const w = fit[2]/3.2; vb = [n.x-w/2, n.y-w*(fit[3]/fit[2])/2, w, w*(fit[3]/fit[2])]; apply(); }
+  }));
+  card.querySelectorAll("[data-et]").forEach(btn=>btn.addEventListener("click",()=>{
+   const a = btn.dataset.et;
+   if(a==="fit"){ vb=[...fit]; apply(); }
+   if(a==="zoomin") zoom(1/1.35);
+   if(a==="zoomout") zoom(1.35);
+   if(a==="labels"){ const on = svg.classList.toggle("labels-all"); btn.setAttribute("aria-pressed", String(on)); }
+  }));
+  const search = card.querySelector(".et-search");
+  search.addEventListener("input",()=>{
+   const q = search.value.trim().toLowerCase();
+   card.querySelectorAll(".et-node").forEach(el=>{
+    const n = byHash[Number(el.dataset.hash)];
+    el.classList.toggle("hit", !!q && n && n.n.toLowerCase().includes(q));
+   });
+   if(q.length>2){
+    const hit = t.nodes.find(n=>n.n.toLowerCase().includes(q));
+    if(hit) showNode(hit.h);
+   }
+  });
+  let drag = null; const pointers = new Map();
+  svg.addEventListener("pointerdown",e=>{ pointers.set(e.pointerId,[e.clientX,e.clientY]); drag={x:e.clientX,y:e.clientY,vb:[...vb]}; svg.setPointerCapture(e.pointerId); });
+  svg.addEventListener("pointermove",e=>{
+   if(!pointers.has(e.pointerId)) return;
+   const prev = pointers.get(e.pointerId); pointers.set(e.pointerId,[e.clientX,e.clientY]);
+   const r = svg.getBoundingClientRect();
+   if(pointers.size===2){
+    const pts=[...pointers.values()];
+    const dNow=Math.hypot(pts[0][0]-pts[1][0],pts[0][1]-pts[1][1]);
+    if(svg._pinch) zoom(svg._pinch/dNow);
+    svg._pinch=dNow; return;
+   }
+   if(drag){ vb[0]=drag.vb[0]-(e.clientX-drag.x)/r.width*vb[2]; vb[1]=drag.vb[1]-(e.clientY-drag.y)/r.height*vb[3]; apply(); }
+  });
+  const endPointer=e=>{ pointers.delete(e.pointerId); if(pointers.size<2) svg._pinch=null; if(!pointers.size) drag=null; };
+  svg.addEventListener("pointerup",endPointer);
+  svg.addEventListener("pointercancel",endPointer);
+  svg.addEventListener("wheel",e=>{ e.preventDefault(); const [cx,cy]=toData(e); zoom(e.deltaY<0?1/1.18:1.18,cx,cy); },{passive:false});
+ });
+}
+
 
 /* ================= shared bits ================= */
 const tierBadge = t => `<span class="tier tier-${esc(t)}"${tipAttrs(t+" tier",{kind:"Build tier",
@@ -1541,6 +1679,9 @@ const views = {
    <div class="btn-row"><a class="btn secondary" href="#/mapping">Mapping Guide — Waystones and Tablets</a>
    <a class="btn secondary" href="#/bosses">Boss Guides</a><a class="btn secondary" href="#/farming">Farming Guides</a>
    <a class="btn secondary" href="#/crafting">Crafting</a></div>
+   <h2>Visual trees — same shape as game</h2>
+   <p class="muted">Atlas Core, Expedition, Ritual, Abyss, Fate of the Vaal, Breach and Delirium trees plus Hilda/Doryani/Jado boards: exact node positions, gold recommended path, point badges, pan and zoom. Open a tree guide below.</p>
+   <div class="btn-row">${(gd("endgameTrees").trees||[]).map(t=>`<a class="btn secondary" href="#/endgame/${esc(t.guideId)}">${esc(t.title)} · ${t.points} pts</a>`).join("")}<a class="btn secondary" href="#/endgame/atlas-masters">Masters boards · 4 pts each</a></div>
    <h2>All endgame trees and content</h2><div class="grid wide">${cards}</div>
    ${gapsBlock(e.gaps,e.sources)}`;
   }
@@ -1548,6 +1689,7 @@ const views = {
   if(!g) return `<div class="notice error"><b>Endgame guide not found.</b> <a href="#/endgame">All endgame guides</a></div>`;
   return `<p class="muted">${esc(g.intro)}</p>
   <div class="btn-row"><a class="btn secondary" href="#/endgame">All Endgame Guides</a><a class="btn secondary" href="#/mapping">Mapping Guide</a></div>
+  ${endgameTreeHtml(g.id)}
   ${g.checklist?`<h2>Checklist first</h2><article class="card">${ulist(g.checklist)}</article>`:""}
   ${(g.sections||[]).map(secHtml).join("")}
   ${gapsBlock(g.gaps,g.sources)}`;
@@ -1890,7 +2032,7 @@ function render(){
   : page==="endgame" ? views.endgame(decodeURIComponent(arg||""))
   : (views[page]||views.dashboard)();
  wireIconTooltips(); iconTipHide();
- wireBuilds(); wireTabs(); wireCompare(); wireSkills(); wireGems(); wireControl(); loadTreePlanner();
+ wireBuilds(); wireTabs(); wireCompare(); wireSkills(); wireGems(); wireControl(); loadTreePlanner(); wireEndgameTrees();
  window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",render);

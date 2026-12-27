@@ -1778,3 +1778,76 @@ class TestEndgameGuides(unittest.TestCase):
                        "Recurring Nightmares", "Maraketh", "Avatar of Evolution",
                        "Scouring Flame", "SELL"]:
             self.assertIn(needle, text)
+
+
+class TestVisualEndgameTrees(unittest.TestCase):
+    """2026-12-27: visual trees same shape as game. Exact coordinates and
+    connections from client-derived Atlas.json 1.0.1.2.2; gold recommended
+    path with cumulative point badges; masters 4x3 boards."""
+    EXPECTED = {  # guideId: (nodes incl root, points)
+        "atlas-core-tree": (81, 75), "expedition-tree": (25, 24),
+        "ritual-tree": (37, 36), "abyss-tree": (36, 35),
+        "fate-of-vaal-tree": (37, 36), "breach-tree": (33, 32),
+        "delirium-tree": (32, 31)}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.k = engine.load_knowledge()
+        cls.et = cls.k["guideDetail"]["endgameTrees"]
+        cls.app = (ROOT / "assets/app.js").read_text(encoding="utf-8")
+        cls.css = (ROOT / "assets/styles.css").read_text(encoding="utf-8")
+
+    def test_all_trees_exact_counts(self):
+        self.assertEqual(self.et["version"], "1.0.1.2.2")
+        self.assertEqual({t["guideId"]: (t["nodeCount"], t["points"])
+                          for t in self.et["trees"]}, self.EXPECTED)
+        self.assertEqual(sum(t["nodeCount"] for t in self.et["trees"]), 281)
+
+    def test_nodes_edges_route_valid(self):
+        for t in self.et["trees"]:
+            hashes = {n["h"] for n in t["nodes"]}
+            self.assertEqual(len(hashes), t["nodeCount"], t["id"])
+            self.assertIn(t["root"], hashes, t["id"])
+            for n in t["nodes"]:
+                self.assertTrue(n["n"] and n["icon"].startswith("https://"),
+                                (t["id"], n["h"]))
+                self.assertIsInstance(n["x"], int, t["id"])
+                self.assertIsInstance(n["y"], int, t["id"])
+            for u, w in t["edges"]:
+                self.assertIn(u, hashes, t["id"])
+                self.assertIn(w, hashes, t["id"])
+            pts = [r["points"] for r in t["route"]]
+            self.assertEqual(pts, sorted(pts), t["id"])
+            self.assertLessEqual(pts[-1], t["points"], t["id"])
+            for r in t["route"]:
+                self.assertIn(r["hash"], hashes, t["id"])
+
+    def test_core_route_totals_match_guide(self):
+        core = next(t for t in self.et["trees"]
+                    if t["guideId"] == "atlas-core-tree")
+        self.assertEqual(
+            [(r["name"], r["points"]) for r in core["route"][:6]],
+            [("Scattered Relics", 1), ("Eons of Contamination", 3),
+             ("Eons of Domination", 6), ("Adaptive Biology", 8),
+             ("Eons of Escalation", 10),
+             ("Environment of the Exceptional", 15)])
+
+    def test_masters_boards(self):
+        self.assertEqual([m["id"] for m in self.et["masters"]],
+                         ["hilda", "doryani", "jado"])
+        for m in self.et["masters"]:
+            self.assertEqual(len(m["rows"]), 4, m["id"])
+            for row in m["rows"]:
+                self.assertEqual(len(row), 3, m["id"])
+            flat = [n for row in m["rows"] for n in row]
+            for pick in m["picks"]:
+                self.assertIn(pick, flat, m["id"])
+        self.assertIn("Mighty Prey", self.et["masters"][0]["picks"])
+
+    def test_renderer_wired(self):
+        for needle in ["endgameTreeHtml(g.id)", "wireEndgameTrees()",
+                       "Visual tree — same shape as game",
+                       "Visual boards — Hilda, Doryani, Jado"]:
+            self.assertIn(needle, self.app)
+        self.assertIn(".et-svg", self.css)
+        self.assertIn(".et-master-node.pick", self.css)
