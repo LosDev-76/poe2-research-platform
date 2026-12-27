@@ -869,7 +869,7 @@ function roleTag(gl,b){
 const SPIRIT_KNOWN = [["Mana Remnants",30],["Blasphemy",60],["Eternal Rage",100],
  ["Herald of Ash",30],["War Banner",30],["Herald of Blood",30],["Herald of Ice",30],["Herald of Plague",30],
  ["Trinity",100],["Arctic Armour",30],["Wind Dancer",30],["Ghost Dance",30],
- ["Shard Scavenger",30],["Grim Bargain",60],["Withering Presence",30],
+ ["Shard Scavenger",30],["Grim Bargain",60],["Withering Presence",30],["Attrition",30],
  ["Jagged Edge",30],["Cloak of Darkness",60],["Plague Bearer",30]];
 function gemMeta(gl,b){
  const text=`${gl.skill} ${gl.notes||""} ${gl.note||""}`;
