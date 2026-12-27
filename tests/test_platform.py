@@ -1696,3 +1696,33 @@ class TestGearIconsAllBuilds(unittest.TestCase):
             icons = [g.get("iconUrl") for g in (b.get("detail") or {}).get("gearBySlot") or []]
             if len(icons) > 3:
                 self.assertGreater(len(set(icons)), 1, b["id"])
+
+class TestDataChunksComplete(unittest.TestCase):
+    """2026-12-27 live blank: index loaded data-30.js but push manifest
+    stopped at data-29.js; live 404 truncated JSON, app never rendered.
+    Every chunk index.html references must exist, be contiguous, parse as
+    one JSON document, and match knowledge-*.part count."""
+    def test_index_chunks_exist_contiguous_and_parse(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        nums = [int(n) for n in re.findall(r'src="assets/data-(\d+)\.js"', html)]
+        self.assertTrue(nums)
+        self.assertEqual(nums, list(range(1, max(nums) + 1)))
+        for n in nums:
+            self.assertTrue((ROOT / f"assets/data-{n}.js").exists(), f"data-{n}.js")
+            self.assertTrue((ROOT / f"data/knowledge-{n}.part").exists(), f"knowledge-{n}.part")
+        on_disk = sorted(int(p.stem.split("-")[1]) for p in (ROOT / "assets").glob("data-*.js"))
+        self.assertEqual(on_disk, nums, "stale/missing data chunk on disk vs index.html")
+        parts = sorted(int(p.stem.split("-")[1]) for p in (ROOT / "data").glob("knowledge-*.part"))
+        self.assertEqual(parts, nums, "knowledge parts vs index.html chunks")
+        # Reassemble exactly as browser does: push strings, join, JSON.parse
+        import subprocess
+        script = ("global.window=globalThis;"
+                  + "".join(f"require('./assets/data-{n}.js');" for n in nums)
+                  + "require('./assets/data.js');"
+                  + "const d=window.POE2_DATA;"
+                  + "if(!d.builds||d.builds.length<20)process.exit(2);"
+                  + "console.log(d.builds.length)")
+        out = subprocess.run(["node", "-e", script], cwd=ROOT,
+                             capture_output=True, text=True, timeout=60)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertGreaterEqual(int(out.stdout.strip()), 20)
