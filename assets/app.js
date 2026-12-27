@@ -483,7 +483,7 @@ const SECTIONS = [
  ["gear","Gear by Class","shield","Gear","Builds"],
  ["skills","Skill Gems","gem","Skills","Database"],["gems","Gemstones — Level Requirements","gem","Gems","Database"],["passive","Passive Skill Tree","tree","Passive Tree","Database"],
  ["items","Items & Equipment","shield","Items","Database"],["crafting","Crafting","anvil","Crafting","Database"],
- ["bosses","Boss Guides","crown","Bosses","Guides"],["farming","Farming Guides","coins","Farming","Guides"],
+ ["bosses","Boss Guides","crown","Bosses","Guides"],["mapping","Mapping Guide","map","Mapping","Guides"],["farming","Farming Guides","coins","Farming","Guides"],
  ["resistances","Resistance Guide","hexshield","Resistances","Guides"],
  ["charms","Charms Guide","flask","Charms","Guides"],
  ["mechanics","Game Mechanics","gear","Mechanics","Guides"],
@@ -1504,6 +1504,25 @@ const views = {
   <h2>Reference</h2>${artCards(D.farming)}
   ${gapsBlock(f.gaps,f.sources)}`;
  },
+ mapping(){
+  const m=gd("mapping");
+  if(!m.tiers) return `<div class="notice error"><b>Mapping guide data missing.</b></div>`;
+  const tiers=m.tiers.map(t=>`<tr><td><b>${esc(t.tier)}</b></td><td>${esc(t.area)}</td><td>${esc(t.roll)}</td><td>${esc(t.goal)}</td></tr>`).join("");
+  const revives=m.revives.map(r=>`<tr><td><b>${esc(r.mods)} modifiers</b></td><td>${esc(r.revives)}</td><td>${esc(r.tablets)}</td></tr>`).join("");
+  const danger=m.danger.map(r=>`<article class="card"><h3>${esc(r.mod)}</h3><p><span class="pill ${/REROLL/.test(r.verdict)?"warn":/FREE/.test(r.verdict)?"good":""}"><b>${esc(r.verdict)}</b></span></p><p class="card-line">${esc(r.why)}</p></article>`).join("");
+  const tablets=m.tablets.map(r=>`<article class="card"><h3>${esc(r.name)}</h3><p class="small"><b>${esc(r.rank)}</b></p><p class="card-line">${esc(r.why)}</p><p class="small"><b>Downside:</b> ${esc(r.downside)}</p></article>`).join("");
+  return `<p class="muted">${esc(m.intro)}</p>
+  <h2>Checklist first</h2><article class="card">${ulist(m.checklist)}</article>
+  <h2>Tier climb Tier 1 to Tier 15</h2><div class="table-wrap"><table><thead><tr><th>Tier</th><th>Area level</th><th>Waystone roll</th><th>Goal</th></tr></thead><tbody>${tiers}</tbody></table></div>
+  <h2>Waystone sustain</h2><article class="card">${ulist(m.sustain)}</article>
+  <h2>Revives and tablet slots</h2><div class="table-wrap"><table><thead><tr><th>Modifiers</th><th>Revives</th><th>Tablets</th></tr></thead><tbody>${revives}</tbody></table></div>
+  <h2>Dangerous modifiers for Radiance</h2><div class="grid wide">${danger}</div>
+  <h2>Tablets — relax ranking</h2><div class="grid wide">${tablets}</div>
+  <h2>Atlas tree order</h2><article class="card">${olist(m.atlasOrder)}</article>
+  <h2>Maraketh faction castles</h2><article class="card">${ulist(m.faction)}</article>
+  <h2>When to juice, deaths, GPU</h2><article class="card">${ulist(m.juice)}</article>
+  ${gapsBlock(m.gaps,m.sources)}`;
+ },
  resistances(){
   const r=gd("resistances");
   if(!r.caps) return `<div class="notice error"><b>Resistance guide data missing.</b></div>`;
@@ -1854,6 +1873,7 @@ $("#global-search").addEventListener("input",e=>{
  D.skills.filter(s=>JSON.stringify(s).toLowerCase().includes(q)).slice(0,4).forEach(s=>hits.push(`<li><span class="tag">Skill</span> <a href="#/skills">${esc(s.name)}</a></li>`));
  if(/resist|cap|chaos/.test(q)) hits.push(`<li><span class="tag">Guide</span> <a href="#/resistances">Resistance Guide</a></li>`);
  if(/gem|uncut|support|spirit gem|level req/.test(q)) hits.push(`<li><span class="tag">Guide</span> <a href="#/gems">Gemstones — uncut level requirements</a></li>`);
+ if(/map|waystone|atlas|tablet|faction|castle|maraketh/.test(q)) hits.push(`<li><span class="tag">Guide</span> <a href="#/mapping">Mapping Guide — Tier 1 to Tier 15</a></li>`);
  if(/charm|thawing|ancient vows|belt slot/.test(q)) hits.push(`<li><span class="tag">Guide</span> <a href="#/charms">Charms Guide</a></li>`);
  D.items.filter(i=>JSON.stringify(i).toLowerCase().includes(q)).slice(0,4).forEach(i=>hits.push(`<li><span class="tag">Item</span> <a href="#/items">${esc(i.name)}</a></li>`));
  box.innerHTML=`<div class="notice search-results"><b>Results</b><ul>${hits.join("")||"<li>No matches. Try a build, skill or item name.</li>"}</ul></div>`;
