@@ -1844,6 +1844,30 @@ class TestVisualEndgameTrees(unittest.TestCase):
                 self.assertIn(pick, flat, m["id"])
         self.assertIn("Mighty Prey", self.et["masters"][0]["picks"])
 
+    def test_real_icons_everywhere(self):
+        # Jack 2026-12-27 "real icon": no letter fallback; every tree node
+        # and every master passive carries a real game icon hotlink.
+        nodes = [n for t in self.et["trees"] for n in t["nodes"]]
+        self.assertEqual(len(nodes), 281)
+        for n in nodes:
+            self.assertIn("cdn.poe2db.tw/image/Art/2DArt/SkillIcons/",
+                          n["icon"], n["n"])
+        total = 0
+        for m in self.et["masters"]:
+            flat = [n for row in m["rows"] for n in row]
+            self.assertEqual(sorted(m["icons"]), sorted(flat), m["id"])
+            for name, url in m["icons"].items():
+                self.assertIn("/AtlasMasters/", url, name)
+                total += 1
+        self.assertEqual(total, 36)
+        self.assertEqual(
+            self.et["masters"][0]["icons"]["Mighty Prey"],
+            "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/passives/"
+            "AtlasMasters/HildaKeystone2.webp")
+        self.assertNotIn("et-initial", self.app)
+        self.assertNotIn("et-initial", self.css)
+        self.assertIn("et-master-icon", self.app)
+
     def test_renderer_wired(self):
         for needle in ["endgameTreeHtml(g.id)", "wireEndgameTrees()",
                        "Visual tree — same shape as game",

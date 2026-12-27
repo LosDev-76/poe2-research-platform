@@ -215,9 +215,9 @@ for guide_id, sub, title, colour, targets, notes in TREES:
 MASTERS = [
     {"id": "hilda", "name": "Hilda's Hunting", "colour": "#c98a4a",
      "rows": [["Breeding Season", "Mighty Prey", "Contagious Carrion"],
-              ["Soul Eaters", "Dangerous Game", "Will of the Draíocht"],
-              ["Lethal Adaptation", "Call of the Spirits", "Ancient Inscriptions"],
-              ["Gutting and Skinning", "Claimed Territories", "Patient Battue"]],
+              ["Dangerous Game", "Soul Eaters", "Will of the Draíocht"],
+              ["Call of the Spirits", "Ancient Inscriptions", "Lethal Adaptation"],
+              ["Patient Battue", "Gutting and Skinning", "Claimed Territories"]],
      "picks": ["Mighty Prey", "Breeding Season", "Ancient Inscriptions",
                "Gutting and Skinning"],
      "note": "Mighty Prey first: 25% boss becomes Powerful. Patient Battue only when bossing is easy."},
@@ -225,7 +225,7 @@ MASTERS = [
      "rows": [["Stitch the Flesh", "Archaic Corruption", "Evolutionary Pressure"],
               ["Improved Calibration", "Disengaged Safeties", "Careful Procurement"],
               ["Volatile Connection", "Mechanical Guardians", "Hidden Patterns"],
-              ["Head of the Snake", "Dam the River", "Remnants of Greatness"]],
+              ["Dam the River", "Remnants of Greatness", "Head of the Snake"]],
      "picks": ["Stitch the Flesh", "Hidden Patterns", "Remnants of Greatness"],
      "note": "Stitch the Flesh +1 revive while learning. Evolutionary Pressure is juice with danger. Head of the Snake deathless pinnacle only."},
     {"id": "jado", "name": "Jado", "colour": "#9a6ac9",
@@ -237,6 +237,16 @@ MASTERS = [
      "note": "Partial Translations for same-type expensive tablets. Secrets of the Azmeri replaced Eastern Knowledge in 1.0."},
 ]
 
+# Real master icons: poe2db Masters_of_the_Atlas lists each passive with its
+# game icon AtlasMasters/<Master>Keystone<N>.webp in row-major order
+# (verified 2026-12-27, all 36 HEAD 200). Rows above follow that order.
+for _m, _prefix in zip(MASTERS, ["Hilda", "Doryani", "Jado"]):
+    _flat = [n for row in _m["rows"] for n in row]
+    assert len(_flat) == 12
+    _m["icons"] = {name: ("https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/"
+                          f"passives/AtlasMasters/{_prefix}Keystone{i}.webp")
+                   for i, name in enumerate(_flat, 1)}
+
 data = {
     "version": "1.0.1.2.2",
     "source": "ExileData / RePoE-fork PoE2 1.0.1.2.2 passive_skill_trees/Atlas.json, extracted from the game client. GGG publishes no PoE2 Atlas export.",
@@ -245,7 +255,7 @@ data = {
     "iconSource": "Game icons hotlinked from poe2db CDN, property of Grinding Gear Games, unofficial fan guide.",
     "gaps": [
         "Choice-node option lists and unlock-gate text are not in Atlas.json; the guide text below each tree carries the picks and gates.",
-        "Masters boards are 4 rows x 3 with 4 points; left-to-right column order inside a row is not verified, sources disagree. Picks are highlighted, columns are not claimed exact.",
+        "Masters boards are 4 rows x 3 with 4 points; row order and real icons from poe2db Masters_of_the_Atlas (AtlasMasters keystone icons, verified 2026-12-27).",
         "Connector curves are drawn straight; in game some connectors spline. Node positions and connections are exact game data.",
     ],
     "trees": trees,

@@ -486,7 +486,6 @@ function endgameTreeHtml(guideId){
    ? `<g class="et-badge"><circle cx="${n.x+r*0.78}" cy="${n.y-r*0.78}" r="40"/><text x="${n.x+r*0.78}" y="${n.y-r*0.78+15}" text-anchor="middle">${route.points}</text></g>` : "";
   return `<g class="et-node ${n.t}${n.rec?" rec":""}" data-hash="${n.h}" tabindex="0" role="button" aria-label="${esc(n.n)}">
    <circle class="et-ring" cx="${n.x}" cy="${n.y}" r="${r}"/>
-   <text class="et-initial" x="${n.x}" y="${n.y+r*0.34}" text-anchor="middle" font-size="${Math.round(r*0.95)}">${esc(n.t==="root"?"◆":n.n.replace(/[^A-Za-z]/g,"").slice(0,1)||"•")}</text>
    <image href="${esc(n.icon)}" x="${n.x-r}" y="${n.y-r}" width="${r*2}" height="${r*2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#et-clip-${esc(t.id)})" onerror="this.remove()"/>
    <circle class="et-frame" cx="${n.x}" cy="${n.y}" r="${r}"/>${badge}${label}</g>`;
  }).join("");
@@ -515,10 +514,10 @@ function mastersBoardsHtml(et){
  const boards = et.masters.map(m=>`<article class="card et-master" style="--et-colour:${esc(m.colour)}">
   <h3>${esc(m.name)} <span class="pill">4 points</span></h3>
   ${m.rows.map((row,i)=>`<div class="et-master-row"><span class="et-master-rowlabel">Row ${i+1}</span>${row.map(name=>
-   `<span class="et-master-node${m.picks.includes(name)?" pick":""}">${m.picks.includes(name)?"★ ":""}${esc(name)}</span>`).join("")}</div>`).join("")}
+   `<span class="et-master-node${m.picks.includes(name)?" pick":""}">${m.icons&&m.icons[name]?`<img class="et-master-icon" src="${esc(m.icons[name])}" alt="" loading="lazy" onerror="this.remove()">`:""}<span>${m.picks.includes(name)?"★ ":""}${esc(name)}</span></span>`).join("")}</div>`).join("")}
   <p class="small">${esc(m.note)}</p></article>`).join("");
  return `<h2>Visual boards — Hilda, Doryani, Jado</h2>
- <p class="muted">4 rows × 3 options, 4 points each. ★ = Jack pick. Rows unlock by quest step; points are not forced one per row. Left-to-right column order inside a row is not verified — sources disagree, check your in-game board.</p>
+ <p class="muted">4 rows × 3 options, 4 points each. ★ = Jack pick. Rows unlock by quest step; points are not forced one per row. Real game icons hotlinked from poe2db, property of Grinding Gear Games.</p>
  <div class="grid wide">${boards}</div>`;
 }
 function wireEndgameTrees(){
@@ -548,7 +547,7 @@ function wireEndgameTrees(){
    if(el) el.classList.add("sel");
    const route = routeByHash[h];
    const typeName = {root:"Start",choice:"Choice keystone",notable:"Notable",free:"Free node",small:"Small node"}[n.t]||n.t;
-   detail.innerHTML = `<b>${esc(n.t==="root"?"Start":n.n)}</b> <span class="tag">${typeName}</span>` +
+   detail.innerHTML = `<img class="et-detail-icon" src="${esc(n.icon)}" alt="" onerror="this.remove()"><b>${esc(n.t==="root"?"Start":n.n)}</b> <span class="tag">${typeName}</span>` +
     (route?` <span class="tag">Step ${route.step} · ${route.points} total points</span>`:"") +
     (n.stats.length?`<ul>${n.stats.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`:"") +
     (route&&route.note?`<p class="small"><b>Pick:</b> ${esc(route.note)}</p>`:"");
