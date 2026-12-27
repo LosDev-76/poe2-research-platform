@@ -806,6 +806,7 @@ function gemIconEntry(name){
   clean.replace(/^Companion:.*$/i,"Tame Beast"),
   clean.replace(/\s+x\d+.*$/i,"").trim(),
   head.split(":")[0].trim(),
+  clean.split(" — ")[0].trim(),
   clean.replace(/s$/,"")];
  for(const v of variants){
   const hit = (D.gemIcons||{})[v] || (D.gemIcons||{})[supportBase(v)];

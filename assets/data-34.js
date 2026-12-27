@@ -1,0 +1,1 @@
+window.__POE2_PARTS=(window.__POE2_PARTS||[]);window.__POE2_PARTS.push("still needs character level 90 to use.\",\"highlight\":13,\"sources\":[\"RaidDex skill-gems guide (1.0) — tier / char level / drop table\",\"GoffMeta gem tiers, updated 2026-12-25 — drop area + first area per uncut level\",\"poe2db 1.0 level tables — character level per gem level\"]}}");
