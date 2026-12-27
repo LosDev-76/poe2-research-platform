@@ -1726,3 +1726,55 @@ class TestDataChunksComplete(unittest.TestCase):
                              capture_output=True, text=True, timeout=60)
         self.assertEqual(out.returncode, 0, out.stderr)
         self.assertGreaterEqual(int(out.stdout.strip()), 20)
+
+
+class TestEndgameGuides(unittest.TestCase):
+    """2026-12-27: all endgame trees/content guides. Hub + 13 guides,
+    each with checklist, sections, gaps and sources; nav + route wired."""
+    EXPECTED = ["atlas-core-tree", "atlas-masters", "expedition-tree",
+                "ritual-tree", "abyss-tree", "fate-of-vaal-tree",
+                "breach-tree", "delirium-tree", "faction-castles",
+                "pinnacle-bosses", "trials-ascendancy",
+                "crafting-reforging-verisium", "farming-loot"]
+
+    @classmethod
+    def setUpClass(cls):
+        cls.k = engine.load_knowledge()
+        cls.e = cls.k["guideDetail"]["endgame"]
+        cls.app = (ROOT / "assets/app.js").read_text(encoding="utf-8")
+
+    def test_all_guides_present_in_order(self):
+        self.assertEqual([g["id"] for g in self.e["guides"]], self.EXPECTED)
+
+    def test_each_guide_complete(self):
+        for g in self.e["guides"]:
+            self.assertTrue(g["title"] and g["rank"] and g["intro"], g["id"])
+            self.assertGreaterEqual(len(g["checklist"]), 3, g["id"])
+            self.assertGreaterEqual(len(g["sections"]), 2, g["id"])
+            self.assertTrue(g["gaps"], g["id"])
+            self.assertTrue(g["sources"], g["id"])
+            for s in g["sources"]:
+                self.assertRegex(s["url"], r"^https://", g["id"])
+            for sec in g["sections"]:
+                self.assertTrue(sec["title"], g["id"])
+                self.assertTrue(sec.get("list") or sec.get("ordered")
+                                or sec.get("table") or sec.get("cards"),
+                                f"{g['id']}: {sec['title']}")
+                if sec.get("table"):
+                    head = sec["table"]["head"]
+                    for row in sec["table"]["rows"]:
+                        self.assertEqual(len(row), len(head), g["id"])
+
+    def test_nav_route_and_search_wired(self):
+        self.assertIn('["endgame","Endgame Guides"', self.app)
+        self.assertIn("views.endgame(decodeURIComponent(arg", self.app)
+        self.assertIn("#/endgame/${esc(g.id)}", self.app)
+        self.assertIn("#/mapping", self.app)
+
+    def test_key_recommendations_present(self):
+        text = json.dumps(self.e)
+        for needle in ["Mighty Prey", "Stitch the Flesh", "Eons of Contamination",
+                       "Double or Nothing", "Vile Treasures", "Reality Wound",
+                       "Recurring Nightmares", "Maraketh", "Avatar of Evolution",
+                       "Scouring Flame", "SELL"]:
+            self.assertIn(needle, text)

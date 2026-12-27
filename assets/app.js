@@ -483,7 +483,7 @@ const SECTIONS = [
  ["gear","Gear by Class","shield","Gear","Builds"],
  ["skills","Skill Gems","gem","Skills","Database"],["gems","Gemstones — Level Requirements","gem","Gems","Database"],["passive","Passive Skill Tree","tree","Passive Tree","Database"],
  ["items","Items & Equipment","shield","Items","Database"],["crafting","Crafting","anvil","Crafting","Database"],
- ["bosses","Boss Guides","crown","Bosses","Guides"],["mapping","Mapping Guide","map","Mapping","Guides"],["farming","Farming Guides","coins","Farming","Guides"],
+ ["bosses","Boss Guides","crown","Bosses","Guides"],["mapping","Mapping Guide","map","Mapping","Guides"],["endgame","Endgame Guides","atlas","Endgame","Guides"],["farming","Farming Guides","coins","Farming","Guides"],
  ["resistances","Resistance Guide","hexshield","Resistances","Guides"],
  ["charms","Charms Guide","flask","Charms","Guides"],
  ["mechanics","Game Mechanics","gear","Mechanics","Guides"],
@@ -1523,6 +1523,35 @@ const views = {
   <h2>When to juice, deaths, GPU</h2><article class="card">${ulist(m.juice)}</article>
   ${gapsBlock(m.gaps,m.sources)}`;
  },
+ endgame(arg){
+  const e=gd("endgame"); const guides=e.guides||[];
+  if(!guides.length) return `<div class="notice error"><b>Endgame guide data missing.</b></div>`;
+  const secHtml=sec=>{
+   let h=`<h2>${esc(sec.title)}</h2>`;
+   if(sec.intro) h+=`<p class="muted">${esc(sec.intro)}</p>`;
+   if(sec.list) h+=`<article class="card">${ulist(sec.list)}</article>`;
+   if(sec.ordered) h+=`<article class="card">${olist(sec.ordered)}</article>`;
+   if(sec.table) h+=`<div class="table-wrap"><table><thead><tr>${sec.table.head.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${sec.table.rows.map(r=>`<tr>${r.map((c,i)=>i===0?`<td><b>${esc(c)}</b></td>`:`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+   if(sec.cards) h+=`<div class="grid wide">${sec.cards.map(c=>`<article class="card"><h3>${esc(c.name)}</h3>${c.rank?`<p class="small"><b>${esc(c.rank)}</b></p>`:""}<p class="card-line">${esc(c.why||"")}</p>${c.downside?`<p class="small"><b>Downside:</b> ${esc(c.downside)}</p>`:""}</article>`).join("")}</div>`;
+   return h;
+  };
+  if(!arg){
+   const cards=guides.map(g=>`<article class="card"><h3><a href="#/endgame/${esc(g.id)}">${esc(g.title)}</a></h3><p class="small"><b>${esc(g.rank||"")}</b></p><p class="card-line">${esc(g.intro)}</p></article>`).join("");
+   return `<p class="muted">${esc(e.intro||"")}</p>
+   <div class="btn-row"><a class="btn secondary" href="#/mapping">Mapping Guide — Waystones and Tablets</a>
+   <a class="btn secondary" href="#/bosses">Boss Guides</a><a class="btn secondary" href="#/farming">Farming Guides</a>
+   <a class="btn secondary" href="#/crafting">Crafting</a></div>
+   <h2>All endgame trees and content</h2><div class="grid wide">${cards}</div>
+   ${gapsBlock(e.gaps,e.sources)}`;
+  }
+  const g=guides.find(x=>x.id===arg);
+  if(!g) return `<div class="notice error"><b>Endgame guide not found.</b> <a href="#/endgame">All endgame guides</a></div>`;
+  return `<p class="muted">${esc(g.intro)}</p>
+  <div class="btn-row"><a class="btn secondary" href="#/endgame">All Endgame Guides</a><a class="btn secondary" href="#/mapping">Mapping Guide</a></div>
+  ${g.checklist?`<h2>Checklist first</h2><article class="card">${ulist(g.checklist)}</article>`:""}
+  ${(g.sections||[]).map(secHtml).join("")}
+  ${gapsBlock(g.gaps,g.sources)}`;
+ },
  resistances(){
   const r=gd("resistances");
   if(!r.caps) return `<div class="notice error"><b>Resistance guide data missing.</b></div>`;
@@ -1853,11 +1882,12 @@ function render(){
  const [pageRaw,arg,sub]=hash.split("/");
  const [page,query]=pageRaw.split("?");
  window.__passiveQuery=query||"";
- const title = page==="build" ? ((D.builds.find(b=>b.id===arg)||{}).name||"Build") : (SECTIONS.find(s=>s[0]===page)||["","Dashboard"])[1];
+ const title = page==="build" ? ((D.builds.find(b=>b.id===arg)||{}).name||"Build") : page==="endgame"&&arg ? (((gd("endgame").guides||[]).find(g=>g.id===arg)||{}).title||"Endgame Guides") : (SECTIONS.find(s=>s[0]===page)||["","Dashboard"])[1];
  $("#page-title").textContent=title; document.title=title+" · PoE 2 Research Platform";
  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("active",a.dataset.nav===page||(page==="build"&&a.dataset.nav==="builds")));
  $("#app").innerHTML = page==="build" ? views.build(arg,sub)
   : page==="gear" ? views.gear(decodeURIComponent(arg||""))
+  : page==="endgame" ? views.endgame(decodeURIComponent(arg||""))
   : (views[page]||views.dashboard)();
  wireIconTooltips(); iconTipHide();
  wireBuilds(); wireTabs(); wireCompare(); wireSkills(); wireGems(); wireControl(); loadTreePlanner();
@@ -1874,6 +1904,7 @@ $("#global-search").addEventListener("input",e=>{
  if(/resist|cap|chaos/.test(q)) hits.push(`<li><span class="tag">Guide</span> <a href="#/resistances">Resistance Guide</a></li>`);
  if(/gem|uncut|support|spirit gem|level req/.test(q)) hits.push(`<li><span class="tag">Guide</span> <a href="#/gems">Gemstones — uncut level requirements</a></li>`);
  if(/map|waystone|atlas|tablet|faction|castle|maraketh/.test(q)) hits.push(`<li><span class="tag">Guide</span> <a href="#/mapping">Mapping Guide — Tier 1 to Tier 15</a></li>`);
+ if(/endgame|atlas|hilda|doryani|jado|breach|delirium|ritual|abyss|expedition|vaal|pinnacle|trial|faction|castle|craft|verisium|farm/.test(q)) hits.push(`<li><span class="tag">Guide</span> <a href="#/endgame">Endgame Guides — all trees and content</a></li>`);
  if(/charm|thawing|ancient vows|belt slot/.test(q)) hits.push(`<li><span class="tag">Guide</span> <a href="#/charms">Charms Guide</a></li>`);
  D.items.filter(i=>JSON.stringify(i).toLowerCase().includes(q)).slice(0,4).forEach(i=>hits.push(`<li><span class="tag">Item</span> <a href="#/items">${esc(i.name)}</a></li>`));
  box.innerHTML=`<div class="notice search-results"><b>Results</b><ul>${hits.join("")||"<li>No matches. Try a build, skill or item name.</li>"}</ul></div>`;
