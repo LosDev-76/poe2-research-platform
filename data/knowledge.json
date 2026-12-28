@@ -22490,204 +22490,195 @@
   {
    "ascendancy": "Master at Arms",
    "bossing": 5,
-   "budget": "Low-Medium",
+   "budget": "Medium",
    "class": "Duelist",
    "confidence": "medium",
-   "creator": "Mobalytics 2-Button Eviscerate Duelist (Dec 16 2026) + Definitiv/Mobalytics (Dec 21 2026) synthesis for Jack",
+   "creator": "Definitiv/Mobalytics Eviscerate (updated Dec 27 2026) + Flash Step (Dec 28 2026) synthesis for Jack, no-Kaom rework 2026-12-29",
    "detail": {
     "ascendancyOrder": [
-     "1. Formative Years -> Pit Fighter (Blood of the Arena) — physical hits cause Blood Loss, kills leech Life back. Pays Blood Price Life costs. Pit Fighter is the choice inside Formative Years, not a separate node.",
-     "2. Manifold Master — YES, take it: third weapon set, free Weapon Mastery per set, 20% reduced martial-weapon attribute requirements. Weapon Set I (Eviscerate) mastery Ruin; Weapon Set II (Engage, two Greentusk) mastery Determination; Weapon Set III mastery Pinpoint (placeholder, set stays empty in the 2-button version).",
-     "3. Defensive Styles -> Abundance — Life Leech overflows maximum Life, buffer for Blood Price costs.",
-     "4. Traditions of Combat -> Karui Artefacts — +200 maximum Life and attacks gain Physical Damage equal to 15% of Life Cost, direct Blood Price synergy. Vaal Artefacts only as temporary rent if Giant's Blood dual swords arrive and Strength is short; swap back to Karui after. Never Maraketh."
+     "1. Formative Years -> Pit Fighter / Blood of the Arena — physical hits cause Blood Loss, kills leech Life, pays Blood Price Life costs.",
+     "2. Manifold Master — third weapon set, free Weapon Mastery each set (Ruin Set I, Determination Engage set), Martial Weapons 20% reduced Attribute Requirements.",
+     "3. Traditions of Combat -> Vaal Artefacts NOW — Martial Weapons 30% reduced Attribute Requirements for Giant's Blood. If 6 ascendancy points and Defensive Styles/Abundance taken: refund Defensive Styles at Hooded One, take Traditions Vaal, final trial take Abundance back. Commander Sword needing 149 Dexterity means Vaal not active yet.",
+     "4. Defensive Styles -> Abundance final trial — Life Leech can Overflow maximum Life. Karui Artefacts later only if Strength 274 / Dexterity 149 without losing Life/resistances."
     ],
     "basis": "sourced",
     "bossingTips": [
-     "Boss loop is identical to packs: Engage once (twice below Engage gem level 16), Eviscerate once, dodge the telegraph, repeat. No opener, no buff sequence.",
-     "Count Engage + Eviscerate cycles to kill at the first boss checkpoint and write the number down; that count is the pass/fail measure for this simple version.",
-     "Cycles feel too many: check in order — weapon-set lock first, Engage gem level 16 second, sword Physical Damage third, mana fourth. Do not add extra active skills to fix it.",
-     "Downside accepted: without full-guide buff stacking the boss takes more cycles. If the counted cycles are miserable, upgrade the sword before reconsidering the build shape."
+     "Boss quick kill: Whispers of the Damned before Engage, War Banner placed at full Glory, then Eviscerate. Record cycles, lowest Life, flask charges.",
+     "Attrition swap for long boss only if Wind Dancer survival not needed.",
+     "Fail: Life falls steady, flask empty, pack needs 2+ Eviscerate every pack — fix Life/resistances/tree before sword buys, Morior only after test."
     ],
     "budgetUpgrades": [
-     "1. Equip Blood Price now (owned) and cap resistances on body armour, boots, rings, belt — helmet gives none",
-     "2. Rare Claymore upgrade sorted by Physical Damage per Second, then Regalia Longsword at 58, Greatsword at 73, Level of all Melee Skills on sword",
-     "3. Amulet Level of all Melee Skills +2 and keep +2 gloves; anoint Frenetic, Fervour endgame",
-     "4. Cruel Methods jewel socket, Ruby/Emerald jewels, Heart of the Well later",
-     "5. Second two-handed sword + Giant's Blood only when attributes solved; Pragmatism and Pale Sovereign's Demand luxury last"
+     "1. Rare Dastard Armour now; Morior Invictus endgame — Dastard Armour: explicit maximum Life +180 minimum, +200 good; two elemental resistances +31% minimum each, +36% good; increased Armour and Evasion 60% minimum, 80% good; Stun Threshold +180 if cheap; Chaos Resistance bonus. Morior Invictus endgame: maximum Life per socket, increased global defences, attributes or resistances line — screenshot rolls and sockets before pay. Price: Morior Invictus about 4.4-5.9 Divine checked 2026-12-28, stale — screenshot listing age/rolls. Dastard check live trade.",
+     "2. Rare Greatsword (73) or Claymore interim, off hand with Giant's Blood — Physical Damage per Second 400 minimum, 450 good; Level of all Melee Skills +3 minimum; increased Attack Speed (Local) 15% minimum, 17% good; increased Physical Damage 110% minimum. Sort Physical Damage per Second. Price: Budget +3 target; +4 copy about 17 Divine in Jack market check 2026-12-29 — skip now.",
+     "3. Rare Claymore owned (378 Physical Damage per Second, +3 Melee Skills) — Owned copy 378 Physical Damage per Second, +3 to Level of all Melee Skills, 24% increased Attack Speed. Replace only with Greatsword beating Physical Damage per Second and +Melee levels together. Price: Owned",
+     "4. Greentusk x2 unique one-handed sword — Both owned, rolls barely matter. Engage locked Weapon Set II only, Eviscerate locked Weapon Set I only. Price: Owned",
+     "5. Rare Heavy Belt + Stone Charm — Implicit increased Stun Threshold 25% or higher; maximum Life +100 minimum, +140 good; two elemental resistances +31% each; 2 Charm Slots. Stone Charm in belt. Price: Check live trade; cheap implicit only",
+     "6. Rare Stellar Amulet — Level of all Melee Skills +2 minimum; maximum Life +70 minimum, +100 good; Strength or Dexterity +20 to +25 if short; elemental resistance or Chaos Resistance. Price: Check live trade",
+     "7. Rare Iron Ring / Prismatic Ring / Amethyst Ring x2 — Each: maximum Life +70 minimum, +100 good; one elemental resistance +31%; Adds Physical Damage to Attacks if cheap; Chaos Resistance toward 30% total. Price: Check live trade",
+     "8. Rare Veteran Sabatons — Increased Movement Speed 25% minimum, 30% good; maximum Life +70 minimum, +100 good; one elemental resistance +31%; attribute or Stun Threshold bonus. Price: Check live trade",
+     "9. Entropy Grip owned +2 Melee Skills — Keep +2 to Level of all Melee Skills. Replace only with +2 Melee Skills, maximum Life +100, increased Attack Speed 11% or Critical Hit Chance 24%, flat Physical Damage and resistance together. Price: Owned",
+     "10. Blood Price unique Fierce Greathelm owned — Owned +220 maximum Life, 92% increased Armour, Blood Magic. Resistances zero — cap elsewhere. Price: Owned"
     ],
     "confidence": "medium",
     "defenses": [
-     "Armour and Evasion hybrid rare gear, maximum Life on every slot, elemental resistances capped at 75% on the sheet in maps",
-     "Blood of the Arena Life leech, Defensive Styles leech overflow when allocated",
-     "Mana sustain from Leech of Physical Attack Damage as Mana (gloves or ring) once the checkpoint shows it is needed",
-     "Spirit 100: Herald of Blood 30 + War Banner 30 + Attrition 30 = 90, 10 left; buff supports reserve no extra Spirit",
-     "Spirit 100: Herald of Blood 30 + War Banner 30 + Attrition 30 = 90, 10 left; buff supports reserve no extra Spirit",
-     "Spirit 100: Herald of Blood 30 + War Banner 30 + Attrition 30 = 90, 10 left; buff supports reserve no extra Spirit",
-     "Spirit 100: Herald of Blood 30 + War Banner 30 + Attrition 30 = 90, 10 left; buff supports reserve no extra Spirit"
+     "Dastard Armour now, Morior Invictus endgame: Life, Armour/Evasion, resistances, global defences — aura kept, no Kaom.",
+     "Unwavering Stance: Cannot be Light Stunned, sprint hits 35% Heavy Stun buildup, sprint movement bonus halved.",
+     "Heavy Belt implicit Stun Threshold + Stone Charm, Wind Dancer evasion/knockback stages.",
+     "Blood of the Arena + Vampirism leech, Abundance overflow final ascendancy.",
+     "Resistances 75/75/75, Chaos Resistance 30%, Life 2,400-2,700 level 70-73 test target."
     ],
     "endgameScaling": [
-     "Sword Physical Damage first, then increased Attack Speed and Level of all Melee Skills (gloves/amulet)",
-     "Maximum Life and Armour/Evasion on rare gear (Definitiv guide: helmet and body armour 150+ maximum Life endgame)",
-     "Giant's Blood dual two-handed swords as a late luxury when attributes allow — the 2-button loop does not change"
+     "Morior Invictus good rolls/sockets, Greatsword +4/+5 Melee Skills later, Stellar Amulet +3 Melee item level 75+, jewel beside Cruel Methods, Heart of the Well luxury.",
+     "Benevolence + Crest of Ardura dash set only as Flash Step variant later — never Benevolence main-hand for this tanky physical build.",
+     "Atalui's Bloodletting only after price check, then rare helmet can replace Blood Price."
     ],
     "gaps": [
-     "War Banner + Infernal Cry are OPTIONAL boss layer only, listed complete; simple main loop remains Engage+Eviscerate. Sandblast/Charged Slash/Bloodied Blade still skipped.",
-     "No timed boss kill for the buff-free simple version found; boss speed is measured by Jack counting cycles at his checkpoint, not claimed here.",
-     "Momentum support: guides include it, but its value on a teleporting strike is uncertain (distance travelled may not register the way it does on a walking attack). Labelled test/alternative on this page — if pack clear feels unchanged with and without it, swap in the next damage support his tooltip allows.",
-     "GPU effect density is analysis only, no temperature or frame-rate measurement on GTX 1660 SUPER.",
-     "Minimum gear numbers are derived shopping floors, not guide-published rolls; no price is claimed current — check live trade before buying.",
-     "Fire version is a separate page (build #26 Oro Fire Eviscerate) with self-burn and heavier GPU load; this page is the physical simple version Jack chose 2026-12-28.",
-     "Re-audit 2026-12-28: Blood Price is best helmet now (owned, Blood Magic solves mana, no resistances — fix resistances on other slots); rare helmet or Constricting Command only after Atalui's Bloodletting / mana leech replaces it.",
-     "Sisters trio assumes no Brutality support; if Brutality II is ever socketed, elemental extra damage is nullified and Solaris/Lunaris/Viridi points must be refunded.",
-     "Weapon-set passive points (24 quest + 6 Manifold = 30 per set) are listed in passivePriorities but not modelled in planner v1 allocation.",
-     "Jack confirmed 2026-12-28: Engage locked Weapon Set II works, Eviscerate Weapon Set I, Claymore + two Greentusk equipped, Blood Price owned.",
-     "Gem links completed 2026-12-28: previously buff supports were emptied and War Banner/Infernal Cry excluded by simple-version design, which read as incomplete. Now every skill listed with supports, Spirit 90/100, weapon sets; Blood of the Arena granted no gem.",
-     "Gem links completed 2026-12-28: previously buff supports were emptied and War Banner/Infernal Cry excluded by simple-version design, which read as incomplete. Now every skill listed with supports, Spirit 90/100, weapon sets; Blood of the Arena granted no gem."
+     "No source measured Jack exact level 70 Dastard + Claymore + budget second sword; reversible test required.",
+     "DPS snapshots vary 98k-992k by gear/config/date Dec 19-24; no Jack DPS promised.",
+     "Morior Invictus price 4.4-5.9 Divine Dec 28 roll/socket variance, stale — screenshot listing age/rolls before pay.",
+     "Momentum support teleport interaction test A/B; replace if clear identical.",
+     "Current ascendancy points/attributes/resistances verify in game; 149 Dexterity Commander Sword report means Vaal Artefacts not active."
     ],
     "gearBySlot": [
      {
-      "slot": "Helmet",
-      "budgetOption": "Blood Price unique Fierce Greathelm (already owned, equip now)",
-      "endgameOption": "Already owned, no search needed. Good copy: maximum Life at least +200, increased Armour at least 90%. Check your copy tooltip for added Physical Damage from Life Cost roll.",
-      "priorities": "Blood Magic solves mana completely, very high Life and Armour, damage from Life costs; best helmet at this stage, keeper until Atalui's Bloodletting.",
+      "slot": "Body armour",
+      "name": "Rare Dastard Armour now; Morior Invictus endgame",
+      "req": "Dastard Armour 65; Morior Invictus 65",
+      "minStats": "Dastard Armour: explicit maximum Life +180 minimum, +200 good; two elemental resistances +31% minimum each, +36% good; increased Armour and Evasion 60% minimum, 80% good; Stun Threshold +180 if cheap; Chaos Resistance bonus. Morior Invictus endgame: maximum Life per socket, increased global defences, attributes or resistances line — screenshot rolls and sockets before pay.",
+      "why": "Keeps Herald of Blood + War Banner aura damage, carries Life/Armour/resistances Blood Price lacks. Morior later hybrid tanky without losing Spirit.",
+      "downside": "Downside: Life lower than Kaom (Jack does not like Kaom — do not buy it). Morior roll/socket price variance.",
+      "price": "Morior Invictus about 4.4-5.9 Divine checked 2026-12-28, stale — screenshot listing age/rolls. Dastard check live trade.",
       "iconUrl": "https://www.poe2wiki.net/images/9/94/Ancestral_Mail_inventory_icon.png",
-      "iconSource": "PoE2 Wiki representative helmet icon"
+      "iconSource": "PoE2 Wiki representative body armour icon; Dastard Armour / Morior Invictus art not in verified set",
+      "budgetOption": "Rare Dastard Armour now; Morior Invictus endgame",
+      "endgameOption": "Dastard Armour: explicit maximum Life +180 minimum, +200 good; two elemental resistances +31% minimum each, +36% good; increased Armour and Evasion 60% minimum, 80% good; Stun Threshold +180 if cheap; Chaos Resistance bonus. Morior Invictus endgame: maximum Life per socket, increased global defences, attributes or resistances line — screenshot rolls and sockets before pay. Price: Morior Invictus about 4.4-5.9 Divine checked 2026-12-28, stale — screenshot listing age/rolls. Dastard check live trade.",
+      "priorities": "Keeps Herald of Blood + War Banner aura damage, carries Life/Armour/resistances Blood Price lacks. Morior later hybrid tanky without losing Spirit. Downside: Life lower than Kaom (Jack does not like Kaom — do not buy it). Morior roll/socket price variance."
+     },
+     {
+      "slot": "Weapon Set I second sword",
+      "name": "Rare Greatsword (73) or Claymore interim, off hand with Giant's Blood",
+      "req": "Greatsword 73; Claymore 51",
+      "minStats": "Physical Damage per Second 400 minimum, 450 good; Level of all Melee Skills +3 minimum; increased Attack Speed (Local) 15% minimum, 17% good; increased Physical Damage 110% minimum. Sort Physical Damage per Second.",
+      "why": "Second physical hit leeches, Blood Loss and Herald of Blood stay alive; +Melee levels scale Eviscerate.",
+      "downside": "Downside: Giant's Blood triples requirements, halves Life from Strength — attributes must pass with Vaal Artefacts. Skip +4 Melee Greatsword about 17 Divine now.",
+      "price": "Budget +3 target; +4 copy about 17 Divine in Jack market check 2026-12-29 — skip now.",
+      "iconUrl": "https://www.poe2wiki.net/images/6/6c/Claymore_inventory_icon.png",
+      "iconSource": "PoE2 Wiki file: Claymore inventory icon.png (representative two-hand sword)",
+      "budgetOption": "Rare Greatsword (73) or Claymore interim, off hand with Giant's Blood",
+      "endgameOption": "Physical Damage per Second 400 minimum, 450 good; Level of all Melee Skills +3 minimum; increased Attack Speed (Local) 15% minimum, 17% good; increased Physical Damage 110% minimum. Sort Physical Damage per Second. Price: Budget +3 target; +4 copy about 17 Divine in Jack market check 2026-12-29 — skip now.",
+      "priorities": "Second physical hit leeches, Blood Loss and Herald of Blood stay alive; +Melee levels scale Eviscerate. Downside: Giant's Blood triples requirements, halves Life from Strength — attributes must pass with Vaal Artefacts. Skip +4 Melee Greatsword about 17 Divine now."
      },
      {
       "slot": "Weapon Set I main sword",
-      "budgetOption": "Rare Claymore, then Regalia Longsword, then Greatsword two-handed sword",
-      "endgameOption": "Market search Base Type Claymore, increased Physical Damage at least 110%, increased Attack Speed at least 17%, sort by Physical Damage per Second. Good: 130% increased Physical Damage, 20% increased Attack Speed, plus Level of all Melee Skills at least +3 (item level 55 sword can roll +4). Endgame Greatsword Physical Damage per Second at least 450, good 550, best 650 or more with Level of all Melee Skills.",
-      "priorities": "Eviscerate strikes scale from sword Physical Damage and Melee Skill levels; sword is the whole damage engine. Claymore is not keeper base, upgrade base at 58 and 73.",
+      "name": "Rare Claymore owned (378 Physical Damage per Second, +3 Melee Skills)",
+      "req": "51, Strength 59, Dexterity 42",
+      "minStats": "Owned copy 378 Physical Damage per Second, +3 to Level of all Melee Skills, 24% increased Attack Speed. Replace only with Greatsword beating Physical Damage per Second and +Melee levels together.",
+      "why": "Main physical damage engine, leech and Blood Loss alive.",
+      "downside": "Downside: lower base than Greatsword; keep until budget Greatsword test passes.",
+      "price": "Owned",
       "iconUrl": "https://www.poe2wiki.net/images/6/6c/Claymore_inventory_icon.png",
-      "iconSource": "PoE2 Wiki file: Claymore inventory icon.png"
+      "iconSource": "PoE2 Wiki file: Claymore inventory icon.png (representative two-hand sword)",
+      "budgetOption": "Rare Claymore owned (378 Physical Damage per Second, +3 Melee Skills)",
+      "endgameOption": "Owned copy 378 Physical Damage per Second, +3 to Level of all Melee Skills, 24% increased Attack Speed. Replace only with Greatsword beating Physical Damage per Second and +Melee levels together. Price: Owned",
+      "priorities": "Main physical damage engine, leech and Blood Loss alive. Downside: lower base than Greatsword; keep until budget Greatsword test passes."
      },
      {
       "slot": "Weapon Set II Engage",
-      "budgetOption": "Greentusk x2 unique Sanctuary Sword (both owned)",
-      "endgameOption": "Already owned both copies. Rolls barely matter; good copy Dexterity at least +15. One main hand, one off hand, Weapon Set II only. Engage locked Weapon Set II, Eviscerate locked Weapon Set I.",
-      "priorities": "Off hand Engage applies Parried, main hand counts as consuming Parried without removing it; one Engage fills Frenzy Charges. Keeper forever.",
+      "name": "Greentusk x2 unique one-handed sword",
+      "req": "10, Strength 11, Dexterity 15",
+      "minStats": "Both owned, rolls barely matter. Engage locked Weapon Set II only, Eviscerate locked Weapon Set I only.",
+      "why": "Off hand Engage applies/consumes Parried, 3 Frenzy Charges at Engage gem 16, no manual Parry.",
+      "downside": "Downside: never Eviscerate from Greentusk set.",
+      "price": "Owned",
       "iconUrl": "https://www.poe2wiki.net/images/4/4b/Greentusk_inventory_icon.png",
-      "iconSource": "PoE2 Wiki file: Greentusk inventory icon.png"
-     },
-     {
-      "slot": "Body armour",
-      "budgetOption": "Rare Wanderer Armour, then Dastard Armour, then Death Mail",
-      "endgameOption": "Market search Base Type Wanderer Armour, maximum Life at least +140, two elemental resistances at least +31% each, increased Armour and Evasion at least 60%. Good: maximum Life +180, resistances +36% each. Best: maximum Life +220 or more, Armour also applies to Elemental Damage.",
-      "priorities": "Largest Life, Armour and resistance slot; must carry resistances Blood Price lacks. Keeper until Pragmatism luxury endgame.",
-      "iconUrl": "https://www.poe2wiki.net/images/9/94/Ancestral_Mail_inventory_icon.png",
-      "iconSource": "PoE2 Wiki file: Ancestral Mail inventory icon.png"
-     },
-     {
-      "slot": "Boots",
-      "budgetOption": "Rare Goldwork Sabatons, then Bold Sabatons, then Blacksteel Sabatons",
-      "endgameOption": "Market search increased Movement Speed at least 25%, maximum Life at least +70, one elemental resistance at least +31%. Good: increased Movement Speed 30% (item level 65 or more), maximum Life +100. Best: increased Movement Speed 35% (item level 82), maximum Life +120.",
-      "priorities": "Movement between packs, Life and resistance cap. Replace Wake of Destruction when these beat it without dropping resistances.",
-      "iconUrl": "https://www.poe2wiki.net/images/0/0c/Bronze_Greaves_inventory_icon.png",
-      "iconSource": "PoE2 Wiki file: Bronze Greaves inventory icon.png"
-     },
-     {
-      "slot": "Gloves",
-      "budgetOption": "Rare Captain Gauntlets, then Ornate Gauntlets, then Blacksteel Gauntlets",
-      "endgameOption": "Market search Level of all Melee Skills at least +2, maximum Life at least +70, one elemental resistance at least +31%. Good: maximum Life +100, increased Attack Speed at least 11%, Adds Physical Damage to Attacks. Best: Level of all Melee Skills +2 (natural maximum on gloves) plus flat Physical Damage and resistance.",
-      "priorities": "Melee Skill levels raise Eviscerate and Engage; Entropy Grip +2 already owned is correct until beaten. Keeper slot.",
-      "iconUrl": "https://www.poe2wiki.net/images/4/43/Moulded_Mitts_inventory_icon.png",
-      "iconSource": "PoE2 Wiki file: Moulded Mitts inventory icon.png"
-     },
-     {
-      "slot": "Amulet",
-      "budgetOption": "Rare Stellar Amulet",
-      "endgameOption": "Market search Base Type Stellar Amulet, Level of all Melee Skills at least +2, maximum Life at least +70. Good: maximum Life +100, Strength or Dexterity at least +20 if attributes short. Best: Level of all Melee Skills +3 (item level 75 or more), maximum Life +120, anoint Frenetic now, Fervour endgame.",
-      "priorities": "Melee Skill levels and attributes; anoint Frenetic early, Fervour (+1 maximum Frenzy Charge) endgame keeper.",
-      "iconUrl": "https://www.poe2wiki.net/images/a/a1/Jade_Amulet_inventory_icon.png",
-      "iconSource": "PoE2 Wiki file: Jade Amulet inventory icon.png"
-     },
-     {
-      "slot": "Ring 1",
-      "budgetOption": "Rare Iron Ring or Prismatic Ring",
-      "endgameOption": "Market search maximum Life at least +70, one elemental resistance at least +31%, Adds Physical Damage to Attacks at least Adds 6 to 12. Good: maximum Life +100, resistance +36%. Best: maximum Life +120, Chaos Resistance at least +20%.",
-      "priorities": "Life, resistance cap (Blood Price has none), flat Physical Damage scales every strike.",
-      "iconUrl": "https://www.poe2wiki.net/images/3/3e/Iron_Ring_inventory_icon.png",
-      "iconSource": "PoE2 Wiki file: Iron Ring inventory icon.png"
-     },
-     {
-      "slot": "Ring 2",
-      "budgetOption": "Rare Iron Ring or Amethyst Ring",
-      "endgameOption": "Market search maximum Life at least +70, one elemental resistance at least +31%, Strength or Dexterity if attributes short. Good: maximum Life +100, Adds Physical Damage to Attacks. Best: maximum Life +120 plus flat Physical Damage and Chaos Resistance.",
-      "priorities": "Second resistance and attribute repair slot; mana leech ring NOT needed while Blood Price equipped.",
-      "iconUrl": "https://www.poe2wiki.net/images/3/3e/Iron_Ring_inventory_icon.png",
-      "iconSource": "PoE2 Wiki file: Iron Ring inventory icon.png"
+      "iconSource": "PoE2 Wiki file: Greentusk inventory icon.png",
+      "budgetOption": "Greentusk x2 unique one-handed sword",
+      "endgameOption": "Both owned, rolls barely matter. Engage locked Weapon Set II only, Eviscerate locked Weapon Set I only. Price: Owned",
+      "priorities": "Off hand Engage applies/consumes Parried, 3 Frenzy Charges at Engage gem 16, no manual Parry. Downside: never Eviscerate from Greentusk set."
      },
      {
       "slot": "Belt",
-      "budgetOption": "Rare Plate Belt, then Heavy Belt",
-      "endgameOption": "Market search maximum Life at least +100, two elemental resistances at least +31% each, Charm Slots at least 2 shown on exact belt. Good: maximum Life +140, Strength at least +20. Best: maximum Life +170, resistances +41% or more.",
-      "priorities": "Life, resistances, charm slots, Strength for Giant's Blood later.",
+      "name": "Rare Heavy Belt + Stone Charm",
+      "req": "50",
+      "minStats": "Implicit increased Stun Threshold 25% or higher; maximum Life +100 minimum, +140 good; two elemental resistances +31% each; 2 Charm Slots. Stone Charm in belt.",
+      "why": "Stun Threshold implicit plus Life/resistances, cheap stun-chain fix.",
+      "downside": "Downside: skip expensive Stun Threshold suffix / 5 Divine belt.",
+      "price": "Check live trade; cheap implicit only",
       "iconUrl": "https://www.poe2wiki.net/images/6/69/Plate_Belt_inventory_icon.png",
-      "iconSource": "PoE2 Wiki file: Plate Belt inventory icon.png"
+      "iconSource": "PoE2 Wiki file: Plate Belt inventory icon.png",
+      "budgetOption": "Rare Heavy Belt + Stone Charm",
+      "endgameOption": "Implicit increased Stun Threshold 25% or higher; maximum Life +100 minimum, +140 good; two elemental resistances +31% each; 2 Charm Slots. Stone Charm in belt. Price: Check live trade; cheap implicit only",
+      "priorities": "Stun Threshold implicit plus Life/resistances, cheap stun-chain fix. Downside: skip expensive Stun Threshold suffix / 5 Divine belt."
      },
      {
-      "slot": "Jewels",
-      "budgetOption": "Rare Ruby and Emerald jewels, Heart of the Well endgame",
-      "endgameOption": "Market search increased Damage with Swords at least 9%, increased Global Physical Damage at least 8%, increased Attack Speed at least 2% (Emerald only), increased Critical Damage Bonus at least 12%. Minimum three useful modifiers, good four. Best: Heart of the Well with Gain 1 Rage on Melee Hit.",
-      "priorities": "First socket beside Cruel Methods; sword and physical damage scaling after core gear. Two to three sockets endgame.",
-      "iconUrl": "https://www.poe2wiki.net/images/3/3d/Sapphire_inventory_icon.png",
-      "iconSource": "PoE2 Wiki file: Sapphire inventory icon.png"
-     },
-     {
-      "slot": "Flask and charms",
-      "budgetOption": "Transcendent Life Flask now, Ultimate Life Flask at 60, Thawing Charm, Stone Charm",
-      "endgameOption": "Market search Gains Charges per Second or reduced Charges per use. Transcendent Life Flask at least 840 Life over 4 seconds now; Ultimate Life Flask 920 Life over 3 seconds at level 60. No mana flask needed while Blood Price equipped.",
-      "priorities": "Life flask pays Blood Price costs between packs; freeze and stun charms.",
-      "iconUrl": "https://www.poe2wiki.net/images/c/c4/Ultimate_Life_Flask_inventory_icon.png",
-      "iconSource": "PoE2 Wiki file: Ultimate Life Flask inventory icon.png"
-     },
-     {
-      "slot": "Endgame twin swords (Giant's Blood)",
-      "budgetOption": "Two rare Greatsword two-handed swords, one each hand Weapon Set I",
-      "endgameOption": "Market search Base Type Greatsword, Level of all Melee Skills at least +4 on BOTH swords, increased Physical Damage at least 130%, increased Attack Speed at least 17%, sort Physical Damage per Second. Good Physical Damage per Second 550 or more each. Best 650 or more, Level of all Melee Skills +5 (item level 81), maximum Life or Leech of Physical Attack Damage as Mana if Blood Price replaced.",
-      "priorities": "Both swords hit separately in every Eviscerate strike, biggest endgame damage jump; only worth Giant's Blood when both roll Melee Skill levels. Keeper endgame weapons.",
-      "iconUrl": "https://www.poe2wiki.net/images/6/6c/Claymore_inventory_icon.png",
-      "iconSource": "PoE2 Wiki representative two-handed sword icon"
-     },
-     {
-      "slot": "Endgame helmet",
-      "budgetOption": "Constricting Command unique Viper Cap with Surrounded tree, or rare Gladiatorial Helm",
-      "endgameOption": "Only after Atalui's Bloodletting or mana leech replaces Blood Price. Market search Name Constricting Command, Require 4 fewer enemies to be Surrounded roll only, maximum Life at least +100. Rare alternative Base Type Gladiatorial Helm, maximum Life at least +140, two elemental resistances at least +36%, increased Armour and Evasion at least 60%.",
-      "priorities": "Constricting Command 4-fewer roll makes one enemy count as Surrounded, Surrounded damage works on bosses; rare helmet is tankier simple keeper.",
-      "iconUrl": "https://www.poe2wiki.net/images/0/0f/Closed_Helm_inventory_icon.png",
-      "iconSource": "PoE2 Wiki representative helmet icon"
-     },
-     {
-      "slot": "Endgame body armour",
-      "budgetOption": "Pragmatism unique Maji Platemail, or rare Death Mail / Thane Mail",
-      "endgameOption": "Market search Name Pragmatism, increased Armour and Evasion at least 230%, all Elemental Resistances at least +15%, Charm Slots at least 2. Rare keeper Base Type Death Mail, maximum Life at least +200, two elemental resistances at least +36%, increased Armour and Evasion at least 80%.",
-      "priorities": "Pragmatism gives permanent Wildwood Empowerment charm bonuses plus resistances; rare Death Mail keeps maximum Life and normal charms, better value first.",
-      "iconUrl": "https://www.poe2wiki.net/images/9/94/Ancestral_Mail_inventory_icon.png",
-      "iconSource": "PoE2 Wiki file: Ancestral Mail inventory icon.png"
-     },
-     {
-      "slot": "Endgame amulet and gloves",
-      "budgetOption": "Rare Stellar Amulet +3 Melee and rare Blacksteel Gauntlets +2 Melee",
-      "endgameOption": "Market search amulet Level of all Melee Skills at least +3, maximum Life at least +100, anoint Fervour for +1 maximum Frenzy Charge. Gloves Level of all Melee Skills at least +2, maximum Life at least +100, Adds Physical Damage to Attacks, one elemental resistance at least +36%.",
-      "priorities": "Total Melee Skill levels from amulet, gloves and both swords is the endgame multiplier; Fervour fourth Frenzy Charge is about 42% more damage per Eviscerate when filled (Engage twice or charge support). Keeper.",
+      "slot": "Amulet",
+      "name": "Rare Stellar Amulet",
+      "req": "24",
+      "minStats": "Level of all Melee Skills +2 minimum; maximum Life +70 minimum, +100 good; Strength or Dexterity +20 to +25 if short; elemental resistance or Chaos Resistance.",
+      "why": "+Melee levels and attribute repair for Giant's Blood.",
+      "downside": "Downside: +3 Melee copy item level 75+ expensive, later.",
+      "price": "Check live trade",
       "iconUrl": "https://www.poe2wiki.net/images/a/a1/Jade_Amulet_inventory_icon.png",
-      "iconSource": "PoE2 Wiki file: Jade Amulet inventory icon.png"
+      "iconSource": "PoE2 Wiki file: Jade Amulet inventory icon.png (representative amulet)",
+      "budgetOption": "Rare Stellar Amulet",
+      "endgameOption": "Level of all Melee Skills +2 minimum; maximum Life +70 minimum, +100 good; Strength or Dexterity +20 to +25 if short; elemental resistance or Chaos Resistance. Price: Check live trade",
+      "priorities": "+Melee levels and attribute repair for Giant's Blood. Downside: +3 Melee copy item level 75+ expensive, later."
      },
      {
-      "slot": "Endgame jewels",
-      "budgetOption": "Heart of the Well and Pale Sovereign's Demand unique jewels",
-      "endgameOption": "Market search Name Heart of the Well, Gain 1 Rage on Melee Hit modifier required, plus increased Attack Speed or damage as extra. Pale Sovereign's Demand cheapest good copy after twin swords; check exact modifiers on listing before buying.",
-      "priorities": "Heart of the Well Rage on hit sustains Rage system; Pale Sovereign's Demand was on 46% of level 95 or more Master at Arms characters in December 22 poe.ninja reading. Keeper endgame.",
-      "iconUrl": "https://www.poe2wiki.net/images/3/3d/Sapphire_inventory_icon.png",
-      "iconSource": "PoE2 Wiki representative jewel icon"
+      "slot": "Rings",
+      "name": "Rare Iron Ring / Prismatic Ring / Amethyst Ring x2",
+      "req": "Check base tooltip",
+      "minStats": "Each: maximum Life +70 minimum, +100 good; one elemental resistance +31%; Adds Physical Damage to Attacks if cheap; Chaos Resistance toward 30% total.",
+      "why": "Life, resistance cap, flat Physical converts through Eviscerate scaling.",
+      "downside": "Downside: mana leech useless with Blood Price Blood Magic — do not buy.",
+      "price": "Check live trade",
+      "iconUrl": "https://www.poe2wiki.net/images/3/3e/Iron_Ring_inventory_icon.png",
+      "iconSource": "PoE2 Wiki file: Iron Ring inventory icon.png",
+      "budgetOption": "Rare Iron Ring / Prismatic Ring / Amethyst Ring x2",
+      "endgameOption": "Each: maximum Life +70 minimum, +100 good; one elemental resistance +31%; Adds Physical Damage to Attacks if cheap; Chaos Resistance toward 30% total. Price: Check live trade",
+      "priorities": "Life, resistance cap, flat Physical converts through Eviscerate scaling. Downside: mana leech useless with Blood Price Blood Magic — do not buy."
      },
      {
-      "slot": "Endgame belt luxury",
-      "budgetOption": "Headhunter for mapping or Mageblood for bossing, rare Heavy Belt until then",
-      "endgameOption": "Only after twin swords, +3 amulet, resistances and Life finished. Rare keeper until then: maximum Life at least +140, two elemental resistances at least +36%, Strength at least +25, Charm Slots at least 2.",
-      "priorities": "Headhunter steals rare monster modifiers for juiced mapping, Mageblood makes flask modifiers permanent for bossing; neither is build-enabling.",
-      "iconUrl": "https://www.poe2wiki.net/images/6/69/Plate_Belt_inventory_icon.png",
-      "iconSource": "PoE2 Wiki file: Plate Belt inventory icon.png"
+      "slot": "Boots",
+      "name": "Rare Veteran Sabatons",
+      "req": "65",
+      "minStats": "Increased Movement Speed 25% minimum, 30% good; maximum Life +70 minimum, +100 good; one elemental resistance +31%; attribute or Stun Threshold bonus.",
+      "why": "Movement, Life, resistance cap.",
+      "downside": "Downside: do not drop resistances below 75% for movement.",
+      "price": "Check live trade",
+      "iconUrl": "https://www.poe2wiki.net/images/0/0c/Bronze_Greaves_inventory_icon.png",
+      "iconSource": "PoE2 Wiki file: Bronze Greaves inventory icon.png (representative boots)",
+      "budgetOption": "Rare Veteran Sabatons",
+      "endgameOption": "Increased Movement Speed 25% minimum, 30% good; maximum Life +70 minimum, +100 good; one elemental resistance +31%; attribute or Stun Threshold bonus. Price: Check live trade",
+      "priorities": "Movement, Life, resistance cap. Downside: do not drop resistances below 75% for movement."
+     },
+     {
+      "slot": "Gloves",
+      "name": "Entropy Grip owned +2 Melee Skills",
+      "req": "Check owned tooltip",
+      "minStats": "Keep +2 to Level of all Melee Skills. Replace only with +2 Melee Skills, maximum Life +100, increased Attack Speed 11% or Critical Hit Chance 24%, flat Physical Damage and resistance together.",
+      "why": "+Melee levels scale Eviscerate; owned copy correct.",
+      "downside": "Downside: replacement must beat all lines together, not one line.",
+      "price": "Owned",
+      "iconUrl": "https://www.poe2wiki.net/images/4/43/Moulded_Mitts_inventory_icon.png",
+      "iconSource": "PoE2 Wiki file: Moulded Mitts inventory icon.png (representative gloves)",
+      "budgetOption": "Entropy Grip owned +2 Melee Skills",
+      "endgameOption": "Keep +2 to Level of all Melee Skills. Replace only with +2 Melee Skills, maximum Life +100, increased Attack Speed 11% or Critical Hit Chance 24%, flat Physical Damage and resistance together. Price: Owned",
+      "priorities": "+Melee levels scale Eviscerate; owned copy correct. Downside: replacement must beat all lines together, not one line."
+     },
+     {
+      "slot": "Helmet",
+      "name": "Blood Price unique Fierce Greathelm owned",
+      "req": "51, Strength 73",
+      "minStats": "Owned +220 maximum Life, 92% increased Armour, Blood Magic. Resistances zero — cap elsewhere.",
+      "why": "Blood Magic solves mana, added Physical Damage from Life Cost, high Life/Armour.",
+      "downside": "Downside: skills cost Life, needs Blood of the Arena leech and Life flask. Rare helmet only after Atalui's Bloodletting price check.",
+      "price": "Owned",
+      "iconUrl": "https://www.poe2wiki.net/images/9/94/Ancestral_Mail_inventory_icon.png",
+      "iconSource": "PoE2 Wiki representative helmet icon; Blood Price art not in verified set",
+      "budgetOption": "Blood Price unique Fierce Greathelm owned",
+      "endgameOption": "Owned +220 maximum Life, 92% increased Armour, Blood Magic. Resistances zero — cap elsewhere. Price: Owned",
+      "priorities": "Blood Magic solves mana, added Physical Damage from Life Cost, high Life/Armour. Downside: skills cost Life, needs Blood of the Arena leech and Life flask. Rare helmet only after Atalui's Bloodletting price check."
      }
     ],
     "gemLinks": [
@@ -22695,12 +22686,17 @@
       "skill": "Eviscerate",
       "supports": [
        "Heightened Charges",
-       "Momentum",
-       "Vampirism",
+       "Close Combat II",
        "Heavy Swing",
-       "Close Combat II"
+       "Momentum",
+       "Vampirism"
       ],
-      "notes": "BUTTON 2 — main damage, locked to weapon set 1 (damage two-handed sword) only. Cut with Uncut Skill Gem level 11: required level 41, Strength 41, Dexterity 41 on the damage set. Consumes all Frenzy Charges, 3 strikes per charge, kills extend the chain. Support pick order: Heightened Charges first (Uncut Support Gem level 2, area level 16 or higher), Vampirism (Uncut Support Gem level 1), Momentum (test it — value on a teleporting strike is uncertain, swap out if clear feels identical), Heavy Swing (tier 4, area level 45 or higher), Close Combat II last (tier 5, area level 55 or higher)."
+      "notes": "MAIN DAMAGE Weapon Set I only, two physical two-handed swords. Base gem max 20 character 90 Strength/Dexterity 86, quality 20% first = 4 strikes per Frenzy Charge. Supports: Heightened Charges tier 2, Close Combat II tier 5, Heavy Swing tier 4, Momentum tier 2 TEST A/B, Vampirism tier 1 leech.",
+      "iconUrl": {
+       "iconUrl": "https://www.poe2wiki.net/images/2/27/Eviscerate_inventory_icon.png",
+       "iconSource": "PoE2 Wiki file: Eviscerate inventory icon.png"
+      },
+      "iconSource": "Site gem icon set (real skill icon)"
      },
      {
       "skill": "Engage",
@@ -22709,31 +22705,32 @@
        "Charge Profusion II",
        "Ancestral Call II"
       ],
-      "notes": "BUTTON 1 — Frenzy Charge generator, locked to the Greentusk weapon set only. Greentusk in the off hand is mandatory: Engage applies Parried and consumes it for Frenzy Charges, no manual parry press. Second Greentusk in the main hand keeps Parried on the target, best for bosses. Gem level target 16 and STOP there: gem level 1-7 = 1 charge per hit, 8-15 = 2, 16 = 3; higher levels only raise mana cost. Supports in pick order as their tiers become available: Rapid Attacks II (tier 4, area level 45 or higher), Charge Profusion II, Ancestral Call II (tier 5, area level 55 or higher); use the tier I version until the tier II cut is available, check the uncut support menu tooltip for the exact tier before cutting."
+      "notes": "BUTTON 1 Greentusk Weapon Set II only. Gem level 16 STOP = 3 Frenzy Charges, higher cost only.",
+      "iconUrl": {
+       "iconUrl": "https://assets.exiledata.com/2dart/skillicons/duelistengage.webp",
+       "iconSource": "ExileData skill page: exiledata.com/skills/engage"
+      },
+      "iconSource": "Site gem icon set (real skill icon)"
      },
      {
-      "skill": "Herald of Blood",
-      "supports": [
-       "Magnified Area II",
-       "Brutality II",
-       "Heft"
-      ],
-      "notes": "PASSIVE Spirit, always ON, not a button. 30 Spirit, all weapon sets. Supports verified poe2db: Magnified Area II tier 3 (item level 33, bigger explosion), Brutality II tier 2 (item level 16, explosion physical only — socketed on Herald ONLY, never Eviscerate, so Sisters elemental extra stays), Heft tier 5 (item level 55). No extra Spirit cost. Lesser Jeweller 3rd socket."
-     },
-     {
-      "skill": "War Banner",
-      "supports": [
-       "Prolonged Duration II",
-       "Magnified Area II"
-      ],
-      "notes": "OPTIONAL BOSS button, passive Spirit reserve 30, all weapon sets. Turn ON once; press only at full Glory to place banner at boss feet (25% more Attack damage, 25% increased Attack Speed). Supports verified poe2db tier 3 item level 33 both: Prolonged Duration II longer banner, Magnified Area II bigger aura. Same Magnified Area II copy on Herald and War Banner is allowed (ordinary support, different skills). No extra Spirit cost. Skip pressing on packs — main loop stays 2 buttons.",
-      "iconUrl": "https://www.poe2wiki.net/images/9/91/War_Banner_inventory_icon.png",
-      "iconSource": "PoE2 Wiki file: War Banner inventory icon.png"
-     },
-     {
-      "skill": "Attrition",
+      "skill": "Whispers of the Damned",
       "supports": [],
-      "notes": "PASSIVE Spirit, always ON, not a button. 30 Spirit, all weapon sets. NO supports — leave sockets empty; Vitality/Clarity supports would reserve extra Spirit and only 10 remains. Boss value: damage vs Rare/Unique rises every 2 seconds in Presence, Culling Strike after about 35 seconds."
+      "notes": "BOSS extra button before Engage, practical gem 15-17, base max 20 Dexterity/Intelligence 86, cooldown 6 seconds. Must save boss cycle.",
+      "iconUrl": {
+       "iconUrl": "https://www.poe2wiki.net/images/f/f3/Withering_Presence_inventory_icon.png",
+       "iconSource": "PoE2 Wiki representative art; Whispers of the Damned icon not in verified set yet"
+      },
+      "iconSource": "Site gem icon set (real skill icon)"
+     },
+     {
+      "skill": "Sandblast",
+      "supports": [],
+      "notes": "Full version boss/map extra, base max 20, level as attributes allow. Armour break value physical build.",
+      "iconUrl": {
+       "iconUrl": "https://www.poe2wiki.net/images/4/46/Sandblast_inventory_icon.png",
+       "iconSource": "PoE2 Wiki file: Sandblast inventory icon.png"
+      },
+      "iconSource": "Site gem icon set (real skill icon)"
      },
      {
       "skill": "Infernal Cry",
@@ -22742,52 +22739,111 @@
        "Echoing Cry",
        "Tireless"
       ],
-      "notes": "OPTIONAL BOSS layer only, NOT part of simple 2-button loop, no Spirit reserve. Weapon Set III (Pinpoint) if Manifold taken, else Weapon Set I. Press before Engage+Eviscerate on bosses for Rage + damage as extra Fire; recast when empowered attacks end. Supports from full guides (Definitiv/WGE): Raging Cry, Echoing Cry, Tireless. Do not socket Brutality on Eviscerate with this — it would nullify Infernal Cry fire and Sisters elemental.",
-      "iconUrl": "https://www.poe2wiki.net/images/5/56/Infernal_Cry_inventory_icon.png",
-      "iconSource": "PoE2 Wiki file: Infernal Cry inventory icon.png"
+      "notes": "Full version boss extra before Engage, base max 20 practical 19, Rage + extra Fire.",
+      "iconUrl": {
+       "iconUrl": "https://www.poe2wiki.net/images/5/56/Infernal_Cry_inventory_icon.png",
+       "iconSource": "PoE2 Wiki file: Infernal Cry inventory icon.png"
+      },
+      "iconSource": "Site gem icon set (real skill icon)"
+     },
+     {
+      "skill": "Slicing Winds",
+      "supports": [],
+      "notes": "Full version movement/damage extra, base max 20 practical 19, level as attributes allow."
+     },
+     {
+      "skill": "Rending Dash",
+      "supports": [],
+      "notes": "Panic/movement/cull, base max 20 practical 19, Frenzy on kill, Blood Loss consume leech. Not Engage replacement on boss.",
+      "iconUrl": {
+       "iconUrl": "https://www.poe2wiki.net/images/4/4f/Rending_Dash_inventory_icon.png",
+       "iconSource": "PoE2 Wiki file: Rending Dash inventory icon.png"
+      },
+      "iconSource": "Site gem icon set (real skill icon)"
+     },
+     {
+      "skill": "Herald of Blood",
+      "supports": [
+       "Magnified Area II",
+       "Brutality II",
+       "Heft"
+      ],
+      "notes": "AURA 30 Spirit ON once, all weapon sets. Explosion physical. Base max 20, level late by attributes.",
+      "iconUrl": {
+       "iconUrl": "https://www.poe2wiki.net/images/7/73/Herald_of_Blood_inventory_icon.png",
+       "iconSource": "PoE2 Wiki file: Herald of Blood inventory icon.png"
+      },
+      "iconSource": "Site gem icon set (real skill icon)"
+     },
+     {
+      "skill": "War Banner",
+      "supports": [
+       "Prolonged Duration II",
+       "Magnified Area II"
+      ],
+      "notes": "30 Spirit reserve ON, press rares/boss at full Glory. Base max 20 character 90 Strength/Dexterity 86, level late.",
+      "iconUrl": {
+       "iconUrl": "https://www.poe2wiki.net/images/9/91/War_Banner_inventory_icon.png",
+       "iconSource": "PoE2 Wiki file: War Banner inventory icon.png"
+      },
+      "iconSource": "Site gem icon set (real skill icon)"
+     },
+     {
+      "skill": "Wind Dancer",
+      "supports": [],
+      "notes": "AURA 30 Spirit map tanky ON once, evasion stages/knockback. Base max 20 Dexterity 157, keep lower if Dexterity short. Total aura 90/100.",
+      "iconUrl": {
+       "iconUrl": "https://www.poe2wiki.net/images/d/df/Wind_Dancer_inventory_icon.png",
+       "iconSource": "PoE2 Wiki file: Wind Dancer inventory icon.png"
+      },
+      "iconSource": "Site gem icon set (real skill icon)"
+     },
+     {
+      "skill": "Attrition",
+      "supports": [],
+      "notes": "BOSS SWAP for Wind Dancer, 30 Spirit, no supports. Long boss damage ramp/Culling. Do not run with Wind Dancer, Spirit would exceed.",
+      "iconUrl": {
+       "iconUrl": "https://www.poe2wiki.net/images/9/91/Attrition_inventory_icon.png",
+       "iconSource": "PoE2 Wiki file: Attrition inventory icon.png"
+      },
+      "iconSource": "Site gem icon set (real skill icon)"
      },
      {
       "skill": "Blood of the Arena",
       "supports": [],
-      "notes": "GRANTED by ascendancy Formative Years -> Pit Fighter. Not a gem: no socket, no supports, no Spirit, no button. Physical hits cause Blood Loss, kills leech Life — pays Blood Price Life costs. Listed so the skill list is complete; do not try to cut or socket it."
+      "notes": "Granted ascendancy, no gem/button/Spirit. Blood Loss + kill leech pays Blood Price."
      }
     ],
     "keyUniques": [
-     "Greentusk x2 (Weapon Set II Engage, both hands, required level 10, Strength 11, Dexterity 15) — keeper, core",
-     "Blood Price helmet (owned, required level 51, Strength 73) — keeper now: Blood Magic, +180 to +220 maximum Life, attacks gain added Physical Damage equal to Life Cost; no resistances, fix resistances elsewhere. Replace only after Atalui's Bloodletting",
-     "No other required unique now — rare physical two-handed sword and rare Life/Armour/resistance gear carry the build; second sword + Giant's Blood endgame, Pragmatism / Pale Sovereign's Demand luxury last",
-     "Oro's Sacrifice belongs to the separate fire page, not this physical version"
+     "Blood Price helmet owned required level 51 — keeper, Blood Magic, +220 Life owned copy.",
+     "Greentusk x2 required level 10 — keeper Engage set.",
+     "Entropy Grip gloves +2 Melee Skills owned — keeper until beaten on all lines.",
+     "Morior Invictus required level 65 endgame body — Life per socket, global defences, attributes/resistances, 4.4-5.9 Divine Dec 28 stale.",
+     "STOP: Kaom's Heart (Jack does not like it), Benevolence main-hand, +4 Greatsword 17 Divine now."
     ],
     "leveling": [
-     "Jack conversion first (he is not levelling from 1): recorded level 50 Cyclone Master at Arms, Dec 21 — verify current level, then follow the Stage 1 checklist on this page. No reroll.",
-     "Eviscerate unlocks at required level 41 (Uncut Skill Gem level 11, Strength 41, Dexterity 41 on the damage set); Jack is already past it.",
-     "Engage gem: level 1-7 = 1 Frenzy Charge per hit, 8-15 = 2, 16 = 3. Level Engage to 16 as first gem priority, then stop — higher only costs mana.",
-     "Weapon sets: Eviscerate locked to weapon set 1 (best rare two-handed sword); Engage locked to the Greentusk set (Greentusk off hand mandatory, second Greentusk main hand). Lock both in the Skills panel so the swap is automatic.",
-     "Spirit: Herald of Blood passive always on (30 Spirit). Attrition passive only if total Spirit already fits both (60 reserved); drop Attrition first if short.",
-     "Fresh-character note: before level 41 there is no Eviscerate, so a brand-new Duelist levels with other sword skills and swaps at 41 — that path is not Jack's conversion and its skills are not part of this build."
+     "Jack level 70 rework, no reroll: ascendancy Vaal Artefacts first, Unwavering Stance, Dastard Armour, Heavy Belt + Stone Charm, resistances capped.",
+     "Engage gem level 16 STOP, Eviscerate quality 20% first then base gem 20.",
+     "Second sword budget +3 Melee Skills at level 73 Greatsword, skip +4 about 17 Divine now.",
+     "Morior Invictus endgame after pack/boss/stun test passes."
     ],
     "mappingTips": [
-     "Pass checkpoint: one Engage + one Eviscerate per normal pack. Three cycles on a normal pack means sword Physical Damage is too low — upgrade the sword before anything else.",
-     "Do not press Engage again while Eviscerate is still chaining; it cuts the chain short. Wait for the chain to end, then Engage the next pack.",
-     "Below Engage gem level 16, press Engage twice before Eviscerate; reaching gem level 16 is the first gem priority.",
-     "Mana checkpoint: after five packs in a row mana must not be empty; if it is, buy Leech of Physical Attack Damage as Mana on gloves or ring.",
-     "GPU checkpoint on the first map: note temperature and frame rate during long chains on the GTX 1660 SUPER before any large spend."
+     "PASS: Life 2,400 minimum, 2,700 good; resistances 75/75/75; Chaos Resistance 30%; normal pack one Engage + one Eviscerate; rare 1-2 cycles.",
+     "Stun test: small hits do not interrupt Engage/Eviscerate, sprint into pack no instant knockdown. Keep Stone Charm + Heavy Belt.",
+     "Do not buy Kaom's Heart, Benevolence main-hand/second copy, +4 Melee Greatsword about 17 Divine now, Atalui expensive, mana leech ring, 5 Divine stun belt, Knight/Sunder/Cyclone gear."
     ],
     "passivePriorities": [
-     "Take in order: Guts and Glory, Armed to the Teeth, Unwavering Stance (4 points via 3 attribute nodes — Cannot be Light Stunned, sprint hits only 35% Heavy Stun buildup; downside sprint speed bonus halved), Overwhelm, Singular Purpose, Combat Prowess, Blood Rush, For Battle, Cruel Methods + jewel socket beside it",
-     "Stun fix (Jack level 70, Giant's Blood taken): Unwavering Stance is already in the leveling path above — Light Stun immunity stops Engage/Eviscerate interrupts. Still keep Stone Charm, Heavy Belt implicit, Life 2,200+; Heavy Stun/knockback from boss slams still needs Dodge Roll.",
-     "Sisters trio (no Brutality support socketed): Solaris' Wrath + Lunaris' Despair + Viridi's Will + Aspect of the Sisters = 45% of damage as extra elemental damage on every Eviscerate; refund the small connecting nodes after Aspect",
-     "Defence: Tempered Defences, Prism Guard, Blade Catcher, Polished Iron, Beef for Strength; armour is the defence plan, do not split into evasion or block (no shield = block nodes are dead)",
-     "Weapon Set I points: Overwhelm, Singular Purpose, Combat Prowess, For Battle, Heavy Blade. Weapon Set II (Engage) points: Full Counter, Mass Hysteria, Reverberating Parry, For Justice — Parried duration and attack speed only, no damage notables",
-     "Giant's Blood LAST and only with a second two-handed sword already owned plus attributes solved (Claymore alone jumps to 177 Strength / 126 Dexterity before discounts) — never at level 51 with one sword",
-     "Attributes: level 51 target about 65 Strength / 55 Dexterity, level 65 about 70 / 70, endgame single sword about 95-115 Strength / 90 Dexterity; Dexterity only as needed, rest Strength for Life"
+     "Take in order: Guts and Glory, Armed to the Teeth, Unwavering Stance (4 points via attribute nodes), Life/Armour/Stun Threshold/resistances/Strength, Combat Prowess, Blood Rush, For Battle, Cruel Methods + jewel socket beside it.",
+     "Giant's Blood keep only with second two-handed sword equipped and attributes pass with Manifold Master + Vaal Artefacts; triples requirements, halves Life from Strength.",
+     "Jewel socket beside Cruel Methods after core: melee or sword damage 8-12%, increased Attack Speed 2-4%, Critical Damage Bonus 12-18%, maximum Life or resistance — minimum three useful modifiers.",
+     "Then Attack/Melee/Sword damage, Area of Effect, Frenzy Charge, Rage. Avoid evasion/block split and mana nodes with Blood Price."
     ],
     "rotation": [
-     "Normal pack: Engage once, Eviscerate once. Repeat. That is the whole rotation.",
-     "Rare enemy: Engage, Eviscerate, repeat; dodge roll the slam between cycles.",
-     "Boss simple: Engage, Eviscerate, dodge telegraph, repeat; count cycles.",
-     "Boss optional layer: place War Banner at full Glory, Infernal Cry, then Engage -> Eviscerate. Only if Jack wants extra buttons on bosses.",
-     "Passive always ON: Herald of Blood, War Banner reserve, Attrition (90/100 Spirit). Blood of the Arena granted by ascendancy."
+     "Normal pack: Engage once (3 Frenzy Charges at gem 16), Eviscerate once. Rending Dash / Slicing Winds to next pack if safe.",
+     "Rare: War Banner at full Glory, Engage, Eviscerate; Sandblast/Infernal Cry if rare survives.",
+     "Boss: Whispers of the Damned -> Engage -> Eviscerate. Sandblast / Infernal Cry between cycles, dodge telegraph, count cycles and flask use.",
+     "Aura map tanky ON: Herald of Blood 30 + War Banner 30 + Wind Dancer 30 = 90/100 Spirit. Boss safe: swap Wind Dancer to Attrition 30 for damage.",
+     "Stop Sprinting into packs: Engage in, Unwavering Stance stops Light Stun interrupt, Heavy Stun/boss slam still dodge."
     ],
     "sources": [
      {
@@ -22811,191 +22867,165 @@
       "url": "https://pathofexile2.com/community/post/24252"
      }
     ],
-    "verification": "Re-audited 2026-12-28 patch 1.0.1: poe.ninja Master at Arms 22.7% ladder Dec 26, 81% Eviscerate, Greentusk 83-87%; Definitiv Mobalytics Dec 27; Sloopist 2-Button Dec 16; carn Maxroll; WGE/Metaroad 1.0.1; poe2db/Mobalytics database bases and modifier tiers. Blood Price best helmet now, Sisters trio valid only without Brutality, block notables dead without shield, Giant's Blood endgame only. Minimum gear numbers derived shopping floors, no live price claimed.",
+    "verification": "No-Kaom rework 2026-12-29: Definitiv Dec 27, Flash Step Dec 28, poe.ninja Dec 19-25 snapshots, Morior price Dec 28 stale. Tree allocation reused 123/123 core 85 with Unwavering Stance, Giant's Blood, jewel socket beside Cruel Methods; ascendancy order changed to Vaal before Abundance.",
     "gemPickOrderBasis": "derived",
     "gemPickOrderConfidence": "medium",
     "gemPickOrderGaps": [
-     "Support pick order derived from the Dec 16 / Dec 21 2026 Mobalytics links; no single published pick order.",
-     "Momentum is a test slot: if clear feels identical without it, replace it with the next damage support the tooltip allows.",
-     "Charge Profusion II exact uncut tier not asserted — check the uncut support menu before cutting; tier I until then."
+     "Momentum teleport interaction test A/B.",
+     "Whispers/Sandblast/Infernal/Slicing/Rending exact support links check in-game menu before cutting expensive tiers."
     ],
     "gemPickOrder": [
      {
       "order": 1,
-      "when": "Jack conversion · Uncut Skill Gem level 11",
+      "when": "No-Kaom rework level 70",
       "gemType": "skill",
       "pick": "Eviscerate",
-      "why": "BUTTON 2, main damage. Required level 41, Strength 41, Dexterity 41 on damage set. Lock weapon set 1 only."
+      "why": "Quality 20%, base max 20",
+      "forSkill": "Eviscerate"
      },
      {
       "order": 2,
-      "when": "Already owned / cut early",
+      "when": "No-Kaom rework level 70",
       "gemType": "skill",
       "pick": "Engage",
-      "why": "BUTTON 1, Frenzy Charge generator. Lock Greentusk set only. Level to gem 16 first priority, then stop."
+      "why": "STOP 16, 3 charges",
+      "forSkill": "Engage"
      },
      {
       "order": 3,
-      "when": "At swap · Uncut Support level 2, area 16+",
+      "when": "No-Kaom rework level 70",
       "gemType": "support",
       "pick": "Heightened Charges",
-      "why": "First Eviscerate support: more value from every Frenzy Charge spent.",
+      "why": "Tier 2",
       "forSkill": "Eviscerate"
      },
      {
       "order": 4,
-      "when": "At swap · Uncut Support level 1",
+      "when": "No-Kaom rework level 70",
       "gemType": "support",
       "pick": "Vampirism",
-      "why": "Life leech sustain while teleporting through packs.",
+      "why": "Tier 1 leech",
       "forSkill": "Eviscerate"
      },
      {
       "order": 5,
-      "when": "At swap · test slot",
+      "when": "No-Kaom rework level 70",
       "gemType": "support",
-      "pick": "Momentum",
-      "why": "Guides include it; value on a teleporting strike is uncertain — test with/without, swap if identical.",
+      "pick": "Heavy Swing",
+      "why": "Tier 4",
       "forSkill": "Eviscerate"
      },
      {
       "order": 6,
-      "when": "Area 45+ · tier 4",
+      "when": "No-Kaom rework level 70",
       "gemType": "support",
-      "pick": "Heavy Swing",
-      "why": "Next Eviscerate damage support when its tier unlocks.",
+      "pick": "Close Combat II",
+      "why": "Tier 5",
       "forSkill": "Eviscerate"
      },
      {
       "order": 7,
-      "when": "Area 55+ · tier 5",
+      "when": "No-Kaom rework level 70",
       "gemType": "support",
-      "pick": "Close Combat II",
-      "why": "Final Eviscerate support; use tier I Close Combat until tier II is available.",
+      "pick": "Momentum",
+      "why": "Tier 2 TEST",
       "forSkill": "Eviscerate"
      },
      {
       "order": 8,
-      "when": "Area 45+ · tier 4",
-      "gemType": "support",
-      "pick": "Rapid Attacks II",
-      "why": "Faster Engage hit so the cycle starts sooner; tier I until then.",
-      "forSkill": "Engage"
+      "when": "No-Kaom rework level 70",
+      "gemType": "spirit",
+      "pick": "Herald of Blood",
+      "why": "30 Spirit aura",
+      "forSkill": "Herald of Blood"
      },
      {
       "order": 9,
-      "when": "As tier allows · check menu",
-      "gemType": "support",
-      "pick": "Charge Profusion II",
-      "why": "Extra Frenzy Charges from Engage; tier I until the tier II cut shows in the menu.",
-      "forSkill": "Engage"
+      "when": "No-Kaom rework level 70",
+      "gemType": "spirit",
+      "pick": "War Banner",
+      "why": "30 Spirit, boss press",
+      "forSkill": "War Banner"
      },
      {
       "order": 10,
-      "when": "Area 55+ · tier 5",
-      "gemType": "support",
-      "pick": "Ancestral Call II",
-      "why": "Engage strikes additional nearby enemies; tier I until then.",
-      "forSkill": "Engage"
+      "when": "No-Kaom rework level 70",
+      "gemType": "spirit",
+      "pick": "Wind Dancer",
+      "why": "30 Spirit map tanky, total 90/100",
+      "forSkill": "Wind Dancer"
      },
      {
       "order": 11,
-      "when": "Every higher uncut skill gem",
-      "gemType": "skill",
-      "pick": "Level Eviscerate first; Engage stops at gem level 16",
-      "why": "Gems do not level from combat. Engage past 16 only raises mana cost."
+      "when": "No-Kaom rework level 70",
+      "gemType": "spirit",
+      "pick": "Attrition",
+      "why": "Boss swap for Wind Dancer",
+      "forSkill": "Attrition"
      },
      {
       "order": 12,
-      "when": "Area 25+",
-      "gemType": "jeweller",
-      "pick": "Lesser Jeweller's Orb → 3rd support socket",
-      "why": "Eviscerate link first.",
-      "forSkill": "Eviscerate"
+      "when": "No-Kaom rework level 70",
+      "gemType": "skill",
+      "pick": "Whispers of the Damned",
+      "why": "Boss 15-17",
+      "forSkill": "Whispers of the Damned"
      },
      {
       "order": 13,
-      "when": "Area 45+",
-      "gemType": "jeweller",
-      "pick": "Greater Jeweller's Orb → 4th support socket",
-      "why": "Eviscerate link again (Heavy Swing slot).",
-      "forSkill": "Eviscerate"
+      "when": "No-Kaom rework level 70",
+      "gemType": "skill",
+      "pick": "Sandblast",
+      "why": "Full version",
+      "forSkill": "Sandblast"
      },
      {
       "order": 14,
-      "when": "Area 65+",
-      "gemType": "jeweller",
-      "pick": "Perfect Jeweller's Orb → 5th support socket",
-      "why": "Finish the Eviscerate link (Close Combat II slot).",
-      "forSkill": "Eviscerate"
+      "when": "No-Kaom rework level 70",
+      "gemType": "skill",
+      "pick": "Infernal Cry",
+      "why": "Full version boss",
+      "forSkill": "Infernal Cry"
      },
      {
       "order": 15,
-      "when": "Spirit 100 complete setup",
-      "gemType": "spirit",
-      "pick": "Herald of Blood",
-      "why": "ON always, 30 Spirit. Supports Magnified Area II + Brutality II + Heft."
+      "when": "No-Kaom rework level 70",
+      "gemType": "skill",
+      "pick": "Slicing Winds",
+      "why": "Full version",
+      "forSkill": "Slicing Winds"
      },
      {
       "order": 16,
-      "when": "Spirit 100 complete setup",
-      "gemType": "support",
-      "pick": "Magnified Area II",
-      "why": "For Herald of Blood, tier 3 item level 33. Second copy later for War Banner allowed.",
-      "forSkill": "Herald of Blood"
+      "when": "No-Kaom rework level 70",
+      "gemType": "skill",
+      "pick": "Rending Dash",
+      "why": "Panic/movement",
+      "forSkill": "Rending Dash"
      },
      {
       "order": 17,
-      "when": "Spirit 100 complete setup",
-      "gemType": "support",
-      "pick": "Brutality II",
-      "why": "For Herald of Blood ONLY, tier 2 item level 16. Never on Eviscerate (Sisters).",
-      "forSkill": "Herald of Blood"
+      "when": "No-Kaom rework level 70",
+      "gemType": "jeweller",
+      "pick": "Lesser Jeweller's Orb",
+      "why": "3rd support socket Eviscerate",
+      "forSkill": "Lesser Jeweller's Orb"
      },
      {
       "order": 18,
-      "when": "Spirit 100 complete setup",
-      "gemType": "support",
-      "pick": "Heft",
-      "why": "For Herald of Blood, tier 5 item level 55, last Herald support.",
-      "forSkill": "Herald of Blood"
+      "when": "No-Kaom rework level 70",
+      "gemType": "jeweller",
+      "pick": "Greater Jeweller's Orb",
+      "why": "4th support socket",
+      "forSkill": "Greater Jeweller's Orb"
      },
      {
       "order": 19,
-      "when": "Spirit 100 complete setup",
-      "gemType": "spirit",
-      "pick": "War Banner",
-      "why": "ON reserve 30 Spirit, optional boss press at full Glory."
-     },
-     {
-      "order": 20,
-      "when": "Spirit 100 complete setup",
-      "gemType": "support",
-      "pick": "Prolonged Duration II",
-      "why": "For War Banner, tier 3 item level 33.",
-      "forSkill": "War Banner"
-     },
-     {
-      "order": 21,
-      "when": "Spirit 100 complete setup",
-      "gemType": "support",
-      "pick": "Magnified Area II (2nd copy)",
-      "why": "For War Banner, tier 3. Ordinary support reuse across skills allowed.",
-      "forSkill": "War Banner"
-     },
-     {
-      "order": 22,
-      "when": "Spirit 100 complete setup",
-      "gemType": "spirit",
-      "pick": "Attrition",
-      "why": "ON always, 30 Spirit, NO supports. Total Spirit 90/100, 10 left."
-     },
-     {
-      "order": 23,
-      "when": "Spirit 100 complete setup",
-      "gemType": "skill",
-      "pick": "Infernal Cry (optional boss)",
-      "why": "Weapon Set III, supports Raging Cry + Echoing Cry + Tireless. Skip for simple loop."
+      "when": "No-Kaom rework level 70",
+      "gemType": "jeweller",
+      "pick": "Perfect Jeweller's Orb",
+      "why": "5th support socket",
+      "forSkill": "Perfect Jeweller's Orb"
      }
     ],
     "treeAllocation": {
@@ -23366,14 +23396,14 @@
        "name": "Giant's Blood",
        "id": 32349,
        "role": "optional",
-       "why": "Giant's Blood: second two-handed sword, endgame only with sword owned and attributes solved",
+       "why": "Giant's Blood only second two-hand sword equipped and attributes pass with Vaal Artefacts; triples requirements, halves Life from Strength.",
        "note": "Endgame only: tripled martial-weapon attribute requirements, halves Life from Strength. Do not allocate at level 51 with one sword."
       },
       {
        "name": "[Jewel] Socket",
        "id": 2491,
        "role": "core",
-       "why": "Jewel socket beside Cruel Methods: Ruby/Emerald now, Heart of the Well endgame"
+       "why": "Jewel socket beside Cruel Methods: melee/sword damage 8-12%, Attack Speed 2-4%, Critical Damage Bonus 12-18%, Life/resistance, minimum three useful modifiers."
       }
      ],
      "ascendancyTargets": [
@@ -23400,7 +23430,7 @@
      ],
      "basis": "derived-from-priorities",
      "confidence": "medium",
-     "source": "Re-audited 2026-12-28: meta notables (Sisters trio, Blood Rush, For Battle, Cruel Methods + jewel) auto-pathed on GGG tree; Unwavering Stance added 2026-12-28 (4 pts via 54811/57703/16845 attribute nodes, Light on your Feet branch refunded) for Light Stun immunity; dead block notables removed, Giant's Blood optional endgame. Not an author exact tree. Weapon-set points listed in passivePriorities, not modelled in planner v1.",
+     "source": "No-Kaom rework 2026-12-29: Unwavering Stance, Giant Blood second sword, Cruel Methods jewel socket, Vaal before Abundance.",
      "points": 123,
      "ascendancyPoints": 8,
      "stages": {
@@ -23751,172 +23781,192 @@
       ]
      },
      "gaps": [
-      "Derived tree, not author-exact; weapon-set points (30 per set) listed in text, not allocated in planner v1",
-      "Giant's Blood optional endgame only, second sword + attributes first; block nodes removed, no shield",
-      "Unwavering Stance: Cannot be Light Stunned, sprint hits cause 35% Heavy Stun buildup instead of instant knockdown; downside Movement Speed bonus from Sprinting is halved. Heavy Stun/knockback still possible."
+      "Tree allocation derived/reused, not author-exact.",
+      "Jewel beside Cruel Methods after core, three useful modifiers."
      ],
-     "attributeNote": "Level 51 about 65 Strength / 55 Dexterity, level 65 about 70 / 70, endgame single sword 95-115 Strength / 90 Dexterity. Giant's Blood Claymore needs 177 Strength / 126 Dexterity before Manifold and Vaal discounts.",
-     "note": "123/123 passive, core 85, ascendancy 8/8 Master at Arms (Manifold Master taken). Unwavering Stance in leveling path (Light Stun immunity). Engage Weapon Set II, Eviscerate Weapon Set I."
+     "attributeNote": "Vaal Artefacts + Manifold Master attribute reduction required for Giant's Blood second sword. Verify Strength/Dexterity tooltip before buys; 149 Dexterity requirement means Vaal not active.",
+     "note": "123/123 passive, core 85, Master at Arms. No-Kaom rework: Unwavering Stance, Giant's Blood second sword, jewel socket beside Cruel Methods. Ascendancy order Blood Arena -> Manifold -> Traditions Vaal now -> Defensive Abundance final."
     },
     "skillBar": {
      "basis": "suggested",
-     "note": "SUGGESTED keybinds, not official, rebind freely. Main loop exactly TWO buttons Engage+Eviscerate. War Banner/Infernal Cry optional boss keys only; Herald of Blood/Attrition passive toggles ON once, Blood of the Arena granted no button.",
+     "note": "SUGGESTED keybinds, not official, rebind freely. Full buttons, forget 2-button limit. Aura Herald/War/Wind ON once 90/100 Spirit, Attrition boss swap for Wind Dancer.",
      "slots": [
-      {
-       "key": "LMB",
-       "skill": "Move",
-       "use": "Movement / interact only.",
-       "stage": "Always"
-      },
       {
        "key": "Q",
        "skill": "Engage",
-       "use": "BUTTON 1 — hit one enemy, fill Frenzy Charges (Greentusk set, automatic swap).",
-       "stage": "Every pack / rare / boss"
+       "use": "Fill 3 Frenzy Charges Greentusk set",
+       "stage": "Every pack/boss"
       },
       {
        "key": "RMB",
        "skill": "Eviscerate",
-       "use": "BUTTON 2 — spend all Frenzy Charges, teleport strike chain (damage set, automatic swap).",
-       "stage": "Every pack / rare / boss"
+       "use": "Spend charges two physical swords",
+       "stage": "Every pack/boss"
+      },
+      {
+       "key": "E",
+       "skill": "War Banner",
+       "use": "Place rares/boss full Glory",
+       "stage": "Rare/boss"
+      },
+      {
+       "key": "R",
+       "skill": "Whispers of the Damned",
+       "use": "Before Engage boss",
+       "stage": "Boss"
+      },
+      {
+       "key": "T",
+       "skill": "Sandblast",
+       "use": "Boss/map extra",
+       "stage": "Full version"
+      },
+      {
+       "key": "F",
+       "skill": "Infernal Cry",
+       "use": "Before Engage boss",
+       "stage": "Boss"
+      },
+      {
+       "key": "Mouse side",
+       "skill": "Rending Dash",
+       "use": "Panic/movement/cull",
+       "stage": "Emergency"
       },
       {
        "key": "Space",
        "skill": "Dodge Roll",
-       "use": "Escape telegraphs; also ends a chain that runs too long.",
+       "use": "Telegraph escape",
        "stage": "Defence"
       },
       {
-       "key": "E",
-       "skill": "War Banner (optional boss)",
-       "use": "Place at boss feet only at full Glory. Never on packs.",
-       "stage": "Boss optional"
-      },
-      {
-       "key": "Q2 / mouse side",
-       "skill": "Infernal Cry (optional boss)",
-       "use": "Before Engage on bosses only. Skip entirely for simple version.",
-       "stage": "Boss optional"
-      },
-      {
-       "key": "E",
-       "skill": "War Banner (optional boss)",
-       "use": "Place at boss feet only at full Glory. Never on packs.",
-       "stage": "Boss optional"
-      },
-      {
-       "key": "Q2 / mouse side",
-       "skill": "Infernal Cry (optional boss)",
-       "use": "Before Engage on bosses only. Skip entirely for simple version.",
-       "stage": "Boss optional"
-      },
-      {
-       "key": "E",
-       "skill": "War Banner (optional boss)",
-       "use": "Place at boss feet only at full Glory. Never on packs.",
-       "stage": "Boss optional"
-      },
-      {
-       "key": "Q2 / mouse side",
-       "skill": "Infernal Cry (optional boss)",
-       "use": "Before Engage on bosses only. Skip entirely for simple version.",
-       "stage": "Boss optional"
-      },
-      {
-       "key": "E",
-       "skill": "War Banner (optional boss)",
-       "use": "Place at boss feet only at full Glory. Never on packs.",
-       "stage": "Boss optional"
-      },
-      {
-       "key": "Q2 / mouse side",
-       "skill": "Infernal Cry (optional boss)",
-       "use": "Before Engage on bosses only. Skip entirely for simple version.",
-       "stage": "Boss optional"
-      },
-      {
        "key": "—",
-       "skill": "Herald of Blood / Attrition / Blood of the Arena",
-       "use": "Herald+Attrition passive Spirit ON once (War Banner reserve also ON). Blood of the Arena granted ascendancy, no gem/button. Spirit 90/100.",
-       "stage": "Passive only"
+       "skill": "Herald of Blood / Wind Dancer / Blood of the Arena",
+       "use": "Passive ON, Attrition boss swap Wind Dancer",
+       "stage": "Passive"
       }
      ],
      "rotation": [
-      "Normal pack: Engage once, Eviscerate once. Repeat. That is the whole rotation.",
-      "Rare enemy: Engage, Eviscerate, repeat; dodge roll the slam between cycles.",
-      "Boss simple: Engage, Eviscerate, dodge telegraph, repeat; count cycles.",
-      "Boss optional layer: place War Banner at full Glory, Infernal Cry, then Engage -> Eviscerate. Only if Jack wants extra buttons on bosses.",
-      "Passive always ON: Herald of Blood, War Banner reserve, Attrition (90/100 Spirit). Blood of the Arena granted by ascendancy."
+      "Normal pack: Engage once (3 Frenzy Charges at gem 16), Eviscerate once. Rending Dash / Slicing Winds to next pack if safe.",
+      "Rare: War Banner at full Glory, Engage, Eviscerate; Sandblast/Infernal Cry if rare survives.",
+      "Boss: Whispers of the Damned -> Engage -> Eviscerate. Sandblast / Infernal Cry between cycles, dodge telegraph, count cycles and flask use.",
+      "Aura map tanky ON: Herald of Blood 30 + War Banner 30 + Wind Dancer 30 = 90/100 Spirit. Boss safe: swap Wind Dancer to Attrition 30 for damage.",
+      "Stop Sprinting into packs: Engage in, Unwavering Stance stops Light Stun interrupt, Heavy Stun/boss slam still dodge."
      ]
     },
     "gemLevelGuide": [
      {
-      "skill": "Engage",
-      "priority": "1 — first, to 16 only",
-      "action": "Level to gem level 16, then stop",
-      "target": "16 (never higher)",
-      "requirement": "Check tooltip each level; do not level past your Strength/Dexterity",
-      "quality": "Low — after Eviscerate",
-      "why": "Gem level 16 = 3 Frenzy Charges in one Engage hit; below 16 press Engage twice. Past 16 only mana cost rises."
-     },
-     {
       "skill": "Eviscerate",
-      "priority": "2 — highest after Engage 16",
-      "action": "Level up with every higher uncut gem",
-      "target": "20 (as requirements allow)",
-      "requirement": "Required level 41, Strength 41, Dexterity 41 at gem level 11; requirements rise each level — check tooltip",
-      "quality": "High — main skill to 20% first",
-      "why": "Main damage. Consumes all Frenzy Charges, 3 strikes per charge, kills extend chain. Lock weapon set 1."
+      "priority": "1 — quality then level",
+      "action": "Quality 20% first, base gem to max 20",
+      "target": "Base 20, quality 20%",
+      "requirement": "Base 20: character 90, Strength 86, Dexterity 86",
+      "quality": "20% = 4 strikes per Frenzy Charge",
+      "why": "Main damage. Supports Heightened Charges tier2, Close Combat II tier5, Heavy Swing tier4, Momentum tier2 TEST, Vampirism tier1."
      },
      {
-      "skill": "Herald of Blood",
-      "priority": "Low",
-      "action": "Level late, only if attributes allow",
-      "target": "As high as requirements allow",
-      "requirement": "30 Spirit reserved while on",
+      "skill": "Engage",
+      "priority": "2 — STOP 16",
+      "action": "Level to 16 then stop",
+      "target": "16 STOP",
+      "requirement": "Gem 16: character 66, Strength 64, Dexterity 64",
       "quality": "Low",
-      "why": "Passive 30 Spirit + Magnified Area II/Brutality II/Heft. Never let requirements turn it off."
+      "why": "3 Frenzy Charges one hit with Greentusk."
      },
      {
-      "skill": "War Banner",
-      "priority": "Optional",
-      "action": "Level late if used",
-      "target": "As requirements allow",
-      "requirement": "Check tooltip; never let requirements turn Spirit buffs off",
-      "quality": "Low",
-      "why": "30 Spirit reserve; level as attributes allow, banner aura scales. Optional boss press only."
+      "skill": "Whispers of the Damned",
+      "priority": "Boss",
+      "action": "Practical 15-17, max 20 late",
+      "target": "15-17 practical, 20 max",
+      "requirement": "Gem 20 Dexterity/Intelligence 86",
+      "quality": "Later",
+      "why": "Boss damage per press before Engage."
      },
      {
-      "skill": "Attrition",
-      "priority": "Passive",
-      "action": "Keep ON, no supports",
-      "target": "As high as requirements allow",
-      "requirement": "30 Spirit reserved while on; drop first if Spirit short",
-      "quality": "Low",
-      "why": "Passive 30 Spirit, no supports. Spirit total 90/100 with Herald+War Banner."
+      "skill": "Sandblast",
+      "priority": "Full version extra",
+      "action": "Level as attributes allow, practical 19, max 20",
+      "target": "19 practical, 20 max",
+      "requirement": "Check tooltip attributes",
+      "quality": "Later",
+      "why": "Armour break boss/map."
      },
      {
       "skill": "Infernal Cry",
-      "priority": "Optional",
-      "action": "Level late if used",
-      "target": "As requirements allow",
-      "requirement": "Check tooltip; never let requirements turn Spirit buffs off",
-      "quality": "Low",
-      "why": "Optional boss only; level late, Weapon Set III. Skip for simple loop."
+      "priority": "Full version boss",
+      "action": "Practical 19, max 20",
+      "target": "19 practical, 20 max",
+      "requirement": "Check tooltip attributes",
+      "quality": "Later",
+      "why": "Rage + extra Fire before Engage."
+     },
+     {
+      "skill": "Slicing Winds",
+      "priority": "Full version extra",
+      "action": "Practical 19, max 20",
+      "target": "19 practical, 20 max",
+      "requirement": "Check tooltip attributes",
+      "quality": "Later",
+      "why": "Movement/damage extra."
+     },
+     {
+      "skill": "Rending Dash",
+      "priority": "Panic/movement",
+      "action": "Practical 19, max 20",
+      "target": "19 practical, 20 max",
+      "requirement": "Check tooltip attributes",
+      "quality": "Later",
+      "why": "Cull, Frenzy on kill, Blood Loss leech."
+     },
+     {
+      "skill": "Herald of Blood",
+      "priority": "Aura late",
+      "action": "Max 20, Spirit 30 every level, level by attributes",
+      "target": "20 max",
+      "requirement": "Spirit 30",
+      "quality": "Later",
+      "why": "Pack explosions physical."
+     },
+     {
+      "skill": "War Banner",
+      "priority": "Aura late",
+      "action": "Max 20, Spirit 30, press rares/boss full Glory",
+      "target": "20 max",
+      "requirement": "Gem 20 character 90 Strength/Dexterity 86, Spirit 30",
+      "quality": "Later",
+      "why": "25% more Attack Damage boss."
+     },
+     {
+      "skill": "Wind Dancer",
+      "priority": "Aura map tanky",
+      "action": "Max 20, keep lower if Dexterity short",
+      "target": "20 max practical by Dexterity",
+      "requirement": "Gem 20 Dexterity 157, Spirit 30",
+      "quality": "Later",
+      "why": "Evasion/knockback survival. Total aura 90/100."
+     },
+     {
+      "skill": "Attrition",
+      "priority": "Boss swap",
+      "action": "Swap in for Wind Dancer long boss, no supports",
+      "target": "20 max practical by attributes",
+      "requirement": "Spirit 30",
+      "quality": "Later",
+      "why": "Boss ramp/Culling, never with Wind Dancer together."
      },
      {
       "skill": "Blood of the Arena",
       "priority": "Granted",
-      "action": "Nothing to cut or level",
-      "target": "Ascendancy level",
-      "requirement": "Check tooltip; never let requirements turn Spirit buffs off",
-      "quality": "Low",
-      "why": "Granted ascendancy skill, no gem to level."
+      "action": "No gem to level",
+      "target": "Granted",
+      "requirement": "Pit Fighter ascendancy",
+      "quality": "n/a",
+      "why": "Blood Loss leech."
      }
     ],
-    "gemLevelNote": "Gems do not gain XP: level with a higher Uncut gem, max 20. Level + attribute requirement rises each level — never level past your Str/Dex/Int or the gem turns off. Quality: Gemcutter's Prism +5% each to 20%, main skill first, check tooltip bonus. Supports do not level — cut higher tiers (area 16/33/45/55).",
+    "gemLevelNote": "GEM MAX LEVEL DETAIL no-Kaom: Eviscerate quality 20% first, base max 20 character 90 Strength/Dexterity 86. Engage STOP 16. Whispers practical 15-17 max 20. Sandblast/Infernal Cry/Slicing Winds/Rending Dash practical 19 max 20. Aura Herald/War/Wind 30 Spirit each total 90/100, Wind Dancer Dexterity 157 at 20 keep lower, Attrition boss swap for Wind Dancer.",
     "gameplaySteps": {
-     "note": "Exact buttons — there are only two. Engage, then Eviscerate, for normal packs, rares and bosses. Weapon sets locked in the Skills panel: Eviscerate on weapon set 1 with the best rare two-handed sword, Engage on the Greentusk set (off hand mandatory, second Greentusk main hand); swaps are automatic. Herald of Blood passive always on, Attrition passive only if Spirit fits — neither is pressed. GPU moderate effect density, analysis unmeasured on GTX 1660 SUPER; checkpoint temperature and frame rate on the first map before large spends.",
+     "note": "NO KAOM full physical Eviscerate. Aura Herald of Blood + War Banner + Wind Dancer 90/100 Spirit map, Attrition boss swap. Vaal Artefacts first, Unwavering Stance, Dastard Armour, Life 2,400-2,700, resistances 75/75/75, Chaos 30%.",
      "play": [
       {
        "id": "pack",
@@ -23924,585 +23974,387 @@
        "tag": "Every pack",
        "skills": [
         "Engage",
-        "Eviscerate"
+        "Eviscerate",
+        "Herald of Blood"
        ],
        "steps": [
-        "Walk to the pack edge. Press Engage once on the first enemy: Greentusk makes Engage apply and consume Parried, Frenzy Charges fill (3 charges at Engage gem level 16; below gem level 16 press Engage twice).",
-        "Press Eviscerate once. It spends all Frenzy Charges and teleports enemy to enemy, 3 strikes per charge, each strike harder than the previous.",
-        "Kills during the chain add strikes (normal 1, magic 2, rare or unique 3) and grow the area, so the pack dies inside one chain — instant area kill, no damage-over-time spread needed.",
-        "Do not press Engage while the chain is still running; it cuts the chain short. Chain finished and enemies remain: Engage, Eviscerate again.",
-        "Chain too long or screen dangerous: dodge roll ends it early."
+        "Engage once Greentusk set, 3 Frenzy Charges at gem 16.",
+        "Eviscerate once two physical swords, Herald of Blood explosions finish pack.",
+        "Rending Dash/Slicing Winds next pack if safe. Do not Sprint into pack."
        ],
-       "rule": "PASS = one Engage + one Eviscerate per normal pack. Three cycles on a normal pack = sword Physical Damage too low, upgrade the sword first."
+       "rule": "PASS one Engage + one Eviscerate normal pack, rare 1-2 cycles, Life 2,400-2,700, resistances capped."
       },
       {
        "id": "rare",
-       "title": "Rare enemy — same two buttons",
+       "title": "Rare — War Banner, Engage, Eviscerate",
        "tag": "Rares",
        "skills": [
+        "War Banner",
         "Engage",
         "Eviscerate"
        ],
        "steps": [
-        "Engage into the rare (twice below Engage gem level 16), then Eviscerate through it and its pack.",
-        "Rare still alive after the chain: Engage, Eviscerate again. Dodge roll out of the rare slam between cycles.",
-        "Nothing extra to press: no buff, no mark, no cry. If rares take many cycles, check weapon-set lock, Engage gem level, then sword Physical Damage."
+        "Place War Banner at full Glory.",
+        "Engage, Eviscerate.",
+        "Sandblast/Infernal Cry if rare survives, dodge slam."
        ],
-       "rule": "Rares use the identical loop. Count cycles; gear upgrades shorten them, extra buttons are not added."
+       "rule": "Rare 1-2 cycles, no stun interrupt."
       },
       {
        "id": "boss",
-       "title": "Boss — same two buttons, count cycles",
+       "title": "Boss — Whispers, Engage, Eviscerate",
        "tag": "Bosses",
        "skills": [
+        "Whispers of the Damned",
+        "War Banner",
         "Engage",
         "Eviscerate"
        ],
        "steps": [
-        "Engage once on the boss (twice below Engage gem level 16) to fill Frenzy Charges — Eviscerate cannot start at zero charges.",
-        "Eviscerate: 3 charges = 9 teleport strikes around the boss.",
-        "Dodge roll the telegraph, then Engage, Eviscerate again. Repeat until dead and COUNT the cycles — write the number down.",
-        "Downside stated plainly: full-guide versions stack buffs before the burst and kill bosses in fewer cycles. This simple version accepts more cycles in exchange for zero rotation memory.",
-        "Cycles miserable: check weapon-set lock, Engage gem level 16, sword Physical Damage, mana — in that order — before changing the build."
+        "Attrition swap for Wind Dancer if boss safe/long.",
+        "Whispers of the Damned, War Banner full Glory, Engage, Eviscerate.",
+        "Sandblast/Infernal Cry between cycles, dodge telegraph, count cycles/flask/lowest Life."
        ],
-       "rule": "Boss = Engage, Eviscerate, dodge, repeat. The counted cycles are the checkpoint; sword upgrades are the fix, not extra skills."
+       "rule": "FAIL flask empty or Life steady fall: fix Life/resistances/tree before Morior/sword buys."
       }
      ]
     },
-    "stepByStepNote": "Jack conversion checklist, in order. Recorded character (Dec 21, VERIFY CURRENT before spending): level 50 Cyclone Master at Arms, Strength 123 / Dexterity 51 / Intelligence 32, maximum Life 1,167, Wake of Destruction, Hiltless, one Greentusk in weapon set 3 off hand, Explorer Armour, 103 total Spirit with Herald of Blood + Attrition running, elemental resistances 75/74/72 before the Blood Price swap, Entropy Grip gloves with Level of all Melee Skills +2. No reroll. Test before any passive refund or large buy.",
+    "stepByStepNote": "Jack level 70 no-Kaom rework checklist. Verify ascendancy points, Strength/Dexterity, Life, resistances before buys. Vaal Artefacts first, Dastard Armour, test, Morior endgame.",
     "stepByStepGuide": [
      {
-      "stage": "Stage 1 · Jack conversion checklist · recorded level 50 (verify current)",
-      "levels": "50 record",
-      "goal": "Engage + Eviscerate online on the existing Duelist, pack checkpoint passed, before any respec or large spend.",
-      "gear": [
-       "KEEP for the test (Dec 21 record, verify still owned/equipped): Hiltless or best owned two-handed sword on weapon set 1; the one owned Greentusk stays in the Engage set OFF HAND; Wake of Destruction, Explorer Armour and Entropy Grip gloves (+2 Level of all Melee Skills) stay on.",
-       "BUY ORDER 1: second Greentusk, cheapest copy, required level 10, Strength 11, Dexterity 15 — main hand of the Engage set. Rolls barely matter; check live trade, no price claimed current.",
-       "BUY ORDER 2 (only if pack checkpoint fails): rare Claymore two-handed sword, required level 51, increased Physical Damage at least 110%, increased Attack Speed at least 17%, sorted by Physical Damage per Second. Good: 130% increased Physical Damage, 20% increased Attack Speed.",
-       "BUY ORDER 3 (only if mana checkpoint fails): gloves or ring with Leech of Physical Attack Damage as Mana at least 5%, maximum Life at least +70, one elemental resistance at least +31%. Keep Entropy Grip if mana is fine — its +2 melee levels are valuable.",
-       "Resistances were 75/74/72 in the Dec 21 record before the Blood Price swap: recheck the sheet now; cap elemental resistances at 75% in maps before buying damage."
-      ],
-      "gems": [
-       "Cut Eviscerate with an Uncut Skill Gem level 11 (required level 41, Strength 41, Dexterity 41 on the damage set — recorded Strength 123 / Dexterity 51 covers it, verify). Lock Eviscerate to weapon set 1 ONLY in the Skills panel.",
-       "Engage: lock to the Greentusk set ONLY. Level Engage to gem level 16 first priority and STOP there (1 charge below gem 8, 2 at gem 8-15, 3 at gem 16).",
-       "Eviscerate supports in pick order: Heightened Charges (Uncut Support level 2, area 16+), Vampirism (Uncut Support level 1), Momentum (test slot — swap out if clear feels identical), Heavy Swing (tier 4, area 45+), Close Combat II (tier 5, area 55+; tier I until then).",
-       "Engage supports in pick order: Rapid Attacks II (tier 4, area 45+), Charge Profusion II (check exact tier in menu; tier I until available), Ancestral Call II (tier 5, area 55+).",
-       "REMOVE from the skill bar: every old Cyclone-era active key. Combat bar = Engage, Eviscerate, Dodge Roll, Move. Nothing else to press.",
-       "Herald of Blood stays passive always on (30 Spirit). Attrition stays only if it already fits total Spirit (recorded 103 with both running — verify); drop Attrition first if short. Do not add a 100-Spirit aura."
-      ],
-      "tree": [
-       "TEST BEFORE RESPEC: run the pack checkpoint on the current Cyclone tree first. Only refund Cyclone-only nodes after one Engage + one Eviscerate per normal pack passes.",
-       "Compare against the derived 123/123 allocation on this page (labelled derived, not an author exact tree); keep maximum Life, Armour/Evasion, sword Physical Damage and Frenzy Charge nodes.",
-       "Ascendancy check on screen: Manifold Master gives the third weapon set and free masteries — verify Jack has it; if his Greentusk set is set 3, Engage locks there. Verify Traditions of Combat variant name/effect (Karui Artefacts vs Vaal Artefacts) before allocating; do not refund ascendancy points just to match guide order."
-      ],
-      "ascendancy": "Master at Arms already (no reroll). Verify Manifold Master and current points on the ascendancy screen; Blood of the Arena leech for physical sustain.",
-      "campaign": "Already past Eviscerate unlock (41). Finish remaining trials as available; no campaign restart.",
-      "rotation": "Pack, rare and boss all identical: Engage once (twice below Engage gem level 16), Eviscerate once, dodge telegraphs, repeat.",
-      "extras": "Checkpoints, all four: (1) PACK pass = one Engage + one Eviscerate per normal pack; (2) BOSS = count Engage + Eviscerate cycles to kill, write it down; (3) MANA pass = mana not empty after five packs in a row, else buy mana leech; (4) GPU pass = temperature and frame rate noted during long chains on GTX 1660 SUPER.",
-      "buyOrder": "Second Greentusk first, sword only if pack checkpoint fails, mana leech only if mana checkpoint fails. No large spend before all checkpoints."
+      "stage": "Stage 1 · Level 70 rework fix",
+      "levels": "70",
+      "goal": "Vaal Artefacts, Unwavering Stance, Dastard Armour, Life/resistances test",
+      "steps": [
+       "Refund Defensive Styles if 6 points, take Traditions Vaal; final trial Abundance.",
+       "Allocate Unwavering Stance, Heavy Belt + Stone Charm, Dastard Armour Life/resistances.",
+       "Aura Herald/War/Wind 90/100, Engage 16, Eviscerate quality 20%.",
+       "Test Life 2,400-2,700, resistances 75/75/75, Chaos 30%, pack/boss/stun."
+      ]
      },
      {
-      "stage": "Stage 2 · Levels 51-65 · Maps entry",
-      "levels": "51-65",
-      "goal": "Claymore sword, Heavy Swing socketed, resistances capped, same two buttons.",
-      "gear": [
-       "Claymore rare two-handed sword, required level 51: increased Physical Damage at least 110%, increased Attack Speed at least 17%; good 130% and 20%.",
-       "Boots: increased Movement Speed at least 25%, maximum Life at least +70, one elemental resistance at least +31%.",
-       "Body armour: maximum Life at least +140, two elemental resistances at least +31%, increased Armour and Evasion at least 60%. Helmet: maximum Life at least +100 (150+ endgame), two elemental resistances at least +31%."
-      ],
-      "gems": [
-       "Add Heavy Swing (tier 4, area 45+) as the 4th Eviscerate support. Engage stays gem level 16. Herald of Blood passive; Attrition only if Spirit fits."
-      ],
-      "tree": [
-       "Maximum Life, Armour/Evasion, sword Physical Damage, Frenzy Charge generation. Refund remaining Cyclone-only nodes now the loop is proven.",
-       "Unwavering Stance allocated in leveling path (gold path on Passives tab): Cannot be Light Stunned; downside sprint speed bonus halved. If stun deaths continue, check Life/resistances/Stone Charm — Heavy Stun and knockback are not removed."
-      ],
-      "ascendancy": "Blood of the Arena leech, then Defensive Styles leech overflow when points allow.",
-      "campaign": "Maps: elemental resistances 75% on sheet after penalty, Chaos Resistance 30% or more target.",
-      "rotation": "Identical: Engage, Eviscerate. Rares and bosses same loop, count boss cycles each tier jump.",
-      "extras": "Checkpoint at each map tier jump: pack one cycle, boss cycles counted, mana after five packs, GPU temperature/frame rate, deaths.",
-      "buyOrder": "Sword, boots, Life/resistance armour and helmet, mana leech if checkpoint demands it."
+      "stage": "Stage 2 · Level 73 budget Greatsword",
+      "levels": "73",
+      "goal": "Second sword +3 Melee, attributes pass",
+      "steps": [
+       "Greatsword Physical Damage per Second 400/450, +3 Melee, Attack Speed local 15/17, Physical Damage 110%.",
+       "Skip +4 Greatsword about 17 Divine now.",
+       "Stellar amulet, rings, Veteran Sabatons Life/resistances."
+      ]
      },
      {
-      "stage": "Stage 3 · Levels 66-90 · Endgame, still two buttons",
-      "levels": "66-90",
-      "goal": "Greatsword, Close Combat II, melee-level gloves/amulet; rotation never changes.",
-      "gear": [
-       "Greatsword rare two-handed sword, required level 73: Physical Damage per Second at least 450, good 550, best 650 or more (item level 82 top increased Physical Damage tier).",
-       "Gloves: Level of all Melee Skills at least +2, maximum Life at least +70. Amulet: Level of all Melee Skills at least +2, maximum Life at least +70. Helmet/body armour maximum Life 150 or more.",
-       "Boots: increased Movement Speed at least 30%, good 35% at item level 82, maximum Life at least +100."
-      ],
-      "gems": [
-       "Close Combat II (tier 5, area 55+) completes the 5-support Eviscerate link: Heightened Charges, Momentum (or its tested replacement), Vampirism, Heavy Swing, Close Combat II. Engage supports finished: Rapid Attacks II, Charge Profusion II, Ancestral Call II."
-      ],
-      "tree": [
-       "Derived 123/123 allocation; Giant's Blood second two-handed sword only when tripled attribute requirements are met — luxury, loop unchanged."
-      ],
-      "ascendancy": "All 8 points allocated; exact order/variant verified on screen, not refunded to match a guide.",
-      "campaign": "Tier 15 checkpoint before luxury buys: pack one cycle, boss cycles counted.",
-      "rotation": "Same two buttons forever: Engage, Eviscerate. Boss downside remains more cycles than buff-stacking versions — accepted trade.",
-      "extras": "If boss cycles stay miserable after sword upgrades, the honest options are a better sword or a different build — not quietly adding buttons back.",
-      "buyOrder": "Greatsword, melee-level gloves/amulet, boots, jewels, second two-handed sword last."
+      "stage": "Stage 3 · Morior endgame",
+      "levels": "75+",
+      "goal": "Morior Invictus after test passes",
+      "steps": [
+       "Screenshot Morior rolls/sockets/listing age, 4.4-5.9 Divine Dec 28 stale.",
+       "Jewel beside Cruel Methods three useful modifiers.",
+       "+4/+5 Greatsword later only."
+      ]
      }
     ],
     "endgameGearGuide": {
-     "title": "Eviscerate simple 2-button gear — buy order (one recommended per slot, full statistics)",
-     "note": "Re-audited 2026-12-28 (poe.ninja meta, Definitiv Dec 27, Sloopist 2-Button, poe2db/Mobalytics database). Blood Price owned is best helmet now; whole set must cap Fire/Cold/Lightning Resistance 75% without helmet resistances: body two resistances, boots one, each ring one, belt two, gloves one = eight resistance lines at +31% covers the map penalty. Minimum and good numbers are derived shopping floors, labelled derived. No live price claimed.",
-     "current": "Jack 2026-12-28: Claymore Weapon Set I and two Greentusk Weapon Set II equipped, Engage lock fixed and working, Blood Price owned equip now, Herald of Blood on. Next buys in order: body armour resistances, boots, +2 Melee amulet, rings, belt.",
+     "title": "Eviscerate no-Kaom tanky quick kill gear — buy order (one recommended per slot, full statistics)",
+     "note": "NO KAOM. Dastard Armour now, Morior Invictus endgame, aura kept. Morior 4.4-5.9 Divine checked 2026-12-28 stale, screenshot rolls/sockets/listing age. Skip +4 Melee Greatsword about 17 Divine now, Benevolence main-hand, mana leech ring, 5 Divine stun belt.",
+     "current": "Jack level 70, Life 1,900 stun deaths, Claymore + Blood Price + Greentusk owned, Giant's Blood taken, Vaal Artefacts not active yet (Commander Sword 149 Dexterity report).",
      "targets": [
-      "One Engage + one Eviscerate per normal pack (pass checkpoint)",
-      "Engage gem level 16 and stop, 3 Frenzy Charges per Engage",
-      "Boss Engage + Eviscerate cycles counted at every checkpoint",
-      "Elemental resistances 75% on sheet in maps, Chaos Resistance 30% or more",
-      "Mana not empty after five packs in a row",
-      "GPU temperature and frame rate noted on GTX 1660 SUPER"
+      "Life 2,400 minimum, 2,700 good",
+      "Resistances 75/75/75, Chaos Resistance 30%",
+      "Normal pack one Engage + one Eviscerate, rare 1-2 cycles",
+      "Boss Whispers -> Engage -> Eviscerate cycles/flask recorded",
+      "Small hits no interrupt, sprint pack no instant knockdown"
      ],
      "rows": [
       {
        "order": 1,
-       "slot": "Helmet",
-       "name": "Blood Price unique Fierce Greathelm (already owned, equip now)",
-       "req": "51, Strength 73",
-       "status": "RECOMMENDED",
-       "minStats": "Already owned, no search needed. Good copy: maximum Life at least +200, increased Armour at least 90%. Check your copy tooltip for added Physical Damage from Life Cost roll.",
-       "why": "Blood Magic solves mana completely, very high Life and Armour, damage from Life costs; best helmet at this stage, keeper until Atalui's Bloodletting.",
-       "downside": "Downside: zero resistances and all skills cost Life — resistances must cap on body, boots, rings, belt and runes; keep Life flask ready. Requires Blood of the Arena leech.",
-       "price": "Check live trade; no current price claimed",
+       "slot": "Body armour",
+       "name": "Rare Dastard Armour now; Morior Invictus endgame",
+       "req": "Dastard Armour 65; Morior Invictus 65",
+       "status": "RECOMMENDED — NO KAOM",
+       "minStats": "Dastard Armour: explicit maximum Life +180 minimum, +200 good; two elemental resistances +31% minimum each, +36% good; increased Armour and Evasion 60% minimum, 80% good; Stun Threshold +180 if cheap; Chaos Resistance bonus. Morior Invictus endgame: maximum Life per socket, increased global defences, attributes or resistances line — screenshot rolls and sockets before pay.",
+       "why": "Keeps Herald of Blood + War Banner aura damage, carries Life/Armour/resistances Blood Price lacks. Morior later hybrid tanky without losing Spirit.",
+       "downside": "Downside: Life lower than Kaom (Jack does not like Kaom — do not buy it). Morior roll/socket price variance.",
+       "price": "Morior Invictus about 4.4-5.9 Divine checked 2026-12-28, stale — screenshot listing age/rolls. Dastard check live trade.",
        "iconUrl": "https://www.poe2wiki.net/images/9/94/Ancestral_Mail_inventory_icon.png",
-       "iconSource": "PoE2 Wiki representative helmet icon"
+       "iconSource": "PoE2 Wiki representative body armour icon; Dastard Armour / Morior Invictus art not in verified set"
       },
       {
        "order": 2,
-       "slot": "Weapon Set I main sword",
-       "name": "Rare Claymore, then Regalia Longsword, then Greatsword two-handed sword",
-       "req": "Claymore 51 (Strength 59, Dexterity 42), Regalia Longsword 58, Greatsword 73",
+       "slot": "Weapon Set I second sword",
+       "name": "Rare Greatsword (73) or Claymore interim, off hand with Giant's Blood",
+       "req": "Greatsword 73; Claymore 51",
        "status": "RECOMMENDED",
-       "minStats": "Market search Base Type Claymore, increased Physical Damage at least 110%, increased Attack Speed at least 17%, sort by Physical Damage per Second. Good: 130% increased Physical Damage, 20% increased Attack Speed, plus Level of all Melee Skills at least +3 (item level 55 sword can roll +4). Endgame Greatsword Physical Damage per Second at least 450, good 550, best 650 or more with Level of all Melee Skills.",
-       "why": "Eviscerate strikes scale from sword Physical Damage and Melee Skill levels; sword is the whole damage engine. Claymore is not keeper base, upgrade base at 58 and 73.",
-       "downside": "Downside: Greatsword base attack speed 1.00, attack speed roll matters; elemental or spell damage rolls are wasted, skip them.",
-       "price": "Check live trade; no current price claimed",
+       "minStats": "Physical Damage per Second 400 minimum, 450 good; Level of all Melee Skills +3 minimum; increased Attack Speed (Local) 15% minimum, 17% good; increased Physical Damage 110% minimum. Sort Physical Damage per Second.",
+       "why": "Second physical hit leeches, Blood Loss and Herald of Blood stay alive; +Melee levels scale Eviscerate.",
+       "downside": "Downside: Giant's Blood triples requirements, halves Life from Strength — attributes must pass with Vaal Artefacts. Skip +4 Melee Greatsword about 17 Divine now.",
+       "price": "Budget +3 target; +4 copy about 17 Divine in Jack market check 2026-12-29 — skip now.",
        "iconUrl": "https://www.poe2wiki.net/images/6/6c/Claymore_inventory_icon.png",
-       "iconSource": "PoE2 Wiki file: Claymore inventory icon.png"
+       "iconSource": "PoE2 Wiki file: Claymore inventory icon.png (representative two-hand sword)"
       },
       {
        "order": 3,
+       "slot": "Weapon Set I main sword",
+       "name": "Rare Claymore owned (378 Physical Damage per Second, +3 Melee Skills)",
+       "req": "51, Strength 59, Dexterity 42",
+       "status": "OWNED KEEPER",
+       "minStats": "Owned copy 378 Physical Damage per Second, +3 to Level of all Melee Skills, 24% increased Attack Speed. Replace only with Greatsword beating Physical Damage per Second and +Melee levels together.",
+       "why": "Main physical damage engine, leech and Blood Loss alive.",
+       "downside": "Downside: lower base than Greatsword; keep until budget Greatsword test passes.",
+       "price": "Owned",
+       "iconUrl": "https://www.poe2wiki.net/images/6/6c/Claymore_inventory_icon.png",
+       "iconSource": "PoE2 Wiki file: Claymore inventory icon.png (representative two-hand sword)"
+      },
+      {
+       "order": 4,
        "slot": "Weapon Set II Engage",
-       "name": "Greentusk x2 unique Sanctuary Sword (both owned)",
+       "name": "Greentusk x2 unique one-handed sword",
        "req": "10, Strength 11, Dexterity 15",
-       "status": "RECOMMENDED",
-       "minStats": "Already owned both copies. Rolls barely matter; good copy Dexterity at least +15. One main hand, one off hand, Weapon Set II only. Engage locked Weapon Set II, Eviscerate locked Weapon Set I.",
-       "why": "Off hand Engage applies Parried, main hand counts as consuming Parried without removing it; one Engage fills Frenzy Charges. Keeper forever.",
-       "downside": "Downside: Greentusk damage low; never Eviscerate from Weapon Set II.",
-       "price": "Check live trade; no current price claimed",
+       "status": "OWNED KEEPER",
+       "minStats": "Both owned, rolls barely matter. Engage locked Weapon Set II only, Eviscerate locked Weapon Set I only.",
+       "why": "Off hand Engage applies/consumes Parried, 3 Frenzy Charges at Engage gem 16, no manual Parry.",
+       "downside": "Downside: never Eviscerate from Greentusk set.",
+       "price": "Owned",
        "iconUrl": "https://www.poe2wiki.net/images/4/4b/Greentusk_inventory_icon.png",
        "iconSource": "PoE2 Wiki file: Greentusk inventory icon.png"
       },
       {
-       "order": 4,
-       "slot": "Body armour",
-       "name": "Rare Wanderer Armour, then Dastard Armour, then Death Mail",
-       "req": "Wanderer Armour 51, Dastard Armour 65, Death Mail 75",
-       "status": "RECOMMENDED",
-       "minStats": "Market search Base Type Wanderer Armour, maximum Life at least +140, two elemental resistances at least +31% each, increased Armour and Evasion at least 60%. Good: maximum Life +180, resistances +36% each. Best: maximum Life +220 or more, Armour also applies to Elemental Damage.",
-       "why": "Largest Life, Armour and resistance slot; must carry resistances Blood Price lacks. Keeper until Pragmatism luxury endgame.",
-       "downside": "Downside: Spirit roll uses a prefix; only buy Spirit if Herald of Blood plus Attrition does not fit.",
-       "price": "Check live trade; no current price claimed",
-       "iconUrl": "https://www.poe2wiki.net/images/9/94/Ancestral_Mail_inventory_icon.png",
-       "iconSource": "PoE2 Wiki file: Ancestral Mail inventory icon.png"
-      },
-      {
        "order": 5,
-       "slot": "Boots",
-       "name": "Rare Goldwork Sabatons, then Bold Sabatons, then Blacksteel Sabatons",
-       "req": "Goldwork Sabatons 51, Bold Sabatons 61, Blacksteel Sabatons 80",
+       "slot": "Belt",
+       "name": "Rare Heavy Belt + Stone Charm",
+       "req": "50",
        "status": "RECOMMENDED",
-       "minStats": "Market search increased Movement Speed at least 25%, maximum Life at least +70, one elemental resistance at least +31%. Good: increased Movement Speed 30% (item level 65 or more), maximum Life +100. Best: increased Movement Speed 35% (item level 82), maximum Life +120.",
-       "why": "Movement between packs, Life and resistance cap. Replace Wake of Destruction when these beat it without dropping resistances.",
-       "downside": "Downside: never boots without increased Movement Speed.",
-       "price": "Check live trade; no current price claimed",
-       "iconUrl": "https://www.poe2wiki.net/images/0/0c/Bronze_Greaves_inventory_icon.png",
-       "iconSource": "PoE2 Wiki file: Bronze Greaves inventory icon.png"
+       "minStats": "Implicit increased Stun Threshold 25% or higher; maximum Life +100 minimum, +140 good; two elemental resistances +31% each; 2 Charm Slots. Stone Charm in belt.",
+       "why": "Stun Threshold implicit plus Life/resistances, cheap stun-chain fix.",
+       "downside": "Downside: skip expensive Stun Threshold suffix / 5 Divine belt.",
+       "price": "Check live trade; cheap implicit only",
+       "iconUrl": "https://www.poe2wiki.net/images/6/69/Plate_Belt_inventory_icon.png",
+       "iconSource": "PoE2 Wiki file: Plate Belt inventory icon.png"
       },
       {
        "order": 6,
-       "slot": "Gloves",
-       "name": "Rare Captain Gauntlets, then Ornate Gauntlets, then Blacksteel Gauntlets",
-       "req": "Captain Gauntlets 51, Ornate Gauntlets 61, Blacksteel Gauntlets 80",
-       "status": "RECOMMENDED",
-       "minStats": "Market search Level of all Melee Skills at least +2, maximum Life at least +70, one elemental resistance at least +31%. Good: maximum Life +100, increased Attack Speed at least 11%, Adds Physical Damage to Attacks. Best: Level of all Melee Skills +2 (natural maximum on gloves) plus flat Physical Damage and resistance.",
-       "why": "Melee Skill levels raise Eviscerate and Engage; Entropy Grip +2 already owned is correct until beaten. Keeper slot.",
-       "downside": "Downside: mana leech not needed while Blood Price equipped; do not pay for it now.",
-       "price": "Check live trade; no current price claimed",
-       "iconUrl": "https://www.poe2wiki.net/images/4/43/Moulded_Mitts_inventory_icon.png",
-       "iconSource": "PoE2 Wiki file: Moulded Mitts inventory icon.png"
-      },
-      {
-       "order": 7,
        "slot": "Amulet",
        "name": "Rare Stellar Amulet",
        "req": "24",
        "status": "RECOMMENDED",
-       "minStats": "Market search Base Type Stellar Amulet, Level of all Melee Skills at least +2, maximum Life at least +70. Good: maximum Life +100, Strength or Dexterity at least +20 if attributes short. Best: Level of all Melee Skills +3 (item level 75 or more), maximum Life +120, anoint Frenetic now, Fervour endgame.",
-       "why": "Melee Skill levels and attributes; anoint Frenetic early, Fervour (+1 maximum Frenzy Charge) endgame keeper.",
-       "downside": "Downside: flat Physical Damage to Attacks does not roll on normal rare amulet; do not pay for it.",
-       "price": "Check live trade; no current price claimed",
+       "minStats": "Level of all Melee Skills +2 minimum; maximum Life +70 minimum, +100 good; Strength or Dexterity +20 to +25 if short; elemental resistance or Chaos Resistance.",
+       "why": "+Melee levels and attribute repair for Giant's Blood.",
+       "downside": "Downside: +3 Melee copy item level 75+ expensive, later.",
+       "price": "Check live trade",
        "iconUrl": "https://www.poe2wiki.net/images/a/a1/Jade_Amulet_inventory_icon.png",
-       "iconSource": "PoE2 Wiki file: Jade Amulet inventory icon.png"
+       "iconSource": "PoE2 Wiki file: Jade Amulet inventory icon.png (representative amulet)"
+      },
+      {
+       "order": 7,
+       "slot": "Rings",
+       "name": "Rare Iron Ring / Prismatic Ring / Amethyst Ring x2",
+       "req": "Check base tooltip",
+       "status": "RECOMMENDED",
+       "minStats": "Each: maximum Life +70 minimum, +100 good; one elemental resistance +31%; Adds Physical Damage to Attacks if cheap; Chaos Resistance toward 30% total.",
+       "why": "Life, resistance cap, flat Physical converts through Eviscerate scaling.",
+       "downside": "Downside: mana leech useless with Blood Price Blood Magic — do not buy.",
+       "price": "Check live trade",
+       "iconUrl": "https://www.poe2wiki.net/images/3/3e/Iron_Ring_inventory_icon.png",
+       "iconSource": "PoE2 Wiki file: Iron Ring inventory icon.png"
       },
       {
        "order": 8,
-       "slot": "Ring 1",
-       "name": "Rare Iron Ring or Prismatic Ring",
-       "req": "Iron Ring 1, Prismatic Ring 35",
+       "slot": "Boots",
+       "name": "Rare Veteran Sabatons",
+       "req": "65",
        "status": "RECOMMENDED",
-       "minStats": "Market search maximum Life at least +70, one elemental resistance at least +31%, Adds Physical Damage to Attacks at least Adds 6 to 12. Good: maximum Life +100, resistance +36%. Best: maximum Life +120, Chaos Resistance at least +20%.",
-       "why": "Life, resistance cap (Blood Price has none), flat Physical Damage scales every strike.",
-       "downside": "Downside: critical rolls do not roll on normal rare ring; do not pay for them.",
-       "price": "Check live trade; no current price claimed",
-       "iconUrl": "https://www.poe2wiki.net/images/3/3e/Iron_Ring_inventory_icon.png",
-       "iconSource": "PoE2 Wiki file: Iron Ring inventory icon.png"
+       "minStats": "Increased Movement Speed 25% minimum, 30% good; maximum Life +70 minimum, +100 good; one elemental resistance +31%; attribute or Stun Threshold bonus.",
+       "why": "Movement, Life, resistance cap.",
+       "downside": "Downside: do not drop resistances below 75% for movement.",
+       "price": "Check live trade",
+       "iconUrl": "https://www.poe2wiki.net/images/0/0c/Bronze_Greaves_inventory_icon.png",
+       "iconSource": "PoE2 Wiki file: Bronze Greaves inventory icon.png (representative boots)"
       },
       {
        "order": 9,
-       "slot": "Ring 2",
-       "name": "Rare Iron Ring or Amethyst Ring",
-       "req": "Iron Ring 1, Amethyst Ring 20",
-       "status": "RECOMMENDED",
-       "minStats": "Market search maximum Life at least +70, one elemental resistance at least +31%, Strength or Dexterity if attributes short. Good: maximum Life +100, Adds Physical Damage to Attacks. Best: maximum Life +120 plus flat Physical Damage and Chaos Resistance.",
-       "why": "Second resistance and attribute repair slot; mana leech ring NOT needed while Blood Price equipped.",
-       "downside": "Downside: only buy mana leech here after Blood Price is replaced.",
-       "price": "Check live trade; no current price claimed",
-       "iconUrl": "https://www.poe2wiki.net/images/3/3e/Iron_Ring_inventory_icon.png",
-       "iconSource": "PoE2 Wiki file: Iron Ring inventory icon.png"
+       "slot": "Gloves",
+       "name": "Entropy Grip owned +2 Melee Skills",
+       "req": "Check owned tooltip",
+       "status": "OWNED KEEPER",
+       "minStats": "Keep +2 to Level of all Melee Skills. Replace only with +2 Melee Skills, maximum Life +100, increased Attack Speed 11% or Critical Hit Chance 24%, flat Physical Damage and resistance together.",
+       "why": "+Melee levels scale Eviscerate; owned copy correct.",
+       "downside": "Downside: replacement must beat all lines together, not one line.",
+       "price": "Owned",
+       "iconUrl": "https://www.poe2wiki.net/images/4/43/Moulded_Mitts_inventory_icon.png",
+       "iconSource": "PoE2 Wiki file: Moulded Mitts inventory icon.png (representative gloves)"
       },
       {
        "order": 10,
-       "slot": "Belt",
-       "name": "Rare Plate Belt, then Heavy Belt",
-       "req": "Plate Belt 24, Heavy Belt 50",
-       "status": "RECOMMENDED",
-       "minStats": "Market search maximum Life at least +100, two elemental resistances at least +31% each, Charm Slots at least 2 shown on exact belt. Good: maximum Life +140, Strength at least +20. Best: maximum Life +170, resistances +41% or more.",
-       "why": "Life, resistances, charm slots, Strength for Giant's Blood later.",
-       "downside": "Downside: Charm Slots depend on exact belt and item level; check listing before buying.",
-       "price": "Check live trade; no current price claimed",
-       "iconUrl": "https://www.poe2wiki.net/images/6/69/Plate_Belt_inventory_icon.png",
-       "iconSource": "PoE2 Wiki file: Plate Belt inventory icon.png"
-      },
-      {
-       "order": 11,
-       "slot": "Jewels",
-       "name": "Rare Ruby and Emerald jewels, Heart of the Well endgame",
-       "req": "20",
-       "status": "RECOMMENDED",
-       "minStats": "Market search increased Damage with Swords at least 9%, increased Global Physical Damage at least 8%, increased Attack Speed at least 2% (Emerald only), increased Critical Damage Bonus at least 12%. Minimum three useful modifiers, good four. Best: Heart of the Well with Gain 1 Rage on Melee Hit.",
-       "why": "First socket beside Cruel Methods; sword and physical damage scaling after core gear. Two to three sockets endgame.",
-       "downside": "Downside: no maximum Life and no Critical Hit Chance on basic jewels in 1.0; do not search for them.",
-       "price": "Check live trade; no current price claimed",
-       "iconUrl": "https://www.poe2wiki.net/images/3/3d/Sapphire_inventory_icon.png",
-       "iconSource": "PoE2 Wiki file: Sapphire inventory icon.png"
-      },
-      {
-       "order": 12,
-       "slot": "Flask and charms",
-       "name": "Transcendent Life Flask now, Ultimate Life Flask at 60, Thawing Charm, Stone Charm",
-       "req": "Transcendent Life Flask 50, Ultimate Life Flask 60, Thawing Charm 12, Stone Charm 8",
-       "status": "RECOMMENDED",
-       "minStats": "Market search Gains Charges per Second or reduced Charges per use. Transcendent Life Flask at least 840 Life over 4 seconds now; Ultimate Life Flask 920 Life over 3 seconds at level 60. No mana flask needed while Blood Price equipped.",
-       "why": "Life flask pays Blood Price costs between packs; freeze and stun charms.",
-       "downside": "Downside: resistance charms never replace gear resistances.",
-       "price": "Check live trade; no current price claimed",
-       "iconUrl": "https://www.poe2wiki.net/images/c/c4/Ultimate_Life_Flask_inventory_icon.png",
-       "iconSource": "PoE2 Wiki file: Ultimate Life Flask inventory icon.png"
-      },
-      {
-       "order": 13,
-       "slot": "Endgame twin swords (Giant's Blood)",
-       "name": "Two rare Greatsword two-handed swords, one each hand Weapon Set I",
-       "req": "73 each, Strength 114 Dexterity 41 before Giant's Blood triple and Manifold/Vaal discounts",
-       "status": "RECOMMENDED",
-       "minStats": "Market search Base Type Greatsword, Level of all Melee Skills at least +4 on BOTH swords, increased Physical Damage at least 130%, increased Attack Speed at least 17%, sort Physical Damage per Second. Good Physical Damage per Second 550 or more each. Best 650 or more, Level of all Melee Skills +5 (item level 81), maximum Life or Leech of Physical Attack Damage as Mana if Blood Price replaced.",
-       "why": "Both swords hit separately in every Eviscerate strike, biggest endgame damage jump; only worth Giant's Blood when both roll Melee Skill levels. Keeper endgame weapons.",
-       "downside": "Downside: Giant's Blood triples weapon attribute requirements and halves Life from Strength; do not allocate before second sword owned and Strength about 171 or more with Manifold plus Vaal discounts, then swap Traditions back to Karui when attributes allow.",
-       "price": "Check live trade; no current price claimed",
-       "iconUrl": "https://www.poe2wiki.net/images/6/6c/Claymore_inventory_icon.png",
-       "iconSource": "PoE2 Wiki representative two-handed sword icon"
-      },
-      {
-       "order": 14,
-       "slot": "Endgame helmet",
-       "name": "Constricting Command unique Viper Cap with Surrounded tree, or rare Gladiatorial Helm",
-       "req": "Constricting Command 38 Dexterity 54, Gladiatorial Helm 80",
-       "status": "RECOMMENDED",
-       "minStats": "Only after Atalui's Bloodletting or mana leech replaces Blood Price. Market search Name Constricting Command, Require 4 fewer enemies to be Surrounded roll only, maximum Life at least +100. Rare alternative Base Type Gladiatorial Helm, maximum Life at least +140, two elemental resistances at least +36%, increased Armour and Evasion at least 60%.",
-       "why": "Constricting Command 4-fewer roll makes one enemy count as Surrounded, Surrounded damage works on bosses; rare helmet is tankier simple keeper.",
-       "downside": "Downside: Constricting Command is Evasion base, no Armour or resistances, does nothing for mana; never drop Blood Price before mana solution is bought and tested.",
-       "price": "Check live trade; no current price claimed",
-       "iconUrl": "https://www.poe2wiki.net/images/0/0f/Closed_Helm_inventory_icon.png",
-       "iconSource": "PoE2 Wiki representative helmet icon"
-      },
-      {
-       "order": 15,
-       "slot": "Endgame body armour",
-       "name": "Pragmatism unique Maji Platemail, or rare Death Mail / Thane Mail",
-       "req": "Pragmatism 65 Strength 67 Dexterity 67, Death Mail 75, Thane Mail 80",
-       "status": "RECOMMENDED",
-       "minStats": "Market search Name Pragmatism, increased Armour and Evasion at least 230%, all Elemental Resistances at least +15%, Charm Slots at least 2. Rare keeper Base Type Death Mail, maximum Life at least +200, two elemental resistances at least +36%, increased Armour and Evasion at least 80%.",
-       "why": "Pragmatism gives permanent Wildwood Empowerment charm bonuses plus resistances; rare Death Mail keeps maximum Life and normal charms, better value first.",
-       "downside": "Downside: Pragmatism has no maximum Life roll, charms cannot be used normally, expensive; luxury after twin swords.",
-       "price": "Check live trade; no current price claimed",
+       "slot": "Helmet",
+       "name": "Blood Price unique Fierce Greathelm owned",
+       "req": "51, Strength 73",
+       "status": "OWNED KEEPER",
+       "minStats": "Owned +220 maximum Life, 92% increased Armour, Blood Magic. Resistances zero — cap elsewhere.",
+       "why": "Blood Magic solves mana, added Physical Damage from Life Cost, high Life/Armour.",
+       "downside": "Downside: skills cost Life, needs Blood of the Arena leech and Life flask. Rare helmet only after Atalui's Bloodletting price check.",
+       "price": "Owned",
        "iconUrl": "https://www.poe2wiki.net/images/9/94/Ancestral_Mail_inventory_icon.png",
-       "iconSource": "PoE2 Wiki file: Ancestral Mail inventory icon.png"
-      },
-      {
-       "order": 16,
-       "slot": "Endgame amulet and gloves",
-       "name": "Rare Stellar Amulet +3 Melee and rare Blacksteel Gauntlets +2 Melee",
-       "req": "Stellar Amulet 24 (item level 75 for +3), Blacksteel Gauntlets 80",
-       "status": "RECOMMENDED",
-       "minStats": "Market search amulet Level of all Melee Skills at least +3, maximum Life at least +100, anoint Fervour for +1 maximum Frenzy Charge. Gloves Level of all Melee Skills at least +2, maximum Life at least +100, Adds Physical Damage to Attacks, one elemental resistance at least +36%.",
-       "why": "Total Melee Skill levels from amulet, gloves and both swords is the endgame multiplier; Fervour fourth Frenzy Charge is about 42% more damage per Eviscerate when filled (Engage twice or charge support). Keeper.",
-       "downside": "Downside: fourth charge needs Engage twice below perfect charge generation; Fervour anoint expensive, Frenetic until then.",
-       "price": "Check live trade; no current price claimed",
-       "iconUrl": "https://www.poe2wiki.net/images/a/a1/Jade_Amulet_inventory_icon.png",
-       "iconSource": "PoE2 Wiki file: Jade Amulet inventory icon.png"
-      },
-      {
-       "order": 17,
-       "slot": "Endgame jewels",
-       "name": "Heart of the Well and Pale Sovereign's Demand unique jewels",
-       "req": "20",
-       "status": "RECOMMENDED",
-       "minStats": "Market search Name Heart of the Well, Gain 1 Rage on Melee Hit modifier required, plus increased Attack Speed or damage as extra. Pale Sovereign's Demand cheapest good copy after twin swords; check exact modifiers on listing before buying.",
-       "why": "Heart of the Well Rage on hit sustains Rage system; Pale Sovereign's Demand was on 46% of level 95 or more Master at Arms characters in December 22 poe.ninja reading. Keeper endgame.",
-       "downside": "Downside: both expensive, buy late; a rare Ruby with sword damage, physical damage and attack speed is correct until then.",
-       "price": "Check live trade; no current price claimed",
-       "iconUrl": "https://www.poe2wiki.net/images/3/3d/Sapphire_inventory_icon.png",
-       "iconSource": "PoE2 Wiki representative jewel icon"
-      },
-      {
-       "order": 18,
-       "slot": "Endgame belt luxury",
-       "name": "Headhunter for mapping or Mageblood for bossing, rare Heavy Belt until then",
-       "req": "Check exact listing required level",
-       "status": "RECOMMENDED",
-       "minStats": "Only after twin swords, +3 amulet, resistances and Life finished. Rare keeper until then: maximum Life at least +140, two elemental resistances at least +36%, Strength at least +25, Charm Slots at least 2.",
-       "why": "Headhunter steals rare monster modifiers for juiced mapping, Mageblood makes flask modifiers permanent for bossing; neither is build-enabling.",
-       "downside": "Downside: extreme price, zero value while core gear unfinished; no current price claimed, check live trade before any buy.",
-       "price": "Check live trade; no current price claimed",
-       "iconUrl": "https://www.poe2wiki.net/images/6/69/Plate_Belt_inventory_icon.png",
-       "iconSource": "PoE2 Wiki file: Plate Belt inventory icon.png"
+       "iconSource": "PoE2 Wiki representative helmet icon; Blood Price art not in verified set"
       }
      ]
     },
     "gearProgression": {
      "basis": "derived stages, verified required levels",
-     "note": "Full statistics in the gear guide rows. Stages: Jack conversion (recorded 50), maps 51-65, endgame 66-90. Rotation is Engage + Eviscerate at every stage.",
+     "note": "Stage 1 level 70 rework Dastard, Stage 2 level 73 Greatsword budget, Stage 3 Morior endgame. Aura kept every stage, no Kaom.",
      "stages": [
       {
-       "stage": "Stage 1 · Jack conversion (recorded level 50, verify)",
-       "levels": "50",
-       "note": "Keep owned gear, buy second Greentusk, run pack/boss/mana/GPU checkpoints before larger spends.",
+       "stage": "Stage 1 · Level 70 no-Kaom rework",
+       "levels": "70",
+       "note": "Vaal Artefacts, Unwavering Stance, Dastard Armour, Heavy Belt, resistances capped, test pack/boss/stun.",
        "rows": [
         {
-         "slot": "Helmet",
-         "name": "Blood Price unique Fierce Greathelm (already owned, equip now)",
-         "req": "51, Strength 73",
-         "minStats": "Already owned, no search needed. Good copy: maximum Life at least +200, increased Armour at least 90%. Check your copy tooltip for added Physical Damage from Life Cost roll.",
+         "slot": "Body armour",
+         "name": "Rare Dastard Armour now; Morior Invictus endgame",
+         "req": "Dastard Armour 65; Morior Invictus 65",
+         "minStats": "Dastard Armour: explicit maximum Life +180 minimum, +200 good; two elemental resistances +31% minimum each, +36% good; increased Armour and Evasion 60% minimum, 80% good; Stun Threshold +180 if cheap; Chaos Resistance bonus. Morior Invictus endgame: maximum Life per socket, increased global defences, attributes or resistances line — screenshot rolls and sockets before pay.",
          "iconUrl": "https://www.poe2wiki.net/images/9/94/Ancestral_Mail_inventory_icon.png",
-         "iconSource": "PoE2 Wiki representative helmet icon"
+         "iconSource": "PoE2 Wiki representative body armour icon; Dastard Armour / Morior Invictus art not in verified set"
+        },
+        {
+         "slot": "Weapon Set I second sword",
+         "name": "Rare Greatsword (73) or Claymore interim, off hand with Giant's Blood",
+         "req": "Greatsword 73; Claymore 51",
+         "minStats": "Physical Damage per Second 400 minimum, 450 good; Level of all Melee Skills +3 minimum; increased Attack Speed (Local) 15% minimum, 17% good; increased Physical Damage 110% minimum. Sort Physical Damage per Second.",
+         "iconUrl": "https://www.poe2wiki.net/images/6/6c/Claymore_inventory_icon.png",
+         "iconSource": "PoE2 Wiki file: Claymore inventory icon.png (representative two-hand sword)"
         },
         {
          "slot": "Weapon Set I main sword",
-         "name": "Rare Claymore, then Regalia Longsword, then Greatsword two-handed sword",
-         "req": "Claymore 51 (Strength 59, Dexterity 42), Regalia Longsword 58, Greatsword 73",
-         "minStats": "Market search Base Type Claymore, increased Physical Damage at least 110%, increased Attack Speed at least 17%, sort by Physical Damage per Second. Good: 130% increased Physical Damage, 20% increased Attack Speed, plus Level of all Melee Skills at least +3 (item level 55 sword can roll +4). Endgame Greatsword Physical Damage per Second at least 450, good 550, best 650 or more with Level of all Melee Skills.",
+         "name": "Rare Claymore owned (378 Physical Damage per Second, +3 Melee Skills)",
+         "req": "51, Strength 59, Dexterity 42",
+         "minStats": "Owned copy 378 Physical Damage per Second, +3 to Level of all Melee Skills, 24% increased Attack Speed. Replace only with Greatsword beating Physical Damage per Second and +Melee levels together.",
          "iconUrl": "https://www.poe2wiki.net/images/6/6c/Claymore_inventory_icon.png",
-         "iconSource": "PoE2 Wiki file: Claymore inventory icon.png"
+         "iconSource": "PoE2 Wiki file: Claymore inventory icon.png (representative two-hand sword)"
         },
         {
          "slot": "Weapon Set II Engage",
-         "name": "Greentusk x2 unique Sanctuary Sword (both owned)",
+         "name": "Greentusk x2 unique one-handed sword",
          "req": "10, Strength 11, Dexterity 15",
-         "minStats": "Already owned both copies. Rolls barely matter; good copy Dexterity at least +15. One main hand, one off hand, Weapon Set II only. Engage locked Weapon Set II, Eviscerate locked Weapon Set I.",
+         "minStats": "Both owned, rolls barely matter. Engage locked Weapon Set II only, Eviscerate locked Weapon Set I only.",
          "iconUrl": "https://www.poe2wiki.net/images/4/4b/Greentusk_inventory_icon.png",
          "iconSource": "PoE2 Wiki file: Greentusk inventory icon.png"
         },
         {
-         "slot": "Body armour",
-         "name": "Rare Wanderer Armour, then Dastard Armour, then Death Mail",
-         "req": "Wanderer Armour 51, Dastard Armour 65, Death Mail 75",
-         "minStats": "Market search Base Type Wanderer Armour, maximum Life at least +140, two elemental resistances at least +31% each, increased Armour and Evasion at least 60%. Good: maximum Life +180, resistances +36% each. Best: maximum Life +220 or more, Armour also applies to Elemental Damage.",
-         "iconUrl": "https://www.poe2wiki.net/images/9/94/Ancestral_Mail_inventory_icon.png",
-         "iconSource": "PoE2 Wiki file: Ancestral Mail inventory icon.png"
+         "slot": "Belt",
+         "name": "Rare Heavy Belt + Stone Charm",
+         "req": "50",
+         "minStats": "Implicit increased Stun Threshold 25% or higher; maximum Life +100 minimum, +140 good; two elemental resistances +31% each; 2 Charm Slots. Stone Charm in belt.",
+         "iconUrl": "https://www.poe2wiki.net/images/6/69/Plate_Belt_inventory_icon.png",
+         "iconSource": "PoE2 Wiki file: Plate Belt inventory icon.png"
         }
        ]
       },
       {
-       "stage": "Stage 2 · Maps 51-65",
-       "levels": "51-65",
-       "note": "Claymore, resistances capped, mana leech.",
+       "stage": "Stage 2 · Level 73 budget Greatsword",
+       "levels": "73",
+       "note": "Second sword +3 Melee Skills, skip +4 about 17 Divine. Stellar amulet, rings, Veteran Sabatons.",
        "rows": [
-        {
-         "slot": "Boots",
-         "name": "Rare Goldwork Sabatons, then Bold Sabatons, then Blacksteel Sabatons",
-         "req": "Goldwork Sabatons 51, Bold Sabatons 61, Blacksteel Sabatons 80",
-         "minStats": "Market search increased Movement Speed at least 25%, maximum Life at least +70, one elemental resistance at least +31%. Good: increased Movement Speed 30% (item level 65 or more), maximum Life +100. Best: increased Movement Speed 35% (item level 82), maximum Life +120.",
-         "iconUrl": "https://www.poe2wiki.net/images/0/0c/Bronze_Greaves_inventory_icon.png",
-         "iconSource": "PoE2 Wiki file: Bronze Greaves inventory icon.png"
-        },
-        {
-         "slot": "Gloves",
-         "name": "Rare Captain Gauntlets, then Ornate Gauntlets, then Blacksteel Gauntlets",
-         "req": "Captain Gauntlets 51, Ornate Gauntlets 61, Blacksteel Gauntlets 80",
-         "minStats": "Market search Level of all Melee Skills at least +2, maximum Life at least +70, one elemental resistance at least +31%. Good: maximum Life +100, increased Attack Speed at least 11%, Adds Physical Damage to Attacks. Best: Level of all Melee Skills +2 (natural maximum on gloves) plus flat Physical Damage and resistance.",
-         "iconUrl": "https://www.poe2wiki.net/images/4/43/Moulded_Mitts_inventory_icon.png",
-         "iconSource": "PoE2 Wiki file: Moulded Mitts inventory icon.png"
-        },
         {
          "slot": "Amulet",
          "name": "Rare Stellar Amulet",
          "req": "24",
-         "minStats": "Market search Base Type Stellar Amulet, Level of all Melee Skills at least +2, maximum Life at least +70. Good: maximum Life +100, Strength or Dexterity at least +20 if attributes short. Best: Level of all Melee Skills +3 (item level 75 or more), maximum Life +120, anoint Frenetic now, Fervour endgame.",
+         "minStats": "Level of all Melee Skills +2 minimum; maximum Life +70 minimum, +100 good; Strength or Dexterity +20 to +25 if short; elemental resistance or Chaos Resistance.",
          "iconUrl": "https://www.poe2wiki.net/images/a/a1/Jade_Amulet_inventory_icon.png",
-         "iconSource": "PoE2 Wiki file: Jade Amulet inventory icon.png"
+         "iconSource": "PoE2 Wiki file: Jade Amulet inventory icon.png (representative amulet)"
         },
         {
-         "slot": "Ring 1",
-         "name": "Rare Iron Ring or Prismatic Ring",
-         "req": "Iron Ring 1, Prismatic Ring 35",
-         "minStats": "Market search maximum Life at least +70, one elemental resistance at least +31%, Adds Physical Damage to Attacks at least Adds 6 to 12. Good: maximum Life +100, resistance +36%. Best: maximum Life +120, Chaos Resistance at least +20%.",
+         "slot": "Rings",
+         "name": "Rare Iron Ring / Prismatic Ring / Amethyst Ring x2",
+         "req": "Check base tooltip",
+         "minStats": "Each: maximum Life +70 minimum, +100 good; one elemental resistance +31%; Adds Physical Damage to Attacks if cheap; Chaos Resistance toward 30% total.",
          "iconUrl": "https://www.poe2wiki.net/images/3/3e/Iron_Ring_inventory_icon.png",
          "iconSource": "PoE2 Wiki file: Iron Ring inventory icon.png"
+        },
+        {
+         "slot": "Boots",
+         "name": "Rare Veteran Sabatons",
+         "req": "65",
+         "minStats": "Increased Movement Speed 25% minimum, 30% good; maximum Life +70 minimum, +100 good; one elemental resistance +31%; attribute or Stun Threshold bonus.",
+         "iconUrl": "https://www.poe2wiki.net/images/0/0c/Bronze_Greaves_inventory_icon.png",
+         "iconSource": "PoE2 Wiki file: Bronze Greaves inventory icon.png (representative boots)"
+        },
+        {
+         "slot": "Gloves",
+         "name": "Entropy Grip owned +2 Melee Skills",
+         "req": "Check owned tooltip",
+         "minStats": "Keep +2 to Level of all Melee Skills. Replace only with +2 Melee Skills, maximum Life +100, increased Attack Speed 11% or Critical Hit Chance 24%, flat Physical Damage and resistance together.",
+         "iconUrl": "https://www.poe2wiki.net/images/4/43/Moulded_Mitts_inventory_icon.png",
+         "iconSource": "PoE2 Wiki file: Moulded Mitts inventory icon.png (representative gloves)"
         }
        ]
       },
       {
-       "stage": "Stage 3 · Endgame 66-90 + Giant's Blood twin swords",
-       "levels": "66-90",
-       "note": "Upgrade order: Greatsword 73, +3 amulet item level 75, second Greatsword with Melee Skill levels, Giant's Blood only then, Fervour anoint, Heart of the Well, Pragmatism / Pale Sovereign's Demand / Headhunter luxury last. No live price claimed.",
+       "stage": "Stage 3 · Morior endgame",
+       "levels": "75+",
+       "note": "Morior Invictus good rolls/sockets after test passes, jewel beside Cruel Methods, +4/+5 Greatsword later.",
        "rows": [
         {
-         "slot": "Ring 2",
-         "name": "Rare Iron Ring or Amethyst Ring",
-         "req": "Iron Ring 1, Amethyst Ring 20",
-         "minStats": "Market search maximum Life at least +70, one elemental resistance at least +31%, Strength or Dexterity if attributes short. Good: maximum Life +100, Adds Physical Damage to Attacks. Best: maximum Life +120 plus flat Physical Damage and Chaos Resistance.",
-         "iconUrl": "https://www.poe2wiki.net/images/3/3e/Iron_Ring_inventory_icon.png",
-         "iconSource": "PoE2 Wiki file: Iron Ring inventory icon.png"
-        },
-        {
-         "slot": "Belt",
-         "name": "Rare Plate Belt, then Heavy Belt",
-         "req": "Plate Belt 24, Heavy Belt 50",
-         "minStats": "Market search maximum Life at least +100, two elemental resistances at least +31% each, Charm Slots at least 2 shown on exact belt. Good: maximum Life +140, Strength at least +20. Best: maximum Life +170, resistances +41% or more.",
-         "iconUrl": "https://www.poe2wiki.net/images/6/69/Plate_Belt_inventory_icon.png",
-         "iconSource": "PoE2 Wiki file: Plate Belt inventory icon.png"
-        },
-        {
-         "slot": "Jewels",
-         "name": "Rare Ruby and Emerald jewels, Heart of the Well endgame",
-         "req": "20",
-         "minStats": "Market search increased Damage with Swords at least 9%, increased Global Physical Damage at least 8%, increased Attack Speed at least 2% (Emerald only), increased Critical Damage Bonus at least 12%. Minimum three useful modifiers, good four. Best: Heart of the Well with Gain 1 Rage on Melee Hit.",
-         "iconUrl": "https://www.poe2wiki.net/images/3/3d/Sapphire_inventory_icon.png",
-         "iconSource": "PoE2 Wiki file: Sapphire inventory icon.png"
-        },
-        {
-         "slot": "Flask and charms",
-         "name": "Transcendent Life Flask now, Ultimate Life Flask at 60, Thawing Charm, Stone Charm",
-         "req": "Transcendent Life Flask 50, Ultimate Life Flask 60, Thawing Charm 12, Stone Charm 8",
-         "minStats": "Market search Gains Charges per Second or reduced Charges per use. Transcendent Life Flask at least 840 Life over 4 seconds now; Ultimate Life Flask 920 Life over 3 seconds at level 60. No mana flask needed while Blood Price equipped.",
-         "iconUrl": "https://www.poe2wiki.net/images/c/c4/Ultimate_Life_Flask_inventory_icon.png",
-         "iconSource": "PoE2 Wiki file: Ultimate Life Flask inventory icon.png"
-        },
-        {
-         "slot": "Endgame twin swords (Giant's Blood)",
-         "name": "Two rare Greatsword two-handed swords, one each hand Weapon Set I",
-         "req": "73 each, Strength 114 Dexterity 41 before Giant's Blood triple and Manifold/Vaal discounts",
-         "minStats": "Market search Base Type Greatsword, Level of all Melee Skills at least +4 on BOTH swords, increased Physical Damage at least 130%, increased Attack Speed at least 17%, sort Physical Damage per Second. Good Physical Damage per Second 550 or more each. Best 650 or more, Level of all Melee Skills +5 (item level 81), maximum Life or Leech of Physical Attack Damage as Mana if Blood Price replaced.",
-         "iconUrl": "https://www.poe2wiki.net/images/6/6c/Claymore_inventory_icon.png",
-         "iconSource": "PoE2 Wiki representative two-handed sword icon"
-        },
-        {
-         "slot": "Endgame helmet",
-         "name": "Constricting Command unique Viper Cap with Surrounded tree, or rare Gladiatorial Helm",
-         "req": "Constricting Command 38 Dexterity 54, Gladiatorial Helm 80",
-         "minStats": "Only after Atalui's Bloodletting or mana leech replaces Blood Price. Market search Name Constricting Command, Require 4 fewer enemies to be Surrounded roll only, maximum Life at least +100. Rare alternative Base Type Gladiatorial Helm, maximum Life at least +140, two elemental resistances at least +36%, increased Armour and Evasion at least 60%.",
-         "iconUrl": "https://www.poe2wiki.net/images/0/0f/Closed_Helm_inventory_icon.png",
-         "iconSource": "PoE2 Wiki representative helmet icon"
-        },
-        {
-         "slot": "Endgame body armour",
-         "name": "Pragmatism unique Maji Platemail, or rare Death Mail / Thane Mail",
-         "req": "Pragmatism 65 Strength 67 Dexterity 67, Death Mail 75, Thane Mail 80",
-         "minStats": "Market search Name Pragmatism, increased Armour and Evasion at least 230%, all Elemental Resistances at least +15%, Charm Slots at least 2. Rare keeper Base Type Death Mail, maximum Life at least +200, two elemental resistances at least +36%, increased Armour and Evasion at least 80%.",
+         "slot": "Body armour",
+         "name": "Rare Dastard Armour now; Morior Invictus endgame",
+         "req": "Dastard Armour 65; Morior Invictus 65",
+         "minStats": "Dastard Armour: explicit maximum Life +180 minimum, +200 good; two elemental resistances +31% minimum each, +36% good; increased Armour and Evasion 60% minimum, 80% good; Stun Threshold +180 if cheap; Chaos Resistance bonus. Morior Invictus endgame: maximum Life per socket, increased global defences, attributes or resistances line — screenshot rolls and sockets before pay.",
          "iconUrl": "https://www.poe2wiki.net/images/9/94/Ancestral_Mail_inventory_icon.png",
-         "iconSource": "PoE2 Wiki file: Ancestral Mail inventory icon.png"
+         "iconSource": "PoE2 Wiki representative body armour icon; Dastard Armour / Morior Invictus art not in verified set"
         },
         {
-         "slot": "Endgame amulet and gloves",
-         "name": "Rare Stellar Amulet +3 Melee and rare Blacksteel Gauntlets +2 Melee",
-         "req": "Stellar Amulet 24 (item level 75 for +3), Blacksteel Gauntlets 80",
-         "minStats": "Market search amulet Level of all Melee Skills at least +3, maximum Life at least +100, anoint Fervour for +1 maximum Frenzy Charge. Gloves Level of all Melee Skills at least +2, maximum Life at least +100, Adds Physical Damage to Attacks, one elemental resistance at least +36%.",
-         "iconUrl": "https://www.poe2wiki.net/images/a/a1/Jade_Amulet_inventory_icon.png",
-         "iconSource": "PoE2 Wiki file: Jade Amulet inventory icon.png"
-        },
-        {
-         "slot": "Endgame jewels",
-         "name": "Heart of the Well and Pale Sovereign's Demand unique jewels",
-         "req": "20",
-         "minStats": "Market search Name Heart of the Well, Gain 1 Rage on Melee Hit modifier required, plus increased Attack Speed or damage as extra. Pale Sovereign's Demand cheapest good copy after twin swords; check exact modifiers on listing before buying.",
-         "iconUrl": "https://www.poe2wiki.net/images/3/3d/Sapphire_inventory_icon.png",
-         "iconSource": "PoE2 Wiki representative jewel icon"
-        },
-        {
-         "slot": "Endgame belt luxury",
-         "name": "Headhunter for mapping or Mageblood for bossing, rare Heavy Belt until then",
-         "req": "Check exact listing required level",
-         "minStats": "Only after twin swords, +3 amulet, resistances and Life finished. Rare keeper until then: maximum Life at least +140, two elemental resistances at least +36%, Strength at least +25, Charm Slots at least 2.",
-         "iconUrl": "https://www.poe2wiki.net/images/6/69/Plate_Belt_inventory_icon.png",
-         "iconSource": "PoE2 Wiki file: Plate Belt inventory icon.png"
+         "slot": "Helmet",
+         "name": "Blood Price unique Fierce Greathelm owned",
+         "req": "51, Strength 73",
+         "minStats": "Owned +220 maximum Life, 92% increased Armour, Blood Magic. Resistances zero — cap elsewhere.",
+         "iconUrl": "https://www.poe2wiki.net/images/9/94/Ancestral_Mail_inventory_icon.png",
+         "iconSource": "PoE2 Wiki representative helmet icon; Blood Price art not in verified set"
         }
        ]
       }
      ]
     }
    },
-   "difficulty": "Easy",
+   "difficulty": "Medium",
    "gear": [
-    "Blood Price helmet owned (required level 51) + rare Claymore two-handed sword Weapon Set I, Eviscerate only",
-    "Greentusk x2 unique one-handed sword Weapon Set II, Engage only, off hand mandatory",
-    "Rare Armour and Evasion gear: maximum Life, elemental resistances capped 75% (Blood Price has none), +2 Level of all Melee Skills gloves and amulet"
+    "Rare Dastard Armour now; Morior Invictus endgame — Dastard Armour: explicit maximum Life +180 minimum, +200 good; two elemental resistances +31% minimum each, +36% good; increased Armour and Evasion 60% minimum, 80% good; Stun Threshold +180 if cheap; Chaos Resistance bonus. Morior Invictus endgame: maximum Life per socket, increased global defences, attributes or resistances line — screenshot rolls and sockets before pay.",
+    "Rare Greatsword (73) or Claymore interim, off hand with Giant's Blood — Physical Damage per Second 400 minimum, 450 good; Level of all Melee Skills +3 minimum; increased Attack Speed (Local) 15% minimum, 17% good; increased Physical Damage 110% minimum. Sort Physical Damage per Second.",
+    "Rare Claymore owned (378 Physical Damage per Second, +3 Melee Skills) — Owned copy 378 Physical Damage per Second, +3 to Level of all Melee Skills, 24% increased Attack Speed. Replace only with Greatsword beating Physical Damage per Second and +Melee levels together.",
+    "Greentusk x2 unique one-handed sword — Both owned, rolls barely matter. Engage locked Weapon Set II only, Eviscerate locked Weapon Set I only.",
+    "Rare Heavy Belt + Stone Charm — Implicit increased Stun Threshold 25% or higher; maximum Life +100 minimum, +140 good; two elemental resistances +31% each; 2 Charm Slots. Stone Charm in belt.",
+    "Rare Stellar Amulet — Level of all Melee Skills +2 minimum; maximum Life +70 minimum, +100 good; Strength or Dexterity +20 to +25 if short; elemental resistance or Chaos Resistance."
    ],
    "id": "eviscerate-master-at-arms",
    "kind": "community-opinion",
    "mainSkill": "Eviscerate",
    "mapping": 5,
-   "name": "Eviscerate Master at Arms — Simple 2-Button",
-   "passive": "Duelist start: Guts and Glory, Armed to the Teeth, Unwavering Stance (Cannot be Light Stunned; sprint bonus halved), two-handed sword damage (Overwhelm, Singular Purpose), Combat Prowess, Blood Rush, For Battle, Cruel Methods + jewel socket, Sisters trio + Aspect of the Sisters, Tempered Defences / Prism Guard armour. No block nodes (no shield), Giant's Blood endgame only with second sword. Derived allocation 123/123 re-audited 2026-12-28, not an author's exact tree.",
+   "name": "Eviscerate Master at Arms — No-Kaom Tanky Quick Kill",
+   "passive": "Guts and Glory, Armed to the Teeth, Unwavering Stance, Life/Armour/Stun Threshold/resistances, Combat Prowess, Blood Rush, For Battle, Cruel Methods + jewel socket, Giant's Blood with second sword, Tempered Defences, Blade Catcher, Polished Iron, Beef",
    "progression": {
-    "leveling": [
-     "Jack conversion (recorded level 50, verify current): no reroll, test Engage + Eviscerate before any passive refund.",
-     "Cut Eviscerate with an Uncut Skill Gem level 11 (required level 41, Strength 41, Dexterity 41 on the damage set).",
-     "Engage gem level target 16 and stop there: gem level 1-7 = 1 Frenzy Charge per hit, 8-15 = 2, 16 = 3."
-    ],
+    "kind": "ai-analysis",
+    "note": "No-Kaom rework stages derived from researched guide, verify in game.",
     "earlyMaps": [
-     "Cap elemental resistances at 75% on the character sheet in maps, maximum Life on every rare slot, mana leech checkpoint passed.",
-     "Upgrade the two-handed sword Physical Damage first; Greentusk rolls barely matter."
+     "Level 70-73 test: Life 2,400-2,700, resistances 75/75/75, Chaos 30%, pack one press, boss Whispers cycles.",
+     "Budget Greatsword +3 Melee at 73, skip +4 about 17 Divine."
     ],
     "endgame": [
-     "Giant's Blood second two-handed sword only when the tripled Strength/Dexterity requirements are met — luxury, never required for the 2-button loop.",
-     "Scale sword Physical Damage and Level of all Melee Skills on gloves/amulet; extra Eviscerate levels raise mana cost, recheck mana after each upgrade."
+     "Morior Invictus good rolls/sockets after test, jewel beside Cruel Methods, +4/+5 Greatsword later.",
+     "Separate build #26 Oro Fire Eviscerate exists for fire version; this page physical no-Kaom."
     ],
-    "kind": "ai-analysis",
-    "note": "Simple 2-button synthesis from the Dec 16 / Dec 21 2026 Mobalytics guides; verify supports against in-game tooltips before cutting."
+    "leveling": [
+     "Jack rework level 70: Vaal Artefacts first (refund Defensive Styles if 6 ascendancy points), Unwavering Stance, Dastard Armour, Heavy Belt + Stone Charm.",
+     "Engage gem 16 STOP, Eviscerate quality 20% then base 20.",
+     "Test Life 2,400-2,700, resistances 75/75/75, Chaos 30%, pack one Engage + one Eviscerate, boss Whispers cycles.",
+     "Morior Invictus endgame only after test passes, screenshot rolls/sockets."
+    ]
    },
    "skills": [
-    "Eviscerate — Weapon Set I",
-    "Engage — Weapon Set II (two Greentusk)",
-    "Herald of Blood — passive Spirit 30",
-    "War Banner — passive Spirit 30, optional boss press",
-    "Attrition — passive Spirit 30, no supports",
-    "Infernal Cry — optional boss only, Weapon Set III",
-    "Blood of the Arena — granted ascendancy, no gem"
+    "Eviscerate — Weapon Set I, two physical two-handed swords",
+    "Engage — Weapon Set II, Greentusk x2",
+    "Whispers of the Damned — boss before Engage",
+    "Sandblast / Infernal Cry / Slicing Winds / Rending Dash — full version boss/map extras",
+    "Herald of Blood — passive 30 Spirit",
+    "War Banner — 30 Spirit, press rares/boss at full Glory",
+    "Wind Dancer — passive 30 Spirit map tanky; Attrition swap boss damage",
+    "Blood of the Arena — granted ascendancy"
    ],
    "sources": [
     "https://mobalytics.gg/poe-2/profile/sloopist-3o4klj/builds/cdcc6c1d-a12f-4b0d-81e2-4b6a992bac2b",
@@ -24511,31 +24363,26 @@
     "https://pathofexile2.com/community/post/24252"
    ],
    "strengths": [
-    "Only 2 active buttons everywhere: Engage, then Eviscerate — packs, rares and bosses use the identical loop",
-    "Proven shape: Mobalytics 2-Button guide level 94 clears Tier 15 maps and bosses with these same two buttons (updated Dec 16 2026)",
-    "Pack kill is instant area damage: 3 strikes per Frenzy Charge, kills extend the chain and grow area up to +100% — no pack damage-over-time needed",
-    "No reroll for Jack: his Duelist is already Master at Arms and past the level 41 Eviscerate unlock (level 50 record, Dec 21 — verify current)",
-    "Cheap core: one Greentusk he already owns, a second Greentusk, and a rare physical two-handed sword; no required expensive unique",
-    "Passive help only: Herald of Blood always on, Attrition only if Spirit already fits — neither is ever pressed in the rotation"
+    "Aura kept: Herald of Blood explosions + War Banner boss damage, no Kaom Spirit loss",
+    "Quick kill: Engage 3 charges, Eviscerate instant teleport strikes, pack one press target",
+    "Tanky: Dastard/Morior Life+Armour, Unwavering Stance, Heavy Belt + Stone Charm, Wind Dancer, leech overflow Abundance",
+    "Physical leech/Blood Loss/Herald alive on both swords"
    ],
-   "summary": "Jack's simple 2-button physical version, chosen 2026-12-28: Engage fills Frenzy Charges, Eviscerate spends them and teleports strike to strike through the pack — the same two buttons for normal packs, rares and bosses, nothing else to press. Mobalytics 2-Button guide (updated Dec 16 2026) plays exactly this loop at level 94 in Tier 15 maps and on bosses. Kills during Eviscerate add strikes and grow its area, so a normal pack dies inside one chain: instant area kill, no damage-over-time spread and no single-target extraction step. Herald of Blood stays only as a passive always-on Spirit skill (not a rotation button); Attrition only if it already fits his Spirit, also passive. Downside, stated plainly: boss kills are slower than full-guide versions that stack cry/banner buffs before the burst — Jack trades that damage for a rotation he cannot forget. GPU: teleport slash chains plus Herald explosions are moderate effect density on his GTX 1660 SUPER (analysis, unmeasured) — temperature/frame-rate checkpoint on the first map before any large spend.",
-   "supports": "Spirit plan 100 total: Herald of Blood 30 + War Banner 30 + Attrition 30 = 90 reserved, 10 left; supports add no Spirit. Eviscerate: Heightened Charges, Momentum (test), Vampirism, Heavy Swing, Close Combat II. Engage: Rapid Attacks II, Charge Profusion II, Ancestral Call II. Herald of Blood: Magnified Area II, Brutality II, Heft. War Banner: Prolonged Duration II, Magnified Area II. Attrition: no supports. Infernal Cry optional boss: Raging Cry, Echoing Cry, Tireless. Blood of the Arena granted, no gem.",
+   "summary": "Full physical Eviscerate Master at Arms, no Kaom: rare Dastard Armour now, Morior Invictus endgame, aura kept (Herald of Blood + War Banner + Wind Dancer 90/100 Spirit). Engage fills Frenzy Charges on Greentusk set, Eviscerate spends them on two physical two-handed swords with Giant's Blood; boss adds Whispers of the Damned, Sandblast, Infernal Cry, Slicing Winds, Rending Dash. Tanky quick kill: Life 2,400-2,700, resistances 75/75/75, Chaos 30%, Unwavering Stance stun fix.",
+   "supports": "Spirit 100: Herald of Blood 30 + War Banner 30 + Wind Dancer 30 = 90/100 map tanky; boss swap Wind Dancer to Attrition 30 damage. Eviscerate Heightened Charges, Close Combat II, Heavy Swing, Momentum test, Vampirism. Engage Rapid Attacks II, Charge Profusion II, Ancestral Call II.",
    "tags": [
     "new class",
     "melee",
     "frenzy charges"
    ],
    "tier": "S",
-   "verification": "Simple 2-button version checked 2026-12-28 against Mobalytics 2-Button Eviscerate Duelist (updated Dec 16 2026) and Mobalytics Definitiv (updated Dec 21 2026), patch 1.0.1. Jack's character numbers are his Dec 21 record — verify current level, tree, gear and gems in game.",
+   "verification": "No-Kaom rework researched 2026-12-29 patch 1.0.1: Definitiv Mobalytics Dec 27, Flash Step Dec 28, poe.ninja snapshots Dec 19-25, Morior price Dec 28 stale. Jack level 70, Life 1,900 stun deaths, Claymore/Blood Price owned — verify current attributes, ascendancy points, resistances in game before buys.",
    "version": "1.0",
    "weaknesses": [
-    "Slower bosses than full-guide versions: no cry/banner buff stack before Eviscerate, so expect more Engage + Eviscerate cycles per boss — count them at the checkpoint",
-    "Weapon-set discipline is mandatory: Eviscerate locked to the damage sword set, Engage locked to the Greentusk set; wrong set means Eviscerate swings a level 10 utility sword and nothing on screen warns you",
-    "Engage below gem level 16 gives only 1-2 Frenzy Charges and the build feels broken; press Engage twice until gem level 16, then stop levelling Engage there",
-    "Eviscerate cannot start at zero Frenzy Charges: Engage must land first, every cycle, including on bosses with no pack around",
-    "Melee teleport range: boss slams and ground effects still hit you between chains; armour/evasion hybrid, not Titan tanky",
-    "Mana hungry: Leech of Physical Attack Damage as Mana on gloves or ring is a required checkpoint, not a luxury",
-    "GPU moderate effect density on GTX 1660 SUPER (analysis, unmeasured): long teleport chains plus Herald explosions — checkpoint before large spends"
+    "Life lower than Kaom version — Jack does not like Kaom, accepted trade",
+    "Boss extra buttons Whispers/Sandblast/Infernal Cry for quick kill",
+    "Giant's Blood attribute trap: Vaal Artefacts required, second sword must pass attributes",
+    "Morior Invictus roll/socket price variance, 4.4-5.9 Divine Dec 28 stale"
    ]
   },
   {
