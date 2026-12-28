@@ -22519,8 +22519,11 @@
     "defenses": [
      "Armour and Evasion hybrid rare gear, maximum Life on every slot, elemental resistances capped at 75% on the sheet in maps",
      "Blood of the Arena Life leech, Defensive Styles leech overflow when allocated",
-     "Herald of Blood passive always on; Attrition passive only if it already fits total Spirit — neither adds a button",
-     "Mana sustain from Leech of Physical Attack Damage as Mana (gloves or ring) once the checkpoint shows it is needed"
+     "Mana sustain from Leech of Physical Attack Damage as Mana (gloves or ring) once the checkpoint shows it is needed",
+     "Spirit 100: Herald of Blood 30 + War Banner 30 + Attrition 30 = 90, 10 left; buff supports reserve no extra Spirit",
+     "Spirit 100: Herald of Blood 30 + War Banner 30 + Attrition 30 = 90, 10 left; buff supports reserve no extra Spirit",
+     "Spirit 100: Herald of Blood 30 + War Banner 30 + Attrition 30 = 90, 10 left; buff supports reserve no extra Spirit",
+     "Spirit 100: Herald of Blood 30 + War Banner 30 + Attrition 30 = 90, 10 left; buff supports reserve no extra Spirit"
     ],
     "endgameScaling": [
      "Sword Physical Damage first, then increased Attack Speed and Level of all Melee Skills (gloves/amulet)",
@@ -22528,7 +22531,7 @@
      "Giant's Blood dual two-handed swords as a late luxury when attributes allow — the 2-button loop does not change"
     ],
     "gaps": [
-     "Skipped on purpose in Jack's simple version (full-guide extras, NOT part of this build, do not socket or press them): Infernal Cry, Sandblast, War Banner, Intimidate, Charged Slash, Bloodied Blade, Gladiator's Prowess.",
+     "War Banner + Infernal Cry are OPTIONAL boss layer only, listed complete; simple main loop remains Engage+Eviscerate. Sandblast/Charged Slash/Bloodied Blade still skipped.",
      "No timed boss kill for the buff-free simple version found; boss speed is measured by Jack counting cycles at his checkpoint, not claimed here.",
      "Momentum support: guides include it, but its value on a teleporting strike is uncertain (distance travelled may not register the way it does on a walking attack). Labelled test/alternative on this page — if pack clear feels unchanged with and without it, swap in the next damage support his tooltip allows.",
      "GPU effect density is analysis only, no temperature or frame-rate measurement on GTX 1660 SUPER.",
@@ -22538,18 +22541,8 @@
      "Sisters trio assumes no Brutality support; if Brutality II is ever socketed, elemental extra damage is nullified and Solaris/Lunaris/Viridi points must be refunded.",
      "Weapon-set passive points (24 quest + 6 Manifold = 30 per set) are listed in passivePriorities but not modelled in planner v1 allocation.",
      "Jack confirmed 2026-12-28: Engage locked Weapon Set II works, Eviscerate Weapon Set I, Claymore + two Greentusk equipped, Blood Price owned.",
-     "Re-audit 2026-12-28: Blood Price is best helmet now (owned, Blood Magic solves mana, no resistances — fix resistances on other slots); rare helmet or Constricting Command only after Atalui's Bloodletting / mana leech replaces it.",
-     "Sisters trio assumes no Brutality support; if Brutality II is ever socketed, elemental extra damage is nullified and Solaris/Lunaris/Viridi points must be refunded.",
-     "Weapon-set passive points (24 quest + 6 Manifold = 30 per set) are listed in passivePriorities but not modelled in planner v1 allocation.",
-     "Jack confirmed 2026-12-28: Engage locked Weapon Set II works, Eviscerate Weapon Set I, Claymore + two Greentusk equipped, Blood Price owned.",
-     "Re-audit 2026-12-28: Blood Price is best helmet now (owned, Blood Magic solves mana, no resistances — fix resistances on other slots); rare helmet or Constricting Command only after Atalui's Bloodletting / mana leech replaces it.",
-     "Sisters trio assumes no Brutality support; if Brutality II is ever socketed, elemental extra damage is nullified and Solaris/Lunaris/Viridi points must be refunded.",
-     "Weapon-set passive points (24 quest + 6 Manifold = 30 per set) are listed in passivePriorities but not modelled in planner v1 allocation.",
-     "Jack confirmed 2026-12-28: Engage locked Weapon Set II works, Eviscerate Weapon Set I, Claymore + two Greentusk equipped, Blood Price owned.",
-     "Re-audit 2026-12-28: Blood Price is best helmet now (owned, Blood Magic solves mana, no resistances — fix resistances on other slots); rare helmet or Constricting Command only after Atalui's Bloodletting / mana leech replaces it.",
-     "Sisters trio assumes no Brutality support; if Brutality II is ever socketed, elemental extra damage is nullified and Solaris/Lunaris/Viridi points must be refunded.",
-     "Weapon-set passive points (24 quest + 6 Manifold = 30 per set) are listed in passivePriorities but not modelled in planner v1 allocation.",
-     "Jack confirmed 2026-12-28: Engage locked Weapon Set II works, Eviscerate Weapon Set I, Claymore + two Greentusk equipped, Blood Price owned."
+     "Gem links completed 2026-12-28: previously buff supports were emptied and War Banner/Infernal Cry excluded by simple-version design, which read as incomplete. Now every skill listed with supports, Spirit 90/100, weapon sets; Blood of the Arena granted no gem.",
+     "Gem links completed 2026-12-28: previously buff supports were emptied and War Banner/Infernal Cry excluded by simple-version design, which read as incomplete. Now every skill listed with supports, Spirit 90/100, weapon sets; Blood of the Arena granted no gem."
     ],
     "gearBySlot": [
      {
@@ -22720,13 +22713,43 @@
      },
      {
       "skill": "Herald of Blood",
-      "supports": [],
-      "notes": "PASSIVE Spirit skill, always on, NOT a rotation button: turn it on once (30 Spirit) and never press it in combat. Jack already runs it (Dec 21 record, 103 total Spirit with Attrition — verify current)."
+      "supports": [
+       "Magnified Area II",
+       "Brutality II",
+       "Heft"
+      ],
+      "notes": "PASSIVE Spirit, always ON, not a button. 30 Spirit, all weapon sets. Supports verified poe2db: Magnified Area II tier 3 (item level 33, bigger explosion), Brutality II tier 2 (item level 16, explosion physical only — socketed on Herald ONLY, never Eviscerate, so Sisters elemental extra stays), Heft tier 5 (item level 55). No extra Spirit cost. Lesser Jeweller 3rd socket."
+     },
+     {
+      "skill": "War Banner",
+      "supports": [
+       "Prolonged Duration II",
+       "Magnified Area II"
+      ],
+      "notes": "OPTIONAL BOSS button, passive Spirit reserve 30, all weapon sets. Turn ON once; press only at full Glory to place banner at boss feet (25% more Attack damage, 25% increased Attack Speed). Supports verified poe2db tier 3 item level 33 both: Prolonged Duration II longer banner, Magnified Area II bigger aura. Same Magnified Area II copy on Herald and War Banner is allowed (ordinary support, different skills). No extra Spirit cost. Skip pressing on packs — main loop stays 2 buttons.",
+      "iconUrl": "https://www.poe2wiki.net/images/9/91/War_Banner_inventory_icon.png",
+      "iconSource": "PoE2 Wiki file: War Banner inventory icon.png"
      },
      {
       "skill": "Attrition",
       "supports": [],
-      "notes": "PASSIVE optional Spirit skill, NOT a rotation button: keep it only if it already fits Jack's total Spirit alongside Herald of Blood (30 Spirit; 60 total reserved with both). If Spirit is short, drop Attrition first — the Engage + Eviscerate loop does not need it. Do not add a 100-Spirit aura; it does not fit his recorded 103 total Spirit with Herald of Blood and Attrition already running."
+      "notes": "PASSIVE Spirit, always ON, not a button. 30 Spirit, all weapon sets. NO supports — leave sockets empty; Vitality/Clarity supports would reserve extra Spirit and only 10 remains. Boss value: damage vs Rare/Unique rises every 2 seconds in Presence, Culling Strike after about 35 seconds."
+     },
+     {
+      "skill": "Infernal Cry",
+      "supports": [
+       "Raging Cry",
+       "Echoing Cry",
+       "Tireless"
+      ],
+      "notes": "OPTIONAL BOSS layer only, NOT part of simple 2-button loop, no Spirit reserve. Weapon Set III (Pinpoint) if Manifold taken, else Weapon Set I. Press before Engage+Eviscerate on bosses for Rage + damage as extra Fire; recast when empowered attacks end. Supports from full guides (Definitiv/WGE): Raging Cry, Echoing Cry, Tireless. Do not socket Brutality on Eviscerate with this — it would nullify Infernal Cry fire and Sisters elemental.",
+      "iconUrl": "https://www.poe2wiki.net/images/5/56/Infernal_Cry_inventory_icon.png",
+      "iconSource": "PoE2 Wiki file: Infernal Cry inventory icon.png"
+     },
+     {
+      "skill": "Blood of the Arena",
+      "supports": [],
+      "notes": "GRANTED by ascendancy Formative Years -> Pit Fighter. Not a gem: no socket, no supports, no Spirit, no button. Physical hits cause Blood Loss, kills leech Life — pays Blood Price Life costs. Listed so the skill list is complete; do not try to cut or socket it."
      }
     ],
     "keyUniques": [
@@ -22759,10 +22782,11 @@
      "Attributes: level 51 target about 65 Strength / 55 Dexterity, level 65 about 70 / 70, endgame single sword about 95-115 Strength / 90 Dexterity; Dexterity only as needed, rest Strength for Life"
     ],
     "rotation": [
-     "Normal pack: Engage once, Eviscerate once. Repeat pack to pack. That is the whole rotation.",
-     "Rare enemy: Engage, Eviscerate, repeat until dead; dodge roll out of its slam between cycles. Same two buttons.",
-     "Boss: Engage, Eviscerate, dodge the telegraph, repeat; count the cycles. Same two buttons, no opener.",
-     "Passive only: Herald of Blood always on; Attrition only if Spirit already fits. Neither is pressed."
+     "Normal pack: Engage once, Eviscerate once. Repeat. That is the whole rotation.",
+     "Rare enemy: Engage, Eviscerate, repeat; dodge roll the slam between cycles.",
+     "Boss simple: Engage, Eviscerate, dodge telegraph, repeat; count cycles.",
+     "Boss optional layer: place War Banner at full Glory, Infernal Cry, then Engage -> Eviscerate. Only if Jack wants extra buttons on bosses.",
+     "Passive always ON: Herald of Blood, War Banner reserve, Attrition (90/100 Spirit). Blood of the Arena granted by ascendancy."
     ],
     "sources": [
      {
@@ -22875,27 +22899,13 @@
      },
      {
       "order": 11,
-      "when": "Passive Spirit · already running",
-      "gemType": "spirit",
-      "pick": "Herald of Blood",
-      "why": "Always on, 30 Spirit, never pressed. Not a rotation button."
-     },
-     {
-      "order": 12,
-      "when": "Passive Spirit · only if it fits",
-      "gemType": "spirit",
-      "pick": "Attrition",
-      "why": "Optional passive, 30 Spirit. Drop first if total Spirit is short. Never pressed."
-     },
-     {
-      "order": 13,
       "when": "Every higher uncut skill gem",
       "gemType": "skill",
       "pick": "Level Eviscerate first; Engage stops at gem level 16",
       "why": "Gems do not level from combat. Engage past 16 only raises mana cost."
      },
      {
-      "order": 14,
+      "order": 12,
       "when": "Area 25+",
       "gemType": "jeweller",
       "pick": "Lesser Jeweller's Orb → 3rd support socket",
@@ -22903,7 +22913,7 @@
       "forSkill": "Eviscerate"
      },
      {
-      "order": 15,
+      "order": 13,
       "when": "Area 45+",
       "gemType": "jeweller",
       "pick": "Greater Jeweller's Orb → 4th support socket",
@@ -22911,12 +22921,80 @@
       "forSkill": "Eviscerate"
      },
      {
-      "order": 16,
+      "order": 14,
       "when": "Area 65+",
       "gemType": "jeweller",
       "pick": "Perfect Jeweller's Orb → 5th support socket",
       "why": "Finish the Eviscerate link (Close Combat II slot).",
       "forSkill": "Eviscerate"
+     },
+     {
+      "order": 15,
+      "when": "Spirit 100 complete setup",
+      "gemType": "spirit",
+      "pick": "Herald of Blood",
+      "why": "ON always, 30 Spirit. Supports Magnified Area II + Brutality II + Heft."
+     },
+     {
+      "order": 16,
+      "when": "Spirit 100 complete setup",
+      "gemType": "support",
+      "pick": "Magnified Area II",
+      "why": "For Herald of Blood, tier 3 item level 33. Second copy later for War Banner allowed.",
+      "forSkill": "Herald of Blood"
+     },
+     {
+      "order": 17,
+      "when": "Spirit 100 complete setup",
+      "gemType": "support",
+      "pick": "Brutality II",
+      "why": "For Herald of Blood ONLY, tier 2 item level 16. Never on Eviscerate (Sisters).",
+      "forSkill": "Herald of Blood"
+     },
+     {
+      "order": 18,
+      "when": "Spirit 100 complete setup",
+      "gemType": "support",
+      "pick": "Heft",
+      "why": "For Herald of Blood, tier 5 item level 55, last Herald support.",
+      "forSkill": "Herald of Blood"
+     },
+     {
+      "order": 19,
+      "when": "Spirit 100 complete setup",
+      "gemType": "spirit",
+      "pick": "War Banner",
+      "why": "ON reserve 30 Spirit, optional boss press at full Glory."
+     },
+     {
+      "order": 20,
+      "when": "Spirit 100 complete setup",
+      "gemType": "support",
+      "pick": "Prolonged Duration II",
+      "why": "For War Banner, tier 3 item level 33.",
+      "forSkill": "War Banner"
+     },
+     {
+      "order": 21,
+      "when": "Spirit 100 complete setup",
+      "gemType": "support",
+      "pick": "Magnified Area II (2nd copy)",
+      "why": "For War Banner, tier 3. Ordinary support reuse across skills allowed.",
+      "forSkill": "War Banner"
+     },
+     {
+      "order": 22,
+      "when": "Spirit 100 complete setup",
+      "gemType": "spirit",
+      "pick": "Attrition",
+      "why": "ON always, 30 Spirit, NO supports. Total Spirit 90/100, 10 left."
+     },
+     {
+      "order": 23,
+      "when": "Spirit 100 complete setup",
+      "gemType": "skill",
+      "pick": "Infernal Cry (optional boss)",
+      "why": "Weapon Set III, supports Raging Cry + Echoing Cry + Tireless. Skip for simple loop."
      }
     ],
     "treeAllocation": {
@@ -23664,7 +23742,7 @@
     },
     "skillBar": {
      "basis": "suggested",
-     "note": "SUGGESTED keybinds, not official, rebind freely. Jack simple version: exactly TWO combat buttons. Engage and Eviscerate get the two easiest keys; every other combat key is cleared so there is nothing to remember or press by accident. Herald of Blood / Attrition are passive Spirit toggles, turned on once, never on the combat bar.",
+     "note": "SUGGESTED keybinds, not official, rebind freely. Main loop exactly TWO buttons Engage+Eviscerate. War Banner/Infernal Cry optional boss keys only; Herald of Blood/Attrition passive toggles ON once, Blood of the Arena granted no button.",
      "slots": [
       {
        "key": "LMB",
@@ -23691,17 +23769,66 @@
        "stage": "Defence"
       },
       {
+       "key": "E",
+       "skill": "War Banner (optional boss)",
+       "use": "Place at boss feet only at full Glory. Never on packs.",
+       "stage": "Boss optional"
+      },
+      {
+       "key": "Q2 / mouse side",
+       "skill": "Infernal Cry (optional boss)",
+       "use": "Before Engage on bosses only. Skip entirely for simple version.",
+       "stage": "Boss optional"
+      },
+      {
+       "key": "E",
+       "skill": "War Banner (optional boss)",
+       "use": "Place at boss feet only at full Glory. Never on packs.",
+       "stage": "Boss optional"
+      },
+      {
+       "key": "Q2 / mouse side",
+       "skill": "Infernal Cry (optional boss)",
+       "use": "Before Engage on bosses only. Skip entirely for simple version.",
+       "stage": "Boss optional"
+      },
+      {
+       "key": "E",
+       "skill": "War Banner (optional boss)",
+       "use": "Place at boss feet only at full Glory. Never on packs.",
+       "stage": "Boss optional"
+      },
+      {
+       "key": "Q2 / mouse side",
+       "skill": "Infernal Cry (optional boss)",
+       "use": "Before Engage on bosses only. Skip entirely for simple version.",
+       "stage": "Boss optional"
+      },
+      {
+       "key": "E",
+       "skill": "War Banner (optional boss)",
+       "use": "Place at boss feet only at full Glory. Never on packs.",
+       "stage": "Boss optional"
+      },
+      {
+       "key": "Q2 / mouse side",
+       "skill": "Infernal Cry (optional boss)",
+       "use": "Before Engage on bosses only. Skip entirely for simple version.",
+       "stage": "Boss optional"
+      },
+      {
        "key": "—",
-       "skill": "Herald of Blood / Attrition",
-       "use": "Passive Spirit toggles: turn ON once in town, never press in combat, keep off the combat keys.",
+       "skill": "Herald of Blood / Attrition / Blood of the Arena",
+       "use": "Herald+Attrition passive Spirit ON once (War Banner reserve also ON). Blood of the Arena granted ascendancy, no gem/button. Spirit 90/100.",
        "stage": "Passive only"
       }
      ],
      "rotation": [
-      "Packs: Engage once -> Eviscerate once. Repeat pack to pack.",
-      "Rares: Engage -> Eviscerate, repeat; dodge roll the slam between cycles.",
-      "Bosses: Engage -> Eviscerate, dodge telegraph, repeat; count cycles. No opener.",
-      "Never press Engage while Eviscerate is still chaining — it cuts the chain short."
+      "Normal pack: Engage once, Eviscerate once. Repeat. That is the whole rotation.",
+      "Rare enemy: Engage, Eviscerate, repeat; dodge roll the slam between cycles.",
+      "Boss simple: Engage, Eviscerate, dodge telegraph, repeat; count cycles.",
+      "Boss optional layer: place War Banner at full Glory, Infernal Cry, then Engage -> Eviscerate. Only if Jack wants extra buttons on bosses.",
+      "Passive always ON: Herald of Blood, War Banner reserve, Attrition (90/100 Spirit). Blood of the Arena granted by ascendancy."
      ]
     },
     "gemLevelGuide": [
@@ -23730,16 +23857,43 @@
       "target": "As high as requirements allow",
       "requirement": "30 Spirit reserved while on",
       "quality": "Low",
-      "why": "Passive always-on Spirit skill, not a button. Never let its requirements turn it off."
+      "why": "Passive 30 Spirit + Magnified Area II/Brutality II/Heft. Never let requirements turn it off."
+     },
+     {
+      "skill": "War Banner",
+      "priority": "Optional",
+      "action": "Level late if used",
+      "target": "As requirements allow",
+      "requirement": "Check tooltip; never let requirements turn Spirit buffs off",
+      "quality": "Low",
+      "why": "30 Spirit reserve; level as attributes allow, banner aura scales. Optional boss press only."
      },
      {
       "skill": "Attrition",
-      "priority": "Lowest / optional",
-      "action": "Keep only if Spirit already fits",
+      "priority": "Passive",
+      "action": "Keep ON, no supports",
       "target": "As high as requirements allow",
       "requirement": "30 Spirit reserved while on; drop first if Spirit short",
       "quality": "Low",
-      "why": "Passive optional Spirit skill, not a button. The 2-button loop works without it."
+      "why": "Passive 30 Spirit, no supports. Spirit total 90/100 with Herald+War Banner."
+     },
+     {
+      "skill": "Infernal Cry",
+      "priority": "Optional",
+      "action": "Level late if used",
+      "target": "As requirements allow",
+      "requirement": "Check tooltip; never let requirements turn Spirit buffs off",
+      "quality": "Low",
+      "why": "Optional boss only; level late, Weapon Set III. Skip for simple loop."
+     },
+     {
+      "skill": "Blood of the Arena",
+      "priority": "Granted",
+      "action": "Nothing to cut or level",
+      "target": "Ascendancy level",
+      "requirement": "Check tooltip; never let requirements turn Spirit buffs off",
+      "quality": "Low",
+      "why": "Granted ascendancy skill, no gem to level."
      }
     ],
     "gemLevelNote": "Gems do not gain XP: level with a higher Uncut gem, max 20. Level + attribute requirement rises each level — never level past your Str/Dex/Int or the gem turns off. Quality: Gemcutter's Prism +5% each to 20%, main skill first, check tooltip bonus. Supports do not level — cut higher tiers (area 16/33/45/55).",
@@ -24323,10 +24477,13 @@
     "note": "Simple 2-button synthesis from the Dec 16 / Dec 21 2026 Mobalytics guides; verify supports against in-game tooltips before cutting."
    },
    "skills": [
-    "Eviscerate",
-    "Engage",
-    "Herald of Blood — passive Spirit, not a button",
-    "Attrition — passive optional Spirit, not a button"
+    "Eviscerate — Weapon Set I",
+    "Engage — Weapon Set II (two Greentusk)",
+    "Herald of Blood — passive Spirit 30",
+    "War Banner — passive Spirit 30, optional boss press",
+    "Attrition — passive Spirit 30, no supports",
+    "Infernal Cry — optional boss only, Weapon Set III",
+    "Blood of the Arena — granted ascendancy, no gem"
    ],
    "sources": [
     "https://mobalytics.gg/poe-2/profile/sloopist-3o4klj/builds/cdcc6c1d-a12f-4b0d-81e2-4b6a992bac2b",
@@ -24343,7 +24500,7 @@
     "Passive help only: Herald of Blood always on, Attrition only if Spirit already fits — neither is ever pressed in the rotation"
    ],
    "summary": "Jack's simple 2-button physical version, chosen 2026-12-28: Engage fills Frenzy Charges, Eviscerate spends them and teleports strike to strike through the pack — the same two buttons for normal packs, rares and bosses, nothing else to press. Mobalytics 2-Button guide (updated Dec 16 2026) plays exactly this loop at level 94 in Tier 15 maps and on bosses. Kills during Eviscerate add strikes and grow its area, so a normal pack dies inside one chain: instant area kill, no damage-over-time spread and no single-target extraction step. Herald of Blood stays only as a passive always-on Spirit skill (not a rotation button); Attrition only if it already fits his Spirit, also passive. Downside, stated plainly: boss kills are slower than full-guide versions that stack cry/banner buffs before the burst — Jack trades that damage for a rotation he cannot forget. GPU: teleport slash chains plus Herald explosions are moderate effect density on his GTX 1660 SUPER (analysis, unmeasured) — temperature/frame-rate checkpoint on the first map before any large spend.",
-   "supports": "Eviscerate: Heightened Charges, Momentum (test — see note), Vampirism, Heavy Swing, Close Combat II. Engage: Rapid Attacks II, Charge Profusion II, Ancestral Call II. Herald of Blood and Attrition: no supports needed, passive Spirit only.",
+   "supports": "Spirit plan 100 total: Herald of Blood 30 + War Banner 30 + Attrition 30 = 90 reserved, 10 left; supports add no Spirit. Eviscerate: Heightened Charges, Momentum (test), Vampirism, Heavy Swing, Close Combat II. Engage: Rapid Attacks II, Charge Profusion II, Ancestral Call II. Herald of Blood: Magnified Area II, Brutality II, Heft. War Banner: Prolonged Duration II, Magnified Area II. Attrition: no supports. Infernal Cry optional boss: Raging Cry, Echoing Cry, Tireless. Blood of the Arena granted, no gem.",
    "tags": [
     "new class",
     "melee",
