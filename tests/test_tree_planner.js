@@ -174,3 +174,24 @@ assert(L.searchNodes(data, "Sorceress", "principal infusion").includes(g.byId.ge
 const aby = Object.entries(data.ascVariants.Witch3b)[0];
 assert.strictEqual(L.displayNode(data, byId(Number(aby[0])), "Witch", "Witch3b").name, aby[1][0]);
 console.log("class-variant passives OK: Witch 23, total 221 + 13 ascendancy");
+
+// Sisters wheel shape (Jack 2026-12-28: site shape != in-game wheel).
+// Positions must match GGG export: Aspect centre, Solaris above,
+// Lunaris left-below, Viridi right-below (y grows downward).
+const aspect = byId(48549), solaris = byId(29530), lunaris = byId(53835), viridi = byId(24344);
+assert.strictEqual(aspect[4], "Aspect of the Sisters");
+assert(solaris[2] < aspect[2], "Solaris above Aspect");
+assert(lunaris[1] < aspect[1] && lunaris[2] > aspect[2], "Lunaris left-below Aspect");
+assert(viridi[1] > aspect[1] && viridi[2] > aspect[2], "Viridi right-below Aspect");
+for (const trio of [solaris, lunaris, viridi])
+  assert(g.adj[g.byId.get(48549)].includes(g.byId.get(trio[0])), trio[4] + " connects to Aspect");
+// neighbours of allocated nodes never dim (wheel ring stays visible)
+assert.strictEqual(L.nodeDimmed({ ...dimBase, isNeighbor: true }), false, "neighbour stays");
+// curved GGG connections: arc around orbit centre, short sweep
+const arc = L.edgeArc([1, 100, 0], [2, 0, 100], [0, 0]);
+assert(arc && Math.abs(arc.r - 100) < 1e-9 && Math.abs(Math.abs(arc.end - arc.start) - Math.PI / 2) < 1e-9, "quarter arc");
+assert.strictEqual(L.edgeArc([1, 100, 0], [2, 0, 50], [0, 0]), null, "unequal radii fall back to chord");
+assert.strictEqual(L.edgeArc([1, 0, 0], [2, 1, 1], null), null, "no centre, no arc");
+const am = L.arcMap({ arcs: [[5, 2, 10, 20]] });
+assert.deepStrictEqual(am.get("2:5"), [10, 20], "arc map key sorted");
+console.log("Sisters wheel positions + arc edges OK");

@@ -52,6 +52,17 @@ def convert(d, tag, commit):
             if o in idx and o != k:
                 a, b = sorted((idx[k], idx[o]))
                 edges.add((a, b))
+    # Curved connections: GGG "connections" entries with orbitX/orbitY are
+    # drawn in game as arcs around that centre (cluster wheels such as the
+    # Sisters trio). Preserve them; dropping them made the planner draw
+    # straight chords and cluster shapes stopped matching the game.
+    arcs = {}
+    for k, n in nodes.items():
+        for c in n.get("connections") or []:
+            o = c.get("to")
+            if o in idx and o != k and c.get("orbitX") is not None:
+                a, b = sorted((idx[k], idx[o]))
+                arcs[(a, b)] = [a, b, round(c["orbitX"]), round(c["orbitY"])]
     classes = []
     for ci, c in enumerate(d["classes"]):
         ascs = [{"id": a["id"], "name": a["name"]} for a in c.get("ascendancies", []) if a.get("name")]
@@ -99,6 +110,7 @@ def convert(d, tag, commit):
         "classes": classes, "ascIds": asc_ids, "nodes": rows,
         "variants": variants, "ascVariants": asc_variants,
         "edges": [list(e) for e in sorted(edges)],
+        "arcs": [arcs[k] for k in sorted(arcs)],
     }
 
 CDN = "https://cdn.jsdelivr.net/gh/grindinggear/poe2-skilltree-export@{tag}/assets/"

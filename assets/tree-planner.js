@@ -108,7 +108,32 @@
      search-hit nodes always stay full colour. */
   function nodeDimmed(o) {
     if (!o.dimEnabled || !o.recActive) return false;
-    return !(o.isRecommended || o.isNextTarget || o.isAllocated || o.isRoot || o.isSearchHit);
+    return !(o.isRecommended || o.isNextTarget || o.isAllocated || o.isRoot || o.isSearchHit ||
+             o.isNeighbor);
+  }
+  /* GGG export "connections" carry an orbit centre (orbitX/orbitY): in game
+     those edges are arcs around that centre (the Sisters wheel ring), not
+     straight chords. data.arcs = [[aIdx,bIdx,orbitX,orbitY],...] when the
+     converter preserved them; absent arcs fall back to straight lines. */
+  function edgeArc(a, b, center) {
+    if (!center) return null;
+    const r = Math.hypot(a[1] - center[0], a[2] - center[1]);
+    const r2 = Math.hypot(b[1] - center[0], b[2] - center[1]);
+    if (!r || Math.abs(r - r2) > Math.max(2, r * 0.02)) return null;
+    const start = Math.atan2(a[2] - center[1], a[1] - center[0]);
+    let end = Math.atan2(b[2] - center[1], b[1] - center[0]);
+    let sweep = end - start;
+    while (sweep > Math.PI) sweep -= 2 * Math.PI;
+    while (sweep < -Math.PI) sweep += 2 * Math.PI;
+    return { cx: center[0], cy: center[1], r, start, end: start + sweep,
+             anticlockwise: sweep < 0 };
+  }
+  function arcMap(data) {
+    if (data._arcMap) return data._arcMap;
+    const m = new Map();
+    for (const [a, b, ox, oy] of data.arcs || []) m.set(a < b ? a + ":" + b : b + ":" + a, [ox, oy]);
+    data._arcMap = m;
+    return m;
   }
   /* Shared class starts (Duelist/Mercenary, Witch/Sorceress, Ranger/Huntress,
      Shadow/Monk, Warrior/Marauder, Druid/Templar): presentation follows the
@@ -162,12 +187,25 @@
     }
     return hits;
   }
-  const logic = { TYPE, displayNode, searchNodes, buildGraph, shortestPath, reachable, toggleNode, encodeState, decodeState, nodeDimmed, startLabel, classBackground, ascendancyArt, ATTR_NAME, attrDefault, attrTotals };
+  const logic = { TYPE, displayNode, searchNodes, buildGraph, shortestPath, reachable, toggleNode, encodeState, decodeState, nodeDimmed, edgeArc, arcMap, startLabel, classBackground, ascendancyArt, ATTR_NAME, attrDefault, attrTotals };
   if (typeof module !== "undefined" && module.exports) { module.exports = logic; return; }
 
   /* ---------- browser UI ---------- */
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
   const cleanStats = s => s.replace(/\[([^|\]]+)\|([^\]]+)\]/g, "$2").replace(/\[([^\]]+)\]/g, "$1");
+  /* Trace one edge as the in-game arc when GGG orbit-centre data exists. */
+  function traceEdge(c2, data, a, b, k, vx, vy) {
+    const N = data.nodes;
+    const center = arcMap(data).get(a < b ? a + ":" + b : b + ":" + a);
+    const arc = center && edgeArc(N[a], N[b], center);
+    if (arc) {
+      c2.moveTo(N[a][1] * k + vx, N[a][2] * k + vy);
+      c2.arc(arc.cx * k + vx, arc.cy * k + vy, arc.r * k, arc.start, arc.end, arc.anticlockwise);
+    } else {
+      c2.moveTo(N[a][1] * k + vx, N[a][2] * k + vy);
+      c2.lineTo(N[b][1] * k + vx, N[b][2] * k + vy);
+    }
+  }
 
   function mount(el, data, initialHash, art, recommended) {
     const graph = buildGraph(data);
@@ -344,6 +382,23 @@
       state.view.x = r.width / 2 - ((Math.max(...xs) + Math.min(...xs)) / 2) * state.view.k;
       state.view.y = r.height / 2 - ((Math.max(...ys) + Math.min(...ys)) / 2) * state.view.k;
     }
+    /* Recommended builds open zoomed to their allocated path (like the
+       in-game view Jack compares against), not fit-to-whole-tree where
+       clusters such as the Sisters wheel shrink to an unreadable blob.
+       "Fit tree" still shows everything. */
+    function fitAllocated() {
+      const r = canvas.getBoundingClientRect();
+      if (r.width < 10 || !state.main.size) { fit(); return; }
+      const pts = [...state.main].map(i => N[i]);
+      const root = startFor(state.cls); if (root >= 0) pts.push(N[root]);
+      const xs = pts.map(n => n[1]), ys = pts.map(n => n[2]);
+      const pad = 900;
+      const w = Math.max(...xs) - Math.min(...xs) + pad * 2;
+      const h = Math.max(...ys) - Math.min(...ys) + pad * 2;
+      state.view.k = Math.min(0.09, Math.min(r.width / w, r.height / h));
+      state.view.x = r.width / 2 - ((Math.max(...xs) + Math.min(...xs)) / 2) * state.view.k;
+      state.view.y = r.height / 2 - ((Math.max(...ys) + Math.min(...ys)) / 2) * state.view.k;
+    }
     function sizeCanvas(c) {
       const r = c.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
       c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr);
@@ -465,7 +520,17 @@
       const recIds = rec ? (rec._idSet || (rec._idSet = new Set(rec.nodeIds))) : null;
       const nextIds = rec ? new Set(rec.targets.filter(tg =>
         ![...state.main].some(i => N[i][0] === tg.id)).map(tg => tg.id)) : null;
+      /* Neighbours of allocated/recommended nodes stay full colour so
+         cluster wheels (e.g. Sisters) keep their in-game ring shape
+         instead of vanishing into the dimmed background. */
+      const neighbor = new Set();
+      if (dimOn) for (let i = 0; i < N.length; i++) {
+        if (N[i][6] >= 0) continue;
+        if (state.main.has(i) || (recIds && recIds.has(N[i][0])))
+          for (const nb of graph.adj[i]) if (N[nb][6] < 0) neighbor.add(nb);
+      }
       const kept = i => i === root || state.main.has(i) || state.searchHits.has(i) ||
+        neighbor.has(i) ||
         (recIds && recIds.has(N[i][0])) || (nextIds && nextIds.has(N[i][0]));
       // edges: 0 = dimmed grey, 1 = normal, 2 = allocated gold (double-stroke glow)
       for (const pass of [0, 1, 2, 3]) {
@@ -481,8 +546,7 @@
           const hot = (state.main.has(a) || a === root) && (state.main.has(b) || b === root);
           const cls = hot ? 2 : (dimOn && !(kept(a) && kept(b))) ? 0 : 1;
           if (pass < 2 ? cls !== pass : cls !== 2) continue;
-          ctx.moveTo(N[a][1] * k + vx, N[a][2] * k + vy);
-          ctx.lineTo(N[b][1] * k + vx, N[b][2] * k + vy);
+          traceEdge(ctx, data, a, b, k, vx, vy);
         }
         ctx.stroke();
       }
@@ -494,6 +558,7 @@
           isRecommended: !!(recIds && recIds.has(n[0])),
           isNextTarget: !!(nextIds && nextIds.has(n[0])),
           isAllocated: state.main.has(i), isRoot: i === root,
+          isNeighbor: neighbor.has(i),
           isSearchHit: state.searchHits.has(i) });
         drawNode(ctx, n, sx, sy, k, state.main.has(i), i === root, i, canAlloc.has(i), false, dimmed);
         if (rec) {
@@ -618,7 +683,7 @@
         ct.textContent = state.recStage === "core"
           ? `Show full (${r.points} pts)` : `Hide extra — Core only (${r.corePoints} pts)`; }
       const dimWrap = el.querySelector("#tp-dim-wrap"); if (dimWrap) dimWrap.hidden = false;
-      syncAscOptions(); syncHash(); updateBanner(); draw();
+      syncAscOptions(); syncHash(); updateBanner(); fitAllocated(); draw();
     }
     function nextTargets() {
       const r = recData(); if (!r) return [];
@@ -793,7 +858,7 @@
       requestAnimationFrame(() => applyRecommended(init.stage));
     }
     syncAscOptions(); syncHash();
-    requestAnimationFrame(() => { fit(); draw(); });
+    requestAnimationFrame(() => { if (!state.recBuild) fit(); draw(); });
     return state;
   }
   /* ---- shared ascendancy panel: circular in-game-style tree ---- */
@@ -828,7 +893,11 @@
     const canAlloc = new Set();
     for (const i of [root, ...o.alloc])
       for (const nb of o.graph.adj[i]) if (!o.alloc.has(nb) && nb !== root) canAlloc.add(nb);
-    const keptA = i => i === root || o.alloc.has(i) || (o.recIds && o.recIds.has(N[i][0]));
+    const neighborA = new Set();
+    if (o.dimOn) for (const i of o.alloc)
+      for (const nb of o.graph.adj[i]) if (N[nb][6] === ai) neighborA.add(nb);
+    const keptA = i => i === root || o.alloc.has(i) || neighborA.has(i) ||
+      (o.recIds && o.recIds.has(N[i][0]));
     for (const pass of [0, 1, 2, 3]) {
       c2.lineWidth = pass === 3 ? 3 : pass === 2 ? 6 : 1.8;
       c2.strokeStyle = pass === 3 ? "#ffd76a" : pass === 2 ? "rgba(232,193,90,.45)"
@@ -839,8 +908,7 @@
         const hot = (o.alloc.has(a) || a === root) && (o.alloc.has(b) || b === root);
         const clsE = hot ? 2 : (o.dimOn && !(keptA(a) && keptA(b))) ? 0 : 1;
         if (pass < 2 ? clsE !== pass : clsE !== 2) continue;
-        c2.moveTo(N[a][1] * t.k + t.x, N[a][2] * t.k + t.y);
-        c2.lineTo(N[b][1] * t.k + t.x, N[b][2] * t.k + t.y);
+        traceEdge(c2, o.data, a, b, t.k, t.x, t.y);
       }
       c2.stroke();
     }
@@ -850,7 +918,8 @@
       const sx = N[i][1] * t.k + t.x, sy = N[i][2] * t.k + t.y;
       const dimmed = nodeDimmed({ dimEnabled: o.dimOn, recActive: !!o.recIds,
         isRecommended: !!(o.recIds && o.recIds.has(N[i][0])), isNextTarget: false,
-        isAllocated: o.alloc.has(i), isRoot: i === root, isSearchHit: false });
+        isAllocated: o.alloc.has(i), isRoot: i === root, isNeighbor: neighborA.has(i),
+        isSearchHit: false });
       drawAscNode(c2, o, i, sx, sy, nodeK, canAlloc.has(i), dimmed, i === root);
       if (o.recIds && o.recIds.has(N[i][0]) && !o.alloc.has(i) && i !== root) {
         c2.beginPath(); c2.arc(sx, sy, Math.max(13, 95 * nodeK), 0, 7);

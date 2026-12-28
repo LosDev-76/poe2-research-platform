@@ -722,7 +722,7 @@ function treeAtlas(){
  const a=D.passiveTreeAtlas; if(!a) return "";
  return `<h2>Passive Tree Planner</h2>
  <p><span class="pill warn">Tree data <b>1.0.0</b> · game <b>${esc(D.meta.gameVersion)}</b></span> <span class="pill">Points <b>123 base / 125 Conquerors</b></span></p>
- <p class="muted">Exact 1.0 tree from GGG's official export, with real node icons. Click to allocate — paths fill in automatically. Click an allocated attribute node to choose Strength / Dexterity / Intelligence (+5). Share via the address-bar link.</p>
+ <p class="muted">Exact 1.0 tree from GGG's official export, with real node icons. Click to allocate — paths fill in automatically. Click an allocated attribute node to choose Strength / Dexterity / Intelligence (+5). Share via the address-bar link. Known gap: planner data is the 1.0.0 export, so the 1.0.1 Witch/Sorceress and trap clusters (Infinite Incantation, Harmony of Elements, Explosives Expert) are not in it yet; 1.0.1 did not change the Duelist or Sisters areas.</p>
  <p class="planner-links"><a class="planner-btn" href="${esc(a.plannerUrl)}" target="_blank" rel="noopener">Maxroll planner \u2197</a>
  <a class="planner-btn alt" href="${esc(a.officialUrl)}" target="_blank" rel="noopener">Official tree page \u2197</a></p>
  <div id="tree-planner"><p class="muted">Loading tree data…</p></div>
