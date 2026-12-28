@@ -22774,7 +22774,8 @@
      "GPU checkpoint on the first map: note temperature and frame rate during long chains on the GTX 1660 SUPER before any large spend."
     ],
     "passivePriorities": [
-     "Take in order: Guts and Glory, Armed to the Teeth, Overwhelm, Singular Purpose, Combat Prowess, Blood Rush, For Battle, Cruel Methods + jewel socket beside it",
+     "Take in order: Guts and Glory, Armed to the Teeth, Unwavering Stance (4 points via 3 attribute nodes — Cannot be Light Stunned, sprint hits only 35% Heavy Stun buildup; downside sprint speed bonus halved), Overwhelm, Singular Purpose, Combat Prowess, Blood Rush, For Battle, Cruel Methods + jewel socket beside it",
+     "Stun fix (Jack level 70, Giant's Blood taken): Unwavering Stance is already in the leveling path above — Light Stun immunity stops Engage/Eviscerate interrupts. Still keep Stone Charm, Heavy Belt implicit, Life 2,200+; Heavy Stun/knockback from boss slams still needs Dodge Roll.",
      "Sisters trio (no Brutality support socketed): Solaris' Wrath + Lunaris' Despair + Viridi's Will + Aspect of the Sisters = 45% of damage as extra elemental damage on every Eviscerate; refund the small connecting nodes after Aspect",
      "Defence: Tempered Defences, Prism Guard, Blade Catcher, Polished Iron, Beef for Strength; armour is the defence plan, do not split into evasion or block (no shield = block nodes are dead)",
      "Weapon Set I points: Overwhelm, Singular Purpose, Combat Prowess, For Battle, Heavy Blade. Weapon Set II (Engage) points: Full Counter, Mass Hysteria, Reverberating Parry, For Justice — Parried duration and attack speed only, no damage notables",
@@ -23027,6 +23028,10 @@
       51921,
       36629,
       16725,
+      54811,
+      57703,
+      16845,
+      14540,
       34210,
       64939,
       30123,
@@ -23108,10 +23113,6 @@
       38564,
       27290,
       27240,
-      58827,
-      3608,
-      20749,
-      55131,
       54099,
       2847,
       364,
@@ -23152,6 +23153,10 @@
       51921,
       36629,
       16725,
+      54811,
+      57703,
+      16845,
+      14540,
       34210,
       64939,
       30123,
@@ -23209,7 +23214,7 @@
       47263,
       18448
      ],
-     "corePoints": 81,
+     "corePoints": 85,
      "ascendancyNodeIds": [
       45394,
       30726,
@@ -23232,6 +23237,13 @@
        "id": 41210,
        "role": "core",
        "why": "Armed to the Teeth: melee damage + area with two-handed weapon"
+      },
+      {
+       "name": "Unwavering Stance",
+       "id": 14540,
+       "role": "core",
+       "why": "Unwavering Stance: Cannot be Light Stunned — Engage/Eviscerate no longer interrupted, leech keeps flowing; hits while Sprinting only cause 35% Heavy Stun buildup instead of instant knockdown",
+       "note": "Take in leveling (path: 3 attribute nodes 54811 -> 57703 -> 16845 -> Unwavering Stance, 4 points). Downside: Movement Speed bonus from Sprinting is halved. Heavy Stun after ~3 sprint hits and boss knockback still possible — keep Stone Charm, raise Life."
       },
       {
        "name": "Overwhelm",
@@ -23344,13 +23356,6 @@
        "note": "Extra: take after core notables, first refund candidate if points are short."
       },
       {
-       "name": "Light on your Feet",
-       "id": 55131,
-       "role": "extra",
-       "why": "Light on your Feet: Maim and Hinder immunity",
-       "note": "Extra: take after core notables, first refund candidate if points are short."
-      },
-      {
        "name": "Gem Enthusiast",
        "id": 32976,
        "role": "extra",
@@ -23395,7 +23400,7 @@
      ],
      "basis": "derived-from-priorities",
      "confidence": "medium",
-     "source": "Re-audited 2026-12-28: meta notables (Sisters trio, Blood Rush, For Battle, Cruel Methods + jewel) auto-pathed on GGG tree; dead block notables removed, Giant's Blood optional endgame. Not an author exact tree. Weapon-set points listed in passivePriorities, not modelled in planner v1.",
+     "source": "Re-audited 2026-12-28: meta notables (Sisters trio, Blood Rush, For Battle, Cruel Methods + jewel) auto-pathed on GGG tree; Unwavering Stance added 2026-12-28 (4 pts via 54811/57703/16845 attribute nodes, Light on your Feet branch refunded) for Light Stun immunity; dead block notables removed, Giant's Blood optional endgame. Not an author exact tree. Weapon-set points listed in passivePriorities, not modelled in planner v1.",
      "points": 123,
      "ascendancyPoints": 8,
      "stages": {
@@ -23425,6 +23430,10 @@
        51921,
        36629,
        16725,
+       54811,
+       57703,
+       16845,
+       14540,
        34210,
        64939,
        30123,
@@ -23467,6 +23476,10 @@
        51921,
        36629,
        16725,
+       54811,
+       57703,
+       16845,
+       14540,
        34210,
        64939,
        30123,
@@ -23550,6 +23563,10 @@
        51921,
        36629,
        16725,
+       54811,
+       57703,
+       16845,
+       14540,
        34210,
        64939,
        30123,
@@ -23633,6 +23650,10 @@
        51921,
        36629,
        16725,
+       54811,
+       57703,
+       16845,
+       14540,
        34210,
        64939,
        30123,
@@ -23714,10 +23735,6 @@
        38564,
        27290,
        27240,
-       58827,
-       3608,
-       20749,
-       55131,
        54099,
        2847,
        364,
@@ -23735,10 +23752,11 @@
      },
      "gaps": [
       "Derived tree, not author-exact; weapon-set points (30 per set) listed in text, not allocated in planner v1",
-      "Giant's Blood optional endgame only, second sword + attributes first; block nodes removed, no shield"
+      "Giant's Blood optional endgame only, second sword + attributes first; block nodes removed, no shield",
+      "Unwavering Stance: Cannot be Light Stunned, sprint hits cause 35% Heavy Stun buildup instead of instant knockdown; downside Movement Speed bonus from Sprinting is halved. Heavy Stun/knockback still possible."
      ],
      "attributeNote": "Level 51 about 65 Strength / 55 Dexterity, level 65 about 70 / 70, endgame single sword 95-115 Strength / 90 Dexterity. Giant's Blood Claymore needs 177 Strength / 126 Dexterity before Manifold and Vaal discounts.",
-     "note": "123/123 passive, core 81, ascendancy 8/8 Master at Arms (Manifold Master taken). Engage Weapon Set II, Eviscerate Weapon Set I."
+     "note": "123/123 passive, core 85, ascendancy 8/8 Master at Arms (Manifold Master taken). Unwavering Stance in leveling path (Light Stun immunity). Engage Weapon Set II, Eviscerate Weapon Set I."
     },
     "skillBar": {
      "basis": "suggested",
@@ -23996,7 +24014,8 @@
        "Add Heavy Swing (tier 4, area 45+) as the 4th Eviscerate support. Engage stays gem level 16. Herald of Blood passive; Attrition only if Spirit fits."
       ],
       "tree": [
-       "Maximum Life, Armour/Evasion, sword Physical Damage, Frenzy Charge generation. Refund remaining Cyclone-only nodes now the loop is proven."
+       "Maximum Life, Armour/Evasion, sword Physical Damage, Frenzy Charge generation. Refund remaining Cyclone-only nodes now the loop is proven.",
+       "Unwavering Stance allocated in leveling path (gold path on Passives tab): Cannot be Light Stunned; downside sprint speed bonus halved. If stun deaths continue, check Life/resistances/Stone Charm — Heavy Stun and knockback are not removed."
       ],
       "ascendancy": "Blood of the Arena leech, then Defensive Styles leech overflow when points allow.",
       "campaign": "Maps: elemental resistances 75% on sheet after penalty, Chaos Resistance 30% or more target.",
@@ -24458,7 +24477,7 @@
    "mainSkill": "Eviscerate",
    "mapping": 5,
    "name": "Eviscerate Master at Arms — Simple 2-Button",
-   "passive": "Duelist start: Guts and Glory, Armed to the Teeth, two-handed sword damage (Overwhelm, Singular Purpose), Combat Prowess, Blood Rush, For Battle, Cruel Methods + jewel socket, Sisters trio + Aspect of the Sisters, Tempered Defences / Prism Guard armour. No block nodes (no shield), Giant's Blood endgame only with second sword. Derived allocation 123/123 re-audited 2026-12-28, not an author's exact tree.",
+   "passive": "Duelist start: Guts and Glory, Armed to the Teeth, Unwavering Stance (Cannot be Light Stunned; sprint bonus halved), two-handed sword damage (Overwhelm, Singular Purpose), Combat Prowess, Blood Rush, For Battle, Cruel Methods + jewel socket, Sisters trio + Aspect of the Sisters, Tempered Defences / Prism Guard armour. No block nodes (no shield), Giant's Blood endgame only with second sword. Derived allocation 123/123 re-audited 2026-12-28, not an author's exact tree.",
    "progression": {
     "leveling": [
      "Jack conversion (recorded level 50, verify current): no reroll, test Engage + Eviscerate before any passive refund.",
