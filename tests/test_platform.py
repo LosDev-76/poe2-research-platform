@@ -70,11 +70,11 @@ class TestKnowledge(unittest.TestCase):
 
 
     def test_build_detail_schema_and_basis(self):
-        self.assertEqual(len(self.k["builds"]), 31)
+        self.assertEqual(len(self.k["builds"]), 32)
         basis = [b["detail"]["basis"] for b in self.k["builds"]]
         self.assertEqual(basis.count("sourced"), 21)
         self.assertEqual(basis.count("partial"), 5)
-        self.assertEqual(basis.count("original-derived"), 5)
+        self.assertEqual(basis.count("original-derived"), 6)
         for b in self.k["builds"]:
             d = b["detail"]
             for field in ("leveling", "ascendancyOrder", "passivePriorities", "keyUniques",
@@ -97,10 +97,10 @@ class TestKnowledge(unittest.TestCase):
                 self.assertIn(src["url"], b["sources"], b["id"])
 
     def test_gem_pick_order_all_builds(self):
-        self.assertEqual(len(self.k["builds"]), 31)
+        self.assertEqual(len(self.k["builds"]), 32)
         bases = [b["detail"]["gemPickOrderBasis"] for b in self.k["builds"]]
         self.assertEqual(bases.count("sourced"), 11)
-        self.assertEqual(bases.count("derived"), 20)
+        self.assertEqual(bases.count("derived"), 21)
         for b in self.k["builds"]:
             d = b["detail"]
             steps = d["gemPickOrder"]
@@ -198,7 +198,7 @@ class TestKnowledge(unittest.TestCase):
         self.assertGreaterEqual(len(detailed_items), 12)
 
     def test_hybrid_icons_coverage_and_hosts(self):
-        allowed_hosts = {"www.poe2wiki.net", "assets.exiledata.com"}
+        allowed_hosts = {"www.poe2wiki.net", "assets.exiledata.com", "cdn.poe2db.tw"}
         expected = {"skills": (35, 35), "items": (18, 18), "crafting": (19, 23)}
         for sec, (with_icon, total) in expected.items():
             entries = self.k[sec]
@@ -234,7 +234,7 @@ class TestKnowledge(unittest.TestCase):
         for name, e in gi.items():
             self.assertTrue(e["iconUrl"].startswith("https://"), name)
             self.assertIn(e["iconUrl"].split("/")[2],
-                          {"www.poe2wiki.net", "assets.exiledata.com"}, name)
+                          {"www.poe2wiki.net", "assets.exiledata.com", "cdn.poe2db.tw"}, name)
             self.assertTrue(e.get("iconSource"), name)
         gl = [g for b in self.k["builds"] for g in b["detail"]["gemLinks"]]
         self.assertGreaterEqual(sum(1 for g in gl if g.get("iconUrl")), 110)
@@ -690,7 +690,7 @@ class TestStaticSite(unittest.TestCase):
         plain = data.replace(chr(92)+"/", "/").replace(chr(92)+chr(34), chr(34))
         hosts = set(re.findall(r'"iconUrl":"https://([^/"]+)/', plain))
         self.assertTrue(hosts)
-        self.assertLessEqual(hosts, {"www.poe2wiki.net", "assets.exiledata.com"})
+        self.assertLessEqual(hosts, {"www.poe2wiki.net", "assets.exiledata.com", "cdn.poe2db.tw"})
 
     def test_relative_paths_and_pages_entry(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -1123,7 +1123,7 @@ class TestSoulBankLich(unittest.TestCase):
         # Soul Bank + Oro + Shadow Solo Leveling (Jack chose 2026-12-26) carry tab data
         with_gameplay = {x["id"] for x in k["builds"]
                          if "gameplaySteps" in x.get("detail", {})}
-        self.assertEqual(with_gameplay, {"soul-bank-lich", "oro-fire-eviscerate", "shadow-solo-leveling-assassin", "poisonburst-pathfinder", "plague-bank-pathfinder", "knife-cyclone-infiltrator", "eviscerate-master-at-arms", "totik-eternal-guard-lich", "benevolence-chaos-executioner"})
+        self.assertEqual(with_gameplay, {"soul-bank-lich", "oro-fire-eviscerate", "shadow-solo-leveling-assassin", "poisonburst-pathfinder", "plague-bank-pathfinder", "knife-cyclone-infiltrator", "eviscerate-master-at-arms", "totik-eternal-guard-lich", "benevolence-chaos-executioner", "gemling-cold-eviscerate"})
 
 
 
@@ -1136,7 +1136,7 @@ class TestOroFireEviscerate(unittest.TestCase):
         cls.builds = {b["id"]: b for b in cls.k["builds"]}
 
     def test_oro_build_26_and_physical_21_kept(self):
-        self.assertEqual(len(self.k["builds"]), 31)
+        self.assertEqual(len(self.k["builds"]), 32)
         self.assertIn("oro-fire-eviscerate", self.builds)
         self.assertIn("eviscerate-master-at-arms", self.builds)
         oro = self.builds["oro-fire-eviscerate"]
@@ -1396,10 +1396,10 @@ class TestShadowSoloLeveling(unittest.TestCase):
         cls.builds = {b["id"]: b for b in cls.k["builds"]}
 
     def test_shadow_build_27_and_ci_snapshot_kept(self):
-        self.assertEqual(len(self.k["builds"]), 31)
-        self.assertEqual(self.k["builds"][-3]["id"], "knife-cyclone-infiltrator")
-        self.assertEqual(self.k["builds"][-4]["id"], "plague-bank-pathfinder")
-        self.assertEqual(self.k["builds"][-5]["id"], "shadow-solo-leveling-assassin")
+        self.assertEqual(len(self.k["builds"]), 32)
+        self.assertEqual(self.k["builds"][-4]["id"], "knife-cyclone-infiltrator")
+        self.assertEqual(self.k["builds"][-5]["id"], "plague-bank-pathfinder")
+        self.assertEqual(self.k["builds"][-6]["id"], "shadow-solo-leveling-assassin")
         self.assertIn("ci-dagger-assassin-topzkung", self.builds)
         sh = self.builds["shadow-solo-leveling-assassin"]
         self.assertEqual((sh["class"], sh["ascendancy"]), ("Shadow", "Assassin"))
@@ -1466,7 +1466,7 @@ class TestPoisonburstPathfinder(unittest.TestCase):
         cls.builds = {b["id"]: b for b in cls.k["builds"]}
 
     def test_poisonburst_full_guide_and_shadow_kept(self):
-        self.assertEqual(len(self.k["builds"]), 31)
+        self.assertEqual(len(self.k["builds"]), 32)
         self.assertIn("shadow-solo-leveling-assassin", self.builds)
         pf = self.builds["poisonburst-pathfinder"]
         self.assertEqual((pf["class"], pf["ascendancy"]), ("Ranger", "Pathfinder"))
@@ -1525,7 +1525,7 @@ class TestPlagueBankPathfinder(unittest.TestCase):
         cls.builds = {b["id"]: b for b in cls.k["builds"]}
 
     def test_original_untested_and_meta_kept(self):
-        self.assertEqual(len(self.k["builds"]), 31)
+        self.assertEqual(len(self.k["builds"]), 32)
         pb = self.builds["plague-bank-pathfinder"]
         self.assertEqual((pb["class"], pb["ascendancy"]), ("Ranger", "Pathfinder"))
         self.assertEqual(pb["detail"]["basis"], "original-derived")
@@ -1586,9 +1586,9 @@ class TestThunderMeteorExcluded(unittest.TestCase):
         cls.builds = {b["id"]: b for b in cls.k["builds"]}
 
     def test_thunder_absent_knife_is_29(self):
-        self.assertEqual(len(self.k["builds"]), 31)
+        self.assertEqual(len(self.k["builds"]), 32)
         self.assertNotIn("thunder-meteor-gemling", self.builds)
-        self.assertEqual(self.k["builds"][-3]["id"], "knife-cyclone-infiltrator")
+        self.assertEqual(self.k["builds"][-4]["id"], "knife-cyclone-infiltrator")
         self.assertNotIn("thunder-meteor-gemling",
                          self.builds["oil-grenade-gemling"]["summary"])
         self.assertNotIn("thunder-meteor-gemling",
@@ -1606,8 +1606,8 @@ class TestKnifeCycloneInfiltrator(unittest.TestCase):
         cls.k=json.loads((ROOT/"data/knowledge.json").read_text(encoding="utf-8"))
         cls.builds={b["id"]:b for b in cls.k["builds"]}
     def test_knife_cyclone_29_simple_original(self):
-        self.assertEqual(len(self.k["builds"]),31)
-        self.assertEqual(self.k["builds"][-3]["id"],"knife-cyclone-infiltrator")
+        self.assertEqual(len(self.k["builds"]),32)
+        self.assertEqual(self.k["builds"][-4]["id"],"knife-cyclone-infiltrator")
         b=self.builds["knife-cyclone-infiltrator"]; d=b["detail"]
         self.assertEqual((b["class"],b["ascendancy"],b["mainSkill"]),("Shadow","Infiltrator","Whirling Blades"))
         text=json.dumps(b)
@@ -1884,8 +1884,8 @@ class TestTotikEternalGuardLich(unittest.TestCase):
         cls.k=json.loads((ROOT/"data/knowledge.json").read_text(encoding="utf-8"))
         cls.builds={b["id"]:b for b in cls.k["builds"]}
     def test_totik_30_simple_zero_button(self):
-        self.assertEqual(len(self.k["builds"]),31)
-        self.assertEqual(self.k["builds"][-2]["id"],"totik-eternal-guard-lich")
+        self.assertEqual(len(self.k["builds"]),32)
+        self.assertEqual(self.k["builds"][-3]["id"],"totik-eternal-guard-lich")
         b=self.builds["totik-eternal-guard-lich"]; d=b["detail"]
         self.assertEqual((b["class"],b["ascendancy"]),("Witch","Lich"))
         text=json.dumps(b)
@@ -1899,3 +1899,41 @@ class TestTotikEternalGuardLich(unittest.TestCase):
         ta=d["treeAllocation"]
         self.assertEqual((len(ta["nodeIds"]),len(ta["ascendancyNodeIds"])),(123,8))
         self.assertIn("Totik Eternal Guard Lich #30",self.k["meta"]["detailResearch"])
+
+
+class TestGemlingColdEviscerate(unittest.TestCase):
+    """Build #32 Gemling Cold Eviscerate (Jack approved 2026-12-29); Oil kept."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.k = json.loads((ROOT / "data/knowledge.json").read_text(encoding="utf-8"))
+        cls.builds = {b["id"]: b for b in cls.k["builds"]}
+
+    def test_gemling_cold_build_32_and_oil_kept(self):
+        self.assertEqual(len(self.k["builds"]), 32)
+        self.assertEqual(self.k["builds"][-1]["id"], "gemling-cold-eviscerate")
+        self.assertIn("oil-grenade-gemling", self.builds)
+        b = self.builds["gemling-cold-eviscerate"]
+        self.assertEqual((b["class"], b["ascendancy"]), ("Mercenary", "Gemling Legionnaire"))
+        text = json.dumps(b)
+        for needle in ("Agnar", "2.8 Divine", "NOT cheap", "Greentusk", "41 Strength / 41 Dexterity",
+                       "86 Strength / 86 Dexterity", "Bolstering Implants", "Gem Studded",
+                       "7 blue / 5 green / 4 red", "30% less cost", "Cold Attunement",
+                       "50% less Fire", "Herald of Ice", "90/100 Spirit", "GTX 1660 SUPER",
+                       "Belly of the Beast", "Knight Armour", "Dastard Armour",
+                       "Closed Helm", "Soldier Helm", "Stone Charm", "Thawing Charm",
+                       "Do NOT sell Oil", "level 41", "Giant Blood", "42 Strength / 33 Dexterity"):
+            self.assertIn(needle, text)
+        d = b["detail"]
+        links = {g["skill"]: g for g in d["gemLinks"]}
+        self.assertEqual(links["Eviscerate"]["supports"],
+                         ["Elemental Armament II", "Ice Bite II", "Close Combat II",
+                          "Cold Attunement", "Heightened Charges"])
+        self.assertEqual(links["Engage"]["supports"],
+                         ["Rapid Attacks II", "Ancestral Call II", "Charge Profusion II",
+                          "Ancestral Advantage"])
+        ta = d["treeAllocation"]
+        self.assertEqual((ta["class"], ta["ascendancyName"]), ("Mercenary", "Gemling Legionnaire"))
+        self.assertEqual(ta["points"], 123)
+        self.assertEqual(len(ta["ascendancyNodeIds"]), 8)
+        self.assertTrue(all(g.get("iconUrl") for g in d["endgameGearGuide"]["rows"]))
