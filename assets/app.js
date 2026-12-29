@@ -972,7 +972,7 @@ function gemLevelPanel(b){
  const badge=p=>/highest/.test(p)?"lvl-high":/never|do not/i.test(p)?"lvl-never":/low|optional/i.test(p)?"lvl-low":"lvl-mid";
  return `<div class="gem-level-wrap">
   <div class="skill-bar-head"><h4>Gem level-up priority — level up / keep low / do not level</h4></div>
-  <p class="small muted">${esc(b.detail.gemLevelNote||"")}</p>
+  ${detailList(b.detail.gemLevelNote||"")}
   <div class="table-wrap"><table class="gem-level-table">
    <thead><tr><th>Skill</th><th>Priority</th><th>Action</th><th>Target level</th><th>Requirement</th><th>Quality (Prism)</th><th>Why</th></tr></thead>
    <tbody>${rows.map(r=>`<tr>
@@ -1075,6 +1075,17 @@ function gemPanel(b,pickOrderHtml=""){
 }
 const checkList = (arr,mark="✓") => `<ul class="check-list">${(arr||[]).map(x=>
  `<li><span class="check-mark" aria-hidden="true">${mark}</span><span>${esc(cap(shortLine(x,22)))}</span></li>`).join("")}</ul>`;
+
+/* Long detail -> readable bullet list. Splits existing wording only on
+   sentence/clause punctuation; every word/qualifier is preserved. */
+function detailList(text){
+ const parts=String(text||"").replace(/\s+/g," ").trim()
+  .split(/(?<=[.;])\s+/)
+  .flatMap(s=>s.split(/,\s+(?=\+?\d|increased |maximum |elemental |Chaos |Stun |attributes |flat |Engage |Eviscerate |screenshot |stale\b)/i))
+  .map(s=>s.replace(/[.;]\s*$/,"").trim()).filter(Boolean);
+ if(parts.length<2) return `<p class="small">${esc(text||"")}</p>`;
+ return `<ul class="detail-list">${parts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`;
+}
 function stepCards(arr,glyphName="steps"){
  return `<ol class="step-cards">${(arr||[]).map((x,i)=>{
   const full=String(x).replace(/^\d+\.\s*/,"");
@@ -1083,7 +1094,7 @@ function stepCards(arr,glyphName="steps"){
   return `<li class="step-card"><span class="step-num">${i+1}</span>
    <div><b>${esc(hasHead?head:shortLine(full,10))}</b>
    ${hasHead?`<div class="small muted">${esc(shortLine(full.slice(head.length).replace(/^[:—–-]\s*/,""),20))}</div>`:""}
-   ${full.split(/\s+/).length>26?more("Full detail",`<p class="small">${esc(full)}</p>`):""}</div></li>`;}).join("")}</ol>`;
+   ${full.split(/\s+/).length>26?more("Full detail",detailList(full)):""}</div></li>`;}).join("")}</ol>`;
 }
 function ascendancyChips(order){
  if(!(order||[]).length) return '<p class="muted">No ascendancy order researched yet.</p>';
@@ -1355,14 +1366,14 @@ const views = {
       <p><span class="doll-label endgame">Endgame</span>${esc(shortLine(g.endgameOption,13))}</p>
      </div>
      ${(String(g.budgetOption).split(/\s+/).length>13||String(g.endgameOption).split(/\s+/).length>13)
-       ?more("Full gear detail",`<p class="small"><b>Budget:</b> ${esc(g.budgetOption)}</p><p class="small"><b>Endgame:</b> ${esc(g.endgameOption)}</p>`):""}
+       ?more("Full gear detail",`<p class="small"><b>Budget:</b></p>${detailList(g.budgetOption)}<p class="small"><b>Endgame:</b></p>${detailList(g.endgameOption)}`):""}
     </article>`).join("");
   const endgameGear = (()=>{ const eg=d.endgameGearGuide; if(!eg||!(eg.rows||[]).length) return "";
    return `<h2>${esc(eg.title)}</h2><p class="small muted">${esc(eg.note)}</p>
    <article class="card"><h3>Current / targets</h3><p>${esc(eg.current)}</p>${checkList(eg.targets,"✓")}</article>
    <div class="table-wrap gear-prog-table"><table><thead><tr><th># / Slot / status</th><th>Gear name</th><th>Req</th><th>Minimum stats</th><th>Why / downside / price skip</th></tr></thead>
    <tbody>${eg.rows.map(r=>`<tr><td><b>${r.order}. ${esc(r.slot)}</b><br><span class="small muted">${esc(r.status)}</span></td>
-   <td><span class="charm-cell">${entryIcon({name:r.name,iconUrl:r.iconUrl,iconSource:r.iconSource},"sm",{entry:r,kind:"Gear · "+r.slot})}<b>${esc(r.name)}</b></span></td><td>${esc(r.req)}</td><td>${esc(r.minStats)}</td>
+   <td><span class="charm-cell">${entryIcon({name:r.name,iconUrl:r.iconUrl,iconSource:r.iconSource},"sm",{entry:r,kind:"Gear · "+r.slot})}<b>${esc(r.name)}</b></span></td><td>${esc(r.req)}</td><td>${detailList(r.minStats)}</td>
    <td><b>Why:</b> ${esc(r.why)}<br><b>Downside:</b> ${esc(r.downside)}<br><b>Price:</b> ${esc(r.price)}</td></tr>`).join("")}</tbody></table></div>
    <div class="grid"><article class="card"><h3>Buy order</h3>${checkList(eg.buyOrder,"✓")}</article>
    <article class="card"><h3>⚠ Skip / price tier</h3>${checkList(eg.skip,"✕")}</article></div>`; })();
@@ -1371,7 +1382,7 @@ const views = {
    <article class="card"><h3>Verdict for Jack / socket rules</h3><p>${esc(sg.current)}</p>${checkList(sg.targets,"✓")}</article>
    <div class="table-wrap gear-prog-table"><table><thead><tr><th># / Slot / status</th><th>Gear name</th><th>Req / sockets</th><th>Stats to look for</th><th>Why / downside / price skip</th></tr></thead>
    <tbody>${sg.rows.map(r=>`<tr><td><b>${r.order}. ${esc(r.slot)}</b><br><span class="small muted">${esc(r.status)}</span></td>
-   <td><span class="charm-cell">${entryIcon({name:r.name,iconUrl:r.iconUrl,iconSource:r.iconSource},"sm",{entry:r,kind:"Gear · "+r.slot})}<b>${esc(r.name)}</b></span></td><td>${esc(r.req)}<br><b>${esc(r.sockets)}</b></td><td>${esc(r.minStats)}</td>
+   <td><span class="charm-cell">${entryIcon({name:r.name,iconUrl:r.iconUrl,iconSource:r.iconSource},"sm",{entry:r,kind:"Gear · "+r.slot})}<b>${esc(r.name)}</b></span></td><td>${esc(r.req)}<br><b>${esc(r.sockets)}</b></td><td>${detailList(r.minStats)}</td>
    <td><b>Why:</b> ${esc(r.why)}<br><b>Downside:</b> ${esc(r.downside)}<br><b>Price:</b> ${esc(r.price)}</td></tr>`).join("")}</tbody></table></div>
    <div class="grid"><article class="card"><h3>Buy order</h3>${checkList(sg.buyOrder,"✓")}</article>
    <article class="card"><h3>⚠ Skip / price tier</h3>${checkList(sg.skip,"✕")}</article></div>`; })();
@@ -1381,13 +1392,13 @@ const views = {
     <div class="table-wrap gear-prog-table"><table><thead><tr><th>Slot</th><th>Gear name</th><th>Req</th><th>Minimum stats</th></tr></thead>
     <tbody>${st.rows.map(r=>`<tr><td>${esc(r.slot)}</td>
      <td><span class="charm-cell">${entryIcon({name:r.name,iconUrl:r.iconUrl,iconSource:r.iconSource},"sm",{entry:r,kind:"Gear · "+r.slot})}<b>${esc(r.name)}</b></span></td>
-     <td>${esc(r.req)}</td><td>${esc(r.minStats)}</td></tr>`).join("")}</tbody></table></div>`).join("");
+     <td>${esc(r.req)}</td><td>${detailList(r.minStats)}</td></tr>`).join("")}</tbody></table></div>`).join("");
    const rm=gp.resMax; const resMaxHtml=(!rm||!(rm.rows||[]).length)?"":`<h3>${esc(rm.title)}</h3>
     <p class="small muted">${esc(rm.note)}</p>
     <div class="table-wrap gear-prog-table"><table><thead><tr><th>Priority / slot</th><th>Best gear name</th><th>Req</th><th>Minimum stats (wear 10–20 levels)</th></tr></thead>
     <tbody>${rm.rows.map(r=>`<tr><td>${esc(r.slot)}</td>
      <td><span class="charm-cell">${entryIcon({name:r.name,iconUrl:r.iconUrl,iconSource:r.iconSource},"sm",{entry:r,kind:"Gear · "+r.slot})}<b>${esc(r.name)}</b></span></td>
-     <td>${esc(r.req)}</td><td>${esc(r.minStats)}</td></tr>`).join("")}</tbody></table></div>
+     <td>${esc(r.req)}</td><td>${detailList(r.minStats)}</td></tr>`).join("")}</tbody></table></div>
     ${(rm.priorities||[]).length?`<article class="card"><h3>✓ Spend order when capped</h3>${checkList(rm.priorities,"✓")}</article>`:""}`;
    return `<h2>Gear progression with exact market search numbers</h2>
     <p class="small muted">${esc(gp.basis)} — ${esc(gp.note)}</p>${stageHtml}${resMaxHtml}
