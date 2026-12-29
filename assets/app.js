@@ -164,15 +164,36 @@ function iconTipShow(host){
   document.body.appendChild(iconTipEl);
  }
  iconTipHost=host;
- iconTipEl.innerHTML=`<div class="icon-tip-name">${esc(tip.name)}</div>`+
-  (tip.kind?`<div class="icon-tip-kind">${esc(tip.kind)}</div>`:"")+
-  (tip.lines&&tip.lines.length
-    ?`<ul class="icon-tip-lines">${tip.lines.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:"")+
-  (tip.source?`<div class="icon-tip-source">Icon: ${esc(tip.source)}</div>`:"");
+ if(tip.item){
+  const it=tip.item;
+  iconTipEl.classList.add("item-tooltip");
+  iconTipEl.innerHTML=
+   `<div class="item-tip-name rarity-${esc(it.rarity)}">${esc(it.name)}</div>`+
+   (it.base&&it.base!==it.name?`<div class="item-tip-base rarity-${esc(it.rarity)}">${esc(it.base)}</div>`:"")+
+   `<div class="item-tip-kind">${esc(it.slot)} · ${esc(it.stage)}${it.rarity==="unique"?" · Unique":" · Rare target"}</div>`+
+   (it.req?`<div class="item-tip-req">Requires ${esc(it.req)}</div>`:"")+
+   (it.granted?`<div class="item-tip-mod">Grants Skill: ${esc(it.granted)}</div>`:"")+
+   (it.implicit?`<div class="item-tip-implicit">${esc(it.implicit)}</div>`:"")+
+   (it.mods&&it.mods.length?`<div class="item-tip-sep"></div>`+
+     it.mods.map(m=>`<div class="item-tip-mod">${esc(m)}</div>`).join(""):"")+
+   `<div class="item-tip-sep"></div><div class="item-tip-needed-head">Stat needed</div>`+
+   (it.needed&&it.needed.length?`<ul class="icon-tip-lines">${it.needed.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:"")+
+   (it.why?`<div class="item-tip-why"><b>Why:</b> ${esc(it.why)}</div>`:"")+
+   (it.avoid&&it.avoid.length?it.avoid.map(a=>`<div class="item-tip-avoid"><b>Avoid / downside:</b> ${esc(a)}</div>`).join(""):"")+
+   (it.price?`<div class="item-tip-why"><b>Price / buy:</b> ${esc(it.price)}</div>`:"")+
+   `<div class="icon-tip-source">${esc(it.iconNote)} · Icon: ${esc(it.source||tip.source||"")}</div>`;
+ } else {
+  iconTipEl.classList.remove("item-tooltip");
+  iconTipEl.innerHTML=`<div class="icon-tip-name">${esc(tip.name)}</div>`+
+   (tip.kind?`<div class="icon-tip-kind">${esc(tip.kind)}</div>`:"")+
+   (tip.lines&&tip.lines.length
+     ?`<ul class="icon-tip-lines">${tip.lines.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:"")+
+   (tip.source?`<div class="icon-tip-source">Icon: ${esc(tip.source)}</div>`:"");
+ }
  iconTipEl.hidden=false;
  host.setAttribute("aria-describedby","icon-tooltip");
  const r=host.getBoundingClientRect(), gap=10, pad=8;
- const w=Math.min(330,window.innerWidth-pad*2);
+ const w=Math.min(tip.item?400:330,window.innerWidth-pad*2);
  iconTipEl.style.width=w+"px";
  const h=iconTipEl.offsetHeight;
  let x=r.left+r.width/2-w/2;
@@ -236,6 +257,294 @@ function wireIconTooltips(){
  window.addEventListener("resize",iconTipHide);
 }
 
+
+const GEAR_ICONS = window.GEAR_ICONS || {};
+
+/* ===== equipment doll + item tooltip (Jack 2026-12-29) =====
+   poe.ninja-style paper doll on every build Gear tab. Real gear icons:
+   exact unique/base icon from GEAR_ICONS (PoE2 Wiki / poe2db CDN,
+   HEAD-verified by tools/build_gear_icon_dict.py); generic rare targets
+   keep the row's real representative base icon, labelled in tooltip.
+   Hover/tap/focus shows in-game-style item tooltip + "Stat needed". */
+const GEAR_ICON_ALIAS = {"Engraved Crossbow":"Varnished Crossbow",
+  "Ancestral Tiara":"Jade Tiara","Soldier Helm":"Closed Helm"};
+const GEAR_UNIQUE = new Set(["Agnar","Greentusk","Blood Price","Morior Invictus",
+ "Belly of the Beast","Entropy Grip","Benevolence","Atziri's Disdain",
+ "Enfolding Dawn","Threaded Light","Ingenuity","Snakepit","Doedre's Tenure",
+ "Chiming Staff","Ryslatha's Coil","Coward's Legacy","Radiant Grief",
+ "Candlemaker","The Searing Touch","Solerai's Radiance","Fireflower",
+ "Cracklecreep","Runeseeker's Call","Cloak of Flame","Ashcaller","Svalinn",
+ "Hiltless","Painter's Servant","Tangletongue","Levinstone","Lycosidae",
+ "Beacon of Azis","Headhunter","Mageblood","Hyrri's Ire","Cadiro's Gambit",
+ "Pandemonius","The Pandemonius","Wake of Destruction","Berek's Grip",
+ "Berek's Pass","Birth of Fury","Yoke of Suffering","Beira's Anguish",
+ "Thrillsteel","Kitoko's Current","Essentia Sanguis","Windripper","Riptide",
+ "Elysium","Abyssus","Kaom's Roots","Rending Staff","Plaguefinger",
+ "Slivertongue","Prospero's Coin","Bones of Ullr","Defiance of Destiny",
+ "Chernobog's Pillar","Belmund's Bane","Kaom's Heart","Obliterator Bow"]);
+const gearIconEntries = () => Object.entries(GEAR_ICONS)
+  .sort((a,c)=>c[0].length-a[0].length);
+let GEAR_ICON_ENTRIES = null;
+function gearNameIn(text){
+ const t = String(text||"");
+ if(!GEAR_ICON_ENTRIES) GEAR_ICON_ENTRIES = gearIconEntries();
+ let best = null;
+ for(const [name,url] of GEAR_ICON_ENTRIES){
+  const i = t.toLowerCase().indexOf(name.toLowerCase());
+  if(i<0) continue;
+  if(!best || i<best.i || (i===best.i && name.length>best.name.length))
+   best = {name,url,i,exact:true};
+ }
+ if(best) return best;
+ for(const [name,alias] of Object.entries(GEAR_ICON_ALIAS)){
+  const i = t.toLowerCase().indexOf(name.toLowerCase());
+  if(i>=0 && GEAR_ICONS[alias])
+   return {name,url:GEAR_ICONS[alias],i,exact:false,alias};
+ }
+ return null;
+}
+const gearExpand = s => String(s||"")
+ .replace(/\bES\b/g,"Energy Shield").replace(/\bphys\b/gi,"Physical")
+ .replace(/\bres\b/gi,"Resistance").replace(/\bStr\b/g,"Strength")
+ .replace(/\bDex\b/g,"Dexterity").replace(/\bInt\b/g,"Intelligence")
+ .replace(/\blvl\b/gi,"level").replace(/\breq\b/gi,"required")
+ .replace(/\bDPS\b/g,"Damage per Second")
+ .replace(/\bAoE\b/g,"Area of Effect");
+function gearCanons(slot){
+ const s=String(slot||"").toLowerCase();
+ const out=[];
+ const add=c=>{if(!out.includes(c))out.push(c);};
+ if(/charm|flask/.test(s)) add("charms");
+ if(/jewel|idol/.test(s)) add("jewels");
+ if(/ring\s*1/.test(s)) add("ring1");
+ if(/ring\s*2/.test(s)) add("ring2");
+ if(/rings?\b/.test(s)&&!/ring\s*[12]/.test(s)){add("ring1");add("ring2");}
+ if(/amulet/.test(s)) add("amulet");
+ if(/helmet|helm/.test(s)) add("helmet");
+ if(/body/.test(s)) add("body");
+ if(/gloves/.test(s)) add("gloves");
+ if(/boots/.test(s)) add("boots");
+ if(/belt/.test(s)) add("belt");
+ if(/second sword|offhand|off-hand|off hand|quiver|focus|shield|buckler/.test(s)) add("offhand");
+ if(!out.length||/weapon|crossbow|bow|spear|wand|staff|sword|mace|dagger|trap|talisman|quarterstaff|claw|axe/.test(s)){
+   if(/weapon|crossbow|bow|spear|wand|staff|sword|mace|dagger|trap|talisman|quarterstaff|claw|axe/.test(s)) add("mainhand");
+ }
+ return out.length?out:["other"];
+}
+function gearCanon(slot){
+ const s = String(slot||"").toLowerCase();
+ const set2 = /set\s*(2|3|ii|iii)|swap|engage set/.test(s);
+ if(/charm|flask/.test(s)) return {slot:"charms",set:1};
+ if(/jewel/.test(s)) return {slot:"jewels",set:1};
+ if(/ring\s*1/.test(s)) return {slot:"ring1",set:1};
+ if(/ring\s*2/.test(s)) return {slot:"ring2",set:1};
+ if(/^rings/.test(s)) return {slot:"rings",set:1};
+ if(/amulet/.test(s)) return {slot:"amulet",set:1};
+ if(/helmet|helm/.test(s) && !/body/.test(s)) return {slot:"helmet",set:1};
+ if(/body/.test(s)) return {slot:"body",set:1};
+ if(/gloves/.test(s)) return {slot:"gloves",set:1};
+ if(/boots/.test(s)) return {slot:"boots",set:1};
+ if(/belt/.test(s)) return {slot:"belt",set:1};
+ if(/second sword|offhand|off-hand|off hand|quiver|focus|shield|buckler/.test(s))
+  return {slot:"offhand",set:set2?2:1};
+ if(/weapon|crossbow|bow|spear|wand|staff|sword|mace|dagger|trap|talisman|quarterstaff|claw|axe/.test(s))
+  return {slot:"mainhand",set:set2?2:1};
+ return {slot:"other",set:1};
+}
+function gearStages(b){
+ const d = b.detail||{};
+ const gp = d.gearProgression;
+ const maxRows = gp ? Math.max(0,...(gp.stages||[]).map(s=>s.rows.length)) : 0;
+ const egRows = ((d.endgameGearGuide||{}).rows)||[];
+ const egBySlot = {};
+ egRows.forEach(r=>{ const c=gearCanon(r.slot);
+  if(!egBySlot[c.slot+c.set]) egBySlot[c.slot+c.set]=r; });
+ const mkRow = (slotLabel,nameText,statText,extra={}) => {
+  const c = gearCanon(slotLabel);
+  const eg = egBySlot[c.slot+c.set]||{};
+  return {canon:c.slot,canons:gearCanons(slotLabel),set:c.set,slotLabel,nameText,statText,
+   req:extra.req||eg.req||"",why:extra.why||eg.why||"",
+   downside:extra.downside||eg.downside||"",price:extra.price||eg.price||"",
+   status:extra.status||eg.status||"",iconUrl:extra.iconUrl||"",
+   iconSource:extra.iconSource||"",priorities:extra.priorities||""};
+ };
+ if(gp && maxRows>=8){
+  return gp.stages.map((st,si)=>{
+   const rows=st.rows.map(r=>mkRow(r.slot,r.name,r.minStats,
+     {req:r.req,iconUrl:r.iconUrl,iconSource:r.iconSource}));
+   const have=new Set(rows.flatMap(r=>(r.canons||[r.canon]).map(c=>c+"-"+r.set)));
+   const key=si<gp.stages.length/2?"budgetOption":"endgameOption";
+   (d.gearBySlot||[]).forEach(g=>{
+    const r=mkRow(g.slot,g[key],[g.priorities,g[key]].filter(Boolean).join("; "),
+     {iconUrl:g.iconUrl,iconSource:g.iconSource,priorities:g.priorities});
+    if((r.canons||[r.canon]).some(c=>!have.has(c+"-"+r.set))) rows.push(r);
+   });
+   return {label:st.stage,levels:st.levels,rows};
+  });
+ }
+ return [["Budget","budgetOption"],["Endgame","endgameOption"]].map(([label,key])=>({
+  label,levels:"",
+  rows:(d.gearBySlot||[]).map(g=>mkRow(g.slot,g[key],
+    [g.priorities,g[key]].filter(Boolean).join("; "),
+    {iconUrl:g.iconUrl,iconSource:g.iconSource,priorities:g.priorities,
+     req:g.req||"",why:g.why||"",downside:g.downside||"",price:g.price||""}))}));
+}
+function gearItemTip(b,row,stageLabel){
+ const found = gearNameIn(row.nameText) || gearNameIn(row.slotLabel) || gearNameIn(row.statText);
+ const name = found ? found.name : row.slotLabel+" target";
+ const db = (D.items||[]).find(i=>i.name===name);
+ const det = (db||{}).detail||{};
+ const unique = GEAR_UNIQUE.has(name) || /\bunique\b/i.test(row.nameText);
+ const reqMatch = String(row.req||"").trim() ||
+  (String(row.nameText).match(/required level\s*\d+[^),]*/i)||[])[0] ||
+  (String(row.nameText).match(/\(lvl?\s*\d+\)/i)||[])[0] || "";
+ const needed = [];
+ const seen = new Set();
+ const addNeeded = t => String(t||"").split(/;\s*/)
+  .flatMap(s=>s.split(/,\s+(?=maximum |increased |elemental |Chaos |Stun |\+?\d|Movement |Level of |Adds |flat )/i))
+  .map(s=>gearExpand(s.replace(/[.;]\s*$/,"").trim()))
+  .filter(s=>s.length>3).forEach(s=>{
+   const k=s.toLowerCase().replace(/^priority:\s*/,"").slice(0,50);
+   if(!seen.has(k)){seen.add(k);needed.push(s);} });
+ if(row.priorities) addNeeded("Priority: "+row.priorities);
+ addNeeded(row.statText);
+ const avoid = [];
+ if(row.downside) avoid.push(gearExpand(row.downside));
+ (((b.detail||{}).endgameGearGuide||{}).skip||[]).forEach(s=>{
+  if(s.toLowerCase().includes(name.toLowerCase()) ||
+     s.toLowerCase().includes(row.slotLabel.toLowerCase().split(" ")[0]))
+   avoid.push(gearExpand(s)); });
+ return {name,rarity:unique?"unique":"rare",
+  base:det.baseType||(found&&!unique?found.name:row.slotLabel),
+  req:gearExpand(det.requirements||String(reqMatch).split(";")[0]),
+  implicit:det.implicit||"",mods:det.mods||[],
+  granted:det.grantedSkill||"",
+  needed:needed.slice(0,7),why:gearExpand(row.why),
+  avoid:avoid.slice(0,3),price:gearExpand(row.price),
+  stage:stageLabel,slot:row.slotLabel,
+  iconNote:found?(found.exact?"Exact real gear icon"
+    :`Same-art real icon (${found.alias} art)`):
+    "Real representative base icon — generic rare target",
+  source:found?"PoE2 Wiki / poe2db CDN":(row.iconSource||"")};
+}
+function gearCell(b,row,stageLabel,cls){
+ const tip = gearItemTip(b,row,stageLabel);
+ const found = gearNameIn(row.nameText) || gearNameIn(row.slotLabel) || gearNameIn(row.statText);
+ const url = (found&&found.url) || row.iconUrl || "";
+ const tipJson = esc(JSON.stringify({name:tip.name,kind:"Gear · "+row.slotLabel,
+  lines:[],item:tip,source:tip.source}));
+ return `<div class="eq-cell rarity-${tip.rarity} ${cls||""}" data-tip="${tipJson}"
+   tabindex="0" role="button" aria-label="${esc(tip.name+", "+row.slotLabel+", stat needed in tooltip")}">
+   ${url?`<img src="${esc(url)}" alt="${esc(tip.name)} real gear icon" loading="lazy"
+     referrerpolicy="no-referrer" onerror="this.remove()">`:""}
+   <span class="eq-slot-label">${esc(row.slotLabel)}</span></div>`;
+}
+const EQ_LAYOUT = [["mainhand","helmet","offhand"],["ring1","body","ring2"],
+ ["gloves","amulet","boots"],["belt","belt","belt"]];
+const EQ_LABEL = {mainhand:"Main hand",offhand:"Off hand",helmet:"Helmet",
+ body:"Body armour",gloves:"Gloves",boots:"Boots",belt:"Belt",
+ amulet:"Amulet",ring1:"Ring 1",ring2:"Ring 2"};
+function gearDoll(b){
+ const stages = gearStages(b);
+ if(!stages.length || !stages.some(s=>s.rows.length)) return "";
+ const hasSet2 = stages.some(s=>s.rows.some(r=>r.set===2));
+ const stageHtml = stages.map((st,si)=>{
+  const bySlot = {};
+  st.rows.forEach(r=>{
+   const keys = r.canons||[r.canon];
+   keys.forEach(k=>{
+    const key = k+"-"+r.set;
+    if(!bySlot[key]) bySlot[key]=r;
+    else bySlot[key]={...bySlot[key],
+      statText:bySlot[key].statText+"; "+r.statText};
+   });
+  });
+  const cellFor = (canon,set) => {
+   const row = bySlot[canon+"-"+set];
+   if(row) return gearCell(b,row,st.label,"eq-"+canon+(set===2?" eq-set2":""));
+   if(set===2) return "";
+   return `<div class="eq-cell eq-empty eq-${canon}" data-tip="${esc(JSON.stringify(
+     {name:EQ_LABEL[canon]||canon,kind:"Equipment slot",
+      lines:["No gear recorded for this slot in this stage. See gear detail list below."]}))}"
+     tabindex="0" aria-label="${esc((EQ_LABEL[canon]||canon)+" empty slot")}">
+     <span class="eq-slot-label">${esc(EQ_LABEL[canon]||canon)}</span></div>`;
+  };
+  const grid = EQ_LAYOUT.flatMap(row=>row.map((canon,i)=>{
+   if(canon==="belt" && i>0) return "";
+   return cellFor(canon,1);
+  })).join("");
+  const set2Cells = ["mainhand","offhand"].map(c=>cellFor(c,2)).join("");
+  const charmRow = bySlot["charms-1"];
+  const charmNames = charmRow ? [...String(charmRow.nameText+" "+charmRow.statText)
+    .matchAll(/\b([A-Z][A-Za-z']+(?:\s+[A-Z][A-Za-z']+)?\s+(?:Charm|Flask))\b/g)]
+    .map(m=>m[1]) : [];
+  const charmCells = (charmNames.length?[...new Set(charmNames)].slice(0,4)
+    :["Life Flask","Charm","Charm","Charm"]).map(n=>{
+     const row = charmRow ? {...charmRow,nameText:n,slotLabel:n}
+       : {canon:"charms",set:1,slotLabel:n,nameText:n,statText:"",
+          req:"",why:"",downside:"",price:"",iconUrl:"",iconSource:"",priorities:""};
+     return charmRow ? gearCell(b,row,st.label,"eq-charm")
+       : `<div class="eq-cell eq-empty eq-charm"><span class="eq-slot-label">${esc(n)}</span></div>`;
+    }).join("");
+  const jewelRow = bySlot["jewels-1"];
+  const jewelGuide = (b.detail||{}).jewelGuide;
+  const jewelCells = jewelRow ? [0,1,2,3].map(i=>
+    gearCell(b,{...jewelRow,slotLabel:"Jewel "+(i+1)},st.label,"eq-jewel")).join("")
+   : jewelGuide ? [0,1].map(i=>gearCell(b,{canon:"jewels",set:1,
+      slotLabel:"Jewel "+(i+1),nameText:jewelGuide.title,
+      statText:(jewelGuide.stats||[]).join("; "),req:"",why:jewelGuide.summary,
+      downside:"",price:"",iconUrl:jewelGuide.iconUrl||"",
+      iconSource:jewelGuide.iconSource||"",priorities:""},st.label,"eq-jewel")).join("")
+   : "";
+  return `<div class="eq-stage" data-eq-stage="${si}"${si?" hidden":""}>
+   <div class="eq-grid">${grid}</div>
+   ${hasSet2?`<div class="eq-set2" hidden><p class="eq-row-label">Weapon Set II</p>
+     <div class="eq-row">${set2Cells}</div></div>`:""}
+   <p class="eq-row-label">Flask / Charms</p><div class="eq-row">${charmCells}</div>
+   ${jewelCells?`<p class="eq-row-label">Base Jewels</p><div class="eq-row">${jewelCells}</div>`:""}
+  </div>`;
+ }).join("");
+ return `<article class="card eq-doll-card"><div class="eq-head">
+   <h3>Equipment</h3>
+   <div class="eq-controls">
+    ${stages.length>1?`<div class="eq-tabs" role="tablist" aria-label="Gear stage">
+      ${stages.map((st,i)=>`<button type="button" class="eq-tab${i?"":" active"}"
+        data-eq-tab="${i}" aria-selected="${!i}">${esc(st.label)}${st.levels?` <small>${esc(st.levels)}</small>`:""}</button>`).join("")}
+     </div>`:""}
+    ${hasSet2?`<div class="eq-set-toggle" aria-label="Weapon set">
+      <button type="button" class="eq-set-btn active" data-eq-set="1" aria-pressed="true">I</button>
+      <button type="button" class="eq-set-btn" data-eq-set="2" aria-pressed="false">II</button>
+     </div>`:""}
+   </div></div>
+   <p class="small muted">Hover, tap or focus any item to see detail and stat needed. Real gear icons; gold frame unique, yellow frame rare target.</p>
+   ${stageHtml}</article>`;
+}
+function wireGearDoll(){
+ if(wireGearDoll.done) return; wireGearDoll.done = true;
+ document.addEventListener("click",e=>{
+  const tab = e.target.closest && e.target.closest("[data-eq-tab]");
+  if(tab){
+   const card = tab.closest(".eq-doll-card");
+   card.querySelectorAll("[data-eq-tab]").forEach(t=>{
+    t.classList.toggle("active",t===tab);
+    t.setAttribute("aria-selected",t===tab); });
+   card.querySelectorAll("[data-eq-stage]").forEach(s=>{
+    s.hidden = s.dataset.eqStage!==tab.dataset.eqTab; });
+   return;
+  }
+  const setBtn = e.target.closest && e.target.closest("[data-eq-set]");
+  if(setBtn){
+   const card = setBtn.closest(".eq-doll-card");
+   const set2 = setBtn.dataset.eqSet==="2";
+   card.querySelectorAll("[data-eq-set]").forEach(t=>{
+    t.classList.toggle("active",t===setBtn);
+    t.setAttribute("aria-pressed",t===setBtn); });
+   card.querySelectorAll(".eq-set2").forEach(s=>{ s.hidden=!set2; });
+   card.querySelectorAll(".eq-grid .eq-mainhand,.eq-grid .eq-offhand")
+    .forEach(c=>{ c.classList.toggle("eq-dim",set2); });
+  }
+ });
+}
 
 /* ================= original glyph set (64x64, stroke icons) ================= */
 const G = {
@@ -1610,6 +1919,7 @@ const views = {
   </section>
   <section class="tab-panel" data-panel="gear"${tabHidden("gear",tab)}>
    <h2>Gear by slot</h2>
+   ${gearDoll(b)}
    <p><a class="planner-btn" href="#/gear/${esc(b.class)}">${esc(b.class)} gear guide</a></p>
    ${endgameGear}
    ${socketGear}
@@ -2206,7 +2516,7 @@ function render(){
   : page==="gear" ? views.gear(decodeURIComponent(arg||""))
   : page==="endgame" ? views.endgame(decodeURIComponent(arg||""))
   : (views[page]||views.dashboard)();
- wireIconTooltips(); iconTipHide();
+ wireIconTooltips(); wireGearDoll(); iconTipHide();
  wireLocalProfile(); wireBuilds(); wireTabs(); wireCompare(); wireSkills(); wireGems(); wireControl(); loadTreePlanner(); wireEndgameTrees();
  window.scrollTo(0,0);
 }

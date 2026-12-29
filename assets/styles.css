@@ -930,3 +930,72 @@ td .detail-list{margin:0;font-size:.92em}
  .tier-items a{min-width:0}
  .build-card-head{align-items:center}
 }
+
+/* ===== equipment doll + item tooltip (Jack 2026-12-29) ===== */
+.eq-doll-card{background:linear-gradient(180deg,#141926,#0c0f16)}
+.eq-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.eq-head h3{margin:0;font-size:1.3rem}
+.eq-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.eq-tabs,.eq-set-toggle{display:inline-flex;gap:6px;flex-wrap:wrap}
+.eq-tab,.eq-set-btn{min-height:40px;border-radius:9px;border:1px solid var(--line);
+ background:#1a1f2c;color:var(--muted);padding:6px 13px;font:inherit;cursor:pointer}
+.eq-tab small{color:var(--faint)}
+.eq-tab.active,.eq-set-btn.active{border-color:var(--gold);color:var(--gold2);
+ background:rgba(217,180,92,.14)}
+.eq-grid{display:grid;gap:10px;max-width:560px;margin:14px auto 4px;
+ grid-template-columns:1fr 1.15fr 1fr;
+ grid-template-areas:"mainhand helmet offhand" "ring1 body ring2"
+  "gloves amulet boots" "belt belt belt"}
+.eq-mainhand{grid-area:mainhand}.eq-offhand{grid-area:offhand}
+.eq-helmet{grid-area:helmet}.eq-body{grid-area:body}
+.eq-ring1{grid-area:ring1}.eq-ring2{grid-area:ring2}
+.eq-gloves{grid-area:gloves}.eq-amulet{grid-area:amulet}
+.eq-boots{grid-area:boots}.eq-belt{grid-area:belt}
+.eq-cell{position:relative;min-height:104px;border-radius:8px;cursor:help;
+ display:flex;align-items:center;justify-content:center;padding:8px 6px 20px;
+ background:radial-gradient(ellipse at 50% 38%,#232a3c,#11151f 78%);
+ border:2px solid #4a4234;overflow:hidden}
+.eq-cell img{max-width:92%;max-height:118px;object-fit:contain;
+ filter:drop-shadow(0 6px 10px rgba(0,0,0,.65))}
+.eq-cell.rarity-unique{border-color:#c9a13b;background:radial-gradient(ellipse at 50% 38%,#3a2f18,#171208 80%)}
+.eq-cell.rarity-rare{border-color:#8a7a2e}
+.eq-cell.eq-empty{border-style:dashed;border-color:var(--line-soft);
+ background:rgba(255,255,255,.02);cursor:help}
+.eq-cell.eq-dim{opacity:.35}
+.eq-cell:hover,.eq-cell:focus-visible{border-color:#fff2cf;outline:none}
+.eq-slot-label{position:absolute;left:0;right:0;bottom:3px;text-align:center;
+ font-size:.72rem;font-weight:700;letter-spacing:.03em;color:var(--muted);
+ text-transform:uppercase;pointer-events:none;padding:0 4px;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eq-row-label{max-width:560px;margin:14px auto 6px;color:var(--muted);
+ font-size:.82rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.eq-row{display:flex;gap:10px;max-width:560px;margin:0 auto;flex-wrap:wrap}
+.eq-row .eq-cell{flex:1 1 90px;min-height:84px}
+.eq-row .eq-cell img{max-height:72px}
+.icon-tooltip.item-tooltip{max-width:min(400px,calc(100vw - 16px));
+ background:linear-gradient(180deg,#101018,#05050a);border-color:#6a5626;
+ text-align:center;padding:14px 16px;overflow-y:auto}
+.item-tip-name{font:700 1.22rem Georgia,serif;line-height:1.25}
+.item-tip-base{font:700 1.02rem Georgia,serif;line-height:1.3}
+.rarity-unique{color:#d8b25c}.rarity-rare{color:#e8e36a}
+.item-tip-kind{color:#9a8a68;font-size:.8rem;font-weight:700;
+ letter-spacing:.05em;text-transform:uppercase;margin-top:4px}
+.item-tip-req{color:#c8c8c8;font-size:.9rem;margin-top:6px}
+.item-tip-implicit,.item-tip-mod{color:#8888ff;font-size:.94rem;
+ line-height:1.45;margin-top:3px}
+.item-tip-sep{height:1px;margin:10px 18px;
+ background:linear-gradient(90deg,transparent,#6a5626,transparent)}
+.item-tip-needed-head{color:var(--gold2);font-weight:800;font-size:.86rem;
+ letter-spacing:.07em;text-transform:uppercase}
+.item-tooltip .icon-tip-lines{text-align:left}
+.item-tip-why,.item-tip-avoid{text-align:left;font-size:.9rem;
+ line-height:1.45;margin-top:7px;color:#e6e2d2}
+.item-tip-avoid{color:#e8a09a}
+@media(max-width:640px){
+ .eq-grid{gap:7px}
+ .eq-cell{min-height:82px;padding-bottom:18px}
+ .eq-cell img{max-height:84px}
+ .eq-slot-label{font-size:.62rem}
+ .eq-row .eq-cell{flex-basis:70px;min-height:72px}
+ .icon-tooltip.item-tooltip{padding:12px}
+}
