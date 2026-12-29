@@ -1916,22 +1916,27 @@ class TestGemlingColdEviscerate(unittest.TestCase):
         b = self.builds["gemling-cold-eviscerate"]
         self.assertEqual((b["class"], b["ascendancy"]), ("Mercenary", "Gemling Legionnaire"))
         text = json.dumps(b)
-        for needle in ("Agnar", "2.8 Divine", "NOT cheap", "Greentusk", "41 Strength / 41 Dexterity",
+        for needle in ("Agnar", "2.8-3.1 Divine", "NOT cheap", "Greentusk", "41 Strength / 41 Dexterity",
                        "86 Strength / 86 Dexterity", "Bolstering Implants", "Gem Studded",
-                       "7 blue / 5 green / 4 red", "30% less cost", "Cold Attunement",
-                       "50% less Fire", "Herald of Ice", "90/100 Spirit", "GTX 1660 SUPER",
+                       "Tul", "43-47.5 Divine", "Cold Attunement", "Spirit 180",
+                       "Herald of Ice", "GTX 1660 SUPER", "Medved",
                        "Belly of the Beast", "Knight Armour", "Dastard Armour",
                        "Closed Helm", "Soldier Helm", "Stone Charm", "Thawing Charm",
-                       "Do NOT sell Oil", "level 41", "Giant Blood", "42 Strength / 33 Dexterity"):
+                       "Starting variant", "level 41", "Giant Blood", "42 Strength / 33 Dexterity",
+                       "Blasphemy", "Infernal Cry", "Heart of the Well"):
             self.assertIn(needle, text)
         d = b["detail"]
         links = {g["skill"]: g for g in d["gemLinks"]}
         self.assertEqual(links["Eviscerate"]["supports"],
-                         ["Elemental Armament II", "Ice Bite II", "Close Combat II",
-                          "Cold Attunement", "Heightened Charges"])
+                         ["Defy II", "Elemental Armament II", "Rageforged II",
+                          "Close Combat II", "Tul's Stillness"])
+        self.assertNotIn("Cold Attunement", links["Eviscerate"]["supports"])
+        self.assertIn("Cold Attunement", links["Herald of Ice"]["supports"])
         self.assertEqual(links["Engage"]["supports"],
                          ["Rapid Attacks II", "Ancestral Call II", "Charge Profusion II",
-                          "Ancestral Advantage"])
+                          "Ancestral Advantage", "Rage III"])
+        self.assertNotIn("2-button", text.lower())
+        self.assertNotIn("two buttons", text.lower())
         ta = d["treeAllocation"]
         self.assertEqual((ta["class"], ta["ascendancyName"]), ("Mercenary", "Gemling Legionnaire"))
         self.assertEqual(ta["points"], 123)
@@ -1952,7 +1957,9 @@ class TestGearDollFeature(unittest.TestCase):
         for needle in ("function gearDoll(b)", "function gearItemTip",
                        "Stat needed", "eq-doll-card", "data-eq-tab",
                        "data-eq-set", "item-tooltip", "wireGearDoll",
-                       "${gearDoll(b)}", "rarity-${tip.rarity}",
+                       "${gearDoll(b)}", "rarity-${tip.rarity}", "iconTipPin",
+                       "tip-pinned", "data-tip-close", "Pinned ×",
+                       "click or tap item to pin tooltip open",
                        "Exact real gear icon", "representative base icon"):
             self.assertIn(needle, self.app)
         for needle in (".eq-grid", ".eq-cell", ".item-tip-name",
