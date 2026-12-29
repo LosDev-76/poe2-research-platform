@@ -719,6 +719,7 @@ details.more .more-body{padding:2px 0 6px}
  .skill-socket{flex-basis:76px;width:76px;height:76px}
  .skill-socket .icon-wrap.lg,.skill-socket .icon-wrap.lg .medallion{width:60px;height:60px}
  .gem-row-main{gap:12px}
+ .gem-row .socket-row{flex-wrap:wrap;overflow-x:visible}
  .gem-row .socket-cell{width:76px;flex-basis:76px}
  .gem-row .socket{width:54px;height:54px}
  .gem-row .socket-link{flex-basis:10px;margin-top:26px}

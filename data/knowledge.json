@@ -22691,7 +22691,7 @@
        "Momentum",
        "Vampirism"
       ],
-      "notes": "MAIN DAMAGE Weapon Set I only, two physical two-handed swords. Base gem max 20 character 90 Strength/Dexterity 86, quality 20% first = 4 strikes per Frenzy Charge. Supports: Heightened Charges tier 2, Close Combat II tier 5, Heavy Swing tier 4, Momentum tier 2 TEST A/B, Vampirism tier 1 leech.",
+      "notes": "MAIN DAMAGE Weapon Set I only, two physical two-handed swords. Base gem 18 now at character 81, 19 at character 84, 20 at character 90; quality 20% first = 4 strikes per Frenzy Charge. Supports: Heightened Charges tier 2, Close Combat II tier 5, Heavy Swing tier 4, Momentum tier 2 TEST A/B, Vampirism tier 1 leech.",
       "iconUrl": {
        "iconUrl": "https://www.poe2wiki.net/images/2/27/Eviscerate_inventory_icon.png",
        "iconSource": "PoE2 Wiki file: Eviscerate inventory icon.png"
@@ -22703,9 +22703,11 @@
       "supports": [
        "Rapid Attacks II",
        "Charge Profusion II",
-       "Ancestral Call II"
+       "Ancestral Call II",
+       "Efficiency II",
+       "Magnified Area II"
       ],
-      "notes": "BUTTON 1 Greentusk Weapon Set II only. Gem level 16 STOP = 3 Frenzy Charges, higher cost only.",
+      "notes": "BUTTON 1 Greentusk Weapon Set II only. Gem level 16 STOP = 3 Frenzy Charges, higher cost only. Stun I optional swap for Efficiency II or Magnified Area II if cheap — Engage already 100% more Stun Buildup.",
       "iconUrl": {
        "iconUrl": "https://assets.exiledata.com/2dart/skillicons/duelistengage.webp",
        "iconSource": "ExileData skill page: exiledata.com/skills/engage"
@@ -22715,7 +22717,7 @@
      {
       "skill": "Whispers of the Damned",
       "supports": [],
-      "notes": "BOSS extra button before Engage, practical gem 15-17, base max 20 Dexterity/Intelligence 86, cooldown 6 seconds. Must save boss cycle.",
+      "notes": "BOSS extra button before Engage. Gem level 11 now at Intelligence 42 (needs 41 Intelligence, 40% extra Chaos Damage); level 14 needs 57 Intelligence for only 43% — no Intelligence gear needed, skip if expensive. Cooldown 6 seconds. Supports: check in-game menu before cutting expensive tiers.",
       "iconUrl": {
        "iconUrl": "https://www.poe2wiki.net/images/f/f3/Withering_Presence_inventory_icon.png",
        "iconSource": "PoE2 Wiki representative art; Whispers of the Damned icon not in verified set yet"
@@ -22724,8 +22726,12 @@
      },
      {
       "skill": "Sandblast",
-      "supports": [],
-      "notes": "Full version boss/map extra, base max 20, level as attributes allow. Armour break value physical build.",
+      "supports": [
+       "Eroding Sands",
+       "Magnified Area II",
+       "Prolonged Duration II"
+      ],
+      "notes": "Full version boss/map extra, base gem 18 now at character 81, 19 at character 84, 20 at character 90, level as attributes allow. Armour break value physical build.",
       "iconUrl": {
        "iconUrl": "https://www.poe2wiki.net/images/4/46/Sandblast_inventory_icon.png",
        "iconSource": "PoE2 Wiki file: Sandblast inventory icon.png"
@@ -22739,7 +22745,7 @@
        "Echoing Cry",
        "Tireless"
       ],
-      "notes": "Full version boss extra before Engage, base max 20 practical 19, Rage + extra Fire.",
+      "notes": "Full version boss extra before Engage, base gem 18 now at character 81, 19 at character 84, 20 at character 90, Rage + extra Fire.",
       "iconUrl": {
        "iconUrl": "https://www.poe2wiki.net/images/5/56/Infernal_Cry_inventory_icon.png",
        "iconSource": "PoE2 Wiki file: Infernal Cry inventory icon.png"
@@ -22749,12 +22755,18 @@
      {
       "skill": "Slicing Winds",
       "supports": [],
-      "notes": "Full version movement/damage extra, base max 20 practical 19, level as attributes allow."
+      "notes": "Full version movement/damage extra, base gem 18 now at character 81, 19 at character 84, 20 at character 90, level as attributes allow. Supports: check in-game menu before cutting expensive tiers."
      },
      {
       "skill": "Rending Dash",
-      "supports": [],
-      "notes": "Panic/movement/cull, base max 20 practical 19, Frenzy on kill, Blood Loss consume leech. Not Engage replacement on boss.",
+      "supports": [
+       "Cooldown Recovery II",
+       "Rapid Attacks II",
+       "Efficiency II",
+       "Magnified Area II",
+       "Momentum"
+      ],
+      "notes": "Weapon Set I only, same set as Eviscerate. Panic/movement/cull, base gem 18 now at character 81, 19 at character 84, 20 at character 90, Frenzy on kill, Blood Loss consume leech. Not Engage replacement on boss. Momentum if five sockets.",
       "iconUrl": {
        "iconUrl": "https://www.poe2wiki.net/images/4/4f/Rending_Dash_inventory_icon.png",
        "iconSource": "PoE2 Wiki file: Rending Dash inventory icon.png"
@@ -22766,9 +22778,10 @@
       "supports": [
        "Magnified Area II",
        "Brutality II",
-       "Heft"
+       "Heft",
+       "Execute II"
       ],
-      "notes": "AURA 30 Spirit ON once, all weapon sets. Explosion physical. Base max 20, level late by attributes.",
+      "notes": "AURA 30 Spirit ON once, all weapon sets. Explosion physical, Execute II finish low-Life enemies. Base gem 18 now at character 81, 19 at character 84, 20 at character 90. Skip Cannibalism II — additional 30 Spirit, free Spirit only 10.",
       "iconUrl": {
        "iconUrl": "https://www.poe2wiki.net/images/7/73/Herald_of_Blood_inventory_icon.png",
        "iconSource": "PoE2 Wiki file: Herald of Blood inventory icon.png"
@@ -22781,7 +22794,7 @@
        "Prolonged Duration II",
        "Magnified Area II"
       ],
-      "notes": "30 Spirit reserve ON, press rares/boss at full Glory. Base max 20 character 90 Strength/Dexterity 86, level late.",
+      "notes": "30 Spirit reserve ON, press rares/boss at 100 Glory, no Mana or Life cost. Base gem 18 now at character 81, 19 at character 84, 20 at character 90. Efficiency II removed — cannot support skills that reserve Spirit.",
       "iconUrl": {
        "iconUrl": "https://www.poe2wiki.net/images/9/91/War_Banner_inventory_icon.png",
        "iconSource": "PoE2 Wiki file: War Banner inventory icon.png"
@@ -22790,8 +22803,12 @@
      },
      {
       "skill": "Wind Dancer",
-      "supports": [],
-      "notes": "AURA 30 Spirit map tanky ON once, evasion stages/knockback. Base max 20 Dexterity 157, keep lower if Dexterity short. Total aura 90/100.",
+      "supports": [
+       "Maim",
+       "Surprise Attack",
+       "Magnified Area II"
+      ],
+      "notes": "AURA 30 Spirit map tanky ON once, evasion stages/knockback. Base gem 18 now at character 81, 19 at character 84, 20 at character 90. Maim slows, Surprise Attack Blinds full-life enemies — Blinding Potency alone does nothing, Gale Force does not Blind by itself, do not socket both. Pin optional only: Gale Force cannot Stun with Pin. Total aura 90/100.",
       "iconUrl": {
        "iconUrl": "https://www.poe2wiki.net/images/d/df/Wind_Dancer_inventory_icon.png",
        "iconSource": "PoE2 Wiki file: Wind Dancer inventory icon.png"
@@ -22872,7 +22889,8 @@
     "gemPickOrderConfidence": "medium",
     "gemPickOrderGaps": [
      "Momentum teleport interaction test A/B.",
-     "Whispers/Sandblast/Infernal/Slicing/Rending exact support links check in-game menu before cutting expensive tiers."
+     "Whispers/Slicing Winds exact support links check in-game menu before cutting expensive tiers.",
+     "Support lists are per-skill best; Magnified Area II, Rapid Attacks II, Efficiency II, Momentum and Prolonged Duration II repeat across links — verify one-copy support limit in in-game menu and prioritise Eviscerate/aura links before buying extra copies."
     ],
     "gemPickOrder": [
      {
@@ -22880,7 +22898,7 @@
       "when": "No-Kaom rework level 70",
       "gemType": "skill",
       "pick": "Eviscerate",
-      "why": "Quality 20%, base max 20",
+      "why": "Quality 20%, base 18 now, 20 at character 90",
       "forSkill": "Eviscerate"
      },
      {
@@ -22968,7 +22986,7 @@
       "when": "No-Kaom rework level 70",
       "gemType": "skill",
       "pick": "Whispers of the Damned",
-      "why": "Boss 15-17",
+      "why": "Boss level 11 at Intelligence 42, no Intelligence gear",
       "forSkill": "Whispers of the Damned"
      },
      {
@@ -23026,6 +23044,78 @@
       "pick": "Perfect Jeweller's Orb",
       "why": "5th support socket",
       "forSkill": "Perfect Jeweller's Orb"
+     },
+     {
+      "order": 20,
+      "when": "Aura supports corrected 2026-12-29",
+      "gemType": "support",
+      "pick": "Magnified Area II",
+      "why": "Best support for Herald of Blood",
+      "forSkill": "Herald of Blood"
+     },
+     {
+      "order": 21,
+      "when": "Aura supports corrected 2026-12-29",
+      "gemType": "support",
+      "pick": "Brutality II",
+      "why": "Best support for Herald of Blood",
+      "forSkill": "Herald of Blood"
+     },
+     {
+      "order": 22,
+      "when": "Aura supports corrected 2026-12-29",
+      "gemType": "support",
+      "pick": "Heft",
+      "why": "Best support for Herald of Blood",
+      "forSkill": "Herald of Blood"
+     },
+     {
+      "order": 23,
+      "when": "Aura supports corrected 2026-12-29",
+      "gemType": "support",
+      "pick": "Execute II",
+      "why": "Best support for Herald of Blood",
+      "forSkill": "Herald of Blood"
+     },
+     {
+      "order": 24,
+      "when": "Aura supports corrected 2026-12-29",
+      "gemType": "support",
+      "pick": "Prolonged Duration II",
+      "why": "Best support for War Banner",
+      "forSkill": "War Banner"
+     },
+     {
+      "order": 25,
+      "when": "Aura supports corrected 2026-12-29",
+      "gemType": "support",
+      "pick": "Magnified Area II",
+      "why": "Best support for War Banner",
+      "forSkill": "War Banner"
+     },
+     {
+      "order": 26,
+      "when": "Aura supports corrected 2026-12-29",
+      "gemType": "support",
+      "pick": "Maim",
+      "why": "Best support for Wind Dancer",
+      "forSkill": "Wind Dancer"
+     },
+     {
+      "order": 27,
+      "when": "Aura supports corrected 2026-12-29",
+      "gemType": "support",
+      "pick": "Surprise Attack",
+      "why": "Best support for Wind Dancer",
+      "forSkill": "Wind Dancer"
+     },
+     {
+      "order": 28,
+      "when": "Aura supports corrected 2026-12-29",
+      "gemType": "support",
+      "pick": "Magnified Area II",
+      "why": "Best support for Wind Dancer",
+      "forSkill": "Wind Dancer"
      }
     ],
     "treeAllocation": {
@@ -23858,9 +23948,9 @@
      {
       "skill": "Eviscerate",
       "priority": "1 — quality then level",
-      "action": "Quality 20% first, base gem to max 20",
-      "target": "Base 20, quality 20%",
-      "requirement": "Base 20: character 90, Strength 86, Dexterity 86",
+      "action": "Quality 20% first, base gem 18 now, 19 at character 84, 20 at character 90",
+      "target": "Base 18 now, quality 20%",
+      "requirement": "Base 18: character 78; base 19: character 84; base 20: character 90, Strength 86, Dexterity 86",
       "quality": "20% = 4 strikes per Frenzy Charge",
       "why": "Main damage. Supports Heightened Charges tier2, Close Combat II tier5, Heavy Swing tier4, Momentum tier2 TEST, Vampirism tier1."
      },
@@ -23876,17 +23966,17 @@
      {
       "skill": "Whispers of the Damned",
       "priority": "Boss",
-      "action": "Practical 15-17, max 20 late",
-      "target": "15-17 practical, 20 max",
-      "requirement": "Gem 20 Dexterity/Intelligence 86",
+      "action": "Gem level 11 now at Intelligence 42, no Intelligence gear",
+      "target": "11 now",
+      "requirement": "Gem 11: Intelligence 41, Dexterity 41; gem 14 needs Intelligence 57 for only 43% extra Chaos — skip if expensive",
       "quality": "Later",
-      "why": "Boss damage per press before Engage."
+      "why": "Boss damage per press before Engage, 40% extra Chaos Damage at level 11."
      },
      {
       "skill": "Sandblast",
       "priority": "Full version extra",
-      "action": "Level as attributes allow, practical 19, max 20",
-      "target": "19 practical, 20 max",
+      "action": "Base gem 18 now at character 81, 19 at character 84, 20 at character 90, level as attributes allow",
+      "target": "Base 18 now, 20 max",
       "requirement": "Check tooltip attributes",
       "quality": "Later",
       "why": "Armour break boss/map."
@@ -23894,8 +23984,8 @@
      {
       "skill": "Infernal Cry",
       "priority": "Full version boss",
-      "action": "Practical 19, max 20",
-      "target": "19 practical, 20 max",
+      "action": "Base gem 18 now at character 81, 19 at character 84, 20 at character 90, level as attributes allow",
+      "target": "Base 18 now, 20 max",
       "requirement": "Check tooltip attributes",
       "quality": "Later",
       "why": "Rage + extra Fire before Engage."
@@ -23903,8 +23993,8 @@
      {
       "skill": "Slicing Winds",
       "priority": "Full version extra",
-      "action": "Practical 19, max 20",
-      "target": "19 practical, 20 max",
+      "action": "Base gem 18 now at character 81, 19 at character 84, 20 at character 90, level as attributes allow",
+      "target": "Base 18 now, 20 max",
       "requirement": "Check tooltip attributes",
       "quality": "Later",
       "why": "Movement/damage extra."
@@ -23912,8 +24002,8 @@
      {
       "skill": "Rending Dash",
       "priority": "Panic/movement",
-      "action": "Practical 19, max 20",
-      "target": "19 practical, 20 max",
+      "action": "Base gem 18 now at character 81, 19 at character 84, 20 at character 90, level as attributes allow",
+      "target": "Base 18 now, 20 max",
       "requirement": "Check tooltip attributes",
       "quality": "Later",
       "why": "Cull, Frenzy on kill, Blood Loss leech."
@@ -23921,8 +24011,8 @@
      {
       "skill": "Herald of Blood",
       "priority": "Aura late",
-      "action": "Max 20, Spirit 30 every level, level by attributes",
-      "target": "20 max",
+      "action": "Base gem 18 now at character 81, 19 at character 84, 20 at character 90, Spirit 30 every level",
+      "target": "Base 18 now, 20 max",
       "requirement": "Spirit 30",
       "quality": "Later",
       "why": "Pack explosions physical."
@@ -23930,17 +24020,17 @@
      {
       "skill": "War Banner",
       "priority": "Aura late",
-      "action": "Max 20, Spirit 30, press rares/boss full Glory",
-      "target": "20 max",
-      "requirement": "Gem 20 character 90 Strength/Dexterity 86, Spirit 30",
+      "action": "Base gem 18 now at character 81, 19 at character 84, 20 at character 90, Spirit 30, press rares/boss at 100 Glory",
+      "target": "Base 18 now, 20 max",
+      "requirement": "Base 18: character 78; base 20: character 90, Strength 86, Dexterity 86, Spirit 30",
       "quality": "Later",
       "why": "25% more Attack Damage boss."
      },
      {
       "skill": "Wind Dancer",
       "priority": "Aura map tanky",
-      "action": "Max 20, keep lower if Dexterity short",
-      "target": "20 max practical by Dexterity",
+      "action": "Base gem 18 now at character 81, 19 at character 84, 20 at character 90, keep lower if Dexterity short",
+      "target": "Base 18 now, 20 max practical by Dexterity",
       "requirement": "Gem 20 Dexterity 157, Spirit 30",
       "quality": "Later",
       "why": "Evasion/knockback survival. Total aura 90/100."
@@ -23964,7 +24054,7 @@
       "why": "Blood Loss leech."
      }
     ],
-    "gemLevelNote": "GEM MAX LEVEL DETAIL no-Kaom: Eviscerate quality 20% first, base max 20 character 90 Strength/Dexterity 86. Engage STOP 16. Whispers practical 15-17 max 20. Sandblast/Infernal Cry/Slicing Winds/Rending Dash practical 19 max 20. Aura Herald/War/Wind 30 Spirit each total 90/100, Wind Dancer Dexterity 157 at 20 keep lower, Attrition boss swap for Wind Dancer.",
+    "gemLevelNote": "GEM LEVEL DETAIL level 81: Eviscerate/Herald of Blood/War Banner/Wind Dancer base gem 18 now, 19 at character 84, 20 at character 90 — do not buy level 19/20 uncut yet if expensive. Eviscerate quality 20% first. Engage STOP 16. Whispers of the Damned level 11 at Intelligence 42, no Intelligence gear needed. Sandblast/Infernal Cry/Slicing Winds/Rending Dash base 18 now, max 20. Aura Herald/War/Wind 30 Spirit each total 90/100, Attrition boss swap for Wind Dancer. War Banner no Efficiency II (cannot support Spirit reservation); Wind Dancer Surprise Attack not Blinding Potency alone; Pin optional, Gale Force cannot Stun with Pin.",
     "gameplaySteps": {
      "note": "NO KAOM full physical Eviscerate. Aura Herald of Blood + War Banner + Wind Dancer 90/100 Spirit map, Attrition boss swap. Vaal Artefacts first, Unwavering Stance, Dastard Armour, Life 2,400-2,700, resistances 75/75/75, Chaos 30%.",
      "play": [
@@ -24369,7 +24459,7 @@
     "Physical leech/Blood Loss/Herald alive on both swords"
    ],
    "summary": "Full physical Eviscerate Master at Arms, no Kaom: rare Dastard Armour now, Morior Invictus endgame, aura kept (Herald of Blood + War Banner + Wind Dancer 90/100 Spirit). Engage fills Frenzy Charges on Greentusk set, Eviscerate spends them on two physical two-handed swords with Giant's Blood; boss adds Whispers of the Damned, Sandblast, Infernal Cry, Slicing Winds, Rending Dash. Tanky quick kill: Life 2,400-2,700, resistances 75/75/75, Chaos 30%, Unwavering Stance stun fix.",
-   "supports": "Spirit 100: Herald of Blood 30 + War Banner 30 + Wind Dancer 30 = 90/100 map tanky; boss swap Wind Dancer to Attrition 30 damage. Eviscerate Heightened Charges, Close Combat II, Heavy Swing, Momentum test, Vampirism. Engage Rapid Attacks II, Charge Profusion II, Ancestral Call II.",
+   "supports": "Spirit 100: Herald of Blood 30 + War Banner 30 + Wind Dancer 30 = 90/100 map tanky; boss swap Wind Dancer to Attrition 30 damage. Eviscerate Heightened Charges, Close Combat II, Heavy Swing, Momentum test, Vampirism. Engage Rapid Attacks II, Charge Profusion II, Ancestral Call II, Efficiency II, Magnified Area II. Herald of Blood Magnified Area II, Brutality II, Heft, Execute II. War Banner Prolonged Duration II, Magnified Area II. Wind Dancer Maim, Surprise Attack, Magnified Area II.",
    "tags": [
     "new class",
     "melee",
@@ -61602,7 +61692,7 @@
   "iconPolicy": "Skill, item and currency icons are real game icons (PoE2 Wiki / ExileData), shown with attribution. Banners and emblems are original art. Icons fall back to original art offline.",
   "league": "Conquerors of Wraeclast",
   "patch": "1.0.1 (Dec 2026)",
-  "researchedAt": "2026-12-29",
+  "researchedAt": "2026-12-30",
   "title": "Path of Exile 2 Research Platform"
  },
  "passiveTree": [
