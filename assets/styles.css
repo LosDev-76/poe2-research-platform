@@ -963,6 +963,16 @@ td .detail-list{margin:0;font-size:.92em}
  background:rgba(255,255,255,.02);cursor:help}
 .eq-cell.eq-dim{opacity:.35}
 .eq-cell:hover,.eq-cell:focus-visible{border-color:#fff2cf;outline:none}
+.eq-cell{cursor:pointer}
+.eq-cell.tip-pinned{border-color:#fff2cf;box-shadow:0 0 0 2px var(--gold),0 0 18px rgba(217,180,92,.45)}
+.eq-cell.tip-pinned::after{content:"PINNED";position:absolute;top:4px;right:5px;
+ font-size:.58rem;font-weight:900;letter-spacing:.08em;color:#171208;
+ background:var(--gold);border-radius:4px;padding:2px 5px}
+.icon-tooltip.pinned{pointer-events:auto;border-color:#fff2cf}
+.icon-tip-close{display:block;margin:0 0 8px auto;min-height:32px;
+ border:1px solid var(--gold);border-radius:999px;background:#2a2110;
+ color:#fff2cf;font:inherit;font-size:.78rem;font-weight:800;
+ padding:4px 12px;cursor:pointer}
 .eq-slot-label{position:absolute;left:0;right:0;bottom:3px;text-align:center;
  font-size:.72rem;font-weight:700;letter-spacing:.03em;color:var(--muted);
  text-transform:uppercase;pointer-events:none;padding:0 4px;

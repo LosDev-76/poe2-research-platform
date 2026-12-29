@@ -206,9 +206,25 @@ function iconTipShow(host){
 }
 function iconTipHide(){
  clearTimeout(iconTipTimer); iconTipTimer=null; iconTipPinned=false;
- if(iconTipHost) iconTipHost.removeAttribute("aria-describedby");
+ if(iconTipHost){ iconTipHost.removeAttribute("aria-describedby");
+  iconTipHost.classList.remove("tip-pinned");
+  iconTipHost.removeAttribute("aria-pressed"); }
  iconTipHost=null;
- if(iconTipEl) iconTipEl.hidden=true;
+ if(iconTipEl){ iconTipEl.hidden=true; iconTipEl.classList.remove("pinned"); }
+}
+function iconTipPin(host){
+ if(iconTipPinned && host===iconTipHost){ iconTipHide(); return; }
+ if(iconTipHost && iconTipHost!==host){
+  iconTipHost.classList.remove("tip-pinned");
+  iconTipHost.removeAttribute("aria-pressed"); }
+ iconTipShow(host); iconTipPinned=true;
+ host.classList.add("tip-pinned"); host.setAttribute("aria-pressed","true");
+ if(iconTipEl){ iconTipEl.classList.add("pinned");
+  const close=document.createElement("button");
+  close.type="button"; close.className="icon-tip-close";
+  close.dataset.tipClose="1"; close.textContent="Pinned ×";
+  close.setAttribute("aria-label","Close pinned tooltip");
+  iconTipEl.prepend(close); }
 }
 function iconTipQueue(host,delay=180){
  clearTimeout(iconTipTimer);
@@ -220,7 +236,7 @@ function wireIconTooltips(){
  document.addEventListener("pointerdown",e=>{ lastPointer=e.pointerType||"mouse"; },true);
  document.addEventListener("mouseover",e=>{
   const host=e.target.closest&&e.target.closest("[data-tip]");
-  if(!host||host===iconTipHost) return;
+  if(!host||host===iconTipHost||iconTipPinned) return;
   if(window.matchMedia("(hover: none)").matches) return;
   iconTipQueue(host);
  });
@@ -233,24 +249,33 @@ function wireIconTooltips(){
  });
  document.addEventListener("focusin",e=>{
   const host=e.target.closest&&e.target.closest("[data-tip]");
-  if(host) iconTipQueue(host,60);
+  if(host&&!iconTipPinned) iconTipQueue(host,60);
  });
  document.addEventListener("focusout",e=>{
   const host=e.target.closest&&e.target.closest("[data-tip]");
   if(host&&host===iconTipHost&&!iconTipPinned) iconTipHide();
  });
  document.addEventListener("click",e=>{
+  if(e.target.closest&&e.target.closest("[data-tip-close]")){
+   e.preventDefault(); e.stopPropagation(); iconTipHide(); return; }
   const host=e.target.closest&&e.target.closest("[data-tip]");
+  /* Gear/item doll: click pins tooltip open, click same closes,
+     click another moves pin, click outside closes (Jack 2026-12-29). */
+  if(host&&host.classList.contains("eq-cell")){
+   e.preventDefault(); e.stopPropagation(); iconTipPin(host); return; }
   const touch=lastPointer==="touch"||lastPointer==="pen"||
     window.matchMedia("(hover: none)").matches;
   if(!touch){ if(!host) iconTipHide(); return; }
   if(!host||host.dataset.tipMode==="hover"){ iconTipHide(); return; }
   e.preventDefault(); e.stopPropagation();
   if(host===iconTipHost&&iconTipPinned) iconTipHide();
-  else { iconTipShow(host); iconTipPinned=true; }
+  else iconTipPin(host);
  },true);
  document.addEventListener("keydown",e=>{
-  if(e.key==="Escape") iconTipHide();
+  if(e.key==="Escape"){ iconTipHide(); return; }
+  const host=e.target.closest&&e.target.closest(".eq-cell[data-tip]");
+  if(host&&(e.key==="Enter"||e.key===" ")){
+   e.preventDefault(); iconTipPin(host); }
  });
  window.addEventListener("scroll",()=>{ if(!iconTipPinned) iconTipHide(); },
    {passive:true,capture:true});
@@ -516,7 +541,7 @@ function gearDoll(b){
       <button type="button" class="eq-set-btn" data-eq-set="2" aria-pressed="false">II</button>
      </div>`:""}
    </div></div>
-   <p class="small muted">Hover, tap or focus any item to see detail and stat needed. Real gear icons; gold frame unique, yellow frame rare target.</p>
+   <p class="small muted">Hover to preview, click or tap item to pin tooltip open, click again or outside or Esc to close. Real gear icons; gold frame unique, yellow frame rare target.</p>
    ${stageHtml}</article>`;
 }
 function wireGearDoll(){
@@ -1263,7 +1288,7 @@ function roleTag(gl,b){
 const SPIRIT_KNOWN = [["Mana Remnants",30],["Blasphemy",60],["Eternal Rage",100],
  ["Herald of Ash",30],["War Banner",30],["Herald of Blood",30],["Herald of Ice",30],["Herald of Plague",30],
  ["Trinity",100],["Arctic Armour",30],["Wind Dancer",30],["Ghost Dance",30],
- ["Shard Scavenger",30],["Grim Bargain",60],["Withering Presence",30],["Attrition",30],
+ ["Shard Scavenger",30],["Grim Bargain",60],["Withering Presence",30],["Attrition",30],["Berserk",30],
  ["Jagged Edge",30],["Cloak of Darkness",60],["Plague Bearer",30]];
 function gemMeta(gl,b){
  const text=`${gl.skill} ${gl.notes||""} ${gl.note||""}`;
@@ -1427,7 +1452,8 @@ function gemWikiPanel(){
 function gemPanel(b,pickOrderHtml=""){
  const links=(b.detail&&b.detail.gemLinks)||[];
  if(!links.length) return '<p class="muted">No gem links recorded yet.</p>';
- const spiritTotal=links.reduce((sum,gl)=>sum+(gemMeta(gl,b).spirit||0),0);
+ const spiritTotal=links.reduce((sum,gl)=>sum+(gemMeta(gl,b).spirit||0)+
+  (gl.supports||[]).reduce((s,x)=>s+(x==="Cannibalism II"?30:x==="Cannibalism I"?15:0),0),0);
  const supportCount=links.reduce((sum,gl)=>sum+(gl.supports||[]).length,0);
  const subtabs=[["skill-bar","Skill Bar"],["gem-menu","Gem Menu"],
   ["level-up","Level Up"],
