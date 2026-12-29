@@ -294,6 +294,7 @@ const G = {
  anvil:'<path d="M10 24 L54 24 Q46 36 34 36 L34 46 L44 46 L44 54 L20 54 L20 46 L30 46 L30 36 Q16 34 10 24Z"/>',
  gear:'<circle cx="32" cy="32" r="9"/><path d="M32 10 L32 18 M32 46 L32 54 M10 32 L18 32 M46 32 L54 32 M16 16 L22 22 M42 42 L48 48 M48 16 L42 22 M22 42 L16 48"/>',
  calendar:'<rect x="12" y="14" width="40" height="38" rx="4"/><path d="M12 26 L52 26 M22 8 L22 18 M42 8 L42 18"/>',
+ star:'<path d="M32 8 L39 25 L57 26 L43 37 L48 55 L32 45 L16 55 L21 37 L7 26 L25 25 Z"/>',
  hourglass:'<path d="M20 8 L44 8 L36 30 L44 54 L20 54 L28 30 Z"/><path d="M24 46 L40 46"/>',
 };
 const glyph = (name, color="currentColor", w=3.2) =>
@@ -601,6 +602,90 @@ function wireEndgameTrees(){
 }
 
 
+
+/* ================= local profile + favorites (Jack 2026-12-29) =================
+   Static-site only: profiles and favorites live in this browser's
+   localStorage. No account, no server, no sync. PIN is salted and
+   SHA-256 hashed when WebCrypto is available (never stored plain). */
+/* local-store:start */
+const LOCAL_STORE_KEY="poe2ResearchLocalProfilesV1";
+function localStoreDefault(){return {profiles:{},session:null,guestFavorites:[]};}
+function localStoreParse(raw){
+ try{const s=JSON.parse(raw||"null"); if(!s||typeof s!=="object") return localStoreDefault();
+  if(!s.profiles||typeof s.profiles!=="object") s.profiles={};
+  if(!Array.isArray(s.guestFavorites)) s.guestFavorites=[];
+  Object.values(s.profiles).forEach(p=>{if(!Array.isArray(p.favorites))p.favorites=[];});
+  if(s.session&&!s.profiles[s.session]) s.session=null;
+  return s;}catch(e){return localStoreDefault();}
+}
+function localProfileKey(name){return String(name||"").trim().toLowerCase().replace(/\s+/g," ");}
+function localFavoritesOf(store){
+ if(store.session&&store.profiles[store.session]) return store.profiles[store.session].favorites;
+ return store.guestFavorites;
+}
+function localToggleFavorite(store,buildId){
+ const favs=localFavoritesOf(store), i=favs.indexOf(buildId);
+ if(i>=0) favs.splice(i,1); else favs.push(buildId);
+ return i<0;
+}
+function localIsFavorite(store,buildId){return localFavoritesOf(store).includes(buildId);}
+/* local-store:end */
+function localStoreLoad(){
+ try{return localStoreParse(localStorage.getItem(LOCAL_STORE_KEY));}
+ catch(e){return localStoreDefault();}
+}
+function localStoreSave(store){
+ try{localStorage.setItem(LOCAL_STORE_KEY,JSON.stringify(store));return true;}
+ catch(e){return false;}
+}
+let LOCAL_STORE=localStoreLoad();
+function localActiveName(){
+ return LOCAL_STORE.session&&LOCAL_STORE.profiles[LOCAL_STORE.session]
+  ? LOCAL_STORE.profiles[LOCAL_STORE.session].name : "Guest";
+}
+async function localPinHash(name,pin,salt){
+ const text=salt+"|"+localProfileKey(name)+"|"+String(pin);
+ if(window.crypto&&crypto.subtle&&window.TextEncoder){
+  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
+  return "sha256:"+[...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,"0")).join("");
+ }
+ let h1=0x811c9dc5,h2=0x01000193;
+ for(let i=0;i<text.length;i++){h1=Math.imul(h1^text.charCodeAt(i),0x01000193)>>>0;
+  h2=Math.imul(h2+text.charCodeAt(i)*(i+7),0x85ebca6b)>>>0;}
+ return "fnv:"+h1.toString(16)+h2.toString(16);
+}
+function favButton(b,extra=""){
+ const on=localIsFavorite(LOCAL_STORE,b.id);
+ return `<button type="button" class="fav-btn${on?" on":""} ${extra}" data-fav="${esc(b.id)}"
+  aria-pressed="${on}" aria-label="${on?"Remove":"Add"} ${esc(b.name)} ${on?"from":"to"} favorites">${on?"★":"☆"}<span>${on?"Favorite":"Favorite"}</span></button>`;
+}
+function refreshProfileChip(){
+ const chip=$("#profile-chip"); if(!chip) return;
+ const n=localFavoritesOf(LOCAL_STORE).length;
+ chip.innerHTML=`<span aria-hidden="true">★</span> ${esc(localActiveName())} · ${n}`;
+ chip.setAttribute("aria-label",`Local profile ${localActiveName()}, ${n} favorite builds. Open favorites`);
+ const navFav=document.querySelector('[data-nav="favorites"] span');
+ if(navFav) navFav.textContent=n?`Favorites (${n})`:"Favorites";
+}
+function refreshFavButtons(){
+ document.querySelectorAll("[data-fav]").forEach(btn=>{
+  const b=D.builds.find(x=>x.id===btn.dataset.fav); if(!b) return;
+  const on=localIsFavorite(LOCAL_STORE,b.id);
+  btn.classList.toggle("on",on); btn.setAttribute("aria-pressed",String(on));
+  btn.setAttribute("aria-label",`${on?"Remove":"Add"} ${b.name} ${on?"from":"to"} favorites`);
+  btn.innerHTML=`${on?"★":"☆"}<span>Favorite</span>`;
+ });
+ refreshProfileChip();
+}
+document.addEventListener("click",e=>{
+ const btn=e.target.closest("[data-fav]"); if(!btn) return;
+ e.preventDefault(); e.stopPropagation();
+ localToggleFavorite(LOCAL_STORE,btn.dataset.fav);
+ localStoreSave(LOCAL_STORE); refreshFavButtons();
+ if((location.hash||"").startsWith("#/favorites")){const y=window.scrollY;render();window.scrollTo(0,y);}
+});
+window.__poe2Local={get store(){return LOCAL_STORE;},toggle:localToggleFavorite,isFavorite:localIsFavorite};
+
 /* ================= shared bits ================= */
 const tierBadge = t => `<span class="tier tier-${esc(t)}"${tipAttrs(t+" tier",{kind:"Build tier",
  lines:[{S:"Top tier — strongest starters in current research.",A:"Strong tier — proven, slightly below top.",
@@ -616,7 +701,7 @@ const pills = b => `<span class="pill ${b.budget==="Low"?"good":""}">Budget <b>$
 const SECTIONS = [
  ["dashboard","Dashboard","home","Dashboard","Start"],["beginner","Beginner Path","compass","Beginner","Start"],
  ["tiers","Class Tier List","chart","Tier List","Builds"],["builds","Build Database","atlas","Builds","Builds"],
- ["compare","Build Comparison","compare","Compare","Builds"],
+ ["favorites","Favorite Builds","star","Favorites","Builds"],["compare","Build Comparison","compare","Compare","Builds"],
  ["gear","Gear by Class","shield","Gear","Builds"],
  ["skills","Skill Gems","gem","Skills","Database"],["gems","Gemstones — Level Requirements","gem","Gems","Database"],["passive","Passive Skill Tree","tree","Passive Tree","Database"],
  ["items","Items & Equipment","shield","Items","Database"],["crafting","Crafting","anvil","Crafting","Database"],
@@ -636,7 +721,7 @@ $("#researched-at").textContent = D.meta.researchedAt;
 function buildCard(b){
  const tags=(b.tags||[]).slice(0,3);
  return `<article class="card build-card">${buildArt(b)}
-  <h3>${tierBadge(b.tier)} <a href="#/build/${esc(b.id)}">${esc(b.name)}</a></h3>
+  <div class="build-card-head"><h3>${tierBadge(b.tier)} <a href="#/build/${esc(b.id)}">${esc(b.name)}</a></h3>${favButton(b)}</div>
   <p class="muted card-sub">${esc(b.class)} · ${esc(b.ascendancy)} · ${esc(b.mainSkill)}</p>
   <p class="card-line">${esc(shortLine(b.summary,15))}</p>
   <div class="bars">${bar("Mapping",b.mapping)}${bar("Bossing",b.bossing)}</div>
@@ -1274,9 +1359,60 @@ const views = {
   <div class="btn-row"><a class="btn secondary" href="#/builds">Browse all builds</a>
   <a class="btn secondary" href="#/mechanics">Mechanics</a><a class="btn secondary" href="#/resistances">Resistance Guide</a><a class="btn secondary" href="#/charms">Charms Guide</a><a class="btn secondary" href="#/crafting">Crafting</a></div>`;
  },
+ favorites(){
+  const ids=localFavoritesOf(LOCAL_STORE);
+  const favs=ids.map(id=>D.builds.find(b=>b.id===id)).filter(Boolean);
+  return `<div class="notice"><b>${esc(localActiveName())} favorites.</b>
+   <ul class="detail-list">
+    <li>Local profile only, saved in this browser</li>
+    <li>No account, no server, no sync to phone or other PC</li>
+    <li>Click a build card title to open the build</li>
+    <li>Click ★ Favorite again to remove it</li>
+   </ul>
+   <div class="btn-row"><a class="btn secondary" href="#/tiers">Tier List</a>
+   <a class="btn secondary" href="#/login">${LOCAL_STORE.session?"Profile / Logout":"Local Login"}</a></div></div>
+  ${favs.length?`<p class="result-count">${favs.length} favorite build${favs.length===1?"":"s"}</p>
+   <div class="grid">${favs.map(buildCard).join("")}</div>`
+   :`<article class="card empty-state"><h2>No favorite builds yet</h2>
+     <ul class="detail-list">
+      <li>Open Tier List or Builds</li>
+      <li>Click ☆ Favorite on a build</li>
+      <li>Come back here, click the build to open it</li>
+     </ul>
+     <div class="btn-row"><a class="btn" href="#/tiers">Open Tier List</a>
+     <a class="btn secondary" href="#/builds">Browse Builds</a></div></article>`}`;
+ },
+ login(){
+  const logged=LOCAL_STORE.session&&LOCAL_STORE.profiles[LOCAL_STORE.session];
+  const names=Object.values(LOCAL_STORE.profiles).map(p=>p.name);
+  return `<div class="notice"><b>Local login only.</b>
+   <ul class="detail-list">
+    <li>Profile and favorites saved in this browser only</li>
+    <li>No account, no email, no server, no sync</li>
+    <li>PIN is hashed, not stored as plain text</li>
+    <li>Forgot PIN: create a new profile name, old favorites stay locked in old profile</li>
+   </ul></div>
+  <article class="card profile-card">
+   <h2>${logged?`Logged in: ${esc(logged.name)}`:"Guest mode"}</h2>
+   <p class="muted">${localFavoritesOf(LOCAL_STORE).length} favorite build(s) for ${esc(localActiveName())}.</p>
+   ${names.length?`<p><b>Profiles on this browser:</b> ${names.map(esc).join(", ")}</p>`:""}
+   <form id="local-login-form">
+    <label>Profile name<input id="local-name" type="text" autocomplete="username" maxlength="40" required placeholder="Jack"></label>
+    <label>PIN<input id="local-pin" type="password" autocomplete="current-password" inputmode="numeric" minlength="4" maxlength="32" required placeholder="4+ digits"></label>
+    <p id="local-login-msg" class="small" aria-live="polite"></p>
+    <div class="btn-row">
+     <button class="btn" type="submit">Login / Create profile</button>
+     <button class="btn secondary" type="button" id="local-guest">Use Guest</button>
+     ${logged?`<button class="btn secondary" type="button" id="local-logout">Logout</button>`:""}
+     <a class="btn secondary" href="#/favorites">Open Favorites</a>
+    </div>
+   </form>
+  </article>`;
+ },
+
  tiers(){
   const rows = ["S","A","B"].map(t=>`<div class="tier-row"><div class="tier-label tier-${t}">${t}</div><div class="tier-items">${
-    D.builds.filter(b=>b.tier===t).map(b=>`<a href="#/build/${esc(b.id)}">${buildMedallion(b,true)}<span>${esc(b.name)}<small>${esc(b.class)} · ${esc(b.ascendancy)}</small></span></a>`).join("")||'<span class="muted">—</span>'}</div></div>`).join("");
+    D.builds.filter(b=>b.tier===t).map(b=>`<span class="tier-item"><a href="#/build/${esc(b.id)}">${buildMedallion(b,true)}<span>${esc(b.name)}<small>${esc(b.class)} · ${esc(b.ascendancy)}</small></span></a>${favButton(b,"fav-btn-sm")}</span>`).join("")||'<span class="muted">—</span>'}</div></div>`).join("");
   const classes = D.classes.map(c=>{
    const [deep,bright,accent,g] = artForClass(c.name);
    return `<article class="card">${banner(g,deep,bright,accent,"art-banner",c.name+" heraldry")}
@@ -1417,7 +1553,7 @@ const views = {
   </div>`;
   return `<p class="crumbs"><a href="#/builds">Builds</a> <span aria-hidden="true">/</span> <span aria-current="page">${esc(b.name)}</span></p>
   ${banner(keyArt(b.mainSkill+" "+b.name)[0],deep,bright,accent,"art-banner tall",b.name+" hero artwork")}
-  <h2 style="margin-top:.2em">${tierBadge(b.tier)} ${esc(b.name)}</h2>
+  <div class="build-title-row"><h2 style="margin-top:.2em">${tierBadge(b.tier)} ${esc(b.name)}</h2>${favButton(b,"fav-btn-lg")}</div>
   <p class="muted">${esc(b.class)} · ${esc(b.ascendancy)} · Version ${esc(b.version)}</p>
   ${tiles}
   <p>${basisBadge(d)} <span class="pill">Confidence <b>${esc(cap(d.confidence||b.confidence))}</b></span>
@@ -2030,12 +2166,40 @@ function wireControl(){
  refresh();
 }
 
+function wireLocalProfile(){
+ refreshProfileChip();
+ const form=$("#local-login-form"); if(!form) return;
+ const msg=$("#local-login-msg");
+ form.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const name=$("#local-name").value.trim(), pin=$("#local-pin").value;
+  if(name.length<2){msg.textContent="Profile name minimum 2 characters.";return;}
+  if(pin.length<4){msg.textContent="PIN minimum 4 characters.";return;}
+  const key=localProfileKey(name); let p=LOCAL_STORE.profiles[key];
+  if(!p){
+   const salt=(window.crypto&&crypto.getRandomValues)
+    ? [...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,"0")).join("")
+    : String(Date.now())+Math.random().toString(16).slice(2);
+   p={name,salt,hash:await localPinHash(name,pin,salt),favorites:[]};
+   LOCAL_STORE.profiles[key]=p;
+  }else if(p.hash!==await localPinHash(name,pin,p.salt)){
+   msg.textContent="Wrong PIN for this profile."; return;
+  }
+  LOCAL_STORE.session=key; localStoreSave(LOCAL_STORE);
+  location.hash="#/favorites"; render();
+ });
+ const guest=$("#local-guest");
+ if(guest) guest.addEventListener("click",()=>{LOCAL_STORE.session=null;localStoreSave(LOCAL_STORE);location.hash="#/favorites";render();});
+ const out=$("#local-logout");
+ if(out) out.addEventListener("click",()=>{LOCAL_STORE.session=null;localStoreSave(LOCAL_STORE);render();});
+}
+
 function render(){
  const hash=(location.hash||"#/dashboard").replace(/^#\//,"");
  const [pageRaw,arg,sub]=hash.split("/");
  const [page,query]=pageRaw.split("?");
  window.__passiveQuery=query||"";
- const title = page==="build" ? ((D.builds.find(b=>b.id===arg)||{}).name||"Build") : page==="endgame"&&arg ? (((gd("endgame").guides||[]).find(g=>g.id===arg)||{}).title||"Endgame Guides") : (SECTIONS.find(s=>s[0]===page)||["","Dashboard"])[1];
+ const title = page==="build" ? ((D.builds.find(b=>b.id===arg)||{}).name||"Build") : page==="endgame"&&arg ? (((gd("endgame").guides||[]).find(g=>g.id===arg)||{}).title||"Endgame Guides") : (page==="login"?"Local Login":(SECTIONS.find(s=>s[0]===page)||["","Dashboard"])[1]);
  $("#page-title").textContent=title; document.title=title+" · PoE 2 Research Platform";
  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("active",a.dataset.nav===page||(page==="build"&&a.dataset.nav==="builds")));
  $("#app").innerHTML = page==="build" ? views.build(arg,sub)
@@ -2043,7 +2207,7 @@ function render(){
   : page==="endgame" ? views.endgame(decodeURIComponent(arg||""))
   : (views[page]||views.dashboard)();
  wireIconTooltips(); iconTipHide();
- wireBuilds(); wireTabs(); wireCompare(); wireSkills(); wireGems(); wireControl(); loadTreePlanner(); wireEndgameTrees();
+ wireLocalProfile(); wireBuilds(); wireTabs(); wireCompare(); wireSkills(); wireGems(); wireControl(); loadTreePlanner(); wireEndgameTrees();
  window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",render);

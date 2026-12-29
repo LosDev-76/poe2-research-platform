@@ -898,3 +898,35 @@ a[data-tip],button[data-tip]{cursor:pointer}
 .detail-list li{position:relative;padding-left:16px;margin:0;max-width:none;line-height:1.45}
 .detail-list li::before{content:"•";position:absolute;left:2px;color:var(--gold);font-weight:800}
 td .detail-list{margin:0;font-size:.92em}
+
+
+/* ---------- local profile + favorites ---------- */
+.profile-chip{display:inline-flex;align-items:center;gap:6px;min-height:var(--tap);padding:8px 14px;
+ border:1px solid var(--gold);border-radius:99px;background:rgba(217,180,92,.12);color:var(--gold2);
+ font-weight:700;text-decoration:none;white-space:nowrap}
+.profile-chip:hover{color:#ffe9b0;border-color:var(--gold2)}
+.build-card-head{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}
+.build-card-head h3{min-width:0}
+.build-title-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.fav-btn{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;min-height:40px;padding:7px 12px;
+ border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--muted);
+ font:700 .92rem system-ui,sans-serif;cursor:pointer}
+.fav-btn:hover{border-color:var(--gold);color:var(--gold2)}
+.fav-btn.on{border-color:var(--gold);background:rgba(217,180,92,.16);color:var(--gold2)}
+.fav-btn-lg{min-height:var(--tap);padding:9px 16px;font-size:1rem}
+.fav-btn-sm{min-height:36px;padding:5px 9px;font-size:.85rem}
+.fav-btn-sm span{display:none}
+.tier-item{display:inline-flex;align-items:stretch;gap:6px}
+.tier-item>a{flex:1}
+.profile-card{max-width:680px}
+.profile-card label{display:block;margin:14px 0}
+.profile-card input[type=text],.profile-card input[type=password]{width:100%;min-height:var(--tap);
+ padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);
+ color:var(--text);margin-top:6px;font-size:1rem;font-family:inherit}
+.empty-state{max-width:680px}
+@media(max-width:860px){
+ .profile-chip{order:3;padding:7px 11px;font-size:.92rem}
+ .tier-item{width:100%}
+ .tier-items a{min-width:0}
+ .build-card-head{align-items:center}
+}
