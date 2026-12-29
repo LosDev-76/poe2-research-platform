@@ -45290,10 +45290,10 @@
   {
    "ascendancy": "Gemling Legionnaire",
    "bossing": 4,
-   "budget": "High",
+   "budget": "Very High (fubgun) / High (Tul cold)",
    "class": "Mercenary",
    "confidence": "medium",
-   "creator": "DERIVED BEST version for Jack (researched 2026-12-29; template COW_TOP level 97 poe.ninja 8.0M, climb stages from SSF/no-lineage to Medved to Tul; exact copy untested in Jack hands, ladder gear unverified)",
+   "creator": "DERIVED BEST versions for Jack (researched 2026-12-29; templates fubgunfubguny level 97 poe.ninja 11M tri-element shield, COW_TOP level 97 8.0M Tul cold, Bozo_VonDumb level 97 5.0M block; exact copies untested in Jack hands, ladder gear rolls/passives unverified)",
    "detail": {
     "ascendancyOrder": [
      "1. Essence of Virtue (2 points) — Virtuous Barrier defence Motes. Ladder core where visible.",
@@ -45308,7 +45308,8 @@
      "Defy II weak lone boss, Close Combat II keep point blank, Rageforged II keep Rage above 10 before Eviscerate.",
      "Tul Chaos damage helps when boss does not freeze, Forces of Nature penetration always on.",
      "Test isolated boss: cycles, time, flask, lowest Life, freeze count, Rage uptime.",
-     "Bozo comparison bossing: 5.0M shown vs COW_TOP Tul 8.0M, Bozo tankier Life 4746 Block 78% EHP 32k, Tul freeze plus Chaos extra damage higher ceiling. Echoing Strikes is separate skill consuming Frenzy Charges, not Eviscerate support."
+     "Bozo comparison bossing: 5.0M shown vs COW_TOP Tul 8.0M, Bozo tankier Life 4746 Block 78% EHP 32k, Tul freeze plus Chaos extra damage higher ceiling. Echoing Strikes is separate skill consuming Frenzy Charges, not Eviscerate support.",
+     "HEAD-TO-HEAD 2026-12-29: fubgun 11M tri-element shield best OVERALL ceiling, Armour 17610 Block 50% EHP 52k movement 175% rarity 160%, but Mageblood 493-540 Divine makes it chase-only. Tul 8.0M dual Agnar best COLD, freeze control, Tul 43-47.5 Divine last. Bozo 5.0M Life 4746 Block 78% best tanky/value, Herald of Ash hybrid. Mapping all 5/5; bossing page 4/5: fubgun damage ceiling highest but Surrounded/Defy/Conflux random element reliability, Tul freeze not guaranteed, Bozo tankiest slowest."
     ],
     "budgetUpgrades": [
      "1. Greentusk x2 and first Agnar high roll, starting variant test level 41.",
@@ -45326,7 +45327,8 @@
      "Virtuous Barrier Motes, Armour/Evasion, optional Iron Reflexes conversion, Blasphemy Enfeeble final enemies deal less Damage (magnitude reduced by Blasphemy).",
      "Recovery Agnar leech from Cold and Physical, Cannibalism II 3% maximum Life on kill final, Ultimate Life Flask.",
      "Life costs: Berserk lose 0.1% maximum Life per Rage per second while not losing Rage, Medved stage 1% per 5 Rage per use, Lifetap Infernal Cry. Leech must cover, test boss no-adds.",
-     "Bozo block variant borrow: Chernobog Pillar gain 1% damage as extra Fire per 1% Block Chance, Constricting Command Surrounded helmet, Defiance of Destiny recover Missing Life before Hit, Magma Barrier Block, Time of Need healing. Block 78% and Life 4746 on Bozo vs Tul final Life 3000+ no shield."
+     "Bozo block variant borrow: Chernobog Pillar gain 1% damage as extra Fire per 1% Block Chance, Constricting Command Surrounded helmet, Defiance of Destiny recover Missing Life before Hit, Magma Barrier Block, Time of Need healing. Block 78% and Life 4746 on Bozo vs Tul final Life 3000+ no shield.",
+     "HEAD-TO-HEAD 2026-12-29: fubgun 11M tri-element shield best OVERALL ceiling, Armour 17610 Block 50% EHP 52k movement 175% rarity 160%, but Mageblood 493-540 Divine makes it chase-only. Tul 8.0M dual Agnar best COLD, freeze control, Tul 43-47.5 Divine last. Bozo 5.0M Life 4746 Block 78% best tanky/value, Herald of Ash hybrid. Mapping all 5/5; bossing page 4/5: fubgun damage ceiling highest but Surrounded/Defy/Conflux random element reliability, Tul freeze not guaranteed, Bozo tankiest slowest."
     ],
     "endgameScaling": [
      "Eviscerate gem level biggest lever: ladder level 29 on COW_TOP vs 20-25 others. +Level Melee Skills amulet/gloves, Bolstering Implants +2, quality 20% 4 strikes per charge.",
@@ -45334,7 +45336,8 @@
      "Tul Stillness 40% Cold as Extra Chaos, Forces of Nature 15% penetration, Agnar 50% Cold penetration against Frozen.",
      "Spirit 180 stack Herald of Ice + War Banner + Berserk + Cannibalism II + Blasphemy Enfeeble = 30+30+30+30+60.",
      "Rakiata Flow alternative about 33 Divine Orb only if Empower uptime proven in game; inverted resistances conflict with penetration/exposure, unverified interaction, Tul is chosen final.",
-     "JACK REFERENCE Bozo_VonDumb level 97 poe.ninja 2026-12-29: Eviscerate 5.0M, Life 4746, Block 78%, resistances 75/75/75/75, Spirit 190, Herald of Ash hybrid not pure cold, single Agnar + Chernobog Pillar shield, Medved Felling not Tul. Verdict: Bozo wins survivability and cost, Tul cold wins damage ceiling and freeze control. Page keeps Tul final and adds Bozo block variant stage to borrow shield setup."
+     "JACK REFERENCE Bozo_VonDumb level 97 poe.ninja 2026-12-29: Eviscerate 5.0M, Life 4746, Block 78%, resistances 75/75/75/75, Spirit 190, Herald of Ash hybrid not pure cold, single Agnar + Chernobog Pillar shield, Medved Felling not Tul. Verdict: Bozo wins survivability and cost, Tul cold wins damage ceiling and freeze control. Page keeps Tul final and adds Bozo block variant stage to borrow shield setup.",
+     "HEAD-TO-HEAD 2026-12-29: fubgun 11M tri-element shield best OVERALL ceiling, Armour 17610 Block 50% EHP 52k movement 175% rarity 160%, but Mageblood 493-540 Divine makes it chase-only. Tul 8.0M dual Agnar best COLD, freeze control, Tul 43-47.5 Divine last. Bozo 5.0M Life 4746 Block 78% best tanky/value, Herald of Ash hybrid. Mapping all 5/5; bossing page 4/5: fubgun damage ceiling highest but Surrounded/Defy/Conflux random element reliability, Tul freeze not guaranteed, Bozo tankiest slowest."
     ],
     "gaps": [
      "DERIVED best copy: ladder template proven, exact Jack copy untested. COW_TOP gear/passives unverified, 8.0M buffs-up figure not promise.",
@@ -45344,7 +45347,10 @@
      "GPU heavy final on GTX 1660 SUPER, Sandblast first removal if hot.",
      "Representative icons labelled where exact wiki icon not verified: Tul Stillness, Medved Felling, Defy II, Embitter, Berserk, Enfeeble, Cannibalism II.",
      "Bozo gear rolls/passives unverified poe.ninja text; Chernobog about 186 Exalted and Constricting Command about 3.3 Divine Dec 16 2026 sources conflict units, re-check live. Defiance of Destiny and Uhtred Legacy prices unverified.",
-     "fubgunfubguny Jack reference extraction failed 2026-12-29: exact URL no extractable text, search not indexed. min-dps 10000000 filter implies shown DPS at least 10M in Jack view, actual figure gear supports Spirit Life unverified, do not copy blind. Screenshot needed."
+     "fubgun passive notable list NOT readable (canvas tree); Iron Reflexes + Surrounded/block scaling targets derived from aggregated stats only, Tactical Retreat hover-verified. Do not fabricate allocation.",
+     "fubgun Spirit reservations listed sum about 275 (Conflux 60 + Charge Regulation 65 with Cannibalism I/Vitality I + Blasphemy 60 + War Banner 30 + Berserk 30 + Magma Barrier 30) vs pool 220: exact on/off or weapon-set split unverified, derived reconstruction only.",
+     "Mageblood charm slots conflict sources 1-2 vs 1-3 in 1.0 (fubgun shows 4 charm slots with belt); verify exact copy. Morior +70 Spirit exact-copy price unverified, base 4.7-7.15 Divine Dec 29.",
+     "Exact-copy jewel prices unverified: From Nothing Blood Magic 14% Attributes, Megalomaniac Battle Trance/Endless Circuit/Primal Sundering, Heart of the Well rolls; base prices only."
     ],
     "gearBySlot": [
      {
@@ -45462,7 +45468,7 @@
        "Close Combat II",
        "Tul's Stillness"
       ],
-      "notes": "MAIN DAMAGE final Weapon Set I dual Agnar. Before Tul: Elemental Armament II, Close Combat II, Momentum, Defy II, Ice Bite II. Medved stage: Medved Felling, Embitter, Rageforged II, Momentum, Close Combat II. Cold Attunement NEVER here. Tul gain 40% Cold as Extra Chaos, requires level 65, about 43-47.5 Divine Orb Dec 29 2026 buy last.",
+      "notes": "MAIN DAMAGE final Weapon Set I dual Agnar. Before Tul: Elemental Armament II, Close Combat II, Momentum, Defy II, Ice Bite II. Medved stage: Medved Felling, Embitter, Rageforged II, Momentum, Close Combat II. Cold Attunement NEVER here. Tul gain 40% Cold as Extra Chaos, requires level 65, about 43-47.5 Divine Orb Dec 29 2026 buy last. Fubgun link (no lineage): Close Combat II, Elemental Armament II, Rageforged II, Momentum, Defy II, gem 29/24, 11M shown tri-element. Fubgun link (no lineage): Close Combat II, Elemental Armament II, Rageforged II, Momentum, Defy II, gem 29/24, 11M shown tri-element. Fubgun link (no lineage): Close Combat II, Elemental Armament II, Rageforged II, Momentum, Defy II, gem 29/24, 11M shown tri-element.",
       "iconUrl": "https://www.poe2wiki.net/images/2/27/Eviscerate_inventory_icon.png",
       "iconSource": "PoE2 Wiki file: Eviscerate inventory icon.png"
      },
@@ -45567,6 +45573,38 @@
       "notes": "Ascendancy granted defence, on once.",
       "iconUrl": "https://www.poe2wiki.net/images/d/da/Virtuous_Barrier_inventory_icon.png",
       "iconSource": "PoE2 Wiki file: Virtuous Barrier inventory icon.png"
+     },
+     {
+      "skill": "Elemental Conflux (fubgun variant)",
+      "supports": [
+       "Fire Mastery"
+      ],
+      "notes": "FUBGUN VARIANT ONLY, no Herald. 60 Spirit, 53-59% more damage with one random element, changes every 8 seconds. Gem 19/4 on fubgun, Intelligence requirement high, do not force level 20.",
+      "iconUrl": "https://www.poe2wiki.net/images/2/27/Eviscerate_inventory_icon.png",
+      "iconSource": "PoE2 Wiki file: Eviscerate inventory icon.png"
+     },
+     {
+      "skill": "Charge Regulation (fubgun variant)",
+      "supports": [
+       "Cannibalism I",
+       "Vitality I"
+      ],
+      "notes": "FUBGUN VARIANT ONLY. 30 Spirit + Cannibalism I 15 + Vitality I 20 = 65 Spirit. Buffs per charge type, consumes charges. Exact Spirit on/off set derived, verify in game.",
+      "iconUrl": "https://www.poe2wiki.net/images/2/27/Eviscerate_inventory_icon.png",
+      "iconSource": "PoE2 Wiki file: Eviscerate inventory icon.png"
+     },
+     {
+      "skill": "Sword Slash (fubgun variant)",
+      "supports": [
+       "Elemental Focus",
+       "Rapid Attacks II",
+       "Magnified Area II",
+       "Potent Exposure",
+       "Elemental Armament II"
+      ],
+      "notes": "FUBGUN VARIANT clear skill 895k shown, gem 26/4, second Sword Slash setup exists. Tul cold final does not need it.",
+      "iconUrl": "https://www.poe2wiki.net/images/2/27/Eviscerate_inventory_icon.png",
+      "iconSource": "PoE2 Wiki file: Eviscerate inventory icon.png"
      }
     ],
     "keyUniques": [
@@ -45590,7 +45628,8 @@
      "Herald of Ice shatter is clear engine, Cold Attunement on Herald not Eviscerate, flat Cold/Physical gear good.",
      "Defy II Lucky while Surrounded strong in packs, Agnar wide Cold range benefits.",
      "Record presses per pack, deaths, GPU temperature/FPS each stage. No invented speed score.",
-     "Bozo comparison mapping: Sandblast 232k 19.8 second disk and Herald of Ash clear strong, GPU heavier disk plus Ash plus Magma Barrier. Tul Herald of Ice shatter freeze safer packs, also GPU heavy."
+     "Bozo comparison mapping: Sandblast 232k 19.8 second disk and Herald of Ash clear strong, GPU heavier disk plus Ash plus Magma Barrier. Tul Herald of Ice shatter freeze safer packs, also GPU heavy.",
+     "HEAD-TO-HEAD 2026-12-29: fubgun 11M tri-element shield best OVERALL ceiling, Armour 17610 Block 50% EHP 52k movement 175% rarity 160%, but Mageblood 493-540 Divine makes it chase-only. Tul 8.0M dual Agnar best COLD, freeze control, Tul 43-47.5 Divine last. Bozo 5.0M Life 4746 Block 78% best tanky/value, Herald of Ash hybrid. Mapping all 5/5; bossing page 4/5: fubgun damage ceiling highest but Surrounded/Defy/Conflux random element reliability, Tul freeze not guaranteed, Bozo tankiest slowest."
     ],
     "passivePriorities": [
      "Start attribute highway + Battle-hardened + Forces of Nature (15% Elemental Penetration) + Unwavering Stance. No projectile start nodes.",
@@ -45599,7 +45638,8 @@
      "Giant Blood endgame stage: dual Agnar requirement 42 Strength / 33 Dexterity per sword, Life from Strength halved. Take only when second Agnar owned and Life stays 2,800+.",
      "Iron Reflexes optional: 1 point from allocated node 54099, converts Evasion to Armour, refund one extra node to stay 123. Ladder 3/8 take it. Verify refund does not disconnect tree in game planner first.",
      "Attribute targets final about Strength 140, Dexterity 110, Intelligence 135. Infernal Cry and Berserk gem 18 need 137 Strength, Blasphemy high level needs high Intelligence, keep gem levels where attributes pass, do not force gem 20 everywhere.",
-     "Jewel sockets for Heart of the Well first, Pale Sovereign Demand late. Rare jewel minimum three useful modifiers cold/melee/attack speed/critical/Life."
+     "Jewel sockets for Heart of the Well first, Pale Sovereign Demand late. Rare jewel minimum three useful modifiers cold/melee/attack speed/critical/Life.",
+     "fubgun tree targets DERIVED from aggregated stats, not allocation: Iron Reflexes keystone, 225% increased Attack Damage while Surrounded, 1% increased Damage per 1% Block, damage per lowest attribute, +1 Maximum Frenzy Charges, +14 Maximum Rage, Tactical Retreat hover-verified. Passive 101 + Weapon Set 23/23 + ascendancy 8 on poe.ninja. Ascendancy Integrated Efficiency instead of Advanced Thaumaturgy legal 8 points: Essence of Virtue, Bolstering Implants, Gem Studded, Integrated Efficiency."
     ],
     "rotation": [
      "Map pack: Infernal Cry when cooldown ready near pack -> Engage once (3 Frenzy Charges, Rage) -> Eviscerate. Sandblast at full Glory for dense pack. War Banner only rare/full Glory.",
@@ -45646,14 +45686,19 @@
       "url": "https://poe.ninja/poe2/builds/conquerorsofwraeclast/character/PhuDaGod-6426/Bozo_VonDumb"
      },
      {
-      "creator": "poe.ninja Jack reference 2 extraction failed 2026-12-29",
-      "title": "fubgunfubguny min-dps 10000000 filter, exact DPS unverified, do not assume 10M",
+      "creator": "poe.ninja Jack reference extracted 2026-12-29 21:56 Asia/Bangkok",
+      "title": "fubgunfubguny level 97 Gemling Eviscerate 11M tri-element no Herald, Agnar Chernobog Mageblood Morior Spirit 220 Armour 17610 Block 50%",
       "url": "https://poe.ninja/poe2/builds/conquerorsofwraeclast/character/asdqweasd12-6417/fubgunfubguny"
      },
      {
       "creator": "Price check 2026-12-28/29 (poe.ninja economy, volatile)",
       "title": "Tul Stillness 43-47.5 Divine, Rakiata Flow about 33 Divine, Medved Felling about 4.6 Divine, Agnar 2.8-3.1 Divine; re-check live before buying",
       "url": "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems"
+     },
+     {
+      "creator": "Price check 2026-12-29 (poe2economy/poeoverlay/dadsofexile, volatile)",
+      "title": "Mageblood 493-540 Divine, Morior base 4.7-7.15 Divine, Chernobog 0.11 Divine, Constricting Command 0.15 Divine, flasks 0.1 Divine each, Pale Sovereign about 32 Divine",
+      "url": "https://poe2economy.com/economy/conquerors-of-wraeclast/mageblood/"
      }
     ],
     "verification": "Researched 2026-12-29 poe.ninja ladder 8/9 chars extracted, poe2db, Mobalytics. COW_TOP 8.0M is buffs-up poe.ninja figure with Spirit 202 and unverified gear, not a promise. Prices 2026-12-28/29 volatile: Tul Stillness 43-47.5 Divine Orb, Rakiata Flow about 33, Medved Felling about 4.6, Agnar 2.8-3.1 Divine Orb NOT cheap. Momentum teleport interaction, Rakiata Empower uptime and exact support colour count must verify in game.",
@@ -46743,6 +46788,33 @@
       "requirement": "Essence of Virtue",
       "quality": "n/a",
       "why": "Defence Motes"
+     },
+     {
+      "skill": "Elemental Conflux (fubgun variant)",
+      "priority": "variant only",
+      "action": "Level where Intelligence passes, do not force 20",
+      "target": "19 fubgun",
+      "requirement": "Tier 14 Spirit gem, gem 14 character 58, 103 Intelligence; 60 Spirit",
+      "quality": "Later",
+      "why": "Random element more damage, no Herald"
+     },
+     {
+      "skill": "Charge Regulation (fubgun variant)",
+      "priority": "variant only",
+      "action": "Level where Dexterity/Intelligence passes",
+      "target": "19 fubgun",
+      "requirement": "Tier 14, gem 14 character 58, 57 Dexterity / 57 Intelligence; 65 Spirit with supports",
+      "quality": "Later",
+      "why": "Charge buffs crit, skill speed, armour"
+     },
+     {
+      "skill": "Sword Slash (fubgun variant)",
+      "priority": "variant only",
+      "action": "Level with +Melee gear",
+      "target": "26 fubgun",
+      "requirement": "Sword skill, check tooltip",
+      "quality": "Later",
+      "why": "Clear skill 895k shown"
      }
     ],
     "gemLevelNote": "Final attributes about Strength 140 Dexterity 110 Intelligence 135. Gem levels max 20 from uncut gems, do not force every gem 20. Spirit 90 to 120 to 180 climb.",
@@ -47146,7 +47218,7 @@
     },
     "gearProgression": {
      "basis": "best climb stages, prices checked 2026-12-28/29 volatile",
-     "note": "Starting variant entry only. Final dual Agnar, Spirit 180, Tul Stillness last. Click gear icon pins tooltip open.",
+     "note": "Climb Tul cold first. Stage 97 fubgun best overall tri-element shield is Mageblood chase, Stage 97 Bozo block tanky/value. Click gear icon pins tooltip open.",
      "stages": [
       {
        "stage": "Stage 41 · Starting variant entry",
@@ -48203,6 +48275,182 @@
          "order": 13
         }
        ]
+      },
+      {
+       "stage": "Stage 97 · fubgun best overall tri-element shield Jack reference",
+       "levels": "97",
+       "note": "Best OVERALL ceiling 11M, NOT cold, Mageblood chase only. Buy Tul cold final first unless Mageblood money ready. Click gear icon pins tooltip.",
+       "rows": [
+        {
+         "slot": "Weapon Set I",
+         "name": "Agnar Vampiric Longsword single Giant Blood fubgun",
+         "req": "9, Strength 14, Dexterity 11 (tripled 42/33 Giant Blood)",
+         "status": "FUBGUN BEST OVERALL CHASE",
+         "minStats": "Added Cold Damage per Player Level 4 to 7 best, minimum 3 to 6; Life Leech 10% minimum; Critical Hit Chance +7% minimum",
+         "why": "Cold engine, Fangs of Agnar, single sword plus shield",
+         "downside": "Freeze penetration only part of tri-element damage",
+         "price": "About 2.8-3.1 Divine Orb Dec 29 2026",
+         "iconUrl": "https://www.poe2wiki.net/images/f/fa/Agnar_inventory_icon.png",
+         "iconSource": "PoE2 Wiki exact icon: Agnar inventory icon.png",
+         "order": 1
+        },
+        {
+         "slot": "Off hand",
+         "name": "Chernobog's Pillar Blacksteel Tower Shield",
+         "req": "61, Strength 86",
+         "status": "FUBGUN BEST OVERALL CHASE",
+         "minStats": "Block Chance high roll; Armour increased 100-150%; Fire Resistance +30-40%; Chaos Resistance +23-29%",
+         "why": "Gain 1% damage as Fire per 1% Block, Raise Shield, Block 50% total",
+         "downside": "Fire scaling, not cold",
+         "price": "About 0.11 Divine Orb / 39 Exalted Orbs Dec 29 2026",
+         "iconUrl": "https://www.poe2wiki.net/images/d/d4/Chernobog%27s_Pillar_inventory_icon.png",
+         "iconSource": "PoE2 Wiki exact icon: Chernobog's Pillar inventory icon.png",
+         "order": 2
+        },
+        {
+         "slot": "Weapon Set II Engage set",
+         "name": "Greentusk Sanctuary Sword x2 Engage set (derived, set II not inspected)",
+         "req": "10, Strength 11, Dexterity 15",
+         "status": "FUBGUN BEST OVERALL CHASE",
+         "minStats": "Cheapest copies; Engage fills Frenzy Charges",
+         "why": "Charge engine",
+         "downside": "Weapon Set II equipment not inspected on fubgun, derived",
+         "price": "About 5-10 Exalted Orbs each",
+         "iconUrl": "https://www.poe2wiki.net/images/4/4b/Greentusk_inventory_icon.png",
+         "iconSource": "PoE2 Wiki exact icon: Greentusk inventory icon.png",
+         "order": 3
+        },
+        {
+         "slot": "Body armour",
+         "name": "Morior Invictus Grand Regalia +70 Spirit copy",
+         "req": "65, Strength 41, Dexterity 41, Intelligence 41",
+         "status": "FUBGUN BEST OVERALL CHASE",
+         "minStats": "Spirit per socket filled modifier mandatory, +70 Spirit total shown; Life and resistances socket lines",
+         "why": "Spirit 220 pool enables Conflux/Blasphemy stack",
+         "downside": "Exact Spirit copy premium unverified, screenshot exact copy",
+         "price": "Base 4.7-7.15 Divine Orb Dec 29 2026, Spirit copy more",
+         "iconUrl": "https://www.poe2wiki.net/images/8/88/Morior_Invictus_inventory_icon.png",
+         "iconSource": "PoE2 Wiki exact icon: Morior Invictus inventory icon.png",
+         "order": 4
+        },
+        {
+         "slot": "Helmet",
+         "name": "Constricting Command Viper Cap",
+         "req": "38, Dexterity 54",
+         "status": "FUBGUN BEST OVERALL CHASE",
+         "minStats": "Require 2-4 fewer enemies to be Surrounded, best 4; maximum Life +80-120; all Attributes +10-15",
+         "why": "Surrounded scaling always on in packs",
+         "downside": "Cannot guarantee Surrounded alone on boss",
+         "price": "About 0.15 Divine Orb / 58 Exalted Orbs Dec 29 2026",
+         "iconUrl": "https://www.poe2wiki.net/images/9/92/Constricting_Command_inventory_icon.png",
+         "iconSource": "PoE2 Wiki file: Constricting Command inventory icon.png",
+         "order": 5
+        },
+        {
+         "slot": "Amulet",
+         "name": "Portent Amulet rare (fubgun Rapture Charm)",
+         "req": "check exact copy",
+         "status": "FUBGUN BEST OVERALL CHASE",
+         "minStats": "maximum Life +70 minimum; +1 Level of Melee Skills if cheap; resistances to cap 75/75/76/75; attributes Strength/Dexterity/Intelligence",
+         "why": "Gem levels and attribute ladder 210/146/131",
+         "downside": "Exact rolls unverified",
+         "price": "Rare price by roll, screenshot exact copy",
+         "iconUrl": "https://www.poe2wiki.net/images/2/22/Stellar_Amulet_inventory_icon.png",
+         "iconSource": "Representative real icon (Stellar Amulet art); exact Portent Amulet icon not in verified set yet",
+         "order": 6
+        },
+        {
+         "slot": "Ring 1",
+         "name": "Topaz Ring rare (fubgun Morbid Eye)",
+         "req": "check exact copy",
+         "status": "FUBGUN BEST OVERALL CHASE",
+         "minStats": "maximum Life +60 minimum; Lightning Resistance implicit plus Fire/Cold/Chaos Resistance to cap; flat elemental damage if cheap",
+         "why": "Resistance cap and tri-element flat damage",
+         "downside": "Exact rolls unverified",
+         "price": "Rare price by roll",
+         "iconUrl": "https://www.poe2wiki.net/images/9/99/Topaz_Ring_inventory_icon.png",
+         "iconSource": "PoE2 Wiki exact icon: Topaz Ring inventory icon.png",
+         "order": 7
+        },
+        {
+         "slot": "Ring 2",
+         "name": "Topaz Ring rare second ring (fubgun Dire Grasp)",
+         "req": "check exact copy",
+         "status": "FUBGUN BEST OVERALL CHASE",
+         "minStats": "maximum Life +60 minimum; resistances to cap; attributes if needed",
+         "why": "Resistance cap",
+         "downside": "Exact rolls unverified",
+         "price": "Rare price by roll",
+         "iconUrl": "https://www.poe2wiki.net/images/9/99/Topaz_Ring_inventory_icon.png",
+         "iconSource": "PoE2 Wiki exact icon: Topaz Ring inventory icon.png",
+         "order": 8
+        },
+        {
+         "slot": "Belt",
+         "name": "Mageblood Utility Belt",
+         "req": "55",
+         "status": "FUBGUN BEST OVERALL CHASE",
+         "minStats": "Mage Legacies exact copy screenshot mandatory: movement speed, skill speed, resistances, critical hit chance legacies best; duplicate legacy boosts all",
+         "why": "Permanent legacy bonuses, 20% flask recovery instant, charm slots, movement 175%",
+         "downside": "COST WALL about 493-540 Divine Orb, buy LAST or never",
+         "price": "About 493-540 Divine Orb Dec 28-29 2026, rising, re-check live",
+         "iconUrl": "https://www.poe2wiki.net/images/c/c0/Mageblood_inventory_icon.png",
+         "iconSource": "PoE2 Wiki exact icon: Mageblood inventory icon.png",
+         "order": 9
+        },
+        {
+         "slot": "Gloves",
+         "name": "Ornate Mitts rare (fubgun Gloom Grasp)",
+         "req": "check exact copy",
+         "status": "FUBGUN BEST OVERALL CHASE",
+         "minStats": "maximum Life +70 minimum; Attack Speed; +1 Level of Melee Skills if cheap; resistances",
+         "why": "Gem level and speed",
+         "downside": "Exact rolls unverified",
+         "price": "Rare price by roll",
+         "iconUrl": "https://www.poe2wiki.net/images/2/28/Doubled_Gauntlets_inventory_icon.png",
+         "iconSource": "Representative real icon (Doubled Gauntlets art); exact Ornate Mitts icon not in verified set yet",
+         "order": 10
+        },
+        {
+         "slot": "Boots",
+         "name": "Ornate Greaves rare (fubgun Storm League)",
+         "req": "check exact copy",
+         "status": "FUBGUN BEST OVERALL CHASE",
+         "minStats": "Movement Speed 30% minimum; maximum Life +70 minimum; resistances to cap",
+         "why": "Movement 175% total with Mageblood",
+         "downside": "Exact rolls unverified",
+         "price": "Rare price by roll",
+         "iconUrl": "https://www.poe2wiki.net/images/f/fb/Stacked_Sabatons_inventory_icon.png",
+         "iconSource": "Representative real icon (Stacked Sabatons art); exact Ornate Greaves icon not in verified set yet",
+         "order": 11
+        },
+        {
+         "slot": "Charms and flask",
+         "name": "Olroth's Resolve + Melting Maelstrom + Nascent Hope / Beira's Anguish / Valako's Roar charms",
+         "req": "check exact copies",
+         "status": "FUBGUN BEST OVERALL CHASE",
+         "minStats": "Unique flasks and charms exact copies screenshot; Stone/Thawing still mandatory before Mageblood stage",
+         "why": "Flask recovery instant with Mageblood, charm defence",
+         "downside": "Charm slot count verify exact Mageblood copy",
+         "price": "Flasks about 0.1 Divine Orb each Dec 29 2026, charms by copy",
+         "iconUrl": "https://www.poe2wiki.net/images/c/c4/Ultimate_Life_Flask_inventory_icon.png",
+         "iconSource": "Representative real icon (Ultimate Life Flask art); exact Olroth's Resolve icon not in verified set yet",
+         "order": 12
+        },
+        {
+         "slot": "Jewels",
+         "name": "From Nothing + Heart of the Well + Megalomaniac + Pale Sovereign Demand + Plague Joy Ruby",
+         "req": "20 jewels",
+         "status": "FUBGUN BEST OVERALL CHASE",
+         "minStats": "From Nothing Blood Magic radius 14% increased Attributes; Megalomaniac Battle Trance/Endless Circuit/Primal Sundering; Pale Sovereign exact Affinity screenshot",
+         "why": "Attribute, notable and affinity scaling",
+         "downside": "Exact-copy prices unverified, Pale about 32 Divine base sources conflict 12-35",
+         "price": "Base From Nothing 0.05 Divine, Megalomaniac about 1 Divine, Heart 0.79 Divine, Pale about 32 Divine Dec 29 2026 exact copies more",
+         "iconUrl": "https://www.poe2wiki.net/images/b/b9/From_Nothing_inventory_icon.png",
+         "iconSource": "PoE2 Wiki exact icon: From Nothing inventory icon.png",
+         "order": 13
+        }
+       ]
       }
      ]
     }
@@ -48218,7 +48466,7 @@
    "kind": "ai-analysis",
    "mainSkill": "Eviscerate",
    "mapping": 5,
-   "name": "Gemling Cold Eviscerate — Best Endgame (Tul Freeze Shatter)",
+   "name": "Gemling Eviscerate — Best Overall Tri-Element Shield + Best Cold Tul",
    "passive": "Mercenary attribute-highway start, Battle-hardened, Forces of Nature, Unwavering Stance, Giant Blood endgame, sword/cold/critical/Life/Armour/Evasion, jewel sockets. Iron Reflexes optional 1-point swap beside allocated attribute node 54099, refund one extra node, verify in game. Derived 123/123 on GGG 1.0.0 tree, game 1.0.1 gap labelled.",
    "progression": {
     "leveling": [
@@ -48257,7 +48505,8 @@
     "https://mobalytics.gg/poe-2/database/uniques",
     "https://poe.ninja/poe2/builds/conquerorsofwraeclast/character/PhuDaGod-6426/Bozo_VonDumb",
     "https://poe.ninja/poe2/builds/conquerorsofwraeclast/character/asdqweasd12-6417/fubgunfubguny",
-    "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems"
+    "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems",
+    "https://poe2economy.com/economy/conquerors-of-wraeclast/mageblood/"
    ],
    "strengths": [
     "Ladder proven ceiling: COW_TOP level 97 Eviscerate 8.0M on poe.ninja 2026-12-29, CoW_Spinnin level 98 1.6M, Mechami level 97 1.4M, SSF no-lineage 742k",
@@ -48265,9 +48514,12 @@
     "Tul Stillness: gain 40% of Cold Damage as Extra Chaos Damage and Chaos Damage contributes to Freeze Buildup, no Empower condition",
     "Freeze engine: Herald of Ice shatter, Freezing Mark, Agnar penetrates 50% Cold Resistance against Frozen enemies, Forces of Nature penetrates 15% Elemental Resistances",
     "Defence stack final: Life 3,000+, Armour/Evasion, Virtuous Barrier, Blasphemy Enfeeble, Unwavering Stance, Stone Charm and Thawing Charm",
-    "Climb path priced: no-lineage link first, Medved Felling about 4.6 Divine Orb, second Agnar about 2.8-3.1 Divine Orb, Tul Stillness last"
+    "Climb path priced: no-lineage link first, Medved Felling about 4.6 Divine Orb, second Agnar about 2.8-3.1 Divine Orb, Tul Stillness last",
+    "BEST OVERALL ceiling fubgunfubguny level 97: Eviscerate 11M shown, 15.66/s, crit 26.6%/370%, hit 100%, radius 6.3m, gem 29/24, no lineage support needed",
+    "fubgun defence: Armour 17610, Block 50%, Life 3055, Energy Shield 644, resistances 75/75/76/75, EHP 52k, movement 175%, item rarity 160%",
+    "Integrated Efficiency legal without Advanced Thaumaturgy: 20% increased Damage per red support, 6% Skill Speed per green, 20% Critical Hit Chance per blue"
    ],
-   "summary": "BEST Gemling Legionnaire cold Eviscerate, no simple-button limit. Final: Giant Blood dual Agnar Weapon Set I (both weapons hit separately, requirement 42 Strength / 33 Dexterity per sword), Greentusk x2 Engage Weapon Set II. Eviscerate supports Defy II, Elemental Armament II, Rageforged II, Close Combat II, Tul Stillness (40% of Cold Damage as extra Chaos Damage, Chaos contributes to Freeze). Actives Engage, Eviscerate, Infernal Cry, Freezing Mark, War Banner, Sandblast. Spirit climb 90 to 120 to 180: Herald of Ice + War Banner + Berserk, then Cannibalism II, then Blasphemy Enfeeble. Cold Attunement goes on Herald of Ice, never Eviscerate. Climb order: starting variant level 41, no-lineage ladder link, Medved Felling about 4.6 Divine Orb, dual Agnar, Spirit gear, Tul Stillness 43-47.5 Divine Orb last. Prices checked 2026-12-28/29 and volatile, re-check live. Simple version is only the labelled starting variant, not the build.",
+   "summary": "VERDICT 2026-12-29: best OVERALL ceiling is fubgunfubguny tri-element shield version (Eviscerate 11M shown, Cold 217k Fire 131k Lightning 57k, NO Herald, Elemental Conflux, Agnar + Chernobog Pillar shield, Mageblood about 493-540 Divine Orb, Morior Invictus +70 Spirit, Spirit 220, Armour 17610, Block 50%, Life 3055, Energy Shield 644, EHP 52k) — but Mageblood alone costs about 10x the whole Tul final, so it is a chase variant, not the buy-first build. Best COLD version stays Tul Freeze Shatter: Giant Blood dual Agnar, Herald of Ice, Eviscerate Defy II / Elemental Armament II / Rageforged II / Close Combat II / Tul Stillness 43-47.5 Divine Orb last, Spirit 180. Best tanky/value is Bozo block variant Life 4746 Block 78%. Climb: starting variant level 41, no-lineage, Medved Felling about 4.6 Divine, dual Agnar, Spirit gear, Tul last; fubgun stage only after Mageblood money. Prices checked 2026-12-29 volatile, re-check live.",
    "supports": "Eviscerate final: Defy II, Elemental Armament II, Rageforged II, Close Combat II, Tul Stillness. Before Tul: Elemental Armament II, Close Combat II, Momentum, Defy II, Ice Bite II, then Medved Felling + Embitter + Rageforged II stage. Engage: Rapid Attacks II, Ancestral Call II, Charge Profusion II, Ancestral Advantage, Rage III. Herald of Ice: Magnified Area II, Elemental Armament II, Cold Mastery, Cold Attunement. Infernal Cry: Cooldown Recovery II, Tireless, Lifetap. Berserk: Cannibalism II.",
    "tags": [
     "derived",
@@ -48289,7 +48541,10 @@
     "Spirit final 180 needs about +80 Spirit from gear over campaign 100; Blasphemy Enfeeble magnitude reduced about 41-47% by Blasphemy",
     "Rage engine: Rageforged II spends 10 Rage for 35% more Damage, no Rage no bonus. Berserk and Medved stage lose Life, Agnar leech and Cannibalism II must cover it",
     "Defy II Lucky only while Surrounded, weak on lone boss. Close Combat II bonus falls to zero at 3.5 metres. Boss freeze not guaranteed",
-    "DERIVED exact copy untested in Jack hands; ladder passive nodes and gear rolls unverified from poe.ninja text, poe.ninja damage assumes buffs up"
+    "DERIVED exact copy untested in Jack hands; ladder passive nodes and gear rolls unverified from poe.ninja text, poe.ninja damage assumes buffs up",
+    "fubgun cost wall: Mageblood about 493-540 Divine Orb checked 2026-12-29, plus Pale Sovereign about 32 Divine, exact-copy jewels; do NOT buy first",
+    "fubgun is tri-element, NOT cold: no Herald, Elemental Conflux random element every 8 seconds, Surrounded scaling weak on lone boss, bossing reliability 4/5 despite 11M ceiling",
+    "fubgun Spirit math derived: listed reservations sum about 275 vs pool 220, exact on/off set unverified, verify in game before copying"
    ]
   }
  ],
