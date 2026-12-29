@@ -1221,7 +1221,7 @@ class TestIconTooltips(unittest.TestCase):
         # one reusable system: data-tip stamps + single element + delegation
         for needle in ("function makeTip", "function tipLookup", "function tipAttrs",
                        "function wireIconTooltips", "icon-tooltip",
-                       'closest("[data-tip]")', "wireIconTooltips(); iconTipHide();"):
+                       'closest("[data-tip]")', "wireIconTooltips(); wireGearDoll(); iconTipHide();"):
             self.assertIn(needle, js)
         # interaction modes: hover delay, touch tap toggle, focus, Esc, close
         for needle in ('"mouseover"', '"mouseout"', '"focusin"', '"focusout"',
@@ -1937,3 +1937,42 @@ class TestGemlingColdEviscerate(unittest.TestCase):
         self.assertEqual(ta["points"], 123)
         self.assertEqual(len(ta["ascendancyNodeIds"]), 8)
         self.assertTrue(all(g.get("iconUrl") for g in d["endgameGearGuide"]["rows"]))
+
+
+class TestGearDollFeature(unittest.TestCase):
+    """Equipment paper-doll + item hover tooltip (Jack 2026-12-29)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.app = (ROOT / "assets" / "app.js").read_text()
+        cls.css = (ROOT / "assets" / "styles.css").read_text()
+        cls.k = json.loads((ROOT / "data" / "knowledge.json").read_text())
+
+    def test_doll_renderer_and_tooltip_present(self):
+        for needle in ("function gearDoll(b)", "function gearItemTip",
+                       "Stat needed", "eq-doll-card", "data-eq-tab",
+                       "data-eq-set", "item-tooltip", "wireGearDoll",
+                       "${gearDoll(b)}", "rarity-${tip.rarity}",
+                       "Exact real gear icon", "representative base icon"):
+            self.assertIn(needle, self.app)
+        for needle in (".eq-grid", ".eq-cell", ".item-tip-name",
+                       "grid-template-areas"):
+            self.assertIn(needle, self.css)
+
+    def test_exact_gear_icon_dictionary(self):
+        import re
+        text = (ROOT / "assets" / "gear-icons.js").read_text()
+        m = re.search(r"window\.GEAR_ICONS = (\{.*\});", text, re.S)
+        self.assertIsNotNone(m)
+        icons = json.loads(m.group(1))
+        self.assertGreaterEqual(len(icons), 240)
+        for name in ("Agnar", "Greentusk", "Belly of the Beast",
+                     "Dastard Armour", "Blood Price", "Morior Invictus"):
+            self.assertIn(name, icons)
+        hosts = {u.split("/")[2] for u in icons.values()}
+        self.assertLessEqual(hosts, {"www.poe2wiki.net", "cdn.poe2db.tw"})
+
+    def test_all_builds_have_gear_rows_for_doll(self):
+        self.assertEqual(len(self.k["builds"]), 32)
+        for b in self.k["builds"]:
+            self.assertTrue(b["detail"].get("gearBySlot"), b["id"])
