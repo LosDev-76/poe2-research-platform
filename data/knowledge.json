@@ -22702,12 +22702,12 @@
       "skill": "Engage",
       "supports": [
        "Rapid Attacks II",
-       "Charge Profusion II",
        "Ancestral Call II",
-       "Efficiency II",
-       "Magnified Area II"
+       "Ancestral Advantage",
+       "Charge Profusion II",
+       "Rage III"
       ],
-      "notes": "BUTTON 1 Greentusk Weapon Set II only. Gem level 16 STOP = 3 Frenzy Charges, higher cost only. Stun I optional swap for Efficiency II or Magnified Area II if cheap — Engage already 100% more Stun Buildup.",
+      "notes": "BUTTON 1 Greentusk Weapon Set II only. Gem level 16 STOP. Rage III is the Rage source with Short Temper; Engage must land melee hits.",
       "iconUrl": {
        "iconUrl": "https://assets.exiledata.com/2dart/skillicons/duelistengage.webp",
        "iconSource": "ExileData skill page: exiledata.com/skills/engage"
@@ -22727,28 +22727,16 @@
      {
       "skill": "Sandblast",
       "supports": [
+       "Zerphi's Infamy",
        "Eroding Sands",
-       "Magnified Area II",
-       "Prolonged Duration II"
+       "Uruk's Smelting",
+       "Prolonged Duration II",
+       "Magnified Area II"
       ],
-      "notes": "Full version boss/map extra, base gem 18 now at character 81, 19 at character 84, 20 at character 90, level as attributes allow. Armour break value physical build.",
+      "notes": "Physical Armour Break disk. Zerphi Infamy lowers Glory cost; Uruk Smelting buy first. Disk follows body and Eviscerate teleport.",
       "iconUrl": {
        "iconUrl": "https://www.poe2wiki.net/images/4/46/Sandblast_inventory_icon.png",
        "iconSource": "PoE2 Wiki file: Sandblast inventory icon.png"
-      },
-      "iconSource": "Site gem icon set (real skill icon)"
-     },
-     {
-      "skill": "Infernal Cry",
-      "supports": [
-       "Raging Cry",
-       "Echoing Cry",
-       "Tireless"
-      ],
-      "notes": "Full version boss extra before Engage, base gem 18 now at character 81, 19 at character 84, 20 at character 90, Rage + extra Fire.",
-      "iconUrl": {
-       "iconUrl": "https://www.poe2wiki.net/images/5/56/Infernal_Cry_inventory_icon.png",
-       "iconSource": "PoE2 Wiki file: Infernal Cry inventory icon.png"
       },
       "iconSource": "Site gem icon set (real skill icon)"
      },
@@ -22808,7 +22796,7 @@
        "Surprise Attack",
        "Magnified Area II"
       ],
-      "notes": "AURA 30 Spirit map tanky ON once, evasion stages/knockback. Base gem 18 now at character 81, 19 at character 84, 20 at character 90. Maim slows, Surprise Attack Blinds full-life enemies — Blinding Potency alone does nothing, Gale Force does not Blind by itself, do not socket both. Pin optional only: Gale Force cannot Stun with Pin. Total aura 90/100.",
+      "notes": "AURA 30 Spirit. Gem level 10 at Dexterity 71, requires 65 Dexterity, same 30 Spirit. Do not use high gem level until Dexterity requirement passes. Surprise Attack, not Blinding Potency alone.",
       "iconUrl": {
        "iconUrl": "https://www.poe2wiki.net/images/d/df/Wind_Dancer_inventory_icon.png",
        "iconSource": "PoE2 Wiki file: Wind Dancer inventory icon.png"
@@ -22818,7 +22806,7 @@
      {
       "skill": "Attrition",
       "supports": [],
-      "notes": "BOSS SWAP for Wind Dancer, 30 Spirit, no supports. Long boss damage ramp/Culling. Do not run with Wind Dancer, Spirit would exceed.",
+      "notes": "BOSS 30 Spirit. Swap with Herald of Ash: Herald of Ash map packs, Attrition single boss. Keep Herald of Blood always.",
       "iconUrl": {
        "iconUrl": "https://www.poe2wiki.net/images/9/91/Attrition_inventory_icon.png",
        "iconSource": "PoE2 Wiki file: Attrition inventory icon.png"
@@ -22827,8 +22815,10 @@
      },
      {
       "skill": "Blood of the Arena",
-      "supports": [],
-      "notes": "Granted ascendancy, no gem/button/Spirit. Blood Loss + kill leech pays Blood Price."
+      "supports": [
+       "Physical Mastery"
+      ],
+      "notes": "Granted ascendancy. Physical Mastery only as best one support. Blood Loss leech pays Blood Price Life costs."
      }
     ],
     "keyUniques": [
@@ -22857,11 +22847,11 @@
      "Dexterity 71 and Cold Resistance exact cap are gates: Vaal Artefacts, Wind Dancer level 10, Curved Weapon, Cold Resistance on rarity boots/rings before swaps."
     ],
     "rotation": [
-     "Normal pack: Engage once (3 Frenzy Charges at gem 16), Eviscerate once. Rending Dash / Slicing Winds to next pack if safe.",
-     "Rare: War Banner at full Glory, Engage, Eviscerate; Sandblast/Infernal Cry if rare survives.",
-     "Boss: Whispers of the Damned -> Engage -> Eviscerate. Sandblast / Infernal Cry between cycles, dodge telegraph, count cycles and flask use.",
-     "Aura map tanky ON: Herald of Blood 30 + War Banner 30 + Wind Dancer 30 = 90/100 Spirit. Boss safe: swap Wind Dancer to Attrition 30 for damage.",
-     "Stop Sprinting into packs: Engage in, Unwavering Stance stops Light Stun interrupt, Heavy Stun/boss slam still dodge."
+     "Map pack: Engage once, Eviscerate once, repeat. Herald of Ash explosion chain if Overkill passes; watch GPU temperature.",
+     "Rare: Engage, Eviscerate; Sandblast when Glory full and pack dense. War Banner only when Glory choice planned.",
+     "Boss: Attrition instead of Herald of Ash. Engage, Eviscerate, repeat; Sandblast Armour Break before damage window, dodge telegraph.",
+     "Spirit: Herald of Blood + Wind Dancer level 10 + Herald of Ash map or Attrition boss, each 30 Spirit. War Banner shares Glory with Sandblast.",
+     "Pure physical only: no Aspect of the Sisters, no Infernal Cry/Rakiata elemental setup as core."
     ],
     "sources": [
      {
@@ -23002,20 +22992,12 @@
       "order": 14,
       "when": "No-Kaom rework level 70",
       "gemType": "skill",
-      "pick": "Infernal Cry",
-      "why": "Full version boss",
-      "forSkill": "Infernal Cry"
-     },
-     {
-      "order": 15,
-      "when": "No-Kaom rework level 70",
-      "gemType": "skill",
       "pick": "Slicing Winds",
       "why": "Full version",
       "forSkill": "Slicing Winds"
      },
      {
-      "order": 16,
+      "order": 15,
       "when": "No-Kaom rework level 70",
       "gemType": "skill",
       "pick": "Rending Dash",
@@ -23023,7 +23005,7 @@
       "forSkill": "Rending Dash"
      },
      {
-      "order": 17,
+      "order": 16,
       "when": "No-Kaom rework level 70",
       "gemType": "jeweller",
       "pick": "Lesser Jeweller's Orb",
@@ -23031,7 +23013,7 @@
       "forSkill": "Lesser Jeweller's Orb"
      },
      {
-      "order": 18,
+      "order": 17,
       "when": "No-Kaom rework level 70",
       "gemType": "jeweller",
       "pick": "Greater Jeweller's Orb",
@@ -23039,7 +23021,7 @@
       "forSkill": "Greater Jeweller's Orb"
      },
      {
-      "order": 19,
+      "order": 18,
       "when": "No-Kaom rework level 70",
       "gemType": "jeweller",
       "pick": "Perfect Jeweller's Orb",
@@ -23047,7 +23029,7 @@
       "forSkill": "Perfect Jeweller's Orb"
      },
      {
-      "order": 20,
+      "order": 19,
       "when": "Aura supports corrected 2026-12-29",
       "gemType": "support",
       "pick": "Magnified Area II",
@@ -23055,7 +23037,7 @@
       "forSkill": "Herald of Blood"
      },
      {
-      "order": 21,
+      "order": 20,
       "when": "Aura supports corrected 2026-12-29",
       "gemType": "support",
       "pick": "Brutality II",
@@ -23063,7 +23045,7 @@
       "forSkill": "Herald of Blood"
      },
      {
-      "order": 22,
+      "order": 21,
       "when": "Aura supports corrected 2026-12-29",
       "gemType": "support",
       "pick": "Heft",
@@ -23071,7 +23053,7 @@
       "forSkill": "Herald of Blood"
      },
      {
-      "order": 23,
+      "order": 22,
       "when": "Aura supports corrected 2026-12-29",
       "gemType": "support",
       "pick": "Execute II",
@@ -23079,7 +23061,7 @@
       "forSkill": "Herald of Blood"
      },
      {
-      "order": 24,
+      "order": 23,
       "when": "Aura supports corrected 2026-12-29",
       "gemType": "support",
       "pick": "Prolonged Duration II",
@@ -23087,7 +23069,7 @@
       "forSkill": "War Banner"
      },
      {
-      "order": 25,
+      "order": 24,
       "when": "Aura supports corrected 2026-12-29",
       "gemType": "support",
       "pick": "Magnified Area II",
@@ -23095,7 +23077,7 @@
       "forSkill": "War Banner"
      },
      {
-      "order": 26,
+      "order": 25,
       "when": "Aura supports corrected 2026-12-29",
       "gemType": "support",
       "pick": "Maim",
@@ -23103,7 +23085,7 @@
       "forSkill": "Wind Dancer"
      },
      {
-      "order": 27,
+      "order": 26,
       "when": "Aura supports corrected 2026-12-29",
       "gemType": "support",
       "pick": "Surprise Attack",
@@ -23111,7 +23093,7 @@
       "forSkill": "Wind Dancer"
      },
      {
-      "order": 28,
+      "order": 27,
       "when": "Aura supports corrected 2026-12-29",
       "gemType": "support",
       "pick": "Magnified Area II",
@@ -24279,7 +24261,7 @@
     },
     "skillBar": {
      "basis": "suggested",
-     "note": "SUGGESTED keybinds, not official, rebind freely. Full buttons, forget 2-button limit. Aura Herald/War/Wind ON once 90/100 Spirit, Attrition boss swap for Wind Dancer.",
+     "note": "SUGGESTED keybinds, not official, rebind freely. Pure physical buttons: Engage, Eviscerate, Sandblast, Rending Dash. Herald of Blood and Wind Dancer level 10 passive; Herald of Ash map, Attrition boss.",
      "slots": [
       {
        "key": "Q",
@@ -24308,14 +24290,8 @@
       {
        "key": "T",
        "skill": "Sandblast",
-       "use": "Boss/map extra",
+       "use": "Armour Break disk, Glory full",
        "stage": "Full version"
-      },
-      {
-       "key": "F",
-       "skill": "Infernal Cry",
-       "use": "Before Engage boss",
-       "stage": "Boss"
       },
       {
        "key": "Mouse side",
@@ -24337,11 +24313,11 @@
       }
      ],
      "rotation": [
-      "Normal pack: Engage once (3 Frenzy Charges at gem 16), Eviscerate once. Rending Dash / Slicing Winds to next pack if safe.",
-      "Rare: War Banner at full Glory, Engage, Eviscerate; Sandblast/Infernal Cry if rare survives.",
-      "Boss: Whispers of the Damned -> Engage -> Eviscerate. Sandblast / Infernal Cry between cycles, dodge telegraph, count cycles and flask use.",
-      "Aura map tanky ON: Herald of Blood 30 + War Banner 30 + Wind Dancer 30 = 90/100 Spirit. Boss safe: swap Wind Dancer to Attrition 30 for damage.",
-      "Stop Sprinting into packs: Engage in, Unwavering Stance stops Light Stun interrupt, Heavy Stun/boss slam still dodge."
+      "Map pack: Engage once, Eviscerate once, repeat. Herald of Ash explosion chain if Overkill passes; watch GPU temperature.",
+      "Rare: Engage, Eviscerate; Sandblast when Glory full and pack dense. War Banner only when Glory choice planned.",
+      "Boss: Attrition instead of Herald of Ash. Engage, Eviscerate, repeat; Sandblast Armour Break before damage window, dodge telegraph.",
+      "Spirit: Herald of Blood + Wind Dancer level 10 + Herald of Ash map or Attrition boss, each 30 Spirit. War Banner shares Glory with Sandblast.",
+      "Pure physical only: no Aspect of the Sisters, no Infernal Cry/Rakiata elemental setup as core."
      ]
     },
     "gemLevelGuide": [
@@ -24374,21 +24350,12 @@
      },
      {
       "skill": "Sandblast",
-      "priority": "Full version extra",
+      "priority": "Physical Armour Break",
       "action": "Base gem 18 now at character 81, 19 at character 84, 20 at character 90, level as attributes allow",
       "target": "Base 18 now, 20 max",
       "requirement": "Check tooltip attributes",
       "quality": "Later",
-      "why": "Armour break boss/map."
-     },
-     {
-      "skill": "Infernal Cry",
-      "priority": "Full version boss",
-      "action": "Base gem 18 now at character 81, 19 at character 84, 20 at character 90, level as attributes allow",
-      "target": "Base 18 now, 20 max",
-      "requirement": "Check tooltip attributes",
-      "quality": "Later",
-      "why": "Rage + extra Fire before Engage."
+      "why": "Zerphi Infamy + Eroding Sands + Uruk Smelting Armour Break"
      },
      {
       "skill": "Slicing Winds",
@@ -24429,11 +24396,11 @@
      {
       "skill": "Wind Dancer",
       "priority": "Aura map tanky",
-      "action": "Base gem 18 now at character 81, 19 at character 84, 20 at character 90, keep lower if Dexterity short",
-      "target": "Base 18 now, 20 max practical by Dexterity",
-      "requirement": "Gem 20 Dexterity 157, Spirit 30",
+      "action": "Cut gem level 10 at Dexterity 71",
+      "target": "Level 10 now",
+      "requirement": "Level 10 requires 65 Dexterity, 30 Spirit",
       "quality": "Later",
-      "why": "Evasion/knockback survival. Total aura 90/100."
+      "why": "Evasion stages; high gem level unusable at Dexterity 71"
      },
      {
       "skill": "Attrition",
@@ -24454,7 +24421,7 @@
       "why": "Blood Loss leech."
      }
     ],
-    "gemLevelNote": "GEM LEVEL DETAIL level 81: Eviscerate/Herald of Blood/War Banner/Wind Dancer base gem 18 now, 19 at character 84, 20 at character 90 — do not buy level 19/20 uncut yet if expensive. Eviscerate quality 20% first. Engage STOP 16. Whispers of the Damned level 11 at Intelligence 42, no Intelligence gear needed. Sandblast/Infernal Cry/Slicing Winds/Rending Dash base 18 now, max 20. Aura Herald/War/Wind 30 Spirit each total 90/100, Attrition boss swap for Wind Dancer. War Banner no Efficiency II (cannot support Spirit reservation); Wind Dancer Surprise Attack not Blinding Potency alone; Pin optional, Gale Force cannot Stun with Pin.",
+    "gemLevelNote": "Pure physical gem detail: Eviscerate quality 20% first, max 20 at character 90; Engage STOP 16 with Rage III; Sandblast Zerphi Infamy/Eroding Sands/Uruk Smelting; Wind Dancer level 10 at Dexterity 71; Herald of Ash map, Attrition boss; Blood of the Arena Physical Mastery only. No Infernal Cry/Rakiata elemental setup as core.",
     "gameplaySteps": {
      "note": "NO KAOM full physical Eviscerate. Aura Herald of Blood + War Banner + Wind Dancer 90/100 Spirit map, Attrition boss swap. Vaal Artefacts first, Unwavering Stance, Dastard Armour, Life 2,400-2,700, resistances 75/75/75, Chaos 30%.",
      "play": [
@@ -24486,7 +24453,7 @@
        "steps": [
         "Place War Banner at full Glory.",
         "Engage, Eviscerate.",
-        "Sandblast/Infernal Cry if rare survives, dodge slam."
+        "Sandblast if rare survives and Glory full, dodge slam."
        ],
        "rule": "Rare 1-2 cycles, no stun interrupt."
       },
@@ -24503,7 +24470,7 @@
        "steps": [
         "Attrition swap for Wind Dancer if boss safe/long.",
         "Whispers of the Damned, War Banner full Glory, Engage, Eviscerate.",
-        "Sandblast/Infernal Cry between cycles, dodge telegraph, count cycles/flask/lowest Life."
+        "Sandblast Armour Break between cycles, dodge telegraph, count cycles/flask/lowest Life."
        ],
        "rule": "FAIL flask empty or Life steady fall: fix Life/resistances/tree before Morior/sword buys."
       }
@@ -24837,13 +24804,14 @@
     ]
    },
    "skills": [
-    "Eviscerate — Weapon Set I, two physical two-handed swords",
-    "Engage — Weapon Set II, Greentusk x2",
-    "Whispers of the Damned — boss before Engage",
-    "Sandblast / Infernal Cry / Slicing Winds / Rending Dash — full version boss/map extras",
+    "Eviscerate — Weapon Set I, physical Greatsword set",
+    "Engage — Weapon Set II, Greentusk x2, Rage III",
+    "Sandblast — Zerphi Infamy Armour Break disk",
     "Herald of Blood — passive 30 Spirit",
-    "War Banner — 30 Spirit, press rares/boss at full Glory",
-    "Wind Dancer — passive 30 Spirit map tanky; Attrition swap boss damage",
+    "Wind Dancer — gem level 10 at Dexterity 71, 30 Spirit",
+    "Herald of Ash map / Attrition boss — 30 Spirit swap",
+    "War Banner — Glory choice against Sandblast",
+    "Rending Dash — panic movement",
     "Blood of the Arena — granted ascendancy"
    ],
    "sources": [
@@ -24858,7 +24826,7 @@
     "Tanky: Dastard/Morior Life+Armour, Unwavering Stance, Heavy Belt + Stone Charm, Wind Dancer, leech overflow Abundance",
     "Physical leech/Blood Loss/Herald alive on both swords"
    ],
-   "summary": "Full physical Eviscerate Master at Arms, no Kaom: rare Dastard Armour now, Morior Invictus endgame, aura kept (Herald of Blood + War Banner + Wind Dancer 90/100 Spirit). Engage fills Frenzy Charges on Greentusk set, Eviscerate spends them on two physical two-handed swords with Giant's Blood; boss adds Whispers of the Damned, Sandblast, Infernal Cry, Slicing Winds, Rending Dash. Tanky quick kill: Life 2,400-2,700, resistances 75/75/75, Chaos 30%, Unwavering Stance stun fix.",
+   "summary": "Pure physical Eviscerate Master at Arms, no Kaom and no Aspect of the Sisters/Infernal Cry elemental setup: Blood Price + Morior Invictus, Engage fills Frenzy Charges on Greentusk set, Eviscerate spends them on physical swords. Short Temper + Rage III Rage source, Sandblast Armour Break, Herald of Blood, Wind Dancer level 10 at Dexterity 71, Herald of Ash map / Attrition boss. Rarity 80%+ gear plan, Cold Resistance exact cap protected.",
    "supports": "Spirit 100: Herald of Blood 30 + War Banner 30 + Wind Dancer 30 = 90/100 map tanky; boss swap Wind Dancer to Attrition 30 damage. Eviscerate Heightened Charges, Close Combat II, Heavy Swing, Momentum test, Vampirism. Engage Rapid Attacks II, Charge Profusion II, Ancestral Call II, Efficiency II, Magnified Area II. Herald of Blood Magnified Area II, Brutality II, Heft, Execute II. War Banner Prolonged Duration II, Magnified Area II. Wind Dancer Maim, Surprise Attack, Magnified Area II.",
    "tags": [
     "new class",
@@ -24869,10 +24837,10 @@
    "verification": "No-Kaom rework researched 2026-12-29 patch 1.0.1: Definitiv Mobalytics Dec 27, Flash Step Dec 28, poe.ninja snapshots Dec 19-25, Morior price Dec 28 stale. Jack level 70, Life 1,900 stun deaths, Claymore/Blood Price owned — verify current attributes, ascendancy points, resistances in game before buys.",
    "version": "1.0",
    "weaknesses": [
-    "Life lower than Kaom version — Jack does not like Kaom, accepted trade",
-    "Boss extra buttons Whispers/Sandblast/Infernal Cry for quick kill",
-    "Giant's Blood attribute trap: Vaal Artefacts required, second sword must pass attributes",
-    "Morior Invictus roll/socket price variance, 4.4-5.9 Divine Dec 28 stale"
+    "Blood Price has no resistances or rarity; Cold Resistance exact cap must be protected on boots/rings",
+    "Dexterity 71: Wind Dancer gem level 10 only until Dexterity gear/tree fixes requirement",
+    "Rage empty without Short Temper, Rage III on Engage, or Ruby jewel Rage line",
+    "Atalui Bloodletting and Silas Hunger expensive; Silas Corrupted Blood danger"
    ]
   },
   {
