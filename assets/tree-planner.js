@@ -269,6 +269,8 @@
           <option value="core" id="tp-stage-core" hidden>Core (hide extra)</option>
           <option value="leveling">Leveling (~40 pts)</option>
           <option value="earlyMaps">Early maps (~80 pts)</option>
+          <option value="level86">Level 86 (109 pts)</option>
+          <option value="level90">Level 90 (113 pts)</option>
           <option value="endgame">Endgame (full)</option>
         </select></label>
         <button type="button" id="tp-reload-rec" hidden>Reload tree</button>
