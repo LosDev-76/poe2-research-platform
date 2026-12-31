@@ -70,11 +70,11 @@ class TestKnowledge(unittest.TestCase):
 
 
     def test_build_detail_schema_and_basis(self):
-        self.assertEqual(len(self.k["builds"]), 32)
+        self.assertEqual(len(self.k["builds"]), 34)
         basis = [b["detail"]["basis"] for b in self.k["builds"]]
         self.assertEqual(basis.count("sourced"), 21)
         self.assertEqual(basis.count("partial"), 5)
-        self.assertEqual(basis.count("original-derived"), 6)
+        self.assertEqual(basis.count("original-derived"), 8)
         for b in self.k["builds"]:
             d = b["detail"]
             for field in ("leveling", "ascendancyOrder", "passivePriorities", "keyUniques",
@@ -97,10 +97,10 @@ class TestKnowledge(unittest.TestCase):
                 self.assertIn(src["url"], b["sources"], b["id"])
 
     def test_gem_pick_order_all_builds(self):
-        self.assertEqual(len(self.k["builds"]), 32)
+        self.assertEqual(len(self.k["builds"]), 34)
         bases = [b["detail"]["gemPickOrderBasis"] for b in self.k["builds"]]
         self.assertEqual(bases.count("sourced"), 11)
-        self.assertEqual(bases.count("derived"), 21)
+        self.assertEqual(bases.count("derived"), 23)
         for b in self.k["builds"]:
             d = b["detail"]
             steps = d["gemPickOrder"]
@@ -1123,7 +1123,7 @@ class TestSoulBankLich(unittest.TestCase):
         # Soul Bank + Oro + Shadow Solo Leveling (Jack chose 2026-12-26) carry tab data
         with_gameplay = {x["id"] for x in k["builds"]
                          if "gameplaySteps" in x.get("detail", {})}
-        self.assertEqual(with_gameplay, {"soul-bank-lich", "oro-fire-eviscerate", "shadow-solo-leveling-assassin", "poisonburst-pathfinder", "plague-bank-pathfinder", "knife-cyclone-infiltrator", "eviscerate-master-at-arms", "totik-eternal-guard-lich", "benevolence-chaos-executioner", "gemling-cold-eviscerate"})
+        self.assertEqual(with_gameplay, {"soul-bank-lich", "oro-fire-eviscerate", "shadow-solo-leveling-assassin", "poisonburst-pathfinder", "plague-bank-pathfinder", "knife-cyclone-infiltrator", "eviscerate-master-at-arms", "totik-eternal-guard-lich", "benevolence-chaos-executioner", "gemling-cold-eviscerate", "twin-messer-executioner", "chayula-shield-executioner"})
 
 
 
@@ -1136,7 +1136,7 @@ class TestOroFireEviscerate(unittest.TestCase):
         cls.builds = {b["id"]: b for b in cls.k["builds"]}
 
     def test_oro_build_26_and_physical_21_kept(self):
-        self.assertEqual(len(self.k["builds"]), 32)
+        self.assertEqual(len(self.k["builds"]), 34)
         self.assertIn("oro-fire-eviscerate", self.builds)
         self.assertIn("eviscerate-master-at-arms", self.builds)
         oro = self.builds["oro-fire-eviscerate"]
@@ -1396,10 +1396,10 @@ class TestShadowSoloLeveling(unittest.TestCase):
         cls.builds = {b["id"]: b for b in cls.k["builds"]}
 
     def test_shadow_build_27_and_ci_snapshot_kept(self):
-        self.assertEqual(len(self.k["builds"]), 32)
-        self.assertEqual(self.k["builds"][-4]["id"], "knife-cyclone-infiltrator")
-        self.assertEqual(self.k["builds"][-5]["id"], "plague-bank-pathfinder")
-        self.assertEqual(self.k["builds"][-6]["id"], "shadow-solo-leveling-assassin")
+        self.assertEqual(len(self.k["builds"]), 34)
+        self.assertEqual(self.k["builds"][-6]["id"], "knife-cyclone-infiltrator")
+        self.assertEqual(self.k["builds"][-7]["id"], "plague-bank-pathfinder")
+        self.assertEqual(self.k["builds"][-8]["id"], "shadow-solo-leveling-assassin")
         self.assertIn("ci-dagger-assassin-topzkung", self.builds)
         sh = self.builds["shadow-solo-leveling-assassin"]
         self.assertEqual((sh["class"], sh["ascendancy"]), ("Shadow", "Assassin"))
@@ -1466,7 +1466,7 @@ class TestPoisonburstPathfinder(unittest.TestCase):
         cls.builds = {b["id"]: b for b in cls.k["builds"]}
 
     def test_poisonburst_full_guide_and_shadow_kept(self):
-        self.assertEqual(len(self.k["builds"]), 32)
+        self.assertEqual(len(self.k["builds"]), 34)
         self.assertIn("shadow-solo-leveling-assassin", self.builds)
         pf = self.builds["poisonburst-pathfinder"]
         self.assertEqual((pf["class"], pf["ascendancy"]), ("Ranger", "Pathfinder"))
@@ -1525,7 +1525,7 @@ class TestPlagueBankPathfinder(unittest.TestCase):
         cls.builds = {b["id"]: b for b in cls.k["builds"]}
 
     def test_original_untested_and_meta_kept(self):
-        self.assertEqual(len(self.k["builds"]), 32)
+        self.assertEqual(len(self.k["builds"]), 34)
         pb = self.builds["plague-bank-pathfinder"]
         self.assertEqual((pb["class"], pb["ascendancy"]), ("Ranger", "Pathfinder"))
         self.assertEqual(pb["detail"]["basis"], "original-derived")
@@ -1586,9 +1586,9 @@ class TestThunderMeteorExcluded(unittest.TestCase):
         cls.builds = {b["id"]: b for b in cls.k["builds"]}
 
     def test_thunder_absent_knife_is_29(self):
-        self.assertEqual(len(self.k["builds"]), 32)
+        self.assertEqual(len(self.k["builds"]), 34)
         self.assertNotIn("thunder-meteor-gemling", self.builds)
-        self.assertEqual(self.k["builds"][-4]["id"], "knife-cyclone-infiltrator")
+        self.assertEqual(self.k["builds"][-6]["id"], "knife-cyclone-infiltrator")
         self.assertNotIn("thunder-meteor-gemling",
                          self.builds["oil-grenade-gemling"]["summary"])
         self.assertNotIn("thunder-meteor-gemling",
@@ -1606,8 +1606,8 @@ class TestKnifeCycloneInfiltrator(unittest.TestCase):
         cls.k=json.loads((ROOT/"data/knowledge.json").read_text(encoding="utf-8"))
         cls.builds={b["id"]:b for b in cls.k["builds"]}
     def test_knife_cyclone_29_simple_original(self):
-        self.assertEqual(len(self.k["builds"]),32)
-        self.assertEqual(self.k["builds"][-4]["id"],"knife-cyclone-infiltrator")
+        self.assertEqual(len(self.k["builds"]),34)
+        self.assertEqual(self.k["builds"][-6]["id"],"knife-cyclone-infiltrator")
         b=self.builds["knife-cyclone-infiltrator"]; d=b["detail"]
         self.assertEqual((b["class"],b["ascendancy"],b["mainSkill"]),("Shadow","Infiltrator","Whirling Blades"))
         text=json.dumps(b)
@@ -1884,8 +1884,8 @@ class TestTotikEternalGuardLich(unittest.TestCase):
         cls.k=json.loads((ROOT/"data/knowledge.json").read_text(encoding="utf-8"))
         cls.builds={b["id"]:b for b in cls.k["builds"]}
     def test_totik_30_simple_zero_button(self):
-        self.assertEqual(len(self.k["builds"]),32)
-        self.assertEqual(self.k["builds"][-3]["id"],"totik-eternal-guard-lich")
+        self.assertEqual(len(self.k["builds"]),34)
+        self.assertEqual(self.k["builds"][-5]["id"],"totik-eternal-guard-lich")
         b=self.builds["totik-eternal-guard-lich"]; d=b["detail"]
         self.assertEqual((b["class"],b["ascendancy"]),("Witch","Lich"))
         text=json.dumps(b)
@@ -1910,8 +1910,9 @@ class TestGemlingColdEviscerate(unittest.TestCase):
         cls.builds = {b["id"]: b for b in cls.k["builds"]}
 
     def test_gemling_cold_build_32_and_oil_kept(self):
-        self.assertEqual(len(self.k["builds"]), 32)
-        self.assertEqual(self.k["builds"][-1]["id"], "gemling-cold-eviscerate")
+        self.assertEqual(len(self.k["builds"]), 34)
+        self.assertEqual(self.k["builds"][31]["id"], "gemling-cold-eviscerate")
+        self.assertEqual(self.k["builds"][32]["id"], "twin-messer-executioner")
         self.assertIn("oil-grenade-gemling", self.builds)
         b = self.builds["gemling-cold-eviscerate"]
         self.assertEqual((b["class"], b["ascendancy"]), ("Mercenary", "Gemling Legionnaire"))
@@ -1980,6 +1981,63 @@ class TestGearDollFeature(unittest.TestCase):
         self.assertLessEqual(hosts, {"www.poe2wiki.net", "cdn.poe2db.tw"})
 
     def test_all_builds_have_gear_rows_for_doll(self):
-        self.assertEqual(len(self.k["builds"]), 32)
+        self.assertEqual(len(self.k["builds"]), 34)
         for b in self.k["builds"]:
             self.assertTrue(b["detail"].get("gearBySlot"), b["id"])
+
+
+class TestTwinMesserExecutioner(unittest.TestCase):
+    """Build #33 Twin Messer (Jack decided 2027-01-01); no Commander/Benevolence/Agnar core."""
+    @classmethod
+    def setUpClass(cls):
+        cls.k = json.loads((ROOT / "data/knowledge.json").read_text(encoding="utf-8"))
+        cls.b = {x["id"]: x for x in cls.k["builds"]}["twin-messer-executioner"]
+    def test_twin_messer_33(self):
+        self.assertEqual(len(self.k["builds"]), 34)
+        self.assertEqual(self.k["builds"][-2]["id"], "twin-messer-executioner")
+        self.assertEqual((self.b["class"], self.b["ascendancy"]), ("Shadow", "Assassin"))
+        d = self.b["detail"]; text = json.dumps(self.b)
+        for needle in ("Messer", "78 Strength", "98 Dexterity", "Greentusk", "90 Spirit",
+                       "Close Combat II", "Rageforged II", "Execute III", "Coward's Legacy",
+                       "Prospero's Blade", "Reaper's Touch", "Soul Collector", "Elusive Shade",
+                       "UNTESTED", "GTX 1660 SUPER", "Kopis", "Sabre", "Machete",
+                       "1 Engage + 1 Eviscerate", "no Commander Sword, no Benevolence, no Agnar"):
+            self.assertIn(needle, text)
+        links = {g["skill"]: g["supports"] for g in d["gemLinks"]}
+        self.assertEqual(links["Eviscerate"], ["Close Combat II","Heightened Charges","Momentum","Rageforged II","Heft","Vampirism"])
+        self.assertEqual(links["Engage"], ["Charge Profusion II","Ancestral Call II","Ancestral Advantage","Rapid Attacks II","Rage III"])
+        ta = d["treeAllocation"]
+        self.assertEqual((ta["class"], ta["ascendancyName"], ta["points"], ta["ascendancyPoints"]), ("Shadow","Assassin",123,8))
+        self.assertEqual(len(ta["nodeIds"]), 123); self.assertEqual(len(set(ta["nodeIds"])), 123)
+        self.assertEqual(ta["ascendancyNodeIds"], [43404,1053,49159,12799,36460,29307,25344,11312])
+        for name in ("Messer","Kopis","Sabre","Machete","Eviscerate","Engage","Greentusk","Herald of Ash","Ghost Dance","Wind Dancer"):
+            self.assertIn(name, self.k["gemIcons"], name)
+
+
+class TestChayulaShieldExecutioner(unittest.TestCase):
+    """Build #34 Chayula Shield (Jack approved 2027-01-01); simple 2-button, fast ES recharge."""
+    @classmethod
+    def setUpClass(cls):
+        cls.k = json.loads((ROOT / "data/knowledge.json").read_text(encoding="utf-8"))
+        cls.b = {x["id"]: x for x in cls.k["builds"]}["chayula-shield-executioner"]
+    def test_chayula_shield_34(self):
+        self.assertEqual(len(self.k["builds"]), 34)
+        self.assertEqual(self.k["builds"][-1]["id"], "chayula-shield-executioner")
+        self.assertEqual(self.k["builds"][-2]["id"], "twin-messer-executioner")
+        self.assertEqual((self.b["class"], self.b["ascendancy"]), ("Monk", "Acolyte of Chayula"))
+        self.assertEqual((self.b["mapping"], self.b["bossing"]), (5, 5))
+        d = self.b["detail"]; text = json.dumps(self.b)
+        for needle in ("Herald of Chayula", "Archon of Chayula", "Sap of Nightmares", "Chayula's Gift",
+                       "Convalescence", "90 Spirit", "faster start of Energy Shield Recharge",
+                       "12.5%", "4,500-5,000", "Chaos Inoculation ONLY", "no physical shield",
+                       "Close Combat II", "Chaos Attunement", "Withering Touch", "Execute III",
+                       "Greentusk", "Original Sin", "GTX 1660 SUPER", "untested by Jack",
+                       "1 Engage + 1 Eviscerate", "Tank 4/5", "locked until endgame Breach quest"):
+            self.assertIn(needle, text)
+        links = {g["skill"]: g["supports"] for g in d["gemLinks"]}
+        self.assertEqual(links["Eviscerate"], ["Close Combat II","Heightened Charges","Chaos Attunement","Withering Touch","Rageforged II","Execute III"])
+        self.assertEqual(links["Engage"], ["Charge Profusion II","Ancestral Call II","Rapid Attacks II","Rage III"])
+        ta = d["treeAllocation"]
+        self.assertEqual((ta["class"], ta["ascendancyName"], ta["points"], ta["ascendancyPoints"]), ("Monk","Acolyte of Chayula",123,8))
+        self.assertEqual(len(ta["nodeIds"]), 123); self.assertEqual(len(set(ta["nodeIds"])), 123)
+        self.assertEqual(ta["ascendancyNodeIds"], [32771,34817,24475,59759,60251,34567,36788,25781])
