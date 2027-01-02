@@ -1452,8 +1452,9 @@ function gemWikiPanel(){
 function gemPanel(b,pickOrderHtml=""){
  const links=(b.detail&&b.detail.gemLinks)||[];
  if(!links.length) return '<p class="muted">No gem links recorded yet.</p>';
+ const SUPPORT_SPIRIT={"Cannibalism II":30,"Cannibalism I":15,"Deadly Herald":20};
  const spiritTotal=links.reduce((sum,gl)=>sum+(gemMeta(gl,b).spirit||0)+
-  (gl.supports||[]).reduce((s,x)=>s+(x==="Cannibalism II"?30:x==="Cannibalism I"?15:0),0),0);
+  (gl.supports||[]).reduce((s,x)=>s+(SUPPORT_SPIRIT[x]||0),0),0);
  const supportCount=links.reduce((sum,gl)=>sum+(gl.supports||[]).length,0);
  const subtabs=[["skill-bar","Skill Bar"],["gem-menu","Gem Menu"],
   ["level-up","Level Up"],
@@ -1521,8 +1522,9 @@ function ascendancyChips(order){
  return `<div class="asc-steps">${order.map((a,i)=>{
   const name=a.split(" (")[0].split(" — ")[0];
   const note=(a.match(/\(([^)]*)\)/)||[])[1]||a.split(" — ")[1]||"";
-  return `${i?'<span class="asc-arrow" aria-hidden="true">→</span>':""}
-  <span class="asc-step"${tipAttrs(name,{kind:"Ascendancy node · pick "+(i+1),lines:[note,a!==name?a:""]})}><span class="asc-num">${i+1}</span><span><b>${esc(name)}</b>
+  const optional=/^optional/i.test(a);
+  return `${i&&!optional?'<span class="asc-arrow" aria-hidden="true">→</span>':""}
+  <span class="asc-step"${tipAttrs(name,{kind:optional?"Optional alternative, replaces a pick, not an extra notable":"Ascendancy node · pick "+(i+1),lines:[note,a!==name?a:""]})}><span class="asc-num">${optional?"alt":i+1}</span><span><b>${esc(name)}</b>
   ${note?`<small>${esc(shortLine(note,9))}</small>`:""}</span></span>`;}).join("")}</div>`;
 }
 /* ---- Gameplay Steps tab (detail.gameplaySteps; Soul Bank Lich, Oro Fire Eviscerate) ----
@@ -1586,7 +1588,14 @@ function roadmap(b){
   .flatMap(p=>p.pick.split(",").map(x=>x.replace(/\s*\(3rd support\)/,"").trim()))
   .filter(x=>x&&!/upgrade|then/i.test(x)&&!(main.supports||[]).includes(x));
  main.supports=[...(main.supports||[]),...extraSupports].slice(0,5);
- const secondary=(d.gemLinks||[]).filter(gl=>gl.skill!==main.skill).slice(0,3);
+ const secondaryAll=(d.gemLinks||[]).filter(gl=>gl.skill!==main.skill);
+ const secondaryFor=i=>{
+  if(i===0){
+   const levelling=secondaryAll.filter(gl=>/levelling|level 1-21|level 1-40/i.test(gl.notes||gl.note||""));
+   if(levelling.length) return levelling.slice(0,3);
+  }
+  return secondaryAll.slice(0,3);
+ };
  const ta=d.treeAllocation||{};
  const totalPts=ta.points||0;
  const frac=[.16,.32,.48,.7,.84,.93,1,1];
@@ -1614,6 +1623,15 @@ function roadmap(b){
    chips:String(g.priorities||"").split(/[,;]/).map(x=>x.trim()).filter(Boolean).slice(0,2)}));
  };
  const cards=ROAD_STAGES.map(([title,range,g],i)=>{
+  const stageSkill=(d.roadmapStageSkills||[])[i];
+  const stageMain=stageSkill?((d.gemLinks||[]).find(gl=>cleanGem(gl.skill)===cleanGem(stageSkill))||main):main;
+  /* Early roadmap stages show early support tiers, not endgame tiers:
+     Act 1-2 tier I, Act 3 up to tier II (audit 2027-01-02). */
+  const stageSupports=(stageMain.supports||[]).map(x=>{
+   if(i<=1) return x.replace(/\s+(II|III)$/," I");
+   if(i===2) return x.replace(/\s+III$/," II");
+   return x;
+  });
   const ascIdx=ascAt[i];
   const asc=ascIdx!==undefined?(d.ascendancyOrder||[])[ascIdx]:null;
   const checks=[...levelingByStage[i].slice(0,2).map(x=>shortLine(x.replace(/^[^:]{0,28}:\s*/,""),16)),
@@ -1625,12 +1643,12 @@ function roadmap(b){
      {name:title,kind:"Roadmap stage "+(i+1),lines:[range]})}</span>
     <div><h3>${i+1}. ${title}</h3><div class="sub">${range}</div></div>
     ${pts?`<span class="pill road-pts">~${pts} passive pts</span>`:""}</div>
-   <div class="road-skill">${gemIcon(main.skill,"lg",{kind:"Main skill",lines:[
+   <div class="road-skill">${gemIcon(stageMain.skill,"lg",{kind:"Main skill",lines:[
       `Stage: ${title} (${range})`,
-      (main.supports||[]).length?`Supports: ${(main.supports||[]).join(", ")}`:""]})}
-    <div class="road-skill-body"><b>${esc(cleanGem(main.skill))}</b>
-    ${socketRow((main.supports||[]).slice(0,socketsAt[i]),{total:socketsAt[i],mini:true,skill:main.skill})}</div>
-    ${secondary.length?`<div class="road-secondary">${secondary.map(gl=>gemIcon(gl.skill,"sm",
+      (stageMain.supports||[]).length?`Supports: ${(stageMain.supports||[]).join(", ")}`:""]})}
+    <div class="road-skill-body"><b>${esc(cleanGem(stageMain.skill))}</b>
+    ${socketRow(stageSupports.slice(0,socketsAt[i]),{total:socketsAt[i],mini:true,skill:stageMain.skill})}</div>
+    ${secondaryFor(i).length?`<div class="road-secondary">${secondaryFor(i).map(gl=>gemIcon(gl.skill,"sm",
       {kind:"Also running",lines:[gl.notes||gl.note||"",(gl.supports||[]).length?`Supports: ${gl.supports.join(", ")}`:""]})).join("")}</div>`:""}
    </div>
    ${picks.length?`<div class="road-picks">${picks.map(p=>`${gemIcon(p.pick.split(",")[0].split(" then ")[0],"sm",
