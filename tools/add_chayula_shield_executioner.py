@@ -225,6 +225,7 @@ detail={
   "Spirit: Convalescence 30 + Ghost Dance 30 + Wind Dancer 30 = 90 Spirit. Gem levels limited by Strength, Dexterity and Intelligence; keep persistent gem levels where attributes pass, do not chase gem level 20 blindly.",
   "Prices not checked for this page; Agnar low tier 10-20 Divine is a Dec 22 2026 guide estimate, recheck live trade with listing age before buying.",
   "Pack kill, boss kill, GPU temperature, recharge delay and death rate are test checkpoints, not promised results."],
+ "roadmapStageSkills":["Sword Slash","Sword Slash","Sword Slash","Eviscerate","Eviscerate","Eviscerate","Eviscerate","Eviscerate"],
  "gemLinks":[
   {"skill":"Eviscerate","supports":["Close Combat II","Heightened Charges","Chaos Attunement","Withering Touch","Rageforged II","Execute III"],
    "notes":"MAIN DAMAGE, Weapon Set I sword pair, both swords hit separately. Six support slots shown like the in-game skill menu. Rageforged II spends Rage; Rage III on Engage plus Short Temper passive are the Rage sources. Execute III is the later stage support; use it only with a reliable Low Life or Chaos Inoculation setup checked in game. Eviscerate needs at least 1 Frenzy Charge; 20% quality gives 4 strikes per charge consumed."},
